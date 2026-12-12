@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# raw downloads (rebuildable with pipeline/fda/fetch_letters.py)
+data/fda/raw/
+
+# the site generator's answer key must never reach the app
+data/site/answer_key*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# node
+node_modules/
+.next/
+.vercel/
+
+.DS_Store
