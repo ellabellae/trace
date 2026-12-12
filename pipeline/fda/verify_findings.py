@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "fda"
 
-REQUIRED = ["violation_number", "rules_cited", "what_failed", "failure_quote"]
+REQUIRED = ["what_failed", "failure_quote"]  # violation_number and rules_cited may be empty for unnumbered sections
 MIN_QUOTE, MAX_QUOTE = 40, 600
 
 
