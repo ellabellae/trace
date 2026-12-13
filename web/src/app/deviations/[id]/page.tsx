@@ -14,12 +14,12 @@ import { ensureEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
 import { patternLine, type CausePattern } from "@/lib/pattern";
-import { causePattern } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
 import { allLinks, relatedFor, type Related } from "@/lib/related";
-import { reviewFor, type Review } from "@/lib/review";
+import type { Review } from "@/lib/review";
+import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
@@ -42,7 +42,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
 
   const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
   const [links, section] = await Promise.all([allLinks(), governingSection(id, productSop)]);
-  const { clock, affected, recurrence, priority } = assess(site, deviation, links);
+  const { clock, affected, priority } = assess(site, deviation, links);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
   const status = statusOf(deviation);
@@ -52,6 +52,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
 
   const mayWork = canWork(deviation, session.person);
   const mayReview = !approvalBlock(deviation, session.person);
+  const qa = mayReview ? await reviewData(site, deviation, affected) : null;
   const lastReturn = stages.returns.at(-1) ?? null;
   // A return by QA opens the investigation again until the operator resubmits.
   const returned = returnedByQa(deviation);
@@ -104,10 +105,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <dt className={LABEL}>Description</dt>
             <dd className="mt-1 text-sm">{deviation.description}</dd>
           </div>
-          <div>
-            <dt className={LABEL}>Immediate action</dt>
-            <dd className="mt-1 text-sm">{stages.immediateAction ?? <span className="text-muted">None recorded</span>}</dd>
-          </div>
+          {stages.immediateAction && (
+            <div>
+              <dt className={LABEL}>Immediate action</dt>
+              <dd className="mt-1 text-sm">{stages.immediateAction}</dd>
+            </div>
+          )}
         </dl>
       </header>
 
@@ -122,8 +125,8 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {mayReview ? (
             <section className={CARD}>
               <h2 className="text-base font-semibold">QA review</h2>
-              <Suspense fallback={<ReviewChecks id={id} review={reviewFor(deviation, affected, recurrence)} third={<p className="mt-1 text-sm text-muted">Checking…</p>} />}>
-                <QaReview site={site} deviation={deviation} review={reviewFor(deviation, affected, recurrence)} />
+              <Suspense fallback={<ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} third={<p className="mt-1 text-sm text-muted">Checking…</p>} />}>
+                <QaReview site={site} deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
               </Suspense>
             </section>
           ) : mayWork ? (
@@ -385,6 +388,7 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
               <tr>
                 <th className="py-1.5 pr-4 font-medium">Deviation</th>
                 <th className="py-1.5 pr-4 font-medium">Raised</th>
+                <th className="py-1.5 pr-4 font-medium">Linked by</th>
                 <th className="py-1.5 pr-4 font-medium">Cause recorded</th>
                 <th className="py-1.5 pr-4 font-medium">CAPA</th>
                 <th className="py-1.5 font-medium">Came back</th>
@@ -399,6 +403,7 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
                     </Link>
                   </td>
                   <td className="whitespace-nowrap py-1.5 pr-4">{formatDate(b.raised)}</td>
+                  <td className="py-1.5 pr-4 text-muted">{b.linkedBy.join(" · ")}</td>
                   <td className="py-1.5 pr-4">
                     {b.causeType && <span className="font-medium">{b.causeType}. </span>}
                     {b.cause ?? <span className="text-muted">None</span>}
@@ -419,9 +424,9 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
   );
 }
 
-async function QaReview({ site, deviation, review }: { site: Site; deviation: Deviation; review: Review }) {
+async function QaReview({ site, deviation, review, pattern }: { site: Site; deviation: Deviation; review: Review; pattern: CausePattern | null }) {
   const id = deviation.id;
-  const [error, pattern] = await Promise.all([ensureEvaluation(site, deviation, review), causePattern(id)]);
+  const error = await ensureEvaluation(site, deviation, review);
   const recommended = stagesFor(deviation).investigated?.capa ?? null;
   const challenges = error ? [] : (await challengesFor(id)).filter((c) => c.status === "open");
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
@@ -507,7 +512,7 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
               <span className="text-sm text-muted">{formatDate(d.raised_at)}</span>
             </p>
             <dl className="mt-1.5 grid gap-x-6 gap-y-1 text-sm md:grid-cols-[9rem_minmax(0,1fr)]">
-              <dt className="text-muted">Why related</dt>
+              <dt className="text-muted">Linked by</dt>
               <dd>{reasons.join(" · ")}</dd>
               <dt className="text-muted">Cause recorded</dt>
               <dd>

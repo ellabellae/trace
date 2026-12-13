@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { siteTime } from "./format";
+import { linkedBy } from "./linked";
 import type { Deviation, Site } from "./site/types";
 
 // Related deviations. The search is the database function related_deviations
@@ -89,11 +90,8 @@ export async function relatedFor(site: Site, deviation: Deviation, limit = 5): P
   });
 }
 
-// The function lists every shared record, rarest first, then the meaning and
-// keyword lines. Keep the three rarest shared records and both text lines,
-// and drop its "n of 150 deviations" tail.
+// The strongest shared records (lib/linked.ts), then the meaning and keyword
+// lines.
 function tellingReasons(reasons: string[]): string[] {
-  const text = reasons.filter((r) => r.startsWith("Similar description") || r.startsWith("Shared words"));
-  const records = reasons.filter((r) => !text.includes(r)).slice(0, 3);
-  return [...records, ...text].map((r) => r.replace(/ — \d+ of \d+ deviations$/, ""));
+  return [...linkedBy(reasons), ...reasons.filter((r) => r.startsWith("Similar description") || r.startsWith("Shared words"))];
 }

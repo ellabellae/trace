@@ -2,7 +2,7 @@
 // and not from the operator's write-up. Also given to the evaluator as context.
 import { batchesForCause, causeLabel, needsOtherBatches, type CauseType } from "./cause";
 import { siteTime } from "./format";
-import type { Recurrence } from "./related";
+import { linkedBy } from "./linked";
 import type { AffectedBatch } from "./scope";
 import type { Deviation } from "./site/types";
 import { stagesFor } from "./stages";
@@ -26,12 +26,16 @@ export type Review = {
     correction: string | null;
     capa: string | null;
     cameBack: { id: string; days: number } | null;
+    linkedBy: string[]; // the strongest records it shares with this deviation
   }[];
 };
 
 const DAY = 24 * 60 * 60 * 1000;
 
-export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recurrence: Recurrence): Review {
+// past: the earlier deviations counted as the same recurring problem, the
+// same ones the pattern line counts (lib/review-data.ts). shared: the records
+// each shares with this one.
+export function reviewFor(deviation: Deviation, affected: AffectedBatch[], past: Deviation[], shared: Map<string, string[]> = new Map()): Review {
   const stages = stagesFor(deviation);
   const flagged = new Set(stages.assessed?.flagged ?? []);
   const causeType = stages.investigated?.causeType ?? null;
@@ -47,7 +51,7 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recur
   }));
   // Oldest first, so each one can point at whichever came next; the deviation
   // under review ends the chain.
-  const chain = [...recurrence.past].reverse();
+  const chain = [...past].sort((a, b) => a.raised_at.localeCompare(b.raised_at));
   const before = chain.map((d, i) => {
     const s = stagesFor(d);
     const next = chain[i + 1] ?? deviation;
@@ -58,6 +62,7 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recur
       causeType: d.stated_root_cause_category,
       cause: s.cause,
       correction: s.correction,
+      linkedBy: linkedBy(shared.get(d.id) ?? []),
       capa: d.capa ? `${d.capa.id}: ${d.capa.action} (effectiveness check: ${d.capa.effectiveness_check?.result ?? "not recorded"}).` : null,
       cameBack: { id: next.id, days: Math.round((siteTime(next.raised_at).getTime() - siteTime(d.raised_at).getTime()) / DAY) },
     };

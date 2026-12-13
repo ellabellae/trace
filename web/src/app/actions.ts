@@ -11,7 +11,7 @@ import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
 import { assess } from "@/lib/queue";
 import { nextStepsFor } from "@/lib/next-steps";
 import { allLinks, relatedFor } from "@/lib/related";
-import { reviewFor } from "@/lib/review";
+import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
@@ -134,8 +134,8 @@ export async function confirmBatches(formData: FormData) {
 async function evaluateAfter(site: Site, submitted: Deviation) {
   const links = await allLinks();
   after(async () => {
-    const { affected, recurrence } = assess(site, submitted, links);
-    const error = await ensureEvaluation(site, submitted, reviewFor(submitted, affected, recurrence));
+    const { review } = await reviewData(site, submitted, assess(site, submitted, links).affected);
+    const error = await ensureEvaluation(site, submitted, review);
     if (error) console.error(`Evaluator did not run for ${submitted.id}: ${error}`);
   });
 }

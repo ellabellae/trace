@@ -10,6 +10,7 @@ export type CausePattern = {
   with_capa: number;
   came_back_after_capa: boolean;
   consider_capa: boolean;
+  earlier_ids: string[];
 };
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
