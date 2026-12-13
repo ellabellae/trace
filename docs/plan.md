@@ -91,7 +91,9 @@ Each challenge is answered with evidence or a recorded disagreement before the i
 
 ## Tab 2: Library
 
-A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page: the five steps with who did what and when, the linked documents by source system and record number, any challenges and how they were answered, and the QA sign-off.
+A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page. At its top is a **timeline of how the deviation was handled**: raised, assigned, each of the five steps completed, any challenge raised and answered, a CAPA recommended and decided, and QA approval, each with the person and the date. Below it are the linked documents by source system and record number.
+
+For deviations worked in the app, the timeline comes from the action log. For the site's historical deviations only the dates the records hold are shown (raised, CAPA opened, effectiveness check, closed); no dates are invented to fill the gaps.
 
 ## Tab 3: CAPA management
 
