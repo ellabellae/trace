@@ -11,11 +11,11 @@ const STATUS_DOT: Record<Status, string> = {
   Closed: "bg-ok",
 };
 
-export function StatusPill({ status }: { status: Status }) {
+export function StatusPill({ status, dotOnly = false }: { status: Status; dotOnly?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
       <span className={`size-2 shrink-0 rounded-full ${STATUS_DOT[status]}`} aria-hidden />
-      {status}
+      {dotOnly ? <span className="sr-only">{status}</span> : status}
     </span>
   );
 }

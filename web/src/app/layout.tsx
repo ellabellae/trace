@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import Link from "next/link";
 import { signOut } from "@/app/actions";
+import { Logo } from "@/components/logo";
 import { NavTabs } from "@/components/nav-tabs";
 import { ROLE_LABEL } from "@/lib/rules";
 import { currentSession } from "@/lib/session";
@@ -20,14 +21,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <header className="border-b border-line bg-surface print:border-0">
-          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-2">
-            <Link href="/" className="text-base font-semibold tracking-tight">
-              Trace
-            </Link>
-            <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">Simulated site</span>
-            {session && <NavTabs />}
-            {session && (
+        {session && (
+          <header className="border-b border-line bg-surface print:border-0">
+            <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-2">
+              <Link href="/" className="flex items-center gap-2 text-base font-semibold tracking-tight">
+                <Logo />
+                Trace
+              </Link>
+              <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">Simulated site</span>
+              <NavTabs />
               <form action={signOut} className="ml-auto flex items-center gap-3 text-sm print:hidden">
                 <span>
                   <span className="font-medium">{session.person.name}</span>
@@ -37,9 +39,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   Switch person
                 </button>
               </form>
-            )}
-          </div>
-        </header>
+            </div>
+          </header>
+        )}
         <main className="mx-auto max-w-[1600px] px-5 py-5">{children}</main>
       </body>
     </html>

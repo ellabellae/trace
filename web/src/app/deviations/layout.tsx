@@ -31,22 +31,15 @@ export default async function DeviationsLayout({ children }: { children: React.R
             return (
               <li key={d.id}>
                 <QueueLink id={d.id}>
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2" title={`${d.title ?? d.description.slice(0, 70)} · ${status} · ${name(d.owner) ?? "No owner"}`}>
+                    <StatusPill status={status} dotOnly />
                     <span className="font-mono text-xs text-muted">{d.id}</span>
-                    <span className="ml-auto">
-                      <PriorityPill priority={priority} align="right" />
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-sm font-medium">
-                    {d.title ?? d.description.slice(0, 70)}
-                  </span>
-                  <span className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs">
-                    <StatusPill status={status} />
-                    <span className={mine && d.owner === person.id ? "font-medium" : "text-muted"}>{name(d.owner) ?? "No owner"}</span>
+                    <span className={`min-w-0 flex-1 truncate text-sm ${mine && d.owner === person.id ? "font-medium" : ""}`}>{d.title ?? d.description.slice(0, 70)}</span>
+                    <PriorityPill priority={priority} align="right" />
                   </span>
                 </QueueLink>
                 {canAssign(d, person) && (
-                  <form action={assignToMe} className="px-4 pb-3">
+                  <form action={assignToMe} className="px-4 pb-2">
                     <input type="hidden" name="deviation_id" value={d.id} />
                     <button type="submit" className="rounded border border-line bg-surface px-2 py-0.5 text-xs font-medium hover:bg-paper">
                       Assign to me

@@ -36,7 +36,7 @@ export function QueueLink({ id, children }: { id: string; children: React.ReactN
     <Link
       href={`/deviations/${id}`}
       aria-current={active ? "page" : undefined}
-      className={`block px-4 py-3 ${active ? "bg-accent-soft" : "hover:bg-paper"}`}
+      className={`block px-4 py-2 ${active ? "bg-accent-soft" : "hover:bg-paper"}`}
     >
       {children}
     </Link>
