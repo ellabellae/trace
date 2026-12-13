@@ -78,6 +78,7 @@ create table deviations (
   batch_id       text references batch_records(id),
   step           text,
   equipment_id   text references equipment(id),
+  title          text,                         -- short title for the queue, from pipeline/site/write_titles.py
   description    text not null,
   classification text check (classification in ('minor', 'major', 'critical')),
   state          text not null check (state in ('Open', 'Investigating', 'Challenged', 'Awaiting QA approval', 'Closed')),
@@ -87,6 +88,9 @@ create table deviations (
   owner          text references people(id),
   approver       text references people(id),
   closed_at      date,
+  steps          jsonb,                        -- written by the app: contain, cause, other_batches, correction, qa_approval
+  capa_recommended boolean not null default false,
+  capa_reason    text,
   embedding      vector(384),                  -- of the description, same model as findings
   search tsvector generated always as (
     to_tsvector('english', description || ' ' ||
