@@ -1,0 +1,181 @@
+-- Retrieval: how Trace finds deviations related to the one being investigated,
+-- and the FDA findings that are precedents for it.
+--
+-- Three methods, nothing trained (docs/plan.md, Retrieval):
+--   by records   what the two deviations share in the site's records
+--   by keyword   words they share
+--   by meaning   closeness of their embeddings
+-- and one function that combines them by rank position.
+--
+-- The app and the scoring script call the same functions, so what is scored
+-- is what is shown. Safe to re-run.
+
+-- ---------------------------------------------------------------------------
+-- By records
+--
+-- Every deviation is described by the things its records tie it to. Two
+-- deviations are related by records when they share some of these. A shared
+-- thing counts for more the rarer it is: sharing the filling line means
+-- little because nearly every batch uses it; sharing a stopper supplier used
+-- by a few batches means a lot. The weight is ln(deviations / deviations that
+-- have it), so nothing is tuned by hand.
+--
+-- Only deviations at the same process step or on the same equipment are
+-- considered. Without that limit this method mostly returns deviations on
+-- neighbouring batches, which share many material lots whatever went wrong:
+-- useful context for an investigation, but not "has this happened before".
+
+create or replace view deviation_attributes as
+  select d.id as deviation_id, 'equipment' as kind, d.equipment_id as value,
+         'Same equipment: ' || e.name || ' (' || e.id || ')' as label
+    from deviations d join equipment e on e.id = d.equipment_id
+  union
+  select d.id, 'step', d.step, 'Same process step: ' || replace(d.step, '_', ' ')
+    from deviations d where d.step is not null
+  union
+  select d.id, 'lot', u.material_lot, 'Same lot of ' || lower(u.material) || ': ' || u.material_lot
+    from deviations d join batch_usage u on u.batch_id = d.batch_id where u.material_lot is not null
+  union
+  select d.id, 'supplier', u.material || '|' || u.supplier, initcap(split_part(u.material, ',', 1)) || ' from ' || u.supplier
+    from deviations d join batch_usage u on u.batch_id = d.batch_id where u.supplier is not null
+  union
+  select d.id, 'operator', u.operator, 'Same operator ran this step'
+    from deviations d join batch_usage u on u.batch_id = d.batch_id and u.step = d.step where u.operator is not null
+  union
+  select d.id, 'shift', u.step || '|' || s.shift, 'This step ran on the same shift (' || s.shift || ')'
+    from deviations d join batch_usage u on u.batch_id = d.batch_id and u.step = d.step
+    cross join lateral (select case when extract(hour from u.started_at) >= 6 and extract(hour from u.started_at) < 14 then 'A'
+                                    when extract(hour from u.started_at) >= 14 and extract(hour from u.started_at) < 22 then 'B'
+                                    else 'C' end as shift) s;
+
+create or replace function related_by_records(q_id text, max_results int default 20, only_earlier boolean default true)
+returns table (id text, score double precision, reasons text[])
+language sql stable as $$
+  with n as (select count(*)::float as total from deviations),
+  q as (select raised_at, step, equipment_id from deviations where deviations.id = q_id),
+  df as (select kind, value, count(distinct deviation_id) as holders from deviation_attributes group by kind, value),
+  shared as (
+    select a.deviation_id, ln(n.total / df.holders) as weight,
+           mine.label || ' — ' || df.holders || ' of ' || n.total::int || ' deviations' as reason
+      from deviation_attributes mine
+      join deviation_attributes a using (kind, value)
+      join df using (kind, value), n
+     where mine.deviation_id = q_id and a.deviation_id <> q_id and df.holders < n.total
+  ),
+  -- Raised within 30 days of each other, weighted by how unusual that is for this deviation.
+  near as (
+    select d.id as deviation_id,
+           ln(n.total / greatest(1, (select count(*) from deviations x, q where abs(extract(epoch from x.raised_at - q.raised_at)) <= 30 * 86400))) as weight,
+           'Raised within 30 days of each other' as reason
+      from deviations d, q, n
+     where d.id <> q_id and abs(extract(epoch from d.raised_at - q.raised_at)) <= 30 * 86400
+  ),
+  everything as (select * from shared union all select * from near)
+  select e.deviation_id, sum(e.weight), array_agg(e.reason order by e.weight desc)
+    from everything e join deviations d on d.id = e.deviation_id, q
+   where e.weight > 0 and (not only_earlier or d.raised_at < q.raised_at)
+     and (d.step = q.step or d.equipment_id = q.equipment_id)      -- same place in the process: see note above
+   group by e.deviation_id
+   order by 2 desc, 1
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- By keyword
+--
+-- Any word of the description may match (a strict all-words match finds
+-- nothing for a full sentence). Postgres ranks by how many words match and how often.
+
+create or replace function related_by_keyword(q_id text, max_results int default 20, only_earlier boolean default true)
+returns table (id text, score double precision, reasons text[])
+language sql stable as $$
+  with q as (select raised_at, to_tsvector('english', description) as words from deviations where deviations.id = q_id),
+  query as (select to_tsquery('english', string_agg(quote_literal(lexeme), ' | ')) as any_word from q, unnest(q.words))
+  select d.id, ts_rank(d.search, query.any_word)::double precision,
+         array['Shared words: ' || (select string_agg(w.lexeme, ', ' order by w.lexeme)
+                                      from unnest(q.words) w join unnest(d.search) s on s.lexeme = w.lexeme)]
+    from deviations d, q, query
+   where d.id <> q_id and d.search @@ query.any_word and (not only_earlier or d.raised_at < q.raised_at)
+   order by 2 desc, 1
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- By meaning
+
+create or replace function related_by_meaning(q_id text, max_results int default 20, only_earlier boolean default true)
+returns table (id text, score double precision, reasons text[])
+language sql stable as $$
+  select d.id, 1 - (d.embedding <=> q.embedding),
+         array['Similar description (' || round((100 * (1 - (d.embedding <=> q.embedding)))::numeric) || '% alike)']
+    from deviations d, deviations q
+   where q.id = q_id and d.id <> q_id and d.embedding is not null and q.embedding is not null
+     and (not only_earlier or d.raised_at < q.raised_at)
+   order by d.embedding <=> q.embedding, d.id
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Combined
+--
+-- Each chosen method ranks its own top 30. A deviation's combined score is the
+-- sum of 1 / (60 + rank) over the methods that found it, so one ranked high by
+-- several methods rises and no weights need tuning.
+
+create or replace function related_deviations(q_id text, max_results int default 10, only_earlier boolean default true,
+                                              methods text[] default array['records', 'keyword', 'meaning'])
+returns table (id text, score double precision, records_rank int, keyword_rank int, meaning_rank int, reasons text[])
+language sql stable as $$
+  with r as (select x.id, x.reasons, row_number() over (order by x.score desc, x.id)::int as rank
+               from related_by_records(q_id, 30, only_earlier) x where 'records' = any(methods)),
+       k as (select x.id, x.reasons, row_number() over (order by x.score desc, x.id)::int as rank
+               from related_by_keyword(q_id, 30, only_earlier) x where 'keyword' = any(methods)),
+       m as (select x.id, x.reasons, row_number() over (order by x.score desc, x.id)::int as rank
+               from related_by_meaning(q_id, 30, only_earlier) x where 'meaning' = any(methods)),
+       ids as (select r.id from r union select k.id from k union select m.id from m)
+  select ids.id,
+         coalesce(1.0 / (60 + r.rank), 0) + coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + m.rank), 0),
+         r.rank, k.rank, m.rank,
+         coalesce(r.reasons, '{}') || coalesce(m.reasons, '{}') || coalesce(k.reasons, '{}')
+    from ids left join r using (id) left join k using (id) left join m using (id)
+   order by 2 desc, 1
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- FDA precedents for a deviation: findings from the library (never from
+-- held-out test letters), by keyword and by meaning, combined the same way.
+
+create or replace function precedents_for_deviation(q_id text, max_results int default 8)
+returns table (finding_id text, score double precision, keyword_rank int, meaning_rank int)
+language sql stable as $$
+  with q as (select embedding, to_tsvector('english', description) as words from deviations where deviations.id = q_id),
+  query as (select to_tsquery('english', string_agg(quote_literal(lexeme), ' | ')) as any_word from q, unnest(q.words)),
+  library as (select f.* from findings f join letters l on l.id = f.letter_id where not l.held_out),
+  k as (select f.id, row_number() over (order by ts_rank(f.search, query.any_word) desc, f.id)::int as rank
+          from library f, query where f.search @@ query.any_word
+         order by 2 limit 30),
+  m as (select f.id, row_number() over (order by f.embedding <=> q.embedding, f.id)::int as rank
+          from library f, q where f.embedding is not null and q.embedding is not null
+         order by 2 limit 30),
+  ids as (select k.id from k union select m.id from m)
+  select ids.id, coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + m.rank), 0), k.rank, m.rank
+    from ids left join k using (id) left join m using (id)
+   order by 2 desc, 1
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Where the scoring script stores its results, for the app's results page.
+
+create table if not exists retrieval_scores (
+  methods            text primary key,      -- e.g. records, records+keyword, records+keyword+meaning
+  found_in_top_5     numeric not null,      -- share of truly related deviations found in the top 5
+  found_in_top_10    numeric not null,
+  related_in_top_5   numeric not null,      -- share of the top 5 shown that are truly related
+  queries            int not null,
+  scored_at          timestamptz not null default now()
+);
+alter table retrieval_scores enable row level security;
+drop policy if exists "read retrieval scores" on retrieval_scores;
+create policy "read retrieval scores" on retrieval_scores for select using (true);
