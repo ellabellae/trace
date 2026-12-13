@@ -33,7 +33,7 @@ A corrective or preventive action opened when an investigation finds a higher-ri
 _Avoid_: Fix, remediation
 
 **Escalation**:
-The on-screen word for opening a CAPA. Trace recommends it to the QA reviewer from counts in the site's records; the QA reviewer decides.
+The on-screen word for opening a CAPA. The QA reviewer decides it. Trace shows two counts that bear on it (occurred before, other batches) and gives no verdict.
 _Avoid_: Risk score, alert
 
 **Correction**:

@@ -85,16 +85,18 @@ Cause type (person, equipment, material, procedure) is not an input here because
 
 Trace does not judge a deviation by the one batch or machine it was raised on. FDA's warning letters show why: of the 67 letters that cite the investigation rule (21 CFR 211.192), 34 criticise problems that kept coming back and 28 criticise investigations that were not extended to other batches. So Trace traces each deviation outward, to the other batches that share its materials or equipment and to the earlier deviations like it, and puts both in front of the QA reviewer before the deviation can be closed.
 
-### Escalation
+### Two signals, no verdict
 
-At the top of the QA review, one line says "Escalate: recommended" or "No escalation needed", with the reasons beneath it. On screen the word is "Escalate"; it means opening a CAPA, a permanent fix for the cause. The line is a rule over the site's records, with no model involved:
+Trace does not decide whether a deviation is escalated. A QA reviewer weighs more than Trace can see, starting with how serious the deviation is, and many escalations have nothing to do with either signal below. What Trace does is put two facts at the top of the QA review that are otherwise spread across systems and easy to miss:
 
-- Recommended when `cause_pattern` says so (at least two earlier similar deviations, and no CAPA was opened or the problem came back after one), or when other batches share the lot or equipment and the investigation did not assess them.
-- Each reason is a count from the records: how many times it occurred and over how many months, the cause recorded each time, how many other batches were not assessed.
-- Under the reasons, the FDA count for that pattern from `letter_analysis` ("FDA cited this pattern in 34 warning letters"), with one example quote behind "Show example". The count describes the pattern across all letters; it is not a match to this deviation.
-- A linked FDA case, when there is one, comes from check 3 below and only when the QA reviewer asks for it.
+- **Occurred before**: how many similar deviations, over how many months, the cause recorded each time, and whether a permanent fix was ever opened. From `cause_pattern`.
+- **Other batches**: how many batches share the lot or equipment, and how many the investigation did not assess.
 
-The QA reviewer decides. Trace recommends and shows why.
+Each shows its count from the site's records. When a count is zero the line says so plainly ("First of its kind", "No other batches share the lot or equipment"). There is no "Escalate: recommended" and no "No escalation needed".
+
+Why these two: they are the two investigation failures FDA cites most in the warning letters we read. Under each signal one line gives that basis from `letter_analysis` ("Cited in 34 FDA warning letters"), with one example quote behind "Show example". The count describes the pattern across all letters; it is not a match to this deviation. A linked FDA case, when there is one, comes from check 3 below and only when the QA reviewer asks for it.
+
+The button that opens a permanent fix reads "Escalate"; it means opening a CAPA.
 
 ### The three checks
 
