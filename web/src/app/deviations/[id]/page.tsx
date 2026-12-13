@@ -274,7 +274,9 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
 
 function ReviewChecks({ id, review, third, pattern }: { id: string; review: Review; third: React.ReactNode; pattern?: CausePattern | null }) {
   const line = patternLine(pattern ?? null);
-  const missed = review.batches.filter((b) => b.released && b.sharesLot && !b.flagged).length;
+  // Released batches the operator was shown and did not flag. Ones the cause
+  // type left out are marked in the table, not counted as missed.
+  const missed = review.batches.filter((b) => b.released && b.sharesLot && b.listed && !b.flagged).length;
   return (
     <ol className="mt-3 space-y-5">
       <li>
