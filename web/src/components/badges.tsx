@@ -1,26 +1,51 @@
 import { CLOCK_DAYS, type Clock } from "@/lib/rules";
-import { CLASSIFICATION_LABEL } from "@/lib/format";
-import type { Classification, DeviationState } from "@/lib/site/types";
+import type { Priority, PriorityLevel } from "@/lib/priority";
+import type { Status } from "@/lib/steps";
 
-const STATE_STYLE: Record<DeviationState, string> = {
-  Open: "bg-surface text-ink border-ink/30",
+const STATUS_STYLE: Record<Status, string> = {
+  Unassigned: "bg-surface text-ink border-ink/40 border-dashed",
   Investigating: "bg-accent-soft text-accent border-accent/20",
-  Challenged: "bg-warn-soft text-warn border-warn/20",
   "Awaiting QA approval": "bg-ink text-surface border-ink",
   Closed: "bg-paper text-muted border-line",
 };
 
-export function StatePill({ state }: { state: DeviationState }) {
+export function StatusPill({ status }: { status: Status }) {
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${STATE_STYLE[state]}`}>
-      {state}
+    <span className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[status]}`}>
+      {status}
     </span>
   );
 }
 
-export function ClassificationText({ value }: { value: Classification | null }) {
-  if (!value) return <span className="text-muted">Not yet classified</span>;
-  return <span className={value === "minor" ? "" : "font-medium"}>{CLASSIFICATION_LABEL[value]}</span>;
+const PRIORITY_STYLE: Record<PriorityLevel, string> = {
+  High: "bg-danger text-surface border-danger",
+  Medium: "bg-warn-soft text-warn border-warn/40",
+  Low: "bg-paper text-muted border-line",
+};
+
+// The priority, with the reasons behind it on hover or keyboard focus.
+export function PriorityPill({ priority, align = "left" }: { priority: Priority; align?: "left" | "right" }) {
+  return (
+    <span className="group relative inline-block">
+      <span
+        tabIndex={0}
+        className={`inline-block cursor-help whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-semibold ${PRIORITY_STYLE[priority.level]}`}
+      >
+        {priority.level}
+      </span>
+      <span
+        role="tooltip"
+        className={`pointer-events-none absolute top-full z-20 mt-1 hidden w-64 rounded-lg border border-line bg-surface p-3 text-left text-xs font-normal text-ink shadow-lg group-focus-within:block group-hover:block ${align === "right" ? "right-0" : "left-0"}`}
+      >
+        <span className="block font-semibold">Why {priority.level}</span>
+        {priority.reasons.map((r) => (
+          <span key={r} className="mt-1 block">
+            {r}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
 }
 
 // The 30-day clock: a bar that fills as the days pass, and the days left in words.

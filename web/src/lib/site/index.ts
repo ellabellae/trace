@@ -10,7 +10,7 @@ import type {
   LabResult,
   MaintenanceWorkOrder,
   Person,
-  SectionKey,
+  Steps,
   Site,
   Sop,
 } from "./types";
@@ -65,31 +65,31 @@ export async function getSite(): Promise<Site> {
   return { ...reference, deviations: deviations.map((d) => d.row) };
 }
 
-export async function saveSectionText(id: string, section: SectionKey, text: string | null, state?: DeviationState) {
-  await db()`
-    update deviations
-    set sections = jsonb_set(coalesce(sections, '{}'), array[${section}], to_jsonb(${text}::text)),
-        state = coalesce(${state ?? null}, state)
-    where id = ${id}`;
-}
-
 // Changes only the fields given.
 export async function updateDeviation(
   id: string,
-  change: { state?: DeviationState; classification?: Classification; approver?: string; closed_at?: string },
+  change: { state?: DeviationState; classification?: Classification; approver?: string; closed_at?: string; owner?: string },
 ) {
   await db()`
     update deviations
     set state = coalesce(${change.state ?? null}, state),
         classification = coalesce(${change.classification ?? null}, classification),
         approver = coalesce(${change.approver ?? null}, approver),
+        owner = coalesce(${change.owner ?? null}, owner),
         closed_at = coalesce(${change.closed_at ?? null}::date, closed_at)
     where id = ${id}`;
 }
 
-// The person in each seat: the investigator who owns the demo deviation
-// (DEV-2026-0070) and one of the site's QA specialists.
-export const SEAT_PEOPLE: Record<"investigator" | "qa", string> = { investigator: "P-020", qa: "P-031" };
+// Writes the five steps whole, and the CAPA recommendation when given.
+export async function saveSteps(id: string, steps: Steps, capa?: { recommended: boolean; reason: string | null }) {
+  const sql = db();
+  await sql`
+    update deviations
+    set steps = ${sql.json(steps)},
+        capa_recommended = coalesce(${capa?.recommended ?? null}, capa_recommended),
+        capa_reason = ${capa ? capa.reason : sql`capa_reason`}
+    where id = ${id}`;
+}
 
 // "Today" for the 30-day clock. The site was generated to end on
 // 2026-12-12. Set TRACE_TODAY (YYYY-MM-DD) to hold the clocks at a fixed date.

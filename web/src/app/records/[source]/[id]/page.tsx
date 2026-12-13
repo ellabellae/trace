@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SimulatedConnection } from "@/components/badges";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { SOURCES, type SourceKey } from "@/lib/gather";
+import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
 import type { BatchRecord, Equipment, LabResult, MaintenanceWorkOrder, Person, Site, Sop } from "@/lib/site/types";
 
@@ -18,7 +19,7 @@ export default async function RecordPage({
   params: Promise<{ source: string; id: string }>;
   searchParams: Promise<{ from?: string }>;
 }) {
-  const [{ source, id: rawId }, { from }, site] = await Promise.all([params, searchParams, getSite()]);
+  const [{ source, id: rawId }, { from }, site] = await Promise.all([params, searchParams, getSite(), requireSession()]);
   if (!(source in SOURCES)) notFound();
   const key = source as SourceKey;
   const id = decodeURIComponent(rawId);
@@ -29,7 +30,7 @@ export default async function RecordPage({
   return (
     <>
       <Link href={back ? `/deviations/${back}` : "/"} className="text-sm text-muted underline-offset-2 hover:underline">
-        {back ? `Back to ${back}` : "Your investigations"}
+        {back ? `Back to ${back}` : "Deviations"}
       </Link>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <span className="text-sm text-muted">

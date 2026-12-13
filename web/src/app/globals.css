@@ -39,3 +39,10 @@ mark {
 summary {
   cursor: pointer;
 }
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+}
