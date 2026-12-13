@@ -57,11 +57,11 @@ A documented FDA criticism of another firm, taken from a warning letter. A prece
 _Avoid_: Evidence, reference, citation (for the criticism itself)
 
 **Challenge**:
-A specific gap the evaluator raises in an investigation, tied to a precedent. The investigator answers it with evidence or a recorded disagreement before the investigation goes to QA.
+A specific gap the evaluator raises in an investigation, tied to a precedent. It is shown to the QA reviewer, who may return the investigation with it attached.
 _Avoid_: Flag, warning, FDA review
 
 **Evaluator**:
-The check that compares an investigation with the closest precedents and raises challenges. It raises at most three, and none when no precedent applies.
+The check, run for the QA reviewer, that compares an investigation with the closest precedents and raises challenges. It raises at most three, and none when no precedent applies.
 _Avoid_: Reviewer, FDA check
 
 **Priority**:

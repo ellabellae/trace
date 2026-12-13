@@ -37,15 +37,16 @@ Labels only. No sentences that explain the screen ("There are no passwords", "Pi
 
 Statuses: Unassigned, Investigating, Awaiting QA approval, Closed.
 
-**Steps strip (top).** Under review with Ella on 13 December: likely to become a progress line with less to fill in. Until then: five fixed steps, each with an owner, a status and a short note:
+**Progress line (top).** A line with four points, filled as each completes, with the person and date under each. It shows where the deviation is; it is not a form.
 
-1. **Contain**: what was done to the affected batch or equipment straight away.
-2. **Find the cause**
-3. **Check other batches**: Trace lists the batches that share the lot or equipment; the investigator records the outcome. Required by 21 CFR 211.192.
-4. **Correction**: the fix for this instance.
-5. **QA approval**: a named sign-off by a QA reviewer who is not the owner. Required by 21 CFR 211.192.
+| Stage | What Trace does | What the person does |
+|---|---|---|
+| Raised | Shows the description and immediate action already in the record | Nothing |
+| Assessed | Lists the other batches sharing the lot or equipment | Operator: one click to confirm, or flags a batch |
+| Investigated | Shows the causes and corrections recorded for similar past deviations | Operator writes the cause and correction: the only typing |
+| QA approved | Prepares the QA review (below) | QA reviewer approves or returns |
 
-The steps are a common shape for a deviation record, not taken from a published source. Steps 3 and 5 are the two the rule itself requires.
+The stages follow the common industry sequence (report and make safe, assess, investigate, quality approval) and the site's own deviation SOP. The investigation must extend to other batches and be reviewed by the quality unit under 21 CFR 211.192.
 
 **Record map (centre).** A fixed layout, not a free-floating graph. The deviation (its Veeva record) is in the centre. Around it, one node per source:
 
@@ -65,8 +66,6 @@ A node opens its records only on click, each with its source system and record n
 
 **See other deviations (bottom).** Opens the related past deviations from `related_deviations` (records, keyword and meaning, scored against the answer key). Each shows why it matched, the cause recorded, what was done, whether a CAPA was opened, and whether the problem came back afterwards.
 
-**Evaluator.** Described below; it appears inside the deviation after step 2.
-
 ## Priority
 
 A visible rule, not a model. Each open deviation is High, Medium or Low, and the reasons show on hover.
@@ -82,20 +81,28 @@ Default rule (adjust after seeing it on the data): High if critical, or major wi
 
 Cause type (person, equipment, material, procedure) is not an input here because it is unknown until step 2 is done. It is used in the CAPA tab, where a repeated "person" cause raises the rank, since FDA criticises investigations that close repeatedly on human error.
 
-## Evaluator
+## QA review
 
-Runs when the investigator completes "Find the cause", automatically for High priority and on request otherwise.
+The operator never sees the evaluator. It works for the QA reviewer, who decides whether an investigation is adequate. When a deviation reaches "Awaiting QA approval", the QA reviewer opens it and sees three checks, each answered from the records and not from the operator's write-up:
 
-1. Search text = the deviation's description plus the recorded cause and correction.
+1. **Other batches**: the batches sharing the lot or equipment, and whether the operator's assessment covered them.
+2. **Occurred before**: the related past deviations, the cause recorded each time, and whether it came back after the fix.
+3. **What FDA has said**: challenges from the evaluator.
+
+How the evaluator produces the third check:
+
+1. Search text = the deviation's description plus the operator's cause and correction.
 2. `precedents_for_text` ranks the 1,188 FDA findings by keyword and by meaning, merges the two rankings by position, and keeps the top 8. Held-out letters are excluded.
-3. Claude receives only those 8 findings and the investigation's steps, and returns a challenge only where FDA's criticism applies to what this investigation did or left out. Each challenge carries the word-for-word FDA quote and the letter it came from.
-4. At most three challenges are shown. If nothing applies, nothing is shown.
+3. Claude receives those 8 findings, the investigation, and the results of checks 1 and 2, and returns a challenge only where FDA's criticism applies to what this investigation did or left out. Each challenge carries the word-for-word FDA quote and the letter it came from.
+4. At most three challenges are shown. If nothing applies, the check says so.
 
-Each challenge is answered with evidence or a recorded disagreement before the investigation can go to QA approval. There is no browsable precedents panel.
+The QA reviewer then approves, or returns the investigation with the challenges they choose attached. The operator sees only what QA sent back. There is no gate on the operator and no browsable precedents panel.
+
+Trade-off accepted: a gap is found at review and not while the operator is writing, so a weak investigation costs one return trip. In exchange the operator's work is not interrupted, and the judgement sits with the person the rule makes responsible for it.
 
 ## Tab 2: Library
 
-A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page. At its top is a **timeline of how the deviation was handled**: raised, assigned, each of the five steps completed, any challenge raised and answered, a CAPA recommended and decided, and QA approval, each with the person and the date. Below it are the linked documents by source system and record number. The timeline is drawn as a line with a point per event, not written as a list.
+A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page. At its top is a **timeline of how the deviation was handled**: raised, assigned, each of each stage completed, any return by QA with its challenges, and QA approval, each with the person and the date. Below it are the linked documents by source system and record number. The timeline is drawn as a line with a point per event, not written as a list.
 
 For deviations worked in the app, the timeline comes from the action log. For the site's historical deviations only the dates the records hold are shown (raised, CAPA opened, effectiveness check, closed); no dates are invented to fill the gaps.
 
@@ -103,8 +110,8 @@ For deviations worked in the app, the timeline comes from the action log. For th
 
 Cut from the bottom if time runs out.
 
-1. Deviations tab: sign-in, queue with priority, record map, steps strip, see other deviations.
-2. Evaluator.
+1. Deviations tab: sign-in, queue with priority, record map, progress line, see other deviations.
+2. QA review with the evaluator.
 3. Library.
 
 Then: results page (retrieval scores; held-out letters run through the evaluator beside FDA's actual criticism), deploy, two rehearsals.
@@ -122,7 +129,7 @@ Then: results page (retrieval scores; held-out letters run through the evaluator
 ## Data changes for this design
 
 - `deviations.title`: a short title for the queue, generated once from the existing description.
-- `deviations.steps`: the five steps with owner, status, note and time. Closed deviations are filled from their existing sections.
+- `deviations.steps`: the four stages with person, time and the operator's cause and correction. Closed deviations are filled from their existing sections.
 - `precedents_for_text` takes the search text as an argument, so the evaluator can include the cause and correction.
 - `sop_sections` and `sop_sections_for_deviation`: the SOP section closest to a deviation's description.
 
@@ -141,7 +148,6 @@ Then: results page (retrieval scores; held-out letters run through the evaluator
 Object to any of these and they change.
 
 - The thresholds in the priority rule.
-- Challenges must be answered before QA approval (kept from the earlier design).
 - The definition of FDA exposure in the CAPA tab.
 - The record map has a training-records node.
 - The live demo deviation stays the visible-particulates case, `DEV-2026-0070`.
