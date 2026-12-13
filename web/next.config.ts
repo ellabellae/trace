@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
 
@@ -16,7 +16,20 @@ for (let i = 0; i < 5; i++) {
   }
 }
 
+// The evaluator's prompt is one file at the repository root, used by both the
+// app and the pipeline's tests (prompts/evaluator.md). It is read here, at
+// build or start-up, so the app never carries its own copy.
+let evaluatorPrompt = "";
+dir = process.cwd();
+for (let i = 0; i < 5 && !evaluatorPrompt; i++) {
+  const file = join(dir, "prompts", "evaluator.md");
+  if (existsSync(file)) evaluatorPrompt = readFileSync(file, "utf8").trim();
+  dir = join(dir, "..");
+}
+if (!evaluatorPrompt) throw new Error("prompts/evaluator.md was not found above the app's folder");
+
 const nextConfig: NextConfig = {
+  env: { TRACE_EVALUATOR_PROMPT: evaluatorPrompt },
   turbopack: {
     rules: {
       "*.css": {

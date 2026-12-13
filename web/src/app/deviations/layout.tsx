@@ -10,12 +10,12 @@ import { statusOf } from "@/lib/stages";
 
 export const dynamic = "force-dynamic";
 
-// The queue on the left of the Deviations tab: every open deviation, by
-// priority, then by time left on the 30-day clock.
+// The queue on the left of the Deviations tab: every open deviation, the
+// signed-in person's first, then by priority and time left on the 30-day clock.
 export default async function DeviationsLayout({ children }: { children: React.ReactNode }) {
   const [{ person }, site, links] = await Promise.all([requireSession(), getSite(), allLinks()]);
   const name = (id: string | null) => site.people.find((p) => p.id === id)?.name ?? null;
-  const rows = queueFor(site, links);
+  const rows = queueFor(site, links, person.id);
 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[19rem_minmax(0,1fr)]">
@@ -26,7 +26,7 @@ export default async function DeviationsLayout({ children }: { children: React.R
           </h1>
         </div>
         <ul className="divide-y divide-line">
-          {rows.map(({ d, clock, priority }) => {
+          {rows.map(({ d, clock, priority, mine }) => {
             const status = statusOf(d);
             return (
               <li key={d.id}>
@@ -38,7 +38,7 @@ export default async function DeviationsLayout({ children }: { children: React.R
                   <span className="mt-0.5 block text-sm font-medium leading-snug">{d.title ?? d.description.slice(0, 70)}</span>
                   <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                     <StatusPill status={status} />
-                    <span className="text-muted">{name(d.owner) ?? "No owner"}</span>
+                    <span className={mine && d.owner === person.id ? "font-medium" : "text-muted"}>{name(d.owner) ?? "No owner"}</span>
                   </span>
                   <span className="mt-1.5 block">
                     <ClockBar clock={clock} />

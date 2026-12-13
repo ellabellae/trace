@@ -1,5 +1,6 @@
 // The four stages of a deviation (Raised, Assessed, Investigated, QA
 // approved) and how its status is shown. Pure functions, tested with `npm test`.
+import type { CauseType } from "./cause.ts";
 import type { Deviation } from "./site/types.ts";
 
 export type Status = "Unassigned" | "Investigating" | "Returned by QA" | "Awaiting QA approval" | "Closed";
@@ -26,8 +27,8 @@ export type Mark = { by: string | null; at: string | null }; // at is null where
 
 export type StageView = {
   immediateAction: string | null; // already in the record when it was raised
-  assessed: (Mark & { flagged: string[]; note: string | null }) | null;
-  investigated: (Mark & { text: string }) | null;
+  assessed: (Mark & { flagged: string[]; listed?: string[]; note: string | null }) | null;
+  investigated: (Mark & { text: string; causeType?: CauseType; capa?: { reason: string | null } | null }) | null;
   cause: string | null; // the first sentence of the investigation
   correction: string | null; // the rest
   returns: { by: string; at: string; note: string | null; challenges: number[] }[];

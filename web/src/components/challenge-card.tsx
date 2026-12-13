@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import type { Challenge } from "@/lib/challenge-store";
+import { parts } from "@/lib/challenge-text";
 import { formatDate } from "@/lib/format";
 import type { Precedent } from "@/lib/precedents";
 
-// One challenge with the FDA words it rests on and the letter they come from.
+// One FDA finding: the site fact, what to check, and the FDA words it rests on and the letter they come from.
 export function ChallengeCard({ challenge, precedent: p, control }: { challenge: Challenge; precedent: Precedent | undefined; control?: ReactNode }) {
-  const [gap, wouldAnswer] = challenge.text.split("\n\nWhat would answer it: ");
+  const { fact: gap, relevance: wouldAnswer, label } = parts(challenge.text);
   return (
     <li className="flex break-inside-avoid gap-3 rounded-lg border border-warn/40 bg-warn-soft/40 px-4 py-3">
       {control}
@@ -13,7 +14,7 @@ export function ChallengeCard({ challenge, precedent: p, control }: { challenge:
         <p className="font-medium">{gap}</p>
         {wouldAnswer && (
           <p className="mt-1 text-sm">
-            <span className="text-muted">What would answer it: </span>
+            <span className="text-muted">{label}: </span>
             {wouldAnswer}
           </p>
         )}

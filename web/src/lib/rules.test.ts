@@ -123,7 +123,7 @@ test("a historical deviation's timeline shows only the dates its records hold", 
     capa: { id: "CAPA-1", action: "Replace seals yearly", opened_on: "2026-03-10", effectiveness_check: { plan: "Check rejects.", result: "Effective", performed_on: "2026-06-01" } },
   });
   const line = timelineFor(d, []);
-  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assessed", "Investigated", "CAPA opened", "QA approved", "Effectiveness check"]);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Investigated", "Other batches", "CAPA opened", "QA approved", "Effectiveness check"]);
   assert.deepEqual(line.map((e) => e.at), ["2026-03-02T08:00:00", null, null, "2026-03-10", "2026-03-20", "2026-06-01"]);
 });
 
@@ -140,7 +140,7 @@ test("a timeline from the action log has a point per event, returns included", (
     { at: at(12), person_id: "qa", action: "investigation_approved", target: d.id, detail: {} },
   ];
   const line = timelineFor(d, log);
-  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assigned", "Assessed", "Investigated", "Returned by QA", "Investigated", "QA approved"]);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assigned", "Other batches", "Investigated", "Returned by QA", "Investigated", "QA approved"]);
   assert.deepEqual(line[4].challenges, [4, 6]);
   assert.equal(line[4].note, "See the lot.");
 });
@@ -151,4 +151,16 @@ test("a deviation QA sent back shows as Returned by QA until it is resubmitted",
   assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: first, returns: [sent] } })), "Returned by QA");
   assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: { ...first, at: "2026-12-11T10:00:00.000Z" }, returns: [sent] } })), "Investigating");
   assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng" })), "Investigating");
+});
+
+test("a CAPA opened in Trace sits on the timeline where it happened, once", () => {
+  const d = {
+    id: "D", raised_at: "2026-12-01T08:00", raised_by: "sup", state: "Closed", owner: "eng", approver: "qa", closed_at: "2026-12-13",
+    sections: {}, steps: { approved: { by: "qa", at: "2026-12-13T10:00:00Z" } },
+    capa: { id: "CAPA-2026-015", action: "Fix it", opened_on: "2026-12-13", effectiveness_check: null },
+  } as unknown as Deviation;
+  const log = (action: string, at: string, target: string | null = null): Logged => ({ at: new Date(at), person_id: "qa", action, target, detail: {} });
+  const kinds = timelineFor(d, [log("capa_opened", "2026-12-13T09:00:00Z", "CAPA-2026-015"), log("investigation_approved", "2026-12-13T10:00:00Z")]).map((e) => e.kind);
+  assert.equal(kinds.filter((k) => k === "capa").length, 1);
+  assert.ok(kinds.indexOf("capa") < kinds.indexOf("approved"));
 });

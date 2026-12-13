@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Trace: results</title>
+<style>
+  :root { --ink: #1c1b19; --muted: #6b6860; --line: #dedbd3; --paper: #f4f2ed; --accent: #1f5a55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 40px 28px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 2px; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-top: 20px; break-inside: avoid; }
+  .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 9px; font-size: 12px; color: var(--muted); margin-left: 8px; font-weight: 400; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  blockquote { margin: 0; border-left: 2px solid var(--ink); padding-left: 10px; }
+  .firm { color: var(--muted); font-size: 12px; }
+  .grid td, .grid th { padding: 14px 18px; border: 1px solid var(--line); text-align: center; }
+  .grid th { background: var(--paper); font-size: 13px; color: var(--ink); }
+  .grid td b { font-size: 20px; }
+  .best td { background: #eef5f4; }
+  a { color: var(--accent); }
+</style>
+<main>
+<h1>Trace: results</h1>
+<p class="note">How Trace was tested. Written 2026-12-13 from the project's results tables.</p>
+
+<section>
+<h2>What FDA criticises in investigations <span class="tag">real FDA letters</span></h2>
+<p class="note">Of about 144 findings on investigations, in about 67 of 198 warning letters. Counts are approximate: the themes were assigned by a model and not checked by hand.</p>
+<table>
+<tr><th>Theme</th><th class="num">Findings</th><th class="num">Letters</th><th>Example</th></tr>
+<tr><td><b>Repeated events, trends or similar earlier failures not connected</b></td><td class="num">about 41 of 144</td><td class="num">about 34 of 67</td><td><blockquote>“You repeatedly accepted these conclusions, despite insufficient justification.”</blockquote><span class="firm">Viatris, Inc.</span></td></tr>
+<tr><td><b>Investigation not extended to other batches</b></td><td class="num">about 38 of 144</td><td class="num">about 28 of 67</td><td><blockquote>“You lack evidence that you have properly evaluated the root cause and scope of the mold contamination.”</blockquote><span class="firm">Brands International Corporation</span></td></tr>
+<tr><td><b>Either of the two above</b></td><td class="num">about 70 of 144</td><td class="num">about 51 of 67</td><td><blockquote>“You repeatedly accepted these conclusions, despite insufficient justification.”</blockquote><span class="firm">Viatris, Inc.</span></td></tr>
+<tr><td><b>Root cause not determined or not supported</b></td><td class="num">about 60 of 144</td><td class="num">about 38 of 67</td><td><blockquote>“However, your investigation is inadequate and lacked thorough root cause analysis.”</blockquote><span class="firm">Liebel-Flarsheim Company LLC</span></td></tr>
+</table>
+</section>
+
+<section>
+<h2>Does the site's own history change what the evaluator says? <span class="tag">simulated site</span></h2>
+<p class="note">Deviations the evaluator flagged with at least one FDA finding. It should flag a repeat of an earlier problem and stay silent on a first of its kind.</p>
+<table class="grid">
+<tr><th></th><th>Repeat of an earlier problem<br><span class="muted">should be flagged</span></th><th>First of its kind<br><span class="muted">should not be flagged</span></th></tr>
+<tr><th>With site records</th><td><b>41 of 44</b></td><td><b>3 of 13</b></td></tr>
+<tr><th>Without site records</th><td><b>8 of 44</b></td><td><b>0 of 13</b></td></tr>
+</table>
+</section>
+
+<section>
+<h2>Finding related past deviations <span class="tag">simulated site</span></h2>
+<p class="note">Share of truly related deviations found, over 36 deviations that belong to a recurring problem. Trace uses all three methods together.</p>
+<table>
+<tr><th>Methods</th><th class="num">Found in top 5</th><th class="num">Found in top 10</th></tr>
+<tr><td>Records</td><td class="num">53%</td><td class="num">82%</td></tr>
+<tr><td>Keyword</td><td class="num">79%</td><td class="num">92%</td></tr>
+<tr><td>Meaning</td><td class="num">87%</td><td class="num">96%</td></tr>
+<tr><td>Records + Keyword</td><td class="num">73%</td><td class="num">97%</td></tr>
+<tr><td>Records + Meaning</td><td class="num">77%</td><td class="num">99%</td></tr>
+<tr><td>Keyword + Meaning</td><td class="num">89%</td><td class="num">95%</td></tr>
+<tr class="best"><td>Records + Keyword + Meaning</td><td class="num">85%</td><td class="num">99%</td></tr>
+</table>
+</section>
+
+<section>
+<h2>How this builds on the paper</h2>
+<p class="note">Salami et al., <a href="https://arxiv.org/abs/2404.15578">arXiv:2404.15578</a></p>
+<table>
+<tr><th style="width:31%">Paper</th><th style="width:31%">Trace</th><th>Result</th><th>Data</th></tr>
+<tr><td class="muted">Embedded a short description of each of 20 real deviations (OpenAI ada-002) and compared every pair by cosine similarity. Similar pairs were checked by eye.</td><td>Same method on 150 deviations with known groupings, so the result can be scored.</td><td><b>A related deviation in the top 5 for 87% of 36 recurring-problem deviations</b></td><td class="muted">Simulated site</td></tr>
+<tr><td class="muted">Found that similar descriptions do not always share a root cause, and that many unrelated pairs also score about 0.9.</td><td>Saw the same: on embeddings alone the particulates deviation was grouped with filter failures.</td><td><b></b></td><td class="muted">Simulated site</td></tr>
+<tr><td class="muted">Suggested, without testing, adding metadata filters and keyword search.</td><td>Built both and merged them with embeddings: shared equipment, material lots and process step, plus keyword search.</td><td><b>Records alone 53%, keyword alone 79%, meaning alone 87%, all three 85% (top 5); all three find 99% in the top 10</b></td><td class="muted">Simulated site</td></tr>
+<tr><td class="muted">Suggested, without testing, similarity based on root cause.</td><td>Counts whether similar earlier deviations closed on the same recorded cause, and prompts the QA reviewer to consider a CAPA.</td><td><b></b></td><td class="muted">Simulated site</td></tr>
+<tr><td class="muted">Proposed, without testing, passing the retrieved cases to a generative model to help with a new investigation.</td><td>Built and tested: the evaluator sees the retrieved site history when checking a deviation against FDA findings.</td><td><b>Flagged 41 of 44 repeat deviations with the site history, 8 of 44 without it</b></td><td class="muted">Simulated site</td></tr>
+<tr><td class="muted">Used generative models to extract five facts from each report, scored by hand.</td><td>Extracted 1,196 findings from 198 real FDA warning letters, each checked word for word against the letter.</td><td><b>1,188 of 1,196 quotes verified (99.3%)</b></td><td class="muted">Real FDA letters</td></tr>
+<tr><td class="muted">An evaluation study on real records with no answer key. No tool.</td><td>A working tool for operators and QA reviewers, tested on simulated records with an answer key.</td><td><b></b></td><td class="muted"></td></tr>
+</table>
+</section>
+</main>
+</html>

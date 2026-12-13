@@ -17,13 +17,13 @@ export default async function RecordPage({
   searchParams,
 }: {
   params: Promise<{ source: string; id: string }>;
-  searchParams: Promise<{ from?: string }>;
+  searchParams: Promise<{ from?: string; section?: string }>;
 }) {
-  const [{ source, id: rawId }, { from }, site] = await Promise.all([params, searchParams, getSite(), requireSession()]);
+  const [{ source, id: rawId }, { from, section }, site] = await Promise.all([params, searchParams, getSite(), requireSession()]);
   if (!(source in SOURCES)) notFound();
   const key = source as SourceKey;
   const id = decodeURIComponent(rawId);
-  const body = render(site, key, id, from);
+  const body = render(site, key, id, from, section);
   if (!body) notFound();
   const back = from && site.deviations.some((d) => d.id === from) ? from : null;
 
@@ -43,7 +43,7 @@ export default async function RecordPage({
   );
 }
 
-function render(site: Site, source: SourceKey, id: string, from: string | undefined) {
+function render(site: Site, source: SourceKey, id: string, from: string | undefined, section: string | undefined) {
   const person = (pid: string | null) => site.people.find((p) => p.id === pid);
   const name = (pid: string | null) => person(pid)?.name ?? pid ?? "Not recorded";
   const link = (s: SourceKey, rid: string) => `/records/${s}/${encodeURIComponent(rid)}${from ? `?from=${from}` : ""}`;
@@ -67,7 +67,7 @@ function render(site: Site, source: SourceKey, id: string, from: string | undefi
   }
   if (source === "veeva") {
     const sop = site.sops.find((s) => s.id === id);
-    return sop ? <SopView sop={sop} /> : null;
+    return sop ? <SopView sop={sop} section={section} /> : null;
   }
   const p = person(id);
   return p ? <PersonView person={p} site={site} link={link} /> : null;
@@ -223,6 +223,7 @@ function BatchRecordView({ batch, site, name, link }: { batch: BatchRecord; site
                 <Link href={link("veeva", s.sop)} className="text-accent underline-offset-2 hover:underline">
                   {s.sop}
                 </Link>
+                {s.sop_section ? ` section ${s.sop_section}` : ""}
               </p>
               <p className="text-sm">
                 Operator {name(s.operator)}.{" "}
@@ -321,14 +322,20 @@ function LabView({ batchId, results, selected, name, link }: { batchId: string; 
   );
 }
 
-function SopView({ sop }: { sop: Sop }) {
+// With a section given, the page opens at it (the address ends in its anchor)
+// and marks it.
+function SopView({ sop, section }: { sop: Sop; section?: string }) {
   return (
     <>
       <Title number={sop.id}>{sop.title}</Title>
       <Card>
-        <dl className="space-y-3 text-sm">
+        <dl className="space-y-1 text-sm">
           {sop.sections.map((s) => (
-            <div key={s.number}>
+            <div
+              key={s.number}
+              id={`section-${s.number}`}
+              className={`scroll-mt-24 rounded-md px-3 py-2 ${s.number === section ? "border-l-4 border-accent bg-accent-soft/60" : ""}`}
+            >
               <dt className="font-medium">
                 {s.number} {s.heading}
               </dt>
@@ -369,11 +376,12 @@ function PersonView({ person, site, link }: { person: Person; site: Site; link: 
             </thead>
             <tbody className="divide-y divide-line">
               {person.training.map((t) => (
-                <tr key={t.sop}>
+                <tr key={`${t.sop} ${t.section ?? ""}`}>
                   <td className="py-1.5 pr-4 whitespace-nowrap">
                     <Link href={link("veeva", t.sop)} className={linkClass}>
                       {t.sop}
                     </Link>
+                    {t.section ? ` section ${t.section}` : ""}
                   </td>
                   <td className="py-1.5 pr-4">{title(t.sop)}</td>
                   <td className="py-1.5 whitespace-nowrap">{formatDate(t.completed_on)}</td>

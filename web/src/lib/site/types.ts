@@ -2,6 +2,8 @@
 // These types follow db/schema_site.sql column for column. Dates arrive as
 // text: "2026-12-11" for a date, "2026-12-11T20:50:00" for a time.
 
+import type { CauseType } from "../cause.ts";
+
 export type Department = "operations" | "quality";
 
 export type Person = {
@@ -10,7 +12,8 @@ export type Person = {
   role: string;
   department: Department;
   shift: string;
-  training: { sop: string; completed_on: string }[];
+  // One record per SOP, or per process section ("7.1" to "7.11") of a product SOP.
+  training: { sop: string; section?: string | null; completed_on: string }[];
 };
 
 export type MaintenanceWorkOrder = {
@@ -50,7 +53,8 @@ export type Reading = {
 export type BatchStep = {
   step: string; // short key, e.g. "filling"
   name: string; // e.g. "Aseptic filling and stoppering"
-  sop: string;
+  sop: string; // the product's SOP for the whole fill process
+  sop_section?: string; // the section of it for this step, e.g. "7.4"
   equipment: string;
   operator: string;
   start: string;
@@ -109,17 +113,28 @@ export type Capa = {
   action: string;
   opened_on: string;
   effectiveness_check: { plan: string; result: string | null; performed_on: string | null } | null;
+  opened_by?: string; // the QA reviewer, for a CAPA opened in Trace
 };
 
 // How far a deviation has got: Raised, Assessed, Investigated, QA approved
 // (docs/plan.md). Raised and QA approved are in the deviation's own columns;
 // the app writes the rest into deviations.steps.
 export type Stages = {
-  assessed?: { by: string; at: string; flagged: string[] }; // the other batches confirmed; flagged: batch ids
-  investigated?: { by: string; at: string; text: string }; // the operator's cause and correction
+  // The other batches the cause brought up, confirmed by the operator. listed and
+  // flagged are batch ids; nothing is listed unless the cause is material or equipment.
+  assessed?: { by: string; at: string; flagged: string[]; listed?: string[] };
+  // The operator's cause and correction. capa: set when the operator recommends
+  // a CAPA, with what it should fix if they said.
+  investigated?: { by: string; at: string; text: string; causeType?: CauseType; capa?: { reason: string | null } | null };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
+  // Recommended action, when the operator asked for it (lib/next-steps.ts).
+  // covered is false when the site's SOPs and records do not cover the deviation.
+  recommended?: { by: string; at: string; covered: boolean; steps: NextStep[]; error?: string };
 };
+
+// One suggested step and the single source it rests on.
+export type NextStep = { text: string; source: string; href: string };
 
 export type Deviation = {
   id: string;

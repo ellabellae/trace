@@ -1,30 +1,35 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, returnInvestigation, submitInvestigation } from "@/app/actions";
+import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, recommendAction, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
+import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
+import { FdaCheck } from "@/components/fda-check";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
 import { SubmitButton } from "@/components/submit-button";
+import { batchesForCause, causeLabel, needsOtherBatches } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
-import { ensureEvaluation } from "@/lib/evaluator";
+import { hasEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
+import { patternLine, type CausePattern } from "@/lib/pattern";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
 import { allLinks, relatedFor, type Related } from "@/lib/related";
-import { reviewFor, type Review } from "@/lib/review";
+import type { Review } from "@/lib/review";
+import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
-import type { Deviation, Site } from "@/lib/site/types";
+import type { Deviation } from "@/lib/site/types";
 import { governingSection } from "@/lib/sop";
 import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 180; // the evaluator can run from this page
+export const maxDuration = 180; // the FDA check and Recommended action run from this page
 
 const CARD = "rounded-xl border border-line bg-surface p-5";
 const LABEL = "text-xs font-medium uppercase tracking-wide text-muted";
@@ -36,8 +41,9 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   if (!deviation) notFound();
   if (deviation.state === "Closed") redirect(`/library/${id}`); // a closed deviation lives in the Library
 
-  const [links, section] = await Promise.all([allLinks(), governingSection(id)]);
-  const { clock, affected, recurrence, priority } = assess(site, deviation, links);
+  const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
+  const [links, section] = await Promise.all([allLinks(), governingSection(id, productSop)]);
+  const { clock, affected, priority } = assess(site, deviation, links);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
   const status = statusOf(deviation);
@@ -47,15 +53,28 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
 
   const mayWork = canWork(deviation, session.person);
   const mayReview = !approvalBlock(deviation, session.person);
+  const qa = mayReview ? await reviewData(site, deviation, affected) : null;
   const lastReturn = stages.returns.at(-1) ?? null;
   // A return by QA opens the investigation again until the operator resubmits.
   const returned = returnedByQa(deviation);
   const investigated = Boolean(stages.investigated) && !returned;
+  // A material or equipment cause brings up the other batches it can reach.
+  const causeType = investigated ? (stages.investigated?.causeType ?? null) : null;
+  const needsBatches = needsOtherBatches(causeType);
+  const toConfirm = batchesForCause(affected, causeType);
+  const assessed = investigated && Boolean(stages.assessed);
+  const recommended = deviation.steps?.recommended ?? null;
 
   const points: Point[] = [
     { key: "raised", label: "Raised", done: true, who: name(deviation.raised_by), when: formatDate(deviation.raised_at) },
-    { key: "assessed", label: "Assessed", done: Boolean(stages.assessed), who: stages.assessed && name(stages.assessed.by), when: moment(stages.assessed?.at ?? null) },
     { key: "investigated", label: "Investigated", done: investigated, who: investigated ? name(stages.investigated!.by) : null, when: investigated ? moment(stages.investigated!.at) : null },
+    {
+      key: "assessed",
+      label: "Other batches",
+      done: assessed,
+      who: assessed && !(causeType && !needsBatches) ? name(stages.assessed!.by) : null,
+      when: assessed ? (causeType && !needsBatches ? "Not needed" : moment(stages.assessed!.at)) : null,
+    },
     { key: "approved", label: "QA approved", done: false },
   ];
 
@@ -87,10 +106,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <dt className={LABEL}>Description</dt>
             <dd className="mt-1 text-sm">{deviation.description}</dd>
           </div>
-          <div>
-            <dt className={LABEL}>Immediate action</dt>
-            <dd className="mt-1 text-sm">{stages.immediateAction ?? <span className="text-muted">None recorded</span>}</dd>
-          </div>
+          {stages.immediateAction && (
+            <div>
+              <dt className={LABEL}>Immediate action</dt>
+              <dd className="mt-1 text-sm">{stages.immediateAction}</dd>
+            </div>
+          )}
         </dl>
       </header>
 
@@ -105,74 +126,74 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {mayReview ? (
             <section className={CARD}>
               <h2 className="text-base font-semibold">QA review</h2>
-              <Suspense fallback={<ReviewChecks id={id} review={reviewFor(deviation, affected, recurrence)} third={<p className="mt-1 text-sm text-muted">Checking…</p>} />}>
-                <QaReview site={site} deviation={deviation} review={reviewFor(deviation, affected, recurrence)} />
-              </Suspense>
-            </section>
-          ) : !stages.assessed && mayWork ? (
-            <section className={CARD}>
-              <h2 className="text-base font-semibold">Other batches</h2>
-              <form action={confirmBatches} className="mt-2">
-                <input type="hidden" name="deviation_id" value={id} />
-                {affected.length === 0 ? (
-                  <p className="text-sm text-muted">None share a lot or equipment</p>
-                ) : (
-                  <table className="w-full text-left text-sm">
-                    <thead className="border-b border-line text-xs text-muted">
-                      <tr>
-                        <th className="py-1.5 pr-4 font-medium">Batch</th>
-                        <th className="py-1.5 pr-4 font-medium">Status</th>
-                        <th className="py-1.5 pr-4 font-medium">Shares</th>
-                        <th className="py-1.5 text-right font-medium">Flag</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line">
-                      {affected.map((a) => (
-                        <tr key={a.batch.id} className="align-top">
-                          <td className="py-1.5 pr-4">
-                            <Link href={`/records/sap/${a.batch.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
-                              {a.batch.id}
-                            </Link>
-                          </td>
-                          <td className={`whitespace-nowrap py-1.5 pr-4 ${a.batch.status === "Released" ? "font-medium" : "text-muted"}`}>{a.batch.status}</td>
-                          <td className="py-1.5 pr-4 text-muted">{a.reasons.join(" · ")}</td>
-                          <td className="py-1.5 text-right">
-                            <input type="checkbox" name="flagged" value={a.batch.id} aria-label={`Flag ${a.batch.id}`} className="size-4 accent-[var(--color-danger)]" />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-                <div className="mt-3">
-                  <SubmitButton>Confirm</SubmitButton>
-                </div>
-              </form>
+              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
             </section>
           ) : mayWork ? (
-            <section className={CARD}>
-              <form action={submitInvestigation}>
-                <input type="hidden" name="deviation_id" value={id} />
-                <label htmlFor="investigation" className="text-base font-semibold">
-                  Cause and correction
-                </label>
-                <textarea
-                  id="investigation"
-                  name="text"
-                  required
-                  rows={6}
-                  defaultValue={stages.investigated?.text ?? ""}
-                  className="mt-2 block w-full rounded-md border border-line bg-surface px-3 py-2 text-sm"
-                />
-                <div className="mt-3">
-                  <SubmitButton>Submit for QA approval</SubmitButton>
-                </div>
-              </form>
-            </section>
+            <>
+              <section className={CARD}>
+                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} text={stages.investigated?.text ?? ""} causeType={stages.investigated?.causeType ?? null} capa={stages.investigated?.capa ?? null} />
+              </section>
+              {needsBatches && (
+                <section className={CARD}>
+                  <h2 className="text-base font-semibold">
+                    Other batches
+                    <span className="ml-3 text-sm font-normal text-muted">{causeType === "material" ? "Share a material lot" : "Ran on the equipment just before or after"}</span>
+                  </h2>
+                  <form action={confirmBatches} className="mt-2">
+                    <input type="hidden" name="deviation_id" value={id} />
+                    {toConfirm.length === 0 ? (
+                      <p className="text-sm text-muted">None</p>
+                    ) : (
+                      <table className="w-full text-left text-sm">
+                        <thead className="border-b border-line text-xs text-muted">
+                          <tr>
+                            <th className="py-1.5 pr-4 font-medium">Batch</th>
+                            <th className="py-1.5 pr-4 font-medium">Status</th>
+                            <th className="py-1.5 pr-4 font-medium">Shares</th>
+                            <th className="py-1.5 text-right font-medium">Flag</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-line">
+                          {toConfirm.map((a) => (
+                            <tr key={a.batch.id} className="align-top">
+                              <td className="py-1.5 pr-4">
+                                <Link href={`/records/sap/${a.batch.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
+                                  {a.batch.id}
+                                </Link>
+                              </td>
+                              <td className={`whitespace-nowrap py-1.5 pr-4 ${a.batch.status === "Released" ? "font-medium" : "text-muted"}`}>{a.batch.status}</td>
+                              <td className="py-1.5 pr-4 text-muted">{a.reasons.join(" · ")}</td>
+                              <td className="py-1.5 text-right">
+                                <input type="checkbox" name="flagged" value={a.batch.id} aria-label={`Flag ${a.batch.id}`} className="size-4 accent-[var(--color-danger)]" />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    <div className="mt-3">
+                      <SubmitButton>Submit for QA approval</SubmitButton>
+                    </div>
+                  </form>
+                </section>
+              )}
+            </>
           ) : stages.investigated ? (
             <section className={CARD}>
               <h2 className="text-base font-semibold">Cause and correction</h2>
+              {stages.investigated.causeType && <p className="mt-1 text-sm text-muted">Cause type: {causeLabel(stages.investigated.causeType)}</p>}
               <p className="mt-2 whitespace-pre-wrap text-sm">{stages.investigated.text}</p>
+              {stages.investigated.capa && (
+                <p className="mt-3 text-sm">
+                  <span className="font-medium">CAPA recommended</span>
+                  {stages.investigated.capa.reason ? ` · ${stages.investigated.capa.reason}` : ""}
+                </p>
+              )}
+              {deviation.capa && (
+                <p className="mt-1 text-sm">
+                  <span className="font-medium">{deviation.capa.id} opened</span> · {deviation.capa.action}
+                </p>
+              )}
             </section>
           ) : null}
 
@@ -201,7 +222,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                   {section.number} {section.heading}
                 </p>
                 <p className="text-xs text-muted">
-                  <Link href={`/records/veeva/${section.sop_id}?from=${id}`} className="font-mono text-accent underline-offset-2 hover:underline">
+                  <Link href={`/records/veeva/${section.sop_id}?from=${id}&section=${section.number}#section-${section.number}`} className="font-mono text-accent underline-offset-2 hover:underline">
                     {section.sop_id}
                   </Link>{" "}
                   {section.sop_title}
@@ -212,6 +233,38 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               <p className="mt-1 text-sm text-muted">None found</p>
             )}
           </section>
+          {mayWork && (
+            <section className="rounded-xl border border-line bg-surface p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className={LABEL}>Recommended action</h2>
+                <form action={recommendAction}>
+                  <input type="hidden" name="deviation_id" value={id} />
+                  <SubmitButton kind="plain">{recommended ? "Ask again" : "Recommend"}</SubmitButton>
+                </form>
+              </div>
+              {recommended?.error && <p className="mt-2 text-sm font-medium text-danger">{recommended.error}</p>}
+              {recommended && !recommended.error && (
+                <>
+                  {!recommended.covered && <p className="mt-2 text-sm font-medium text-warn">The SOPs and records do not cover this deviation</p>}
+                  {recommended.steps.length === 0 ? (
+                    recommended.covered && <p className="mt-2 text-sm text-muted">None found</p>
+                  ) : (
+                    <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+                      {recommended.steps.map((s, i) => (
+                        <li key={i}>
+                          {s.text}{" "}
+                          <Link href={s.href} className="whitespace-nowrap font-mono text-[12px] font-medium text-accent underline-offset-2 hover:underline">
+                            {s.source}
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <p className="mt-3 text-xs text-muted">Written by Claude from the linked records</p>
+                </>
+              )}
+            </section>
+          )}
         </aside>
       </div>
 
@@ -254,42 +307,65 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
 
 // --- QA review: three checks, then approve or return ---
 
-function ReviewChecks({ id, review, third }: { id: string; review: Review; third: React.ReactNode }) {
-  const missed = review.batches.filter((b) => b.released && b.sharesLot && !b.flagged).length;
+function BatchTable({ id, batches, operator }: { id: string; batches: Review["batches"]; operator?: boolean }) {
+  return (
+    <table className="mt-1 w-full text-left text-sm">
+      <thead className="border-b border-line text-xs text-muted">
+        <tr>
+          <th className="py-1.5 pr-4 font-medium">Batch</th>
+          <th className="py-1.5 pr-4 font-medium">Status</th>
+          <th className="py-1.5 pr-4 font-medium">Shares</th>
+          {operator && <th className="py-1.5 font-medium">Operator</th>}
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-line">
+        {batches.map((b) => (
+          <tr key={b.id} className="align-top">
+            <td className="py-1.5 pr-4">
+              <Link href={`/records/sap/${b.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
+                {b.id}
+              </Link>
+            </td>
+            <td className={`whitespace-nowrap py-1.5 pr-4 ${b.released ? "font-medium" : "text-muted"}`}>{b.status}</td>
+            <td className="py-1.5 pr-4 text-muted">{b.reasons.join(" · ")}</td>
+            {operator && <td className={`whitespace-nowrap py-1.5 ${b.flagged ? "font-medium text-danger" : "text-muted"}`}>{b.flagged ? "Flagged" : "Not flagged"}</td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function ReviewChecks({ id, review, third, pattern }: { id: string; review: Review; third: React.ReactNode; pattern?: CausePattern | null }) {
+  const line = patternLine(pattern ?? null);
+  // Released batches the operator was shown and did not flag. Ones the cause
+  // type left out are marked in the table, not counted as missed.
+  const missed = review.batches.filter((b) => b.released && b.sharesLot && b.listed && !b.flagged).length;
+  // What the operator was shown for their cause type; the rest stays one click
+  // away, so a wrong cause type cannot hide a batch from the reviewer. An
+  // investigation the site wrote up before Trace has no cause type: all shown.
+  const shown = review.causeType ? batchesForCause(review.batches.filter((b) => b.listed), review.causeType) : review.batches;
+  const rest = review.causeType ? review.batches.filter((b) => !b.listed) : [];
   return (
     <ol className="mt-3 space-y-5">
       <li>
         <h3 className="text-sm font-semibold">
           1. Other batches
+          {review.causeType && <span className="ml-3 font-normal text-muted">Cause type: {causeLabel(review.causeType)}</span>}
           {missed > 0 && <span className="ml-3 font-medium text-danger">{plural(missed, "released batch", "released batches")} not flagged</span>}
         </h3>
-        {review.batches.length === 0 ? (
-          <p className="mt-1 text-sm text-muted">None share a lot or equipment</p>
+        {shown.length === 0 ? (
+          <p className="mt-1 text-sm text-muted">{review.causeType && !needsOtherBatches(review.causeType) ? "None shown to the operator" : "None share a lot or equipment"}</p>
         ) : (
-          <table className="mt-1 w-full text-left text-sm">
-            <thead className="border-b border-line text-xs text-muted">
-              <tr>
-                <th className="py-1.5 pr-4 font-medium">Batch</th>
-                <th className="py-1.5 pr-4 font-medium">Status</th>
-                <th className="py-1.5 pr-4 font-medium">Shares</th>
-                <th className="py-1.5 font-medium">Operator</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {review.batches.map((b) => (
-                <tr key={b.id} className="align-top">
-                  <td className="py-1.5 pr-4">
-                    <Link href={`/records/sap/${b.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
-                      {b.id}
-                    </Link>
-                  </td>
-                  <td className={`whitespace-nowrap py-1.5 pr-4 ${b.released ? "font-medium" : "text-muted"}`}>{b.status}</td>
-                  <td className="py-1.5 pr-4 text-muted">{b.reasons.join(" · ")}</td>
-                  <td className={`whitespace-nowrap py-1.5 ${b.flagged ? "font-medium text-danger" : "text-muted"}`}>{b.flagged ? "Flagged" : "Not flagged"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <BatchTable id={id} batches={shown} operator />
+        )}
+        {rest.length > 0 && (
+          <details className="mt-2">
+            <summary className="cursor-pointer text-sm text-muted">
+              {plural(rest.length, "other batch shares", "other batches share")} a lot or equipment, not shown to the operator
+            </summary>
+            <BatchTable id={id} batches={rest} />
+          </details>
         )}
       </li>
       <li>
@@ -297,6 +373,12 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
           2. Occurred before
           {review.before.length > 0 && <span className="ml-3 font-medium text-danger">{plural(review.before.length, "time")}</span>}
         </h3>
+        {line && (
+          <p className="mt-1 text-sm">
+            {line}
+            {pattern?.consider_capa && <span className="ml-3 font-medium text-warn">Consider a CAPA</span>}
+          </p>
+        )}
         {review.before.length === 0 ? (
           <p className="mt-1 text-sm text-muted">No earlier occurrence found</p>
         ) : (
@@ -305,6 +387,7 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
               <tr>
                 <th className="py-1.5 pr-4 font-medium">Deviation</th>
                 <th className="py-1.5 pr-4 font-medium">Raised</th>
+                <th className="py-1.5 pr-4 font-medium">Linked by</th>
                 <th className="py-1.5 pr-4 font-medium">Cause recorded</th>
                 <th className="py-1.5 pr-4 font-medium">CAPA</th>
                 <th className="py-1.5 font-medium">Came back</th>
@@ -319,6 +402,7 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
                     </Link>
                   </td>
                   <td className="whitespace-nowrap py-1.5 pr-4">{formatDate(b.raised)}</td>
+                  <td className="py-1.5 pr-4 text-muted">{b.linkedBy.join(" · ")}</td>
                   <td className="py-1.5 pr-4">
                     {b.causeType && <span className="font-medium">{b.causeType}. </span>}
                     {b.cause ?? <span className="text-muted">None</span>}
@@ -339,21 +423,24 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
   );
 }
 
-async function QaReview({ site, deviation, review }: { site: Site; deviation: Deviation; review: Review }) {
+async function QaReview({ deviation, review, pattern }: { deviation: Deviation; review: Review; pattern: CausePattern | null }) {
   const id = deviation.id;
-  const error = await ensureEvaluation(site, deviation, review);
-  const challenges = error ? [] : (await challengesFor(id)).filter((c) => c.status === "open");
+  // Checked: the reviewer has run the FDA check on this submission.
+  const checked = await hasEvaluation(id);
+  const recommended = stagesFor(deviation).investigated?.capa ?? null;
+  const challenges = checked ? (await challengesFor(id)).filter((c) => c.status === "open") : [];
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
   return (
     <>
       <ReviewChecks
         id={id}
         review={review}
+        pattern={pattern}
         third={
-          error ? (
-            <p className="mt-1 text-sm font-medium text-danger">{error}</p>
+          !checked ? (
+            <FdaCheck action={checkFdaFindings} deviationId={id} />
           ) : challenges.length === 0 ? (
-            <p className="mt-1 text-sm text-muted">Nothing applies</p>
+            <p className="mt-1 text-sm text-muted">No related FDA findings</p>
           ) : (
             <ul className="mt-2 space-y-3">
               {challenges.map((c) => (
@@ -368,7 +455,27 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
           )
         }
       />
-      <div className="mt-5 flex flex-wrap items-end gap-4 border-t border-line pt-4">
+      <div className="mt-5 border-t border-line pt-4">
+        <h3 className="text-sm font-semibold">
+          CAPA
+          {recommended && !deviation.capa && <span className="ml-3 font-medium text-warn">Recommended by the operator</span>}
+        </h3>
+        {deviation.capa ? (
+          <p className="mt-1 text-sm">
+            <span className="font-mono text-[13px] font-medium">{deviation.capa.id}</span> opened {formatDate(deviation.capa.opened_on)} · {deviation.capa.action}
+          </p>
+        ) : (
+          <form action={openCapaForDeviation} className="mt-1 flex items-end gap-2">
+            <input type="hidden" name="deviation_id" value={id} />
+            <label className="min-w-0 flex-1 text-xs font-medium text-muted">
+              Action
+              <input name="action" required defaultValue={recommended?.reason ?? ""} className="mt-1 block w-full rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-normal text-ink" />
+            </label>
+            <SubmitButton kind="plain">Open a CAPA</SubmitButton>
+          </form>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap items-end gap-4 border-t border-line pt-4">
         <form action={approveInvestigation}>
           <input type="hidden" name="deviation_id" value={id} />
           <SubmitButton>Approve</SubmitButton>
@@ -379,7 +486,7 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
             Note
             <input name="note" required={challenges.length === 0} className="mt-1 block w-full rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-normal text-ink" />
           </label>
-          <SubmitButton kind="plain">{challenges.length ? "Return with ticked challenges" : "Return"}</SubmitButton>
+          <SubmitButton kind="plain">{challenges.length ? "Return with ticked findings" : "Return"}</SubmitButton>
         </form>
       </div>
     </>
@@ -405,7 +512,7 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
               <span className="text-sm text-muted">{formatDate(d.raised_at)}</span>
             </p>
             <dl className="mt-1.5 grid gap-x-6 gap-y-1 text-sm md:grid-cols-[9rem_minmax(0,1fr)]">
-              <dt className="text-muted">Why related</dt>
+              <dt className="text-muted">Linked by</dt>
               <dd>{reasons.join(" · ")}</dd>
               <dt className="text-muted">Cause recorded</dt>
               <dd>

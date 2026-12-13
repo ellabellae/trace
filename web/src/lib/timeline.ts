@@ -19,11 +19,12 @@ export type Logged = { at: Date; person_id: string; action: string; target: stri
 
 const LOGGED: Record<string, [TimelineEvent["kind"], string]> = {
   assigned_to_self: ["assigned", "Assigned"],
-  assessed: ["assessed", "Assessed"],
+  assessed: ["assessed", "Other batches"],
   investigated: ["investigated", "Investigated"],
   sent_for_qa_approval: ["investigated", "Investigated"], // the five-step design
   submitted_for_qa_approval: ["investigated", "Investigated"],
   investigation_returned: ["returned", "Returned by QA"],
+  capa_opened: ["capa", "CAPA opened"],
   investigation_approved: ["approved", "QA approved"],
 };
 
@@ -41,18 +42,19 @@ export function timelineFor(d: Deviation, history: Logged[]): TimelineEvent[] {
       event.note = h.detail.reason ?? null;
       event.challenges = (h.detail.challenges ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
     }
+    if (kind === "capa") event.note = h.target;
     events.push(event);
   }
 
   // Stages the log does not hold: from the record, with its date if it has one.
   const has = (kind: TimelineEvent["kind"]) => events.some((e) => e.kind === kind);
-  if (!has("assessed")) events.push({ kind: "assessed", label: "Assessed", done: Boolean(stages.assessed), by: stages.assessed?.by ?? null, at: stages.assessed?.at ?? null });
   if (!has("investigated")) events.push({ kind: "investigated", label: "Investigated", done: Boolean(stages.investigated), by: stages.investigated?.by ?? null, at: stages.investigated?.at ?? null });
+  if (!has("assessed")) events.push({ kind: "assessed", label: "Other batches", done: Boolean(stages.assessed), by: stages.assessed?.by ?? null, at: stages.assessed?.at ?? null });
 
   // What the site's records date: a CAPA, its effectiveness check, the closure.
   const dated: TimelineEvent[] = [];
   if (d.capa) {
-    dated.push({ kind: "capa", label: "CAPA opened", done: true, by: null, at: d.capa.opened_on, note: d.capa.id });
+    if (!has("capa")) dated.push({ kind: "capa", label: "CAPA opened", done: true, by: null, at: d.capa.opened_on, note: d.capa.id });
     const check = d.capa.effectiveness_check;
     if (check?.performed_on) dated.push({ kind: "effectiveness", label: "Effectiveness check", done: true, by: null, at: check.performed_on, note: check.result });
   }
