@@ -24,6 +24,7 @@ const LOGGED: Record<string, [TimelineEvent["kind"], string]> = {
   sent_for_qa_approval: ["investigated", "Investigated"], // the five-step design
   submitted_for_qa_approval: ["investigated", "Investigated"],
   investigation_returned: ["returned", "Returned by QA"],
+  capa_opened: ["capa", "CAPA opened"],
   investigation_approved: ["approved", "QA approved"],
 };
 
@@ -41,6 +42,7 @@ export function timelineFor(d: Deviation, history: Logged[]): TimelineEvent[] {
       event.note = h.detail.reason ?? null;
       event.challenges = (h.detail.challenges ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
     }
+    if (kind === "capa") event.note = h.target;
     events.push(event);
   }
 
@@ -52,7 +54,7 @@ export function timelineFor(d: Deviation, history: Logged[]): TimelineEvent[] {
   // What the site's records date: a CAPA, its effectiveness check, the closure.
   const dated: TimelineEvent[] = [];
   if (d.capa) {
-    dated.push({ kind: "capa", label: "CAPA opened", done: true, by: null, at: d.capa.opened_on, note: d.capa.id });
+    if (!has("capa")) dated.push({ kind: "capa", label: "CAPA opened", done: true, by: null, at: d.capa.opened_on, note: d.capa.id });
     const check = d.capa.effectiveness_check;
     if (check?.performed_on) dated.push({ kind: "effectiveness", label: "Effectiveness check", done: true, by: null, at: check.performed_on, note: check.result });
   }

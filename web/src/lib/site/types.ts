@@ -111,6 +111,7 @@ export type Capa = {
   action: string;
   opened_on: string;
   effectiveness_check: { plan: string; result: string | null; performed_on: string | null } | null;
+  opened_by?: string; // the QA reviewer, for a CAPA opened in Trace
 };
 
 // How far a deviation has got: Raised, Assessed, Investigated, QA approved
@@ -118,7 +119,9 @@ export type Capa = {
 // the app writes the rest into deviations.steps.
 export type Stages = {
   assessed?: { by: string; at: string; flagged: string[] }; // the other batches confirmed; flagged: batch ids
-  investigated?: { by: string; at: string; text: string }; // the operator's cause and correction
+  // The operator's cause and correction. capa: set when the operator recommends
+  // a CAPA, with what it should fix if they said.
+  investigated?: { by: string; at: string; text: string; capa?: { reason: string | null } | null };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
 };

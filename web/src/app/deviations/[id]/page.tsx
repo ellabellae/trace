@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, returnInvestigation, submitInvestigation } from "@/app/actions";
+import { approveInvestigation, confirmBatches, openCapaForDeviation, returnInvestigation, submitInvestigation } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { ChallengeCard } from "@/components/challenge-card";
 import { ProgressLine, type Point } from "@/components/progress-line";
@@ -11,6 +11,8 @@ import { challengesFor } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
+import { patternLine, type CausePattern } from "@/lib/pattern";
+import { causePattern } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
@@ -165,6 +167,19 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                   defaultValue={stages.investigated?.text ?? ""}
                   className="mt-2 block w-full rounded-md border border-line bg-surface px-3 py-2 text-sm"
                 />
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <label className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
+                    <input type="checkbox" name="recommend_capa" defaultChecked={Boolean(stages.investigated?.capa)} className="size-4 accent-[var(--color-accent)]" />
+                    Recommend a CAPA
+                  </label>
+                  <input
+                    name="capa_reason"
+                    aria-label="What the CAPA should fix"
+                    placeholder="What it should fix"
+                    defaultValue={stages.investigated?.capa?.reason ?? ""}
+                    className="min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-1.5 text-sm"
+                  />
+                </div>
                 <div className="mt-3">
                   <SubmitButton>Submit for QA approval</SubmitButton>
                 </div>
@@ -174,6 +189,17 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               <h2 className="text-base font-semibold">Cause and correction</h2>
               <p className="mt-2 whitespace-pre-wrap text-sm">{stages.investigated.text}</p>
+              {stages.investigated.capa && (
+                <p className="mt-3 text-sm">
+                  <span className="font-medium">CAPA recommended</span>
+                  {stages.investigated.capa.reason ? ` · ${stages.investigated.capa.reason}` : ""}
+                </p>
+              )}
+              {deviation.capa && (
+                <p className="mt-1 text-sm">
+                  <span className="font-medium">{deviation.capa.id} opened</span> · {deviation.capa.action}
+                </p>
+              )}
             </section>
           ) : null}
 
@@ -255,7 +281,8 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
 
 // --- QA review: three checks, then approve or return ---
 
-function ReviewChecks({ id, review, third }: { id: string; review: Review; third: React.ReactNode }) {
+function ReviewChecks({ id, review, third, pattern }: { id: string; review: Review; third: React.ReactNode; pattern?: CausePattern | null }) {
+  const line = patternLine(pattern ?? null);
   const missed = review.batches.filter((b) => b.released && b.sharesLot && !b.flagged).length;
   return (
     <ol className="mt-3 space-y-5">
@@ -298,6 +325,12 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
           2. Occurred before
           {review.before.length > 0 && <span className="ml-3 font-medium text-danger">{plural(review.before.length, "time")}</span>}
         </h3>
+        {line && (
+          <p className="mt-1 text-sm">
+            {line}
+            {pattern?.consider_capa && <span className="ml-3 font-medium text-warn">Consider a CAPA</span>}
+          </p>
+        )}
         {review.before.length === 0 ? (
           <p className="mt-1 text-sm text-muted">No earlier occurrence found</p>
         ) : (
@@ -342,7 +375,8 @@ function ReviewChecks({ id, review, third }: { id: string; review: Review; third
 
 async function QaReview({ site, deviation, review }: { site: Site; deviation: Deviation; review: Review }) {
   const id = deviation.id;
-  const error = await ensureEvaluation(site, deviation, review);
+  const [error, pattern] = await Promise.all([ensureEvaluation(site, deviation, review), causePattern(id)]);
+  const recommended = stagesFor(deviation).investigated?.capa ?? null;
   const challenges = error ? [] : (await challengesFor(id)).filter((c) => c.status === "open");
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
   return (
@@ -350,6 +384,7 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
       <ReviewChecks
         id={id}
         review={review}
+        pattern={pattern}
         third={
           error ? (
             <p className="mt-1 text-sm font-medium text-danger">{error}</p>
@@ -369,7 +404,27 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
           )
         }
       />
-      <div className="mt-5 flex flex-wrap items-end gap-4 border-t border-line pt-4">
+      <div className="mt-5 border-t border-line pt-4">
+        <h3 className="text-sm font-semibold">
+          CAPA
+          {recommended && !deviation.capa && <span className="ml-3 font-medium text-warn">Recommended by the operator</span>}
+        </h3>
+        {deviation.capa ? (
+          <p className="mt-1 text-sm">
+            <span className="font-mono text-[13px] font-medium">{deviation.capa.id}</span> opened {formatDate(deviation.capa.opened_on)} · {deviation.capa.action}
+          </p>
+        ) : (
+          <form action={openCapaForDeviation} className="mt-1 flex items-end gap-2">
+            <input type="hidden" name="deviation_id" value={id} />
+            <label className="min-w-0 flex-1 text-xs font-medium text-muted">
+              Action
+              <input name="action" required defaultValue={recommended?.reason ?? ""} className="mt-1 block w-full rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-normal text-ink" />
+            </label>
+            <SubmitButton kind="plain">Open a CAPA</SubmitButton>
+          </form>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap items-end gap-4 border-t border-line pt-4">
         <form action={approveInvestigation}>
           <input type="hidden" name="deviation_id" value={id} />
           <SubmitButton>Approve</SubmitButton>

@@ -3,6 +3,7 @@ import { db } from "../db";
 import type {
   BatchRecord,
   BatchUsage,
+  Capa,
   Classification,
   Deviation,
   DeviationState,
@@ -78,6 +79,21 @@ export async function updateDeviation(
         owner = coalesce(${change.owner ?? null}, owner),
         closed_at = coalesce(${change.closed_at ?? null}::date, closed_at)
     where id = ${id}`;
+}
+
+// Opens a CAPA on a deviation that has none, numbered after the site's latest
+// for the year. Returns its id, or null if the deviation already has one.
+export async function openCapa(id: string, capa: Omit<Capa, "id">): Promise<string | null> {
+  const sql = db();
+  const year = capa.opened_on.slice(0, 4);
+  const rows = await sql<{ id: string }[]>`
+    with next as (
+      select 'CAPA-' || ${year} || '-' || lpad((coalesce(max(split_part(capa->>'id', '-', 3)::int), 0) + 1)::text, 3, '0') as id
+      from deviations where capa->>'id' like ${`CAPA-${year}-%`})
+    update deviations d set capa = ${sql.json(capa)}::jsonb || jsonb_build_object('id', next.id)
+    from next where d.id = ${id} and d.capa is null
+    returning next.id`;
+  return rows[0]?.id ?? null;
 }
 
 // Writes the stages whole.

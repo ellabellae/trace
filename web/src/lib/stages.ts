@@ -27,7 +27,7 @@ export type Mark = { by: string | null; at: string | null }; // at is null where
 export type StageView = {
   immediateAction: string | null; // already in the record when it was raised
   assessed: (Mark & { flagged: string[]; note: string | null }) | null;
-  investigated: (Mark & { text: string }) | null;
+  investigated: (Mark & { text: string; capa?: { reason: string | null } | null }) | null;
   cause: string | null; // the first sentence of the investigation
   correction: string | null; // the rest
   returns: { by: string; at: string; note: string | null; challenges: number[] }[];

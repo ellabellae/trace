@@ -12,7 +12,7 @@ import { allLinks } from "@/lib/related";
 import { reviewFor } from "@/lib/review";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
-import { getSite, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
+import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site } from "@/lib/site/types";
 import { stagesFor } from "@/lib/stages";
 
@@ -83,10 +83,11 @@ export async function submitInvestigation(formData: FormData) {
   if (!text) return; // the form requires it; this guards a direct call
   const { session, site, deviation } = await worker(deviationId);
   if (!stagesFor(deviation).assessed) throw new Error("The other batches are confirmed first");
-  const steps = { ...deviation.steps, investigated: { by: session.person.id, at: new Date().toISOString(), text } };
+  const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
+  const steps = { ...deviation.steps, investigated: { by: session.person.id, at: new Date().toISOString(), text, capa } };
   await saveStages(deviationId, steps);
   await updateDeviation(deviationId, { state: "Awaiting QA approval" });
-  await logAction({ seat: session.role, personId: session.person.id, action: "investigated", deviationId, target: deviationId });
+  await logAction({ seat: session.role, personId: session.person.id, action: "investigated", deviationId, target: deviationId, detail: capa ? { capa_recommended: capa.reason ?? "yes" } : undefined });
   refresh(deviationId);
 
   const submitted: Deviation = { ...deviation, steps, state: "Awaiting QA approval" };
@@ -113,6 +114,21 @@ export async function approveInvestigation(formData: FormData) {
   await logAction({ seat: session.role, personId: session.person.id, action: "investigation_approved", deviationId, target: deviationId });
   refresh(deviationId);
   redirect(`/library/${deviationId}`);
+}
+
+// The QA reviewer opens a CAPA on the deviation under review. The operator
+// can recommend one; only the reviewer opens it (there is no manager role
+// while CAPA management is parked).
+export async function openCapaForDeviation(formData: FormData) {
+  const deviationId = String(formData.get("deviation_id"));
+  const action = String(formData.get("action") ?? "").trim();
+  if (!action) return; // the form requires it
+  const { session, deviation } = await reviewer(deviationId);
+  if (deviation.capa) throw new Error("This deviation already has a CAPA");
+  const capaId = await openCapa(deviationId, { action, opened_on: siteTodayDate(), effectiveness_check: null, opened_by: session.person.id });
+  if (!capaId) throw new Error("This deviation already has a CAPA");
+  await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
+  refresh(deviationId);
 }
 
 // Return: the challenges the reviewer ticked go back to the operator, with a note if any.
