@@ -21,7 +21,7 @@ The member of the quality unit who approves or returns an investigation. Never t
 _Avoid_: QA approver, manager
 
 **Manager**:
-The person who decides whether a CAPA is opened. Investigators recommend; managers decide.
+The person who decides whether a CAPA is opened at a real site. Trace has no manager role; in Trace the QA reviewer escalates.
 _Avoid_: Leadership, director, QA approver
 
 **Operator**:
@@ -31,6 +31,10 @@ _Avoid_: Engineer
 **CAPA**:
 A corrective or preventive action opened when an investigation finds a higher-risk, recurring or systemic problem. Every deviation gets an investigation; only some get a CAPA.
 _Avoid_: Fix, remediation
+
+**Escalation**:
+The on-screen word for opening a CAPA. Trace recommends it to the QA reviewer from counts in the site's records; the QA reviewer decides.
+_Avoid_: Risk score, alert
 
 **Correction**:
 The immediate fix to the affected batch or equipment, such as quarantine, rework or a part replacement. It addresses the instance, not the cause.

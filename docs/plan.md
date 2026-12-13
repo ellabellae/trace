@@ -83,6 +83,21 @@ Cause type (person, equipment, material, procedure) is not an input here because
 
 ## QA review
 
+Trace does not judge a deviation by the one batch or machine it was raised on. FDA's warning letters show why: of the 67 letters that cite the investigation rule (21 CFR 211.192), 34 criticise problems that kept coming back and 28 criticise investigations that were not extended to other batches. So Trace traces each deviation outward, to the other batches that share its materials or equipment and to the earlier deviations like it, and puts both in front of the QA reviewer before the deviation can be closed.
+
+### Escalation
+
+At the top of the QA review, one line says "Escalate: recommended" or "No escalation needed", with the reasons beneath it. On screen the word is "Escalate"; it means opening a CAPA, a permanent fix for the cause. The line is a rule over the site's records, with no model involved:
+
+- Recommended when `cause_pattern` says so (at least two earlier similar deviations, and no CAPA was opened or the problem came back after one), or when other batches share the lot or equipment and the investigation did not assess them.
+- Each reason is a count from the records: how many times it occurred and over how many months, the cause recorded each time, how many other batches were not assessed.
+- Under the reasons, the FDA count for that pattern from `letter_analysis` ("FDA cited this pattern in 34 warning letters"), with one example quote behind "Show example". The count describes the pattern across all letters; it is not a match to this deviation.
+- A linked FDA case, when there is one, comes from check 3 below and only when the QA reviewer asks for it.
+
+The QA reviewer decides. Trace recommends and shows why.
+
+### The three checks
+
 The operator never sees the evaluator. It works for the QA reviewer, who decides whether an investigation is adequate. When a deviation reaches "Awaiting QA approval", the QA reviewer opens it and sees three checks, each answered from the records and not from the operator's write-up:
 
 1. **Other batches**: the batches sharing the lot or equipment, and whether the operator's assessment covered them.
