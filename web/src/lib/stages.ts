@@ -2,13 +2,21 @@
 // approved) and how its status is shown. Pure functions, tested with `npm test`.
 import type { Deviation } from "./site/types.ts";
 
-export type Status = "Unassigned" | "Investigating" | "Awaiting QA approval" | "Closed";
+export type Status = "Unassigned" | "Investigating" | "Returned by QA" | "Awaiting QA approval" | "Closed";
 
 // The database keeps the older state names. A deviation nobody owns shows as
 // Unassigned; "Open" with an owner and "Challenged" both show as Investigating.
-export function statusOf(d: Pick<Deviation, "state" | "owner">): Status {
+// One that QA sent back shows as Returned by QA until the operator resubmits.
+export function statusOf(d: Pick<Deviation, "state" | "owner"> & Partial<Pick<Deviation, "steps">>): Status {
   if (d.state === "Closed" || d.state === "Awaiting QA approval") return d.state;
-  return d.owner ? "Investigating" : "Unassigned";
+  if (!d.owner) return "Unassigned";
+  return returnedByQa(d) ? "Returned by QA" : "Investigating";
+}
+
+// True from a return by QA until the investigation is submitted again.
+export function returnedByQa(d: Partial<Pick<Deviation, "steps">>): boolean {
+  const last = d.steps?.returns?.at(-1);
+  return Boolean(last && last.at > (d.steps?.investigated?.at ?? ""));
 }
 
 // Split after sentence punctuation followed by a space, so "0.47%" stays whole.

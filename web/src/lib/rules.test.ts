@@ -144,3 +144,11 @@ test("a timeline from the action log has a point per event, returns included", (
   assert.deepEqual(line[4].challenges, [4, 6]);
   assert.equal(line[4].note, "See the lot.");
 });
+
+test("a deviation QA sent back shows as Returned by QA until it is resubmitted", () => {
+  const sent = { by: "qa", at: "2026-12-10T10:00:00.000Z", note: null, challenges: [] };
+  const first = { by: "eng", at: "2026-12-09T10:00:00.000Z", text: "x" };
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: first, returns: [sent] } })), "Returned by QA");
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: { ...first, at: "2026-12-11T10:00:00.000Z" }, returns: [sent] } })), "Investigating");
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng" })), "Investigating");
+});

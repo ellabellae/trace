@@ -5,6 +5,7 @@ import type { Status } from "@/lib/stages";
 const STATUS_STYLE: Record<Status, string> = {
   Unassigned: "bg-surface text-ink border-ink/40 border-dashed",
   Investigating: "bg-accent-soft text-accent border-accent/20",
+  "Returned by QA": "bg-warn-soft text-warn border-warn/40",
   "Awaiting QA approval": "bg-ink text-surface border-ink",
   Closed: "bg-paper text-muted border-line",
 };
@@ -61,12 +62,12 @@ export function ClockBar({ clock }: { clock: Clock }) {
   const bar = urgent ? "bg-danger" : soon ? "bg-warn" : "bg-accent";
   const words = urgent ? "text-danger" : soon ? "text-warn" : "text-ink";
   return (
-    <span className="flex items-center gap-2" title={`Day ${clock.day} of ${CLOCK_DAYS}`}>
+    <span className="flex items-center gap-2" title={`Day ${clock.day} of the ${CLOCK_DAYS} days allowed to close a deviation`}>
       <span className={`block h-1.5 w-24 overflow-hidden rounded-full ${over ? "bg-danger/25" : "bg-line"}`} aria-hidden>
         <span className={`block h-full rounded-full ${bar}`} style={{ width: `${left}%` }} />
       </span>
       <span className={`whitespace-nowrap text-xs font-medium tabular-nums ${words}`}>
-        {over ? `${-clock.daysLeft} days over` : clock.daysLeft === 1 ? "1 day" : `${clock.daysLeft} days`}
+        {over ? `${-clock.daysLeft} days overdue` : clock.daysLeft === 1 ? "1 day left" : `${clock.daysLeft} days left`}
       </span>
     </span>
   );

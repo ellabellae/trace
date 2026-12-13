@@ -21,7 +21,7 @@ import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
 import type { Deviation, Site } from "@/lib/site/types";
 import { governingSection } from "@/lib/sop";
-import { stagesFor, statusOf } from "@/lib/stages";
+import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 180; // the evaluator can run from this page
@@ -43,13 +43,13 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const status = statusOf(deviation);
   const name = (pid: string | null) => site.people.find((p) => p.id === pid)?.name ?? null;
   const equipment = site.equipment.find((e) => e.id === deviation.equipment_id);
-  const related = relatedFor(site, deviation); // one search, shared by the two places that show it
+  const related = relatedFor(site, deviation);
 
   const mayWork = canWork(deviation, session.person);
   const mayReview = !approvalBlock(deviation, session.person);
   const lastReturn = stages.returns.at(-1) ?? null;
   // A return by QA opens the investigation again until the operator resubmits.
-  const returned = Boolean(lastReturn && stages.investigated && lastReturn.at > (stages.investigated.at ?? ""));
+  const returned = returnedByQa(deviation);
   const investigated = Boolean(stages.investigated) && !returned;
 
   const points: Point[] = [
@@ -212,19 +212,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               <p className="mt-1 text-sm text-muted">None found</p>
             )}
           </section>
-          <section className="rounded-xl border border-line bg-surface p-4">
-            <h2 className={LABEL}>Similar past deviations</h2>
-            <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
-              <SimilarPast related={related} />
-            </Suspense>
-          </section>
         </aside>
       </div>
 
       <details className="rounded-xl border border-line bg-surface">
         <summary className="px-5 py-4 text-base font-semibold">
-          See other deviations
-          {recurrence.past.length > 0 && <span className="ml-3 text-sm font-normal text-muted">{plural(recurrence.past.length, "earlier occurrence")}</span>}
+          Prior related deviations
         </summary>
         <div className="border-t border-line px-5 py-4">
           <Suspense fallback={<p className="text-sm text-muted">Searching…</p>}>
@@ -393,44 +386,14 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
   );
 }
 
-// --- Similar past deviations ---
-
-async function SimilarPast({ related }: { related: Promise<Related[]> }) {
-  const top = (await related).slice(0, 3);
-  if (top.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
-  return (
-    <ul className="mt-1 divide-y divide-line">
-      {top.map(({ deviation: d }) => {
-        const s = stagesFor(d);
-        return (
-          <li key={d.id} className="py-2.5 text-sm first:pt-1 last:pb-0">
-            <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
-              {d.id}
-            </Link>
-            <span className="ml-2 text-xs text-muted">{formatDate(d.raised_at)}</span>
-            <dl className="mt-1 space-y-1">
-              <div>
-                <dt className="inline text-muted">Cause: </dt>
-                <dd className="inline">{s.cause ?? "None recorded"}</dd>
-              </div>
-              <div>
-                <dt className="inline text-muted">Correction: </dt>
-                <dd className="inline">{s.correction ?? "None recorded"}</dd>
-              </div>
-            </dl>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+// --- Prior related deviations: the cause recorded and what was done ---
 
 async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
   const found = await related;
   if (found.length === 0) return <p className="text-sm text-muted">None found</p>;
   return (
     <ul className="divide-y divide-line">
-      {found.map(({ deviation: d, reasons, cameBack, strong }) => {
+      {found.map(({ deviation: d }) => {
         const s = stagesFor(d);
         return (
           <li key={d.id} className="py-3 first:pt-0 last:pb-0">
@@ -439,13 +402,9 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
                 {d.id}
               </Link>
               <span className="font-medium">{d.title}</span>
-              <span className="text-sm text-muted">
-                {formatDate(d.raised_at)} · {statusOf(d)}
-              </span>
+              <span className="text-sm text-muted">{formatDate(d.raised_at)}</span>
             </p>
             <dl className="mt-1.5 grid gap-x-6 gap-y-1 text-sm md:grid-cols-[9rem_minmax(0,1fr)]">
-              <dt className="text-muted">Why it matched</dt>
-              <dd>{reasons.join(" · ")}</dd>
               <dt className="text-muted">Cause recorded</dt>
               <dd>
                 {d.stated_root_cause_category ? <span className="font-medium">{d.stated_root_cause_category}. </span> : null}
@@ -453,16 +412,6 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
               </dd>
               <dt className="text-muted">What was done</dt>
               <dd>{s.correction ?? "None"}</dd>
-              <dt className="text-muted">CAPA</dt>
-              <dd>
-                {d.capa
-                  ? `${d.capa.id}, opened ${formatDate(d.capa.opened_on)}: ${d.capa.action}. Effectiveness check: ${d.capa.effectiveness_check?.result ?? "not recorded"}.`
-                  : "None"}
-              </dd>
-              <dt className="text-muted">Came back</dt>
-              <dd className={cameBack ? "font-medium text-danger" : ""}>
-                {cameBack ? `Yes: ${cameBack.id}, ${cameBack.days} days later` : strong ? "No" : "Weaker match, not counted"}
-              </dd>
             </dl>
           </li>
         );

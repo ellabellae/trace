@@ -164,7 +164,7 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
   }
 
   // IBM Maximo: recent work on the deviation's equipment, and any work order
-  // left open on equipment the batch went through.
+  // left open on it.
   const raised = deviation.raised_at;
   if (equipment) {
     const recent = equipment.logbook.filter((w) => {
@@ -201,21 +201,21 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
       });
     }
   }
-  const used = new Set([deviation.equipment_id, ...steps.map((s) => s.equipment)]);
-  for (const e of site.equipment.filter((e) => used.has(e.id))) {
-    for (const w of e.logbook) {
-      const age = daysBetween(raised, w.date);
-      if (w.status === "Completed" || age < 0 || age > ROUTINE_MAINTENANCE_DAYS) continue;
-      gaps.push({
-        key: `maximo:${w.id}:open`,
-        source: "maximo",
-        recordNumber: w.id,
-        kind: "Incomplete record",
-        what: `A ${w.type.toLowerCase()} maintenance work order on ${e.name} has been open since ${formatDate(w.date)} and was never closed out: “${w.description}”`,
-        request: `Please close out maintenance work order ${w.id} on ${e.name}, or record what is still outstanding. ${needed}`,
-        owner: person(w.technician),
-      });
-    }
+  // A work order left open on the deviation's own equipment. Every batch
+  // passes through most of the line, so an open work order elsewhere on the
+  // line says nothing about this deviation and is not shown.
+  for (const w of equipment?.logbook ?? []) {
+    const age = daysBetween(raised, w.date);
+    if (w.status === "Completed" || age < 0 || age > ROUTINE_MAINTENANCE_DAYS) continue;
+    gaps.push({
+      key: `maximo:${w.id}:open`,
+      source: "maximo",
+      recordNumber: w.id,
+      kind: "Incomplete record",
+      what: `A ${w.type.toLowerCase()} maintenance work order on ${equipment!.name} has been open since ${formatDate(w.date)} and was never closed out: “${w.description}”`,
+      request: `Please close out maintenance work order ${w.id} on ${equipment!.name}, or record what is still outstanding. ${needed}`,
+      owner: person(w.technician),
+    });
   }
 
   // Veeva Vault: the SOP for the step.
@@ -230,8 +230,8 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
     });
   }
 
-  // HR and training: who was involved at the step, and whether every
-  // operator on the batch was trained on the SOP for the step they ran.
+  // HR and training: who was involved at the step the deviation was raised
+  // at, and whether its operator was trained on the SOP for it.
   const involved = new Map<string, string>();
   if (step) {
     involved.set(step.operator, `Operator on the ${step.name.toLowerCase()} step`);
@@ -253,7 +253,7 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
       ],
     });
   }
-  for (const s of steps) {
+  for (const s of step ? [step] : []) {
     const operator = person(s.operator);
     if (!operator || operator.training.some((t) => t.sop === s.sop)) continue;
     gaps.push({
