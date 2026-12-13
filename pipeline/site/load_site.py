@@ -94,6 +94,10 @@ def main() -> None:
                             [(str(v), d["id"]) for v, d in zip(response.json()["embeddings"], group)])
             conn.commit()
 
+        # The search functions and the view they use were dropped with the tables.
+        cur.execute((ROOT / "db" / "retrieval.sql").read_text(encoding="utf-8"))
+        conn.commit()
+
         for table in ("people", "equipment", "work_orders", "sops", "batch_records", "lab_results", "deviations", "batch_usage"):
             print(f"{table}: {cur.execute(f'select count(*) from {table}').fetchone()[0]} rows")
         print("deviations with an embedding:", cur.execute("select count(*) from deviations where embedding is not null").fetchone()[0])
