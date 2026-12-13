@@ -102,6 +102,8 @@ A ranked list of problems for managers. Two sources feed it:
 - Deviations where the investigator ticked "Recommend a CAPA".
 - Recurring problems Trace detects itself: groups of related deviations with no CAPA, or with a CAPA after which the problem came back.
 
+A recurring problem is the same kind of event, in the same place, at least three times. Trace finds them by unsupervised clustering (HDBSCAN) of the deviation embeddings, restricted to deviations that share a process step or equipment, with a smallest group of three. No setting is chosen from the answer key; the key is used only to score the result (seven of the eight planted problems found).
+
 Each row shows its inputs side by side and a rank built from them:
 
 | Input | Meaning |

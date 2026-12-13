@@ -208,32 +208,21 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Recurring problems, for the CAPA management tab.
 --
--- Two deviations are linked when their descriptions are close in meaning and
--- they share a process step or a piece of equipment. A group is every deviation
--- reachable through such links, kept when it has at least min_size members.
+-- The grouping is done by pipeline/site/cluster_deviations.py: unsupervised
+-- clustering (HDBSCAN) of the deviation embeddings, limited to deviations that
+-- share a step or equipment, smallest group 3, written
+-- to deviations.problem_group. A deviation with no group is a one-off.
 -- The rank is a visible sum: 1 per minor, 3 per major and 6 per critical
 -- deviation, plus 5 when a deviation was raised after a CAPA was opened in the
 -- same group (an earlier fix did not hold).
---
--- The cut-off of 0.89 was chosen by looking at the answer key, so it is tuned
--- to this site: with it, six of the eight planted problems are among the ten
--- highest-ranked groups. Several other groups are repeats of ordinary events
--- (for example documentation errors) that the answer key does not count.
-create or replace function recurring_problems(min_similarity double precision default 0.89, min_size int default 3)
+alter table deviations add column if not exists problem_group text;
+drop function if exists recurring_problems(double precision, int);
+create or replace function recurring_problems()
 returns table (problem_id text, deviation_ids text[], size int, minor int, major int, critical int, batches int,
                cause_categories text[], has_capa boolean, capa_failed boolean, first_raised date, last_raised date,
                raised_dates date[], rank_score int, fda_letters int, fda_top_rule text, fda_closest_finding text)
 language sql stable as $$
-  with recursive edges as (
-    select a.id as a, b.id as b from deviations a join deviations b on a.id <> b.id
-     where a.embedding is not null and b.embedding is not null
-       and (a.step = b.step or a.equipment_id = b.equipment_id)
-       and 1 - (a.embedding <=> b.embedding) >= min_similarity),
-  reach (id, member) as (
-    select id, id from deviations
-    union
-    select r.id, e.b from reach r join edges e on e.a = r.member),
-  labelled as (select id, min(member) as problem_id from reach group by id),
+  with labelled as (select id, problem_group as problem_id from deviations where problem_group is not null),
   groups as (
     select l.problem_id,
            array_agg(d.id order by d.raised_at) as deviation_ids,
@@ -249,7 +238,7 @@ language sql stable as $$
            array_agg(d.raised_at::date order by d.raised_at) as raised_dates,
            avg(d.embedding) as centre
       from labelled l join deviations d on d.id = l.id
-     group by l.problem_id having count(*) >= min_size)
+     group by l.problem_id)
   select g.problem_id, g.deviation_ids, g.size, g.minor, g.major, g.critical, g.batches, g.cause_categories, g.has_capa,
          coalesce(g.capa_failed, false), g.first_raised, g.last_raised, g.raised_dates,
          g.minor + 3 * g.major + 6 * g.critical + case when coalesce(g.capa_failed, false) then 5 else 0 end,
