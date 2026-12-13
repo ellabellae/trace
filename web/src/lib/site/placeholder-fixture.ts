@@ -352,7 +352,7 @@ const deviations: Deviation[] = [
 // Same derivation the loader will do: one row per step and material lot.
 function deriveBatchUsage(records: BatchRecord[]): BatchUsage[] {
   return records.flatMap((b) =>
-    b.steps.flatMap((s) => {
+    b.steps.flatMap((s): BatchUsage[] => {
       const base = { batch_id: b.id, step: s.step, equipment_id: s.equipment_id, operator_id: s.operator_id, start: s.start, end: s.end };
       return s.materials.length
         ? s.materials.map((m) => ({ ...base, material_lot: m.lot }))
