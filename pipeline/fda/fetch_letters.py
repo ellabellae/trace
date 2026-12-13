@@ -36,6 +36,11 @@ DATA = ROOT / "data" / "fda"
 INDEX = DATA / "index.jsonl"
 RAW = DATA / "raw"
 LETTERS = DATA / "letters"
+KINDS = DATA / "letter_kinds.jsonl"
+
+# Kinds of manufacturer left out of the library. Trace is for prescription drug,
+# biologics and ingredient manufacturing; consumer products are not relevant precedent.
+OUT_OF_SCOPE = {"otc_consumer"}
 
 BASE = "https://www.fda.gov"
 FEED = BASE + "/datatables/views/ajax"
@@ -118,6 +123,14 @@ def is_drug_cgmp(row: dict) -> bool:
     return True
 
 
+def out_of_scope_slugs() -> set[str]:
+    """Letters already labelled as out of scope. Unlabelled letters are kept."""
+    if not KINDS.exists():
+        return set()
+    rows = (json.loads(line) for line in KINDS.read_text(encoding="utf-8").splitlines() if line.strip())
+    return {r["slug"] for r in rows if r["kind"] in OUT_OF_SCOPE}
+
+
 def load_index() -> list[dict]:
     if not INDEX.exists():
         sys.exit("No index yet. Run: python pipeline/fda/fetch_letters.py index")
@@ -128,11 +141,12 @@ def load_index() -> list[dict]:
 
 def fetch_letters(limit: int | None) -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    wanted = [r for r in load_index() if r["is_drug_cgmp"]]
+    skip = out_of_scope_slugs()
+    wanted = [r for r in load_index() if r["is_drug_cgmp"] and r["slug"] not in skip]
     missing = [r for r in wanted if not (RAW / f"{r['slug']}.html").exists()]
     if limit is not None:
         missing = missing[:limit]
-    print(f"letters: {len(wanted)} drug CGMP, {len(missing)} to download", file=sys.stderr)
+    print(f"letters: {len(wanted)} in scope, {len(missing)} to download", file=sys.stderr)
 
     failures = []
     for i, row in enumerate(missing, 1):
@@ -184,7 +198,8 @@ def parse_letter(page: str) -> dict:
 
 def parse_letters() -> None:
     LETTERS.mkdir(parents=True, exist_ok=True)
-    by_slug = {r["slug"]: r for r in load_index()}
+    skip = out_of_scope_slugs()
+    by_slug = {r["slug"]: r for r in load_index() if r["slug"] not in skip}
     done = short = 0
     for raw in sorted(RAW.glob("*.html")):
         row = by_slug.get(raw.stem)
