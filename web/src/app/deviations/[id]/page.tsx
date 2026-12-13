@@ -155,7 +155,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               {affected.map((a) => (
                 <li key={a.batch.id} className="grid gap-x-4 px-3 py-2 sm:grid-cols-[8.5rem_1fr]">
                   <div>
-                    <span className="font-mono text-[13px] font-medium">{a.batch.id}</span>
+                    <Link
+                      href={`/records/sap/${a.batch.id}?from=${deviation.id}`}
+                      className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {a.batch.id}
+                    </Link>
                     <p className="text-xs text-muted">
                       {formatDate(a.batch.started_at)}
                       <br />

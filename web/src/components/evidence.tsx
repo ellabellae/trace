@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { raiseRequest, recordGapAsFinding } from "@/app/actions";
 import type { LoggedAction } from "@/lib/action-log";
 import { formatDate } from "@/lib/format";
@@ -38,7 +39,12 @@ export function EvidenceBySource({
               {records.map((r) => (
                 <li key={`${r.recordNumber}:${r.title}`} className="grid gap-x-4 gap-y-1 px-3 py-2.5 sm:grid-cols-[8.5rem_1fr]">
                   <div>
-                    <span className="font-mono text-[13px] font-medium">{r.recordNumber}</span>
+                    <Link
+                      href={`/records/${r.source}/${encodeURIComponent(r.recordNumber)}?from=${deviationId}`}
+                      className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {r.recordNumber}
+                    </Link>
                   </div>
                   <div>
                     <p className="font-medium">{r.title}</p>
@@ -82,7 +88,12 @@ function GapRow({
   return (
     <li className="grid gap-x-4 gap-y-1 bg-warn-soft/60 px-3 py-2.5 sm:grid-cols-[8.5rem_1fr]">
       <div>
-        <span className="font-mono text-[13px] font-medium">{gap.recordNumber}</span>
+        <Link
+                      href={`/records/${gap.source}/${encodeURIComponent(gap.recordNumber)}?from=${deviationId}`}
+                      className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {gap.recordNumber}
+                    </Link>
         <p className="text-xs font-medium text-warn">{gap.kind}</p>
       </div>
       <div>
