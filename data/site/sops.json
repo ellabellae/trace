@@ -1,22 +1,613 @@
 [
  {
-  "id": "SOP-MF-001",
-  "title": "Dispensing and weighing of materials",
+  "id": "SOP-FP-013",
+  "title": "Fill process for MMR vaccine, live, freeze-dried",
   "sections": [
    {
+    "number": "1",
+    "heading": "Purpose",
+    "text": "This SOP defines the procedure for the whole fill process of MMR vaccine, live, freeze-dried, from dispensing and weighing of materials to labelling and packaging of the finished vials. It sets the in-process limits and acceptance criteria for each step and states what must be recorded in the batch record."
+   },
+   {
+    "number": "2.1",
+    "heading": "Scope: products and line",
+    "text": "This procedure applies to every batch of MMR vaccine filled on the aseptic filling line FL-01, and to the component preparation, compounding, lyophilisation, capping, inspection and packaging steps for that batch. Other products filled on the line are covered by SOP-FP-014 - Fill process for Varicella and MMRV vaccines, live, freeze-dried."
+   },
+   {
+    "number": "2.2",
+    "heading": "Scope: batch sizes",
+    "text": "The batch size is 90,000 vials. Each unit is a 3 mL glass vial closed with a 13 mm lyophilisation stopper and a 13 mm aluminium seal. Do not start dispensing for a batch of any other size without an approved change control."
+   },
+   {
+    "number": "3.1",
+    "heading": "Responsibilities: operators",
+    "text": "Operators perform each step as written, record each reading and entry in the batch record, and act as second person for steps they did not perform. Operators stop and tell the shift supervisor when a limit is exceeded or a step cannot be performed as written."
+   },
+   {
+    "number": "3.2",
+    "heading": "Responsibilities: shift supervisor",
+    "text": "The shift supervisor assigns to each step an operator who is trained on the section of this SOP that covers it, reviews alarms and interventions during the shift, and verifies that a deviation is raised under SOP-QA-010 - Deviation management for every event listed in section 9."
+   },
+   {
+    "number": "3.3",
+    "heading": "Responsibilities: operations engineer",
+    "text": "The operations engineer keeps this procedure current, reviews the completed batch record before it is passed to QA, and investigates deviations raised against the batch."
+   },
+   {
+    "number": "3.4",
+    "heading": "Responsibilities: QA",
+    "text": "Quality assurance (QA) approves this procedure and every change to it, classifies each deviation, approves any manual re-inspection, and releases or rejects the batch."
+   },
+   {
     "number": "4.1",
-    "heading": "Balance checks",
-    "text": "Perform the daily balance check with reference weights before first use. Record the reading. Do not use a balance that reads outside tolerance."
+    "heading": "Definitions",
+    "text": "Batch: one production run of a product, identified by a batch number. Batch record: the document for one batch, holding the materials and lots used, the equipment and operator at each step, readings against limits, yield and signatures. Deviation: an event where manufacturing departed from an approved procedure or limit. Intervention: any entry of a gloved hand or a tool into the Grade A zone while vials or stoppers are exposed. Second person: a trained person, other than the one who performed the step, who verifies it."
+   },
+   {
+    "number": "4.2",
+    "heading": "Abbreviations",
+    "text": "AQL: acceptable quality limit. CFU: colony-forming unit. F0: equivalent sterilisation time at 121 °C. Grade A: the zone where product and sterilised components are exposed. QA: quality assurance. QC: quality control. RABS: restricted access barrier system. WFI: water for injection."
+   },
+   {
+    "number": "5.1",
+    "heading": "Safety",
+    "text": "Wear heat-resistant gloves when unloading the stopper autoclave AC-01 and when working at the outfeed of the depyrogenation tunnel DT-01. Do not pick up broken glass by hand. Treat bulk vaccine, filled vials and rejects as live virus material and send all waste through the decontamination route."
    },
    {
     "number": "5.2",
-    "heading": "Weighing",
-    "text": "Weigh each material against the batch record target. A second person verifies material identity, lot number and weight at the time of weighing."
+    "heading": "Gowning",
+    "text": "Enter the filling suite only with a current gowning qualification. Put on a sterile gown, hood, mask, goggles and two pairs of sterile gloves in the changing room. Disinfect gloves on entry and after touching any surface that is not sterile. Change a torn or damaged outer glove and disinfect hands before continuing."
    },
    {
     "number": "6.1",
-    "heading": "Labelling of dispensed material",
+    "heading": "Materials",
+    "text": "Bulk vaccine, MMR. Polysorbate 80. Sucrose. Glass vials, 3 mL. Lyophilisation stoppers, 13 mm. Sterilising filter, 0.22 µm. Aluminium seals, 13 mm. Label reel, MMR. Use only released lots within their expiry date. Record the lot number of each material in the batch record at the step where it is used."
+   },
+   {
+    "number": "6.2",
+    "heading": "Equipment",
+    "text": "Dispensing balance BAL-02. Vial washer VW-01. Depyrogenation tunnel DT-01. Stopper autoclave AC-01. Compounding vessel CV-01 or CV-02. Sterile filtration skid SF-01. Aseptic filling line with RABS FL-01. Lyophiliser LYO-01. Capping machine CP-01. Automated visual inspection machine AVI-01. Labelling machine LB-01. Supporting systems: air handling unit AHU-03, water for injection loop WFI-01 and cold room CR-01. Verify that each item is within its calibration and preventive maintenance dates under SOP-MT-012 - Maintenance and calibration before use. Record the equipment id at each step."
+   },
+   {
+    "number": "7.1.1",
+    "heading": "Dispensing and weighing: set-up",
+    "text": "Perform the daily balance check with reference weights before first use. Record the reading. Do not use a balance that reads outside tolerance. The dispensing balance BAL-02 is within tolerance when the reading differs from the reference weight by no more than 0.05 g."
+   },
+   {
+    "number": "7.1.2.1",
+    "heading": "Dispensing and weighing: operation, weighing",
+    "text": "Weigh each material against the batch record target. A second person verifies material identity, lot number and weight at the time of weighing. Dispense the materials for one batch at a time."
+   },
+   {
+    "number": "7.1.2.2",
+    "heading": "Dispensing and weighing: operation, labelling of dispensed material",
     "text": "Label every dispensed container with material, lot, batch and weight before it leaves the dispensing booth."
+   },
+   {
+    "number": "7.2.1",
+    "heading": "Vial washing: set-up",
+    "text": "Confirm WFI pressure and temperature are within range before loading vials. The WFI pressure at the vial washer VW-01 must be 2.5 bar to 4.0 bar."
+   },
+   {
+    "number": "7.2.2",
+    "heading": "Vial washing: operation",
+    "text": "Load 3 mL glass vials from one vial lot at a time. Run the validated wash recipe. Feed washed vials directly to the infeed of the depyrogenation tunnel."
+   },
+   {
+    "number": "7.2.3",
+    "heading": "Vial washing: in-process checks and limits",
+    "text": "Record the WFI pressure during the wash. Rewash any vials washed while the pressure was below 2.5 bar."
+   },
+   {
+    "number": "7.3.1",
+    "heading": "Depyrogenation: set-up",
+    "text": "Verify that every heating zone of the depyrogenation tunnel DT-01 has reached its set point before the first vials enter. Set the belt speed from the batch record."
+   },
+   {
+    "number": "7.3.2",
+    "heading": "Depyrogenation: in-process checks and limits",
+    "text": "All heating zones must stay at or above 300 °C while vials are in the hot zone. Vials exposed during a low temperature alarm are rejected. Record the minimum temperature of each zone for the run."
+   },
+   {
+    "number": "7.3.3",
+    "heading": "Depyrogenation: alarms and interventions",
+    "text": "Record each tunnel alarm in the batch record. Notify the supervisor. Maintenance is called when an alarm repeats within a run. Reject vials that passed through the tunnel during a belt speed alarm."
+   },
+   {
+    "number": "7.4.1",
+    "heading": "Stopper washing and sterilisation: set-up",
+    "text": "Wash 13 mm lyophilisation stoppers from one stopper lot in WFI. Load the washed stoppers into the stopper autoclave AC-01 in sterilisation bags, following the validated load pattern."
+   },
+   {
+    "number": "7.4.2.1",
+    "heading": "Stopper washing and sterilisation: operation, autoclave cycle",
+    "text": "Run the validated stopper cycle. The cycle is acceptable when F0 is at least 15 minutes and the print-out is attached. Record the F0 and the cycle number."
+   },
+   {
+    "number": "7.4.2.2",
+    "heading": "Stopper washing and sterilisation: operation, transfer",
+    "text": "Transfer sterilised stopper bags into the Grade A zone using the validated transfer procedure. Do not open bags outside Grade A."
+   },
+   {
+    "number": "7.4.3",
+    "heading": "Stopper washing and sterilisation: alarms and interventions",
+    "text": "A cycle that aborts, or ends with F0 below 15 minutes, is not acceptable. Reprocess the load in a full validated cycle."
+   },
+   {
+    "number": "7.5.1",
+    "heading": "Compounding: set-up",
+    "text": "Use compounding vessel CV-01 or CV-02, cleaned and sterilised, and record which. Select the mixing recipe for the product at the vessel panel."
+   },
+   {
+    "number": "7.5.2",
+    "heading": "Compounding: operation",
+    "text": "Add materials in the order listed. Each addition is verified by a second person. Mix at 180 rpm to 220 rpm for the time in the batch record."
+   },
+   {
+    "number": "7.5.3",
+    "heading": "Compounding: in-process checks and limits",
+    "text": "Measure pH after mixing is complete. Adjust only within the limits in the batch record. The pH must be 6.9 to 7.5."
+   },
+   {
+    "number": "7.5.4",
+    "heading": "Compounding: acceptance criteria",
+    "text": "Bulk solution must be filtered within the validated hold time. The validated hold time is 24 hours from the end of compounding to the start of filtration."
+   },
+   {
+    "number": "7.6.1",
+    "heading": "Sterile filtration: set-up and pre-use test",
+    "text": "Install a 0.22 µm sterilising filter on the sterile filtration skid SF-01 and check the housing gasket for damage. Wet the filter with WFI as specified and perform the pre-use integrity test."
+   },
+   {
+    "number": "7.6.2",
+    "heading": "Sterile filtration: operation",
+    "text": "Take the pre-filtration bioburden sample before filtration starts. The action limit is 10 CFU/100 mL. Filter the bulk solution into the sterile holding vessel at the filling line."
+   },
+   {
+    "number": "7.6.3",
+    "heading": "Sterile filtration: post-use test",
+    "text": "Perform the post-use bubble point test. The filter passes at 50 psi or above. One repeat is allowed after re-wetting if a test set-up fault is documented. Record the result of every test performed, including a repeat."
+   },
+   {
+    "number": "7.6.4",
+    "heading": "Sterile filtration: acceptance criteria",
+    "text": "A confirmed post-use failure is a deviation. The batch is placed on hold. Filtration is accepted when the post-use test passes."
+   },
+   {
+    "number": "7.7.1",
+    "heading": "Aseptic filling and stoppering: set-up",
+    "text": "Assemble product-contact parts aseptically. Enter the pump settings from the batch record and have them verified. The target fill weight is 0.72 g, in a 3 mL vial."
+   },
+   {
+    "number": "7.7.2",
+    "heading": "Aseptic filling and stoppering: operation",
+    "text": "Fill and partially stopper the vials under Grade A air inside the RABS of the filling line FL-01. Move partially stoppered vials to the lyophiliser in covered trays."
+   },
+   {
+    "number": "7.7.3",
+    "heading": "Aseptic filling and stoppering: in-process checks and limits",
+    "text": "Check fill weight from every needle at the frequency in the batch record. Act when a result is outside the alert limit. Segregate the vials filled since the last result within limits. The mean fill weight for the batch must be within 2.0 % of the target."
+   },
+   {
+    "number": "7.7.4.1",
+    "heading": "Aseptic filling and stoppering: alarms and interventions, interventions",
+    "text": "Interventions are kept to a minimum and performed through the glove ports. Disinfect gloves before and after. Record each intervention."
+   },
+   {
+    "number": "7.7.4.2",
+    "heading": "Aseptic filling and stoppering: alarms and interventions, stopper bowl",
+    "text": "Charge stoppers as needed. Clear jams with sterile forceps."
+   },
+   {
+    "number": "7.7.5",
+    "heading": "Aseptic filling and stoppering: acceptance criteria",
+    "text": "The filling zone is monitored throughout filling under SOP-EM-011 - Environmental monitoring of the filling suite. Filling is accepted when no Grade A sample recovers growth and the mean fill weight is within its limit."
+   },
+   {
+    "number": "7.8.1",
+    "heading": "Lyophilisation: set-up",
+    "text": "Perform the chamber leak rate test before loading. The chamber passes at or below 0.020 mbar·L/s. Record the leak rate."
+   },
+   {
+    "number": "7.8.2",
+    "heading": "Lyophilisation: operation",
+    "text": "Load trays shelf by shelf following the loading pattern. Start the validated cycle for the product. Stopper the vials fully under the shelves at the end of secondary drying, before the chamber is opened."
+   },
+   {
+    "number": "7.8.3",
+    "heading": "Lyophilisation: alarms and interventions",
+    "text": "Record every cycle alarm. Do not acknowledge a pressure alarm without supervisor review."
+   },
+   {
+    "number": "7.8.4",
+    "heading": "Lyophilisation: acceptance criteria",
+    "text": "Lyophilisation is accepted when the cycle ran to its end and every alarm has been reviewed. QC tests residual moisture, which must not exceed 2.0 %."
+   },
+   {
+    "number": "7.9.1",
+    "heading": "Capping: set-up",
+    "text": "Load 13 mm aluminium seals from one lot into the capping machine CP-01. Verify that the capping head settings match the batch record."
+   },
+   {
+    "number": "7.9.2",
+    "heading": "Capping: in-process checks and limits",
+    "text": "Check residual seal force at start-up and hourly. Adjust the capping head when a result is outside range. The residual seal force must be 60 N to 110 N."
+   },
+   {
+    "number": "7.10.1",
+    "heading": "Visual inspection: set-up",
+    "text": "Run the challenge set before each batch. The machine must reject every defect in the set."
+   },
+   {
+    "number": "7.10.2",
+    "heading": "Visual inspection: operation",
+    "text": "Inspect every vial of the batch on the automated visual inspection machine AVI-01. Repeat the challenge set after any stop of the machine and re-inspect the vials that were in it. Take the AQL sample from the accepted vials using the sample table for the batch size."
+   },
+   {
+    "number": "7.10.3",
+    "heading": "Visual inspection: in-process checks and limits",
+    "text": "The batch reject rate must not exceed 2.0 % in total or 0.30 % for visible particulates. Exceeding a limit is a deviation. Record the reject rate for each defect category."
+   },
+   {
+    "number": "7.10.4",
+    "heading": "Visual inspection: acceptance criteria",
+    "text": "A batch may be manually re-inspected once, with quality approval. Inspection is accepted when both reject rates are within their limits and the AQL sample passes."
+   },
+   {
+    "number": "7.11.1",
+    "heading": "Labelling and packaging: set-up",
+    "text": "Clear the line of all materials from the previous batch. A second person verifies. Verify that the label reel is the current approved revision for the product."
+   },
+   {
+    "number": "7.11.2",
+    "heading": "Labelling and packaging: operation",
+    "text": "Label each vial on the labelling machine LB-01. Check the print of the batch number and expiry date at the frequency in the batch record. Record the number of reel splices and every damaged label."
+   },
+   {
+    "number": "7.11.3",
+    "heading": "Labelling and packaging: acceptance criteria",
+    "text": "Issued labels must equal used plus damaged plus returned. Any difference is a deviation. The batch yield must be 94.0 % to 100.0 % of the theoretical number of vials."
+   },
+   {
+    "number": "8",
+    "heading": "In-process limits and acceptance criteria",
+    "text": "Balance check: within 0.05 g of the reference weight. WFI pressure at the vial washer: 2.5 bar to 4.0 bar. Depyrogenation tunnel heating zones: at or above 300 °C. Stopper autoclave cycle: F0 of at least 15 minutes. Mixing speed: 180 rpm to 220 rpm. pH of the bulk solution: 6.9 to 7.5. Hold time before filtration: no more than 24 hours. Pre-filtration bioburden: no more than 10 CFU/100 mL. Post-use bubble point: 50 psi or above. Target fill weight: 0.72 g. Mean fill weight: within 2.0 % of the target. Grade A viable count: less than 1 CFU. Chamber leak rate: at or below 0.020 mbar·L/s. Residual moisture: no more than 2.0 %. Residual seal force: 60 N to 110 N. Reject rate: no more than 2.0 % in total and 0.30 % for visible particulates. Label reconciliation difference: none. Yield: 94.0 % to 100.0 %."
+   },
+   {
+    "number": "9.1",
+    "heading": "Deviations: what must be reported",
+    "text": "Report to the shift supervisor at once: any result outside a limit in section 8, any step not performed as written, any alarm that repeats within a run, any Grade A recovery, a confirmed post-use filter integrity failure, any label reconciliation difference, and any batch record entry or signature that is missing or late."
+   },
+   {
+    "number": "9.2",
+    "heading": "Deviations: raising and holding the batch",
+    "text": "Each event in 9.1 is raised as a deviation under SOP-QA-010 - Deviation management. Do not move the batch to the next step while a limit is exceeded unless the shift supervisor and QA have agreed that it may proceed."
+   },
+   {
+    "number": "10.1",
+    "heading": "Documentation: batch record entries",
+    "text": "Complete the batch record under SOP-BR-002 - Batch record completion and second-person verification. Record at each step the equipment id, the operator, the start and end time, every reading with its unit, and the second-person verification."
+   },
+   {
+    "number": "10.2",
+    "heading": "Documentation: attachments and review",
+    "text": "Attach the autoclave print-out, the filter integrity test print-outs, the lyophilisation cycle record, the inspection reject report and the label reconciliation to the batch record. The operations engineer reviews the completed batch record before it is passed to QA for release."
+   },
+   {
+    "number": "11",
+    "heading": "References and related documents",
+    "text": "SOP-BR-002 - Batch record completion and second-person verification. SOP-QA-010 - Deviation management. SOP-EM-011 - Environmental monitoring of the filling suite. SOP-MT-012 - Maintenance and calibration. SOP-FP-014 - Fill process for Varicella and MMRV vaccines, live, freeze-dried."
+   },
+   {
+    "number": "12",
+    "heading": "Revision history",
+    "text": "Revision 01, effective 6 May 2024. First issue. One procedure for the whole fill process of the product, in place of a separate SOP for each process step."
+   }
+  ]
+ },
+ {
+  "id": "SOP-FP-014",
+  "title": "Fill process for Varicella and MMRV vaccines, live, freeze-dried",
+  "sections": [
+   {
+    "number": "1",
+    "heading": "Purpose",
+    "text": "This SOP defines the procedure for the whole fill process of Varicella vaccine, live, freeze-dried and MMRV vaccine, live, freeze-dried, from dispensing and weighing of materials to labelling and packaging of the finished vials. It sets the in-process limits and acceptance criteria for each step and states what must be recorded in the batch record."
+   },
+   {
+    "number": "2.1",
+    "heading": "Scope: products and line",
+    "text": "This procedure applies to every batch of Varicella vaccine and MMRV vaccine filled on the aseptic filling line FL-01, and to the component preparation, compounding, lyophilisation, capping, inspection and packaging steps for that batch. Other products filled on the line are covered by SOP-FP-013 - Fill process for MMR vaccine, live, freeze-dried."
+   },
+   {
+    "number": "2.2",
+    "heading": "Scope: batch sizes",
+    "text": "The batch size is 75,000 vials for Varicella vaccine and 60,000 vials for MMRV vaccine. Each unit is a 3 mL glass vial closed with a 13 mm lyophilisation stopper and a 13 mm aluminium seal. Do not start dispensing for a batch of any other size without an approved change control."
+   },
+   {
+    "number": "3.1",
+    "heading": "Responsibilities: operators",
+    "text": "Operators perform each step as written, record each reading and entry in the batch record, and act as second person for steps they did not perform. Operators stop and tell the shift supervisor when a limit is exceeded or a step cannot be performed as written."
+   },
+   {
+    "number": "3.2",
+    "heading": "Responsibilities: shift supervisor",
+    "text": "The shift supervisor assigns to each step an operator who is trained on the section of this SOP that covers it, reviews alarms and interventions during the shift, and verifies that a deviation is raised under SOP-QA-010 - Deviation management for every event listed in section 9."
+   },
+   {
+    "number": "3.3",
+    "heading": "Responsibilities: operations engineer",
+    "text": "The operations engineer keeps this procedure current, reviews the completed batch record before it is passed to QA, and investigates deviations raised against the batch."
+   },
+   {
+    "number": "3.4",
+    "heading": "Responsibilities: QA",
+    "text": "Quality assurance (QA) approves this procedure and every change to it, classifies each deviation, approves any manual re-inspection, and releases or rejects the batch."
+   },
+   {
+    "number": "4.1",
+    "heading": "Definitions",
+    "text": "Batch: one production run of a product, identified by a batch number. Batch record: the document for one batch, holding the materials and lots used, the equipment and operator at each step, readings against limits, yield and signatures. Deviation: an event where manufacturing departed from an approved procedure or limit. Intervention: any entry of a gloved hand or a tool into the Grade A zone while vials or stoppers are exposed. Second person: a trained person, other than the one who performed the step, who verifies it."
+   },
+   {
+    "number": "4.2",
+    "heading": "Abbreviations",
+    "text": "AQL: acceptable quality limit. CFU: colony-forming unit. F0: equivalent sterilisation time at 121 °C. Grade A: the zone where product and sterilised components are exposed. QA: quality assurance. QC: quality control. RABS: restricted access barrier system. WFI: water for injection."
+   },
+   {
+    "number": "5.1",
+    "heading": "Safety",
+    "text": "Wear heat-resistant gloves when unloading the stopper autoclave AC-01 and when working at the outfeed of the depyrogenation tunnel DT-01. Do not pick up broken glass by hand. Treat bulk vaccine, filled vials and rejects as live virus material and send all waste through the decontamination route."
+   },
+   {
+    "number": "5.2",
+    "heading": "Gowning",
+    "text": "Enter the filling suite only with a current gowning qualification. Put on a sterile gown, hood, mask, goggles and two pairs of sterile gloves in the changing room. Disinfect gloves on entry and after touching any surface that is not sterile. Change a torn or damaged outer glove and disinfect hands before continuing."
+   },
+   {
+    "number": "6.1",
+    "heading": "Materials",
+    "text": "Bulk vaccine, Varicella or MMRV. Polysorbate 80. Sucrose. Glass vials, 3 mL. Lyophilisation stoppers, 13 mm. Sterilising filter, 0.22 µm. Aluminium seals, 13 mm. Label reel, Varicella or MMRV. Use only released lots within their expiry date. Record the lot number of each material in the batch record at the step where it is used."
+   },
+   {
+    "number": "6.2",
+    "heading": "Equipment",
+    "text": "Dispensing balance BAL-02. Vial washer VW-01. Depyrogenation tunnel DT-01. Stopper autoclave AC-01. Compounding vessel CV-01 or CV-02. Sterile filtration skid SF-01. Aseptic filling line with RABS FL-01. Lyophiliser LYO-01. Capping machine CP-01. Automated visual inspection machine AVI-01. Labelling machine LB-01. Supporting systems: air handling unit AHU-03, water for injection loop WFI-01 and cold room CR-01. Verify that each item is within its calibration and preventive maintenance dates under SOP-MT-012 - Maintenance and calibration before use. Record the equipment id at each step."
+   },
+   {
+    "number": "7.1.1",
+    "heading": "Dispensing and weighing: set-up",
+    "text": "Perform the daily balance check with reference weights before first use. Record the reading. Do not use a balance that reads outside tolerance. The dispensing balance BAL-02 is within tolerance when the reading differs from the reference weight by no more than 0.05 g."
+   },
+   {
+    "number": "7.1.2.1",
+    "heading": "Dispensing and weighing: operation, weighing",
+    "text": "Weigh each material against the batch record target. A second person verifies material identity, lot number and weight at the time of weighing. Dispense the materials for one batch at a time."
+   },
+   {
+    "number": "7.1.2.2",
+    "heading": "Dispensing and weighing: operation, labelling of dispensed material",
+    "text": "Label every dispensed container with material, lot, batch and weight before it leaves the dispensing booth."
+   },
+   {
+    "number": "7.2.1",
+    "heading": "Vial washing: set-up",
+    "text": "Confirm WFI pressure and temperature are within range before loading vials. The WFI pressure at the vial washer VW-01 must be 2.5 bar to 4.0 bar."
+   },
+   {
+    "number": "7.2.2",
+    "heading": "Vial washing: operation",
+    "text": "Load 3 mL glass vials from one vial lot at a time. Run the validated wash recipe. Feed washed vials directly to the infeed of the depyrogenation tunnel."
+   },
+   {
+    "number": "7.2.3",
+    "heading": "Vial washing: in-process checks and limits",
+    "text": "Record the WFI pressure during the wash. Rewash any vials washed while the pressure was below 2.5 bar."
+   },
+   {
+    "number": "7.3.1",
+    "heading": "Depyrogenation: set-up",
+    "text": "Verify that every heating zone of the depyrogenation tunnel DT-01 has reached its set point before the first vials enter. Set the belt speed from the batch record."
+   },
+   {
+    "number": "7.3.2",
+    "heading": "Depyrogenation: in-process checks and limits",
+    "text": "All heating zones must stay at or above 300 °C while vials are in the hot zone. Vials exposed during a low temperature alarm are rejected. Record the minimum temperature of each zone for the run."
+   },
+   {
+    "number": "7.3.3",
+    "heading": "Depyrogenation: alarms and interventions",
+    "text": "Record each tunnel alarm in the batch record. Notify the supervisor. Maintenance is called when an alarm repeats within a run. Reject vials that passed through the tunnel during a belt speed alarm."
+   },
+   {
+    "number": "7.4.1",
+    "heading": "Stopper washing and sterilisation: set-up",
+    "text": "Wash 13 mm lyophilisation stoppers from one stopper lot in WFI. Load the washed stoppers into the stopper autoclave AC-01 in sterilisation bags, following the validated load pattern."
+   },
+   {
+    "number": "7.4.2.1",
+    "heading": "Stopper washing and sterilisation: operation, autoclave cycle",
+    "text": "Run the validated stopper cycle. The cycle is acceptable when F0 is at least 15 minutes and the print-out is attached. Record the F0 and the cycle number."
+   },
+   {
+    "number": "7.4.2.2",
+    "heading": "Stopper washing and sterilisation: operation, transfer",
+    "text": "Transfer sterilised stopper bags into the Grade A zone using the validated transfer procedure. Do not open bags outside Grade A."
+   },
+   {
+    "number": "7.4.3",
+    "heading": "Stopper washing and sterilisation: alarms and interventions",
+    "text": "A cycle that aborts, or ends with F0 below 15 minutes, is not acceptable. Reprocess the load in a full validated cycle."
+   },
+   {
+    "number": "7.5.1",
+    "heading": "Compounding: set-up",
+    "text": "Use compounding vessel CV-01 or CV-02, cleaned and sterilised, and record which. Select the mixing recipe for the product at the vessel panel."
+   },
+   {
+    "number": "7.5.2",
+    "heading": "Compounding: operation",
+    "text": "Add materials in the order listed. Each addition is verified by a second person. Mix at 180 rpm to 220 rpm for the time in the batch record."
+   },
+   {
+    "number": "7.5.3",
+    "heading": "Compounding: in-process checks and limits",
+    "text": "Measure pH after mixing is complete. Adjust only within the limits in the batch record. The pH must be 6.6 to 7.2 for Varicella vaccine and 6.8 to 7.4 for MMRV vaccine."
+   },
+   {
+    "number": "7.5.4",
+    "heading": "Compounding: acceptance criteria",
+    "text": "Bulk solution must be filtered within the validated hold time. The validated hold time is 24 hours from the end of compounding to the start of filtration."
+   },
+   {
+    "number": "7.6.1",
+    "heading": "Sterile filtration: set-up and pre-use test",
+    "text": "Install a 0.22 µm sterilising filter on the sterile filtration skid SF-01 and check the housing gasket for damage. Wet the filter with WFI as specified and perform the pre-use integrity test."
+   },
+   {
+    "number": "7.6.2",
+    "heading": "Sterile filtration: operation",
+    "text": "Take the pre-filtration bioburden sample before filtration starts. The action limit is 10 CFU/100 mL. Filter the bulk solution into the sterile holding vessel at the filling line."
+   },
+   {
+    "number": "7.6.3",
+    "heading": "Sterile filtration: post-use test",
+    "text": "Perform the post-use bubble point test. The filter passes at 50 psi or above. One repeat is allowed after re-wetting if a test set-up fault is documented. Record the result of every test performed, including a repeat."
+   },
+   {
+    "number": "7.6.4",
+    "heading": "Sterile filtration: acceptance criteria",
+    "text": "A confirmed post-use failure is a deviation. The batch is placed on hold. Filtration is accepted when the post-use test passes."
+   },
+   {
+    "number": "7.7.1",
+    "heading": "Aseptic filling and stoppering: set-up",
+    "text": "Assemble product-contact parts aseptically. Enter the pump settings from the batch record and have them verified. The target fill weight is 0.70 g for Varicella vaccine and 0.74 g for MMRV vaccine, in a 3 mL vial."
+   },
+   {
+    "number": "7.7.2",
+    "heading": "Aseptic filling and stoppering: operation",
+    "text": "Fill and partially stopper the vials under Grade A air inside the RABS of the filling line FL-01. Move partially stoppered vials to the lyophiliser in covered trays."
+   },
+   {
+    "number": "7.7.3",
+    "heading": "Aseptic filling and stoppering: in-process checks and limits",
+    "text": "Check fill weight from every needle at the frequency in the batch record. Act when a result is outside the alert limit. Segregate the vials filled since the last result within limits. The mean fill weight for the batch must be within 2.0 % of the target."
+   },
+   {
+    "number": "7.7.4.1",
+    "heading": "Aseptic filling and stoppering: alarms and interventions, interventions",
+    "text": "Interventions are kept to a minimum and performed through the glove ports. Disinfect gloves before and after. Record each intervention."
+   },
+   {
+    "number": "7.7.4.2",
+    "heading": "Aseptic filling and stoppering: alarms and interventions, stopper bowl",
+    "text": "Charge stoppers as needed. Clear jams with sterile forceps."
+   },
+   {
+    "number": "7.7.5",
+    "heading": "Aseptic filling and stoppering: acceptance criteria",
+    "text": "The filling zone is monitored throughout filling under SOP-EM-011 - Environmental monitoring of the filling suite. Filling is accepted when no Grade A sample recovers growth and the mean fill weight is within its limit."
+   },
+   {
+    "number": "7.8.1",
+    "heading": "Lyophilisation: set-up",
+    "text": "Perform the chamber leak rate test before loading. The chamber passes at or below 0.020 mbar·L/s. Record the leak rate."
+   },
+   {
+    "number": "7.8.2",
+    "heading": "Lyophilisation: operation",
+    "text": "Load trays shelf by shelf following the loading pattern. Start the validated cycle for the product. Stopper the vials fully under the shelves at the end of secondary drying, before the chamber is opened."
+   },
+   {
+    "number": "7.8.3",
+    "heading": "Lyophilisation: alarms and interventions",
+    "text": "Record every cycle alarm. Do not acknowledge a pressure alarm without supervisor review."
+   },
+   {
+    "number": "7.8.4",
+    "heading": "Lyophilisation: acceptance criteria",
+    "text": "Lyophilisation is accepted when the cycle ran to its end and every alarm has been reviewed. QC tests residual moisture, which must not exceed 2.0 %."
+   },
+   {
+    "number": "7.9.1",
+    "heading": "Capping: set-up",
+    "text": "Load 13 mm aluminium seals from one lot into the capping machine CP-01. Verify that the capping head settings match the batch record."
+   },
+   {
+    "number": "7.9.2",
+    "heading": "Capping: in-process checks and limits",
+    "text": "Check residual seal force at start-up and hourly. Adjust the capping head when a result is outside range. The residual seal force must be 60 N to 110 N."
+   },
+   {
+    "number": "7.10.1",
+    "heading": "Visual inspection: set-up",
+    "text": "Run the challenge set before each batch. The machine must reject every defect in the set."
+   },
+   {
+    "number": "7.10.2",
+    "heading": "Visual inspection: operation",
+    "text": "Inspect every vial of the batch on the automated visual inspection machine AVI-01. Repeat the challenge set after any stop of the machine and re-inspect the vials that were in it. Take the AQL sample from the accepted vials using the sample table for the batch size."
+   },
+   {
+    "number": "7.10.3",
+    "heading": "Visual inspection: in-process checks and limits",
+    "text": "The batch reject rate must not exceed 2.0 % in total or 0.30 % for visible particulates. Exceeding a limit is a deviation. Record the reject rate for each defect category."
+   },
+   {
+    "number": "7.10.4",
+    "heading": "Visual inspection: acceptance criteria",
+    "text": "A batch may be manually re-inspected once, with quality approval. Inspection is accepted when both reject rates are within their limits and the AQL sample passes."
+   },
+   {
+    "number": "7.11.1",
+    "heading": "Labelling and packaging: set-up",
+    "text": "Clear the line of all materials from the previous batch. A second person verifies. Verify that the label reel is the current approved revision for the product."
+   },
+   {
+    "number": "7.11.2",
+    "heading": "Labelling and packaging: operation",
+    "text": "Label each vial on the labelling machine LB-01. Check the print of the batch number and expiry date at the frequency in the batch record. Record the number of reel splices and every damaged label."
+   },
+   {
+    "number": "7.11.3",
+    "heading": "Labelling and packaging: acceptance criteria",
+    "text": "Issued labels must equal used plus damaged plus returned. Any difference is a deviation. The batch yield must be 94.0 % to 100.0 % of the theoretical number of vials."
+   },
+   {
+    "number": "8",
+    "heading": "In-process limits and acceptance criteria",
+    "text": "Balance check: within 0.05 g of the reference weight. WFI pressure at the vial washer: 2.5 bar to 4.0 bar. Depyrogenation tunnel heating zones: at or above 300 °C. Stopper autoclave cycle: F0 of at least 15 minutes. Mixing speed: 180 rpm to 220 rpm. pH of the bulk solution: 6.6 to 7.2 for Varicella vaccine and 6.8 to 7.4 for MMRV vaccine. Hold time before filtration: no more than 24 hours. Pre-filtration bioburden: no more than 10 CFU/100 mL. Post-use bubble point: 50 psi or above. Target fill weight: 0.70 g for Varicella vaccine and 0.74 g for MMRV vaccine. Mean fill weight: within 2.0 % of the target. Grade A viable count: less than 1 CFU. Chamber leak rate: at or below 0.020 mbar·L/s. Residual moisture: no more than 2.0 %. Residual seal force: 60 N to 110 N. Reject rate: no more than 2.0 % in total and 0.30 % for visible particulates. Label reconciliation difference: none. Yield: 94.0 % to 100.0 %."
+   },
+   {
+    "number": "9.1",
+    "heading": "Deviations: what must be reported",
+    "text": "Report to the shift supervisor at once: any result outside a limit in section 8, any step not performed as written, any alarm that repeats within a run, any Grade A recovery, a confirmed post-use filter integrity failure, any label reconciliation difference, and any batch record entry or signature that is missing or late."
+   },
+   {
+    "number": "9.2",
+    "heading": "Deviations: raising and holding the batch",
+    "text": "Each event in 9.1 is raised as a deviation under SOP-QA-010 - Deviation management. Do not move the batch to the next step while a limit is exceeded unless the shift supervisor and QA have agreed that it may proceed."
+   },
+   {
+    "number": "10.1",
+    "heading": "Documentation: batch record entries",
+    "text": "Complete the batch record under SOP-BR-002 - Batch record completion and second-person verification. Record at each step the equipment id, the operator, the start and end time, every reading with its unit, and the second-person verification."
+   },
+   {
+    "number": "10.2",
+    "heading": "Documentation: attachments and review",
+    "text": "Attach the autoclave print-out, the filter integrity test print-outs, the lyophilisation cycle record, the inspection reject report and the label reconciliation to the batch record. The operations engineer reviews the completed batch record before it is passed to QA for release."
+   },
+   {
+    "number": "11",
+    "heading": "References and related documents",
+    "text": "SOP-BR-002 - Batch record completion and second-person verification. SOP-QA-010 - Deviation management. SOP-EM-011 - Environmental monitoring of the filling suite. SOP-MT-012 - Maintenance and calibration. SOP-FP-013 - Fill process for MMR vaccine, live, freeze-dried."
+   },
+   {
+    "number": "12",
+    "heading": "Revision history",
+    "text": "Revision 01, effective 6 May 2024. First issue. One procedure for the whole fill process of the product, in place of a separate SOP for each process step."
    }
   ]
  },
@@ -25,198 +616,339 @@
   "title": "Batch record completion and second-person verification",
   "sections": [
    {
+    "number": "1",
+    "heading": "Purpose",
+    "text": "This SOP defines how entries are made and corrected in a batch record, how critical steps are verified by a second person, how steps in progress are handed over at shift change, and how operations reviews the completed batch record before it is passed to QA for release."
+   },
+   {
+    "number": "2",
+    "heading": "Scope",
+    "text": "This procedure applies to every batch record for a product filled on the aseptic filling line FL-01, and to every person who makes, verifies or reviews an entry in one."
+   },
+   {
+    "number": "3.1",
+    "heading": "Responsibilities: operators",
+    "text": "Operators make each entry for the steps they perform and sign as the person who performed the step."
+   },
+   {
+    "number": "3.2",
+    "heading": "Responsibilities: second person",
+    "text": "The second person verifies critical steps and signs as verifier."
+   },
+   {
+    "number": "3.3",
+    "heading": "Responsibilities: shift supervisor",
+    "text": "The shift supervisor makes sure a trained second person is available for each critical step and leads the handover at shift change."
+   },
+   {
+    "number": "3.4",
+    "heading": "Responsibilities: operations engineer",
+    "text": "The operations engineer reviews the completed batch record and answers QA's findings on it."
+   },
+   {
+    "number": "3.5",
+    "heading": "Responsibilities: QA",
+    "text": "Quality assurance (QA) issues each batch record, reviews it after the operations review, and releases or rejects the batch."
+   },
+   {
+    "number": "4.1",
+    "heading": "Definitions",
+    "text": "Batch record: the document for one batch, holding the materials and lots used, the equipment and operator at each step, readings against limits, yield and signatures."
+   },
+   {
+    "number": "4.2",
+    "heading": "Definitions",
+    "text": "Critical step: a step marked as critical in the batch record, where an error could affect the quality of the batch."
+   },
+   {
     "number": "4.3",
-    "heading": "Contemporaneous entries",
+    "heading": "Definitions",
+    "text": "Second-person verification: a check of a critical step by a trained person who did not perform it, recorded by that person's signature."
+   },
+   {
+    "number": "4.4",
+    "heading": "Definitions",
+    "text": "Contemporaneous entry: an entry made at the time the step is performed."
+   },
+   {
+    "number": "4.5",
+    "heading": "Definitions",
+    "text": "Late entry: an entry made after the time the step was performed."
+   },
+   {
+    "number": "5.1.1",
+    "heading": "Making entries: general",
     "text": "Make each entry at the time the step is performed. Corrections are single line, initialled, dated and explained."
    },
    {
-    "number": "5.2",
-    "heading": "Second-person verification",
+    "number": "5.1.2",
+    "heading": "Making entries: general",
+    "text": "Use permanent blue or black ink. Do not use pencil, correction fluid or loose notes."
+   },
+   {
+    "number": "5.1.3",
+    "heading": "Making entries: general",
+    "text": "Record each reading directly in the batch record. Do not write it elsewhere first and copy it in later."
+   },
+   {
+    "number": "5.1.4",
+    "heading": "Making entries: general",
+    "text": "Sign and date only the steps you performed yourself."
+   },
+   {
+    "number": "5.1.5",
+    "heading": "Making entries: general",
+    "text": "Record dates as day, month and year, and times on the 24-hour clock."
+   },
+   {
+    "number": "5.1.6",
+    "heading": "Making entries: general",
+    "text": "Record every reading with its unit, to the number of decimal places shown in the batch record."
+   },
+   {
+    "number": "5.1.7",
+    "heading": "Making entries: general",
+    "text": "Do not leave an entry field blank. Where a field does not apply, write \"N/A\", then initial and date it."
+   },
+   {
+    "number": "5.1.8",
+    "heading": "Making entries: general",
+    "text": "Record the lot number of each material and the equipment id at the step where it is used."
+   },
+   {
+    "number": "5.2.1",
+    "heading": "Making entries: corrections",
+    "text": "Do not overwrite, erase or cover an entry. The original entry must stay readable."
+   },
+   {
+    "number": "5.2.2",
+    "heading": "Making entries: corrections",
+    "text": "Write the reason for the correction beside it, for example \"transcription error\" or \"wrong field\"."
+   },
+   {
+    "number": "5.2.3",
+    "heading": "Making entries: corrections",
+    "text": "A correction to a critical step is initialled by the second person as well."
+   },
+   {
+    "number": "5.2.4",
+    "heading": "Making entries: corrections",
+    "text": "Mark a late entry \"late entry\", give the reason, and sign with the date the entry was actually made."
+   },
+   {
+    "number": "5.2.4.1",
+    "heading": "Making entries: corrections",
+    "text": "A late entry or late signature on a critical step is reported to the shift supervisor and raised as a deviation under SOP-QA-010 - Deviation management."
+   },
+   {
+    "number": "5.3.1",
+    "heading": "Making entries: attachments and calculations",
+    "text": "Attach each print-out and chart to the page of the step it belongs to. Write the batch number on it, then initial and date it."
+   },
+   {
+    "number": "5.3.2",
+    "heading": "Making entries: attachments and calculations",
+    "text": "Verify that each instrument print-out shows the equipment id, the date and the time."
+   },
+   {
+    "number": "5.3.3",
+    "heading": "Making entries: attachments and calculations",
+    "text": "Show each calculation in full. A second person checks the calculation and initials it."
+   },
+   {
+    "number": "5.3.4",
+    "heading": "Making entries: attachments and calculations",
+    "text": "Do not remove a page from a batch record. A damaged page stays in the record with its replacement, which QA issues."
+   },
+   {
+    "number": "6.1.1",
+    "heading": "Second-person verification: who may verify",
     "text": "Critical steps are verified by a second trained person. The verifier signs when the verification is complete."
    },
    {
-    "number": "5.4",
+    "number": "6.1.2",
+    "heading": "Second-person verification: who may verify",
+    "text": "The verifier is trained on the SOP section that covers the step and did not perform the step."
+   },
+   {
+    "number": "6.1.3",
+    "heading": "Second-person verification: who may verify",
+    "text": "The shift supervisor may act as verifier."
+   },
+   {
+    "number": "6.1.4",
+    "heading": "Second-person verification: who may verify",
+    "text": "Do not verify your own work."
+   },
+   {
+    "number": "6.2.1",
+    "heading": "Second-person verification: what is verified",
+    "text": "The critical steps are marked in each batch record. They include material identity, lot number and weight at dispensing, each addition in compounding, the pump settings at filling line set-up, filter integrity test results and line clearance."
+   },
+   {
+    "number": "6.2.2",
+    "heading": "Second-person verification: what is verified",
+    "text": "Verify by watching the step or reading the instrument yourself. Do not verify from what the operator tells you or from the entry alone."
+   },
+   {
+    "number": "6.2.3",
+    "heading": "Second-person verification: what is verified",
+    "text": "Verify that the entry matches what was done or measured, and that it is within the limit in the batch record."
+   },
+   {
+    "number": "6.2.4",
+    "heading": "Second-person verification: what is verified",
+    "text": "If the entry is wrong or outside a limit, do not sign. Tell the operator and the shift supervisor."
+   },
+   {
+    "number": "6.2.5",
+    "heading": "Second-person verification: what is verified",
+    "text": "Sign with your own signature, the date and the time."
+   },
+   {
+    "number": "7.1",
     "heading": "Shift handover",
     "text": "Steps in progress at shift change are handed over at the line. The outgoing operator briefs the incoming operator on open steps."
    },
    {
-    "number": "6.1",
+    "number": "7.2",
+    "heading": "Shift handover",
+    "text": "The outgoing shift supervisor lists the steps in progress for each batch in the shift handover log."
+   },
+   {
+    "number": "7.3",
+    "heading": "Shift handover",
+    "text": "The incoming operator reads the batch record entries for the open step before taking it over."
+   },
+   {
+    "number": "7.4",
+    "heading": "Shift handover",
+    "text": "The incoming operator signs for the part of the step they perform. Record the time of the handover in the batch record."
+   },
+   {
+    "number": "7.5",
+    "heading": "Shift handover",
+    "text": "Pass on at handover every alarm and intervention since the last batch record entry."
+   },
+   {
+    "number": "8.1",
     "heading": "Review before release",
     "text": "Operations reviews the completed record before it is passed to quality for release."
-   }
-  ]
- },
- {
-  "id": "SOP-CP-002",
-  "title": "Vial washing and depyrogenation",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Washer set-up",
-    "text": "Confirm WFI pressure and temperature are within range before loading vials."
    },
    {
-    "number": "6.2",
-    "heading": "Tunnel temperature",
-    "text": "All heating zones must stay at or above 300 °C while vials are in the hot zone. Vials exposed during a low temperature alarm are rejected."
+    "number": "8.2",
+    "heading": "Review before release",
+    "text": "The operations engineer performs the review within two days of the end of labelling and packaging."
    },
    {
-    "number": "6.4",
-    "heading": "Alarms",
-    "text": "Record each tunnel alarm in the batch record. Notify the supervisor. Maintenance is called when an alarm repeats within a run."
-   }
-  ]
- },
- {
-  "id": "SOP-CP-003",
-  "title": "Stopper washing and sterilisation",
-  "sections": [
-   {
-    "number": "5.2",
-    "heading": "Autoclave cycle",
-    "text": "Run the validated stopper cycle. The cycle is acceptable when F0 is at least 15 minutes and the print-out is attached."
+    "number": "8.3.1",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every page issued is present and carries the batch number."
    },
    {
-    "number": "6.1",
-    "heading": "Transfer",
-    "text": "Transfer sterilised stopper bags into the Grade A zone using the validated transfer procedure. Do not open bags outside Grade A."
-   }
-  ]
- },
- {
-  "id": "SOP-MF-004",
-  "title": "Compounding of bulk solution",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Additions",
-    "text": "Add materials in the order listed. Each addition is verified by a second person."
+    "number": "8.3.2",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every entry field is completed."
    },
    {
-    "number": "5.5",
-    "heading": "In-process checks",
-    "text": "Measure pH after mixing is complete. Adjust only within the limits in the batch record."
+    "number": "8.3.3",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every critical step has a second-person verification signature and date."
    },
    {
-    "number": "6.2",
-    "heading": "Hold time",
-    "text": "Bulk solution must be filtered within the validated hold time."
-   }
-  ]
- },
- {
-  "id": "SOP-AS-005",
-  "title": "Sterile filtration and filter integrity testing",
-  "sections": [
-   {
-    "number": "5.2",
-    "heading": "Pre-use test",
-    "text": "Wet the filter with WFI as specified and perform the pre-use integrity test."
+    "number": "8.3.4",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every reading is within its limit or is covered by a deviation."
    },
    {
-    "number": "6.1",
-    "heading": "Post-use test",
-    "text": "Perform the post-use bubble point test. The filter passes at 50 psi or above. One repeat is allowed after re-wetting if a test set-up fault is documented."
+    "number": "8.3.5",
+    "heading": "Review before release: checklist",
+    "text": "Verify that each material lot was released and within its expiry date when used."
    },
    {
-    "number": "6.3",
-    "heading": "Failure",
-    "text": "A confirmed post-use failure is a deviation. The batch is placed on hold."
-   }
-  ]
- },
- {
-  "id": "SOP-AS-004",
-  "title": "Aseptic filling and stoppering",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Line set-up",
-    "text": "Assemble product-contact parts aseptically. Enter the pump settings from the batch record and have them verified."
+    "number": "8.3.6",
+    "heading": "Review before release: checklist",
+    "text": "Verify that each piece of equipment was within its calibration date when used, under SOP-MT-012 - Maintenance and calibration."
    },
    {
-    "number": "5.6",
-    "heading": "Fill weight checks",
-    "text": "Check fill weight from every needle at the frequency in the batch record. Act when a result is outside the alert limit."
+    "number": "8.3.7",
+    "heading": "Review before release: checklist",
+    "text": "Verify that each operator and verifier has a training record for the SOP section that covers the step."
    },
    {
-    "number": "6.3",
-    "heading": "Interventions",
-    "text": "Interventions are kept to a minimum and performed through the glove ports. Disinfect gloves before and after. Record each intervention."
+    "number": "8.3.8",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every correction is single line, initialled, dated and explained."
    },
    {
-    "number": "6.5",
-    "heading": "Stopper bowl",
-    "text": "Charge stoppers as needed. Clear jams with sterile forceps."
-   }
-  ]
- },
- {
-  "id": "SOP-LY-006",
-  "title": "Lyophilisation",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Leak test",
-    "text": "Perform the chamber leak rate test before loading. The chamber passes at or below 0.020 mbar·L/s."
+    "number": "8.3.9",
+    "heading": "Review before release: checklist",
+    "text": "Verify that calculations are correct, including yield and label reconciliation."
    },
    {
-    "number": "5.4",
-    "heading": "Loading",
-    "text": "Load trays shelf by shelf following the loading pattern."
+    "number": "8.3.10",
+    "heading": "Review before release: checklist",
+    "text": "Verify that each required print-out is attached, initialled and dated."
    },
    {
-    "number": "6.2",
-    "heading": "Cycle alarms",
-    "text": "Record every cycle alarm. Do not acknowledge a pressure alarm without supervisor review."
-   }
-  ]
- },
- {
-  "id": "SOP-AS-007",
-  "title": "Capping",
-  "sections": [
-   {
-    "number": "5.2",
-    "heading": "Seal force",
-    "text": "Check residual seal force at start-up and hourly. Adjust the capping head when a result is outside range."
-   }
-  ]
- },
- {
-  "id": "SOP-VI-008",
-  "title": "Visual inspection of filled units",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Machine challenge",
-    "text": "Run the challenge set before each batch. The machine must reject every defect in the set."
+    "number": "8.3.11",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every alarm and intervention recorded has been reviewed, and that a deviation was raised where the procedure requires one."
    },
    {
-    "number": "6.2",
-    "heading": "Reject limits",
-    "text": "The batch reject rate must not exceed 2.0 % in total or 0.30 % for visible particulates. Exceeding a limit is a deviation."
+    "number": "8.3.12",
+    "heading": "Review before release: checklist",
+    "text": "Verify that every deviation raised against the batch is listed in the batch record by its number."
    },
    {
-    "number": "6.4",
-    "heading": "Re-inspection",
-    "text": "A batch may be manually re-inspected once, with quality approval."
-   }
-  ]
- },
- {
-  "id": "SOP-PK-009",
-  "title": "Labelling and packaging",
-  "sections": [
-   {
-    "number": "5.1",
-    "heading": "Line clearance",
-    "text": "Clear the line of all materials from the previous batch. A second person verifies."
+    "number": "8.4",
+    "heading": "Review before release: findings",
+    "text": "Record each finding with the page and step it refers to."
    },
    {
-    "number": "6.3",
-    "heading": "Label reconciliation",
-    "text": "Issued labels must equal used plus damaged plus returned. Any difference is a deviation."
+    "number": "8.5",
+    "heading": "Review before release: findings",
+    "text": "Return the batch record to the shift supervisor for any finding that needs a correction or an explanation. Corrections made at review follow section 5.2."
+   },
+   {
+    "number": "8.6",
+    "heading": "Review before release: findings",
+    "text": "Sign and date the operations review when every finding is resolved."
+   },
+   {
+    "number": "9.1",
+    "heading": "Passing the batch record to QA",
+    "text": "Pass the reviewed batch record to QA with the list of deviations raised against the batch."
+   },
+   {
+    "number": "9.2",
+    "heading": "Passing the batch record to QA",
+    "text": "QA reviews the batch record and returns its findings in writing to the operations engineer."
+   },
+   {
+    "number": "9.3",
+    "heading": "Passing the batch record to QA",
+    "text": "The operations engineer answers each finding in writing."
+   },
+   {
+    "number": "9.4",
+    "heading": "Passing the batch record to QA",
+    "text": "QA signs the quality release, or rejects the batch, when every finding has been answered."
+   },
+   {
+    "number": "9.5",
+    "heading": "Passing the batch record to QA",
+    "text": "QA files the completed batch record. Keep it for at least one year after the expiry date of the batch."
+   },
+   {
+    "number": "10",
+    "heading": "References and related documents",
+    "text": "SOP-QA-010 - Deviation management. SOP-MT-012 - Maintenance and calibration. SOP-FP-013 - Fill process for MMR vaccine, live, freeze-dried. SOP-FP-014 - Fill process for Varicella and MMRV vaccines, live, freeze-dried."
+   },
+   {
+    "number": "11",
+    "heading": "Revision history",
+    "text": "Revision 01, effective 6 May 2024. First issue."
    }
   ]
  },

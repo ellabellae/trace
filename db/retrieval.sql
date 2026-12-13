@@ -277,6 +277,38 @@ language sql stable as $$
 $$;
 
 -- ---------------------------------------------------------------------------
+-- For the QA review's "Occurred before" check: do similar deviations keep
+-- closing on the same root cause? Looks at earlier deviations in the same
+-- recurring-problem group (deviations.problem_group) and counts them by the
+-- cause the site recorded. A count from the records; no model is involved.
+-- consider_capa is true when there are at least two earlier similar deviations
+-- and either no CAPA was ever opened for them or the problem came back after one.
+create or replace function cause_pattern(q_id text)
+returns table (earlier int, months int, top_cause text, top_cause_count int, causes jsonb,
+               with_capa int, came_back_after_capa boolean, consider_capa boolean, earlier_ids text[])
+language sql stable as $$
+  with q as (select id, raised_at, problem_group from deviations where id = q_id),
+  prior as (select d.* from deviations d, q
+             where q.problem_group is not null and d.problem_group = q.problem_group and d.raised_at < q.raised_at),
+  by_cause as (select coalesce(stated_root_cause_category, 'Not recorded') as cause, count(*)::int as n
+                 from prior group by 1),
+  totals as (select count(*)::int as earlier,
+                    coalesce(ceil(extract(epoch from (select raised_at from q) - min(raised_at)) / 2629800.0), 0)::int as months,
+                    count(*) filter (where capa is not null)::int as with_capa,
+                    coalesce((select raised_at from q)::date > min((capa->>'opened_on')::date), false) as came_back,
+                    array_agg(id order by raised_at) as ids
+               from prior)
+  select t.earlier, t.months,
+         (select cause from by_cause order by n desc, cause limit 1),
+         (select n from by_cause order by n desc, cause limit 1),
+         coalesce((select jsonb_object_agg(cause, n) from by_cause), '{}'::jsonb),
+         t.with_capa, t.came_back,
+         t.earlier >= 2 and (t.with_capa = 0 or t.came_back),
+         coalesce(t.ids, '{}')
+    from totals t;
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Where the scoring script stores its results, for the app's results page.
 
 create table if not exists retrieval_scores (
