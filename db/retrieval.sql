@@ -189,7 +189,8 @@ $$;
 
 -- FDA exposure for the CAPA tab: how many distinct warning letters hold a
 -- finding close in meaning to the given text, and the rule those findings cite
--- most. A count of regulatory attention, not a measure of patient harm. The
+-- most (regulations only; the general adulteration statute is in nearly every
+-- letter and says nothing). A count of regulatory attention, not a measure of patient harm. The
 -- count is sensitive to the cut-off: over the 150 site deviations the median is
 -- 10 letters at 0.84, 1 at 0.86 and 0 at 0.88. The cut-off has not been validated.
 create or replace function fda_exposure(q_embedding vector(384), min_similarity double precision default 0.86)
@@ -198,10 +199,81 @@ language sql stable as $$
   with close as (select f.id, f.letter_id, f.rules_cited, 1 - (f.embedding <=> q_embedding) as similarity
                    from findings f join letters l on l.id = f.letter_id
                   where not l.held_out and f.embedding is not null and 1 - (f.embedding <=> q_embedding) >= min_similarity),
-  rules as (select rule, count(*) as n from close, unnest(rules_cited) as rule group by rule order by n desc, rule limit 1)
+  rules as (select rule, count(*) as n from close, unnest(rules_cited) as rule where rule like '21 CFR%' group by rule order by n desc, rule limit 1)
   select count(distinct letter_id)::int, count(*)::int, (select rule from rules),
          (select id from close order by similarity desc, id limit 1)
     from close;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Recurring problems, for the CAPA management tab.
+--
+-- The grouping is done by pipeline/site/cluster_deviations.py: unsupervised
+-- clustering (HDBSCAN) of the deviation embeddings, limited to deviations that
+-- share a step or equipment, smallest group 3, written
+-- to deviations.problem_group. A deviation with no group is a one-off.
+-- The rank is a visible sum: 1 per minor, 3 per major and 6 per critical
+-- deviation, plus 5 when a deviation was raised after a CAPA was opened in the
+-- same group (an earlier fix did not hold).
+alter table deviations add column if not exists problem_group text;
+drop function if exists recurring_problems(double precision, int);
+create or replace function recurring_problems()
+returns table (problem_id text, deviation_ids text[], size int, minor int, major int, critical int, batches int,
+               cause_categories text[], has_capa boolean, capa_failed boolean, first_raised date, last_raised date,
+               raised_dates date[], rank_score int, fda_letters int, fda_top_rule text, fda_closest_finding text)
+language sql stable as $$
+  with labelled as (select id, problem_group as problem_id from deviations where problem_group is not null),
+  groups as (
+    select l.problem_id,
+           array_agg(d.id order by d.raised_at) as deviation_ids,
+           count(*)::int as size,
+           count(*) filter (where d.classification = 'minor')::int as minor,
+           count(*) filter (where d.classification = 'major')::int as major,
+           count(*) filter (where d.classification = 'critical')::int as critical,
+           count(distinct d.batch_id)::int as batches,
+           array_agg(distinct d.stated_root_cause_category) filter (where d.stated_root_cause_category is not null) as cause_categories,
+           bool_or(d.capa is not null) as has_capa,
+           max(d.raised_at) > min((d.capa->>'opened_on')::date) as capa_failed,
+           min(d.raised_at)::date as first_raised, max(d.raised_at)::date as last_raised,
+           array_agg(d.raised_at::date order by d.raised_at) as raised_dates,
+           avg(d.embedding) as centre
+      from labelled l join deviations d on d.id = l.id
+     group by l.problem_id)
+  select g.problem_id, g.deviation_ids, g.size, g.minor, g.major, g.critical, g.batches, g.cause_categories, g.has_capa,
+         coalesce(g.capa_failed, false), g.first_raised, g.last_raised, g.raised_dates,
+         g.minor + 3 * g.major + 6 * g.critical + case when coalesce(g.capa_failed, false) then 5 else 0 end,
+         e.letters, e.top_rule, e.closest_finding
+    from groups g, fda_exposure(g.centre) e
+   order by 14 desc, g.problem_id;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- The SOP sections that govern what a deviation is about, by keyword and by
+-- meaning over the deviation's description. The deviation-management SOP is
+-- left out: it governs every deviation and says nothing about this one.
+-- The table is filled by pipeline/site/embed_sops.py.
+create table if not exists sop_sections (
+  sop_id text not null, sop_title text not null, number text not null, heading text not null, body text not null,
+  embedding vector(384),
+  search tsvector generated always as (to_tsvector('english', sop_title || ' ' || heading || ' ' || body)) stored,
+  primary key (sop_id, number));
+
+create or replace function sop_sections_for_deviation(q_id text, max_results int default 2)
+returns table (sop_id text, sop_title text, number text, heading text, body text, score double precision)
+language sql stable as $$
+  with q as (select embedding, to_tsvector('english', description) as words from deviations where deviations.id = q_id),
+  query as (select to_tsquery('english', string_agg(quote_literal(lexeme), ' | ')) as any_word from q, unnest(q.words)),
+  library as (select * from sop_sections where sop_sections.sop_id <> 'SOP-QA-010'),
+  k as (select s.sop_id, s.number, row_number() over (order by ts_rank(s.search, query.any_word) desc, s.sop_id, s.number)::int as rank
+          from library s, query where s.search @@ query.any_word),
+  m as (select s.sop_id, s.number, row_number() over (order by s.embedding <=> q.embedding, s.sop_id, s.number)::int as rank
+          from library s, q where s.embedding is not null and q.embedding is not null)
+  select s.sop_id, s.sop_title, s.number, s.heading, s.body,
+         coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + m.rank), 0)
+    from library s left join k using (sop_id, number) left join m using (sop_id, number)
+   where k.rank is not null or m.rank is not null
+   order by 6 desc, 1, 3
+   limit max_results;
 $$;
 
 -- ---------------------------------------------------------------------------
