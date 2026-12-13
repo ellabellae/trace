@@ -42,8 +42,8 @@ MODEL = "claude-opus-5-5"
 EFFORT = "medium"
 MAX_TOKENS = 32000
 WORKERS = 4
-# Dollars per million tokens for MODEL, used only to report what a run cost.
-PRICE_IN, PRICE_OUT = 4.00, 20.00
+# Dollars per million tokens (input, output), used only to report what a run cost.
+PRICES = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00)}
 
 NULLABLE_TEXT = {"type": ["string", "null"]}
 SCHEMA = {
@@ -92,18 +92,19 @@ def load_env() -> None:
         os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
-def cost(usage: dict) -> float:
-    return (usage["input_tokens"] * PRICE_IN + usage["output_tokens"] * PRICE_OUT) / 1_000_000
+def cost(usage: dict, model: str) -> float:
+    price_in, price_out = PRICES[model]
+    return (usage["input_tokens"] * price_in + usage["output_tokens"] * price_out) / 1_000_000
 
 
-def extract(client: anthropic.Anthropic, instructions: str, slug: str) -> dict:
+def extract(client: anthropic.Anthropic, instructions: str, slug: str, model: str = MODEL) -> dict:
     """Send one letter and return the log record. Writes the findings file on success."""
     letter = json.loads((LETTERS / f"{slug}.json").read_text(encoding="utf-8"))
     started = time.time()
-    record: dict = {"slug": slug, "model": MODEL}
+    record: dict = {"slug": slug, "model": model}
     try:
         with client.beta.messages.stream(
-            model=MODEL,
+            model=model,
             max_tokens=MAX_TOKENS,
             system=instructions,
             messages=[{"role": "user", "content": f"<letter>\n{letter['text']}\n</letter>"}],
@@ -122,7 +123,7 @@ def extract(client: anthropic.Anthropic, instructions: str, slug: str) -> dict:
         return {**record, "outcome": "connection_error", "error": str(e)}
 
     usage = {"input_tokens": message.usage.input_tokens, "output_tokens": message.usage.output_tokens}
-    record.update(usage=usage, cost_usd=round(cost(usage), 4), seconds=round(time.time() - started, 1),
+    record.update(usage=usage, cost_usd=round(cost(usage, model), 4), seconds=round(time.time() - started, 1),
                   served_by=message.model)
     if message.stop_reason != "end_turn":
         # refusal or max_tokens: the reply is missing or cut short, so keep nothing.
@@ -145,6 +146,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="only this many of the letters still to do")
     parser.add_argument("--slug", help="one letter; replaces its findings file")
     parser.add_argument("--workers", type=int, default=WORKERS)
+    parser.add_argument("--model", default=MODEL, choices=sorted(PRICES))
     args = parser.parse_args()
 
     load_env()
@@ -162,12 +164,12 @@ def main() -> None:
 
     client = anthropic.Anthropic(max_retries=4)
     instructions = INSTRUCTIONS.read_text(encoding="utf-8")
-    print(f"{len(todo)} letters to extract with {MODEL} ({args.workers} at a time)")
+    print(f"{len(todo)} letters to extract with {args.model} ({args.workers} at a time)")
 
     lock = threading.Lock()
     records = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(extract, client, instructions, slug) for slug in todo]
+        futures = [pool.submit(extract, client, instructions, slug, args.model) for slug in todo]
         for done, future in enumerate(as_completed(futures), 1):
             record = future.result()
             records.append(record)
