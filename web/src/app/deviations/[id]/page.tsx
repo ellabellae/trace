@@ -86,9 +86,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           <span className="font-mono text-sm text-muted">{deviation.id}</span>
           <PriorityPill priority={priority} />
           <StatusPill status={status} />
-          <span className="text-sm text-muted">
-            {deviation.classification ? CLASSIFICATION_LABEL[deviation.classification] : "Not classified"} · {name(deviation.owner) ?? "No owner"}
-          </span>
+          <span className="text-sm text-muted">{name(deviation.owner) ?? "No owner"}</span>
           <span className="ml-auto">
             <ClockBar clock={clock} />
           </span>
@@ -97,22 +95,15 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         <p className="mt-1 text-sm text-muted">
           {formatDateTime(deviation.raised_at)}
           {deviation.batch_id ? ` · Batch ${deviation.batch_id}` : ""}
-          {equipment ? ` · ${equipment.name} (${equipment.id})` : ""}
         </p>
         <div className="mt-4">
           <ProgressLine label="Progress" points={points} />
         </div>
-        <dl className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
+        <dl className="mt-4 max-w-3xl">
           <div>
             <dt className={LABEL}>Description</dt>
             <dd className="mt-1 text-sm">{deviation.description}</dd>
           </div>
-          {stages.immediateAction && (
-            <div>
-              <dt className={LABEL}>Immediate action</dt>
-              <dd className="mt-1 text-sm">{stages.immediateAction}</dd>
-            </div>
-          )}
         </dl>
       </header>
 
@@ -235,12 +226,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             )}
           </section>
           {mayWork && (
-            <section className={CARD}>
+            <section className="rounded-md bg-accent-soft p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className={LABEL}>Recommended action</h2>
+                <h2 className="text-base font-semibold">Recommended action</h2>
                 <form action={recommendAction}>
                   <input type="hidden" name="deviation_id" value={id} />
-                  <SubmitButton kind="plain">{recommended ? "Ask again" : "Recommend"}</SubmitButton>
+                  <SubmitButton kind={recommended ? "plain" : "primary"}>{recommended ? "Ask again" : "Recommend"}</SubmitButton>
                 </form>
               </div>
               {recommended?.error && <p className="mt-2 text-sm font-medium text-warn">{recommended.error}</p>}

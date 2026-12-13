@@ -37,7 +37,7 @@ export default async function DeviationsLayout({ children }: { children: React.R
                       <PriorityPill priority={priority} align="right" />
                     </span>
                   </span>
-                  <span className="mt-1 block text-base font-medium">
+                  <span className="mt-1 block text-sm font-medium">
                     {d.title ?? d.description.slice(0, 70)}
                   </span>
                   <span className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs">
