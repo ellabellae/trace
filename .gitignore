@@ -20,3 +20,4 @@ node_modules/
 .vercel/
 
 .DS_Store
+data/fda/held_out_scoring.html
