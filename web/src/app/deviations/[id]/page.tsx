@@ -481,7 +481,7 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
             Note
             <input name="note" required={challenges.length === 0} className="mt-1 block w-full rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-normal text-ink" />
           </label>
-          <SubmitButton kind="plain">{challenges.length ? "Return with ticked challenges" : "Return"}</SubmitButton>
+          <SubmitButton kind="plain">{challenges.length ? "Return with ticked findings" : "Return"}</SubmitButton>
         </form>
       </div>
     </>

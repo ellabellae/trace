@@ -82,7 +82,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
             label: e.label,
             done: e.done,
             tone: e.kind === "returned" ? "returned" : undefined,
-            who: e.kind === "capa" ? e.note : e.kind === "returned" && e.challenges?.length ? `${name(e.by)} · ${plural(e.challenges.length, "challenge")}` : name(e.by),
+            who: e.kind === "capa" ? e.note : e.kind === "returned" && e.challenges?.length ? `${name(e.by)} · ${plural(e.challenges.length, "FDA finding")}` : name(e.by),
             when: e.done && e.at ? formatDate(e.at) : null,
           }))}
         />

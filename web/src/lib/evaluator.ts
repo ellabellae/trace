@@ -5,6 +5,7 @@ import { z } from "zod";
 import { historyFor, logAction } from "./action-log";
 import { replaceOpen } from "./challenge-store";
 import { RELEVANCE } from "./challenge-text";
+import { gatherEvidence, SOURCES } from "./gather";
 import { precedentsForText, type Precedent } from "./precedents";
 import type { Review } from "./review";
 import type { Deviation, Site } from "./site/types";
@@ -36,18 +37,30 @@ const Output = z.object({
 // Claude sees the findings as P1 to P8. A long finding id copied by hand
 // can come back with a digit wrong, and the finding would then be dropped.
 const shortId = (index: number) => `P${index + 1}`;
+const oneLine = (s: string) => s.trim().replace(/\s*\n\s*/g, " ");
 
-// The reviewer's two checks are the site context: what occurred before, and
-// the other batches sharing a material lot.
-function contextFor(deviation: Deviation, review: Review, precedents: Precedent[]): string {
+// The site context: the records Trace gathered, what is missing from them,
+// and the reviewer's two checks (other batches, occurred before).
+function contextFor(site: Site, deviation: Deviation, review: Review, precedents: Precedent[]): string {
+  const evidence = gatherEvidence(site, deviation);
+  const records = evidence.records
+    .map((r) => `- ${SOURCES[r.source].name} ${r.recordNumber}: ${r.title}. ${r.lines.map((l) => `${l.label}: ${l.value}`).join(" | ")}`)
+    .join("\n") || "None found.";
+  const gaps = evidence.gaps.map((g) => `- ${SOURCES[g.source].name} ${g.recordNumber}: ${g.what}`).join("\n") || "None found.";
   const past =
     review.before
       .map((b) => `- ${b.id}, raised ${b.raised}: ${b.title}. Cause recorded: ${b.causeType ?? "none"}. ${[b.cause, b.correction].filter(Boolean).join(" ")} ${b.capa ? `CAPA: ${b.capa}` : "No CAPA."}${b.cameBack ? ` Followed ${b.cameBack.days} days later by ${b.cameBack.id}.` : ""}`)
       .join("\n") || "None found.";
+  // As in the tested layout: batches that used one of this batch's material
+  // lots at the step the deviation was raised at, not at any step.
+  const lotsAtStep = new Set(
+    site.batch_usage.filter((u) => u.batch_id === deviation.batch_id && u.step === deviation.step && u.material_lot).map((u) => u.material_lot),
+  );
+  const atStep = new Set(site.batch_usage.filter((u) => u.step === deviation.step && lotsAtStep.has(u.material_lot)).map((u) => u.batch_id));
   const batches =
     review.batches
-      .filter((b) => b.sharesLot)
-      .map((b) => `${b.id} (${b.status}${b.flagged ? ", flagged by the operator" : b.listed ? ", not flagged by the operator" : ", not shown to the operator"})`)
+      .filter((b) => atStep.has(b.id))
+      .map((b) => `${b.id} (${b.status}${b.flagged ? ", flagged by the operator" : b.listed ? ", not flagged by the operator" : ""})`)
       .join(", ") || "None found.";
   const capa = deviation.capa ? `${deviation.capa.id} opened: ${deviation.capa.action}` : review.capaRecommended ? "The operator recommends a CAPA." : "No CAPA recommended.";
   const library = precedents
@@ -71,6 +84,12 @@ ${past}
 <other_batches_sharing_a_material_lot_at_this_step>
 ${batches}
 </other_batches_sharing_a_material_lot_at_this_step>
+<records_found>
+${records}
+</records_found>
+<missing_or_incomplete_records>
+${gaps}
+</missing_or_incomplete_records>
 </site_context>
 
 <fda_findings>
@@ -84,7 +103,7 @@ export type Evaluation =
   | { ok: true; challenges: RaisedChallenge[]; precedents: number; dropped: number }
   | { ok: false; error: string };
 
-export async function evaluate(deviation: Deviation, review: Review): Promise<Evaluation> {
+export async function evaluate(site: Site, deviation: Deviation, review: Review): Promise<Evaluation> {
   // Search on the description plus the operator's cause and correction, so
   // what they concluded shapes which criticisms come back.
   const text = [deviation.description, review.investigation].filter(Boolean).join(" ");
@@ -99,7 +118,7 @@ export async function evaluate(deviation: Deviation, review: Review): Promise<Ev
       model: MODEL,
       max_tokens: 16000,
       system: SYSTEM,
-      messages: [{ role: "user", content: contextFor(deviation, review, precedents) }],
+      messages: [{ role: "user", content: contextFor(site, deviation, review, precedents) }],
       output_config: { effort: "medium", format: betaZodOutputFormat(Output) },
       // If a safety classifier declines, retry on the model Anthropic
       // recommends instead of failing the run.
@@ -133,7 +152,7 @@ export async function evaluate(deviation: Deviation, review: Review): Promise<Ev
   const challenges = grounded
     .filter((c) => !seen.has(c.finding_id) && seen.add(c.finding_id))
     .slice(0, MOST_CHALLENGES)
-    .map((c) => ({ finding_id: c.finding_id, text: `${c.site_fact.trim()}${RELEVANCE}${c.relevance.trim()}` }));
+    .map((c) => ({ finding_id: c.finding_id, text: `${oneLine(c.site_fact)}${RELEVANCE}${oneLine(c.relevance)}` }));
   return { ok: true, challenges, precedents: precedents.length, dropped: raised.length - grounded.length };
 }
 
@@ -150,13 +169,13 @@ export async function hasEvaluation(deviationId: string): Promise<boolean> {
 }
 
 // Resolves to an error message, or null when the challenges are stored.
-export function ensureEvaluation(_site: Site, deviation: Deviation, review: Review): Promise<string | null> {
+export function ensureEvaluation(site: Site, deviation: Deviation, review: Review): Promise<string | null> {
   const inFlight = (running.traceEvaluations ??= new Map());
   const existing = inFlight.get(deviation.id);
   if (existing) return existing;
   const run = (async () => {
     if (await hasEvaluation(deviation.id)) return null;
-    const result = await evaluate(deviation, review);
+    const result = await evaluate(site, deviation, review);
     if (!result.ok) return result.error;
     await replaceOpen(deviation.id, result.challenges);
     await logAction({
