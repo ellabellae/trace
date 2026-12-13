@@ -1,5 +1,6 @@
 // The first two of the QA reviewer's three checks, answered from the records
 // and not from the operator's write-up. Also given to the evaluator as context.
+import { batchesForCause, causeLabel, needsOtherBatches, type CauseType } from "./cause";
 import { siteTime } from "./format";
 import type { Recurrence } from "./related";
 import type { AffectedBatch } from "./scope";
@@ -11,7 +12,9 @@ export type Review = {
   investigation: string | null;
   assessmentSummary: string;
   // Check 1: the batches sharing a lot or equipment, and whether the operator flagged each.
-  batches: { id: string; status: string; released: boolean; sharesLot: boolean; reasons: string[]; flagged: boolean }[];
+  // listed: whether the operator's cause type brought the batch up for them to flag.
+  causeType: CauseType | null;
+  batches: { id: string; status: string; released: boolean; sharesLot: boolean; reasons: string[]; listed: boolean; flagged: boolean }[];
   // Check 2: related past deviations, the cause each time, and whether it came back.
   before: {
     id: string;
@@ -30,12 +33,15 @@ const DAY = 24 * 60 * 60 * 1000;
 export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recurrence: Recurrence): Review {
   const stages = stagesFor(deviation);
   const flagged = new Set(stages.assessed?.flagged ?? []);
+  const causeType = stages.investigated?.causeType ?? null;
+  const listed = new Set(stages.assessed?.listed ?? batchesForCause(affected, causeType).map((a) => a.batch.id));
   const batches = affected.map((a) => ({
     id: a.batch.id,
     status: a.batch.status,
     released: a.batch.status === "Released",
     sharesLot: a.reasons.some((r) => r.startsWith("Same ")),
     reasons: a.reasons,
+    listed: listed.has(a.batch.id),
     flagged: flagged.has(a.batch.id),
   }));
   // Oldest first, so each one can point at whichever came next; the deviation
@@ -55,12 +61,12 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recur
       cameBack: { id: next.id, days: Math.round((siteTime(next.raised_at).getTime() - siteTime(d.raised_at).getTime()) / DAY) },
     };
   });
-  const assessmentSummary = !stages.assessed
-    ? "The operator has not assessed the other batches."
-    : stages.assessed.note
-      ? stages.assessed.note
-      : flagged.size
-        ? `The operator confirmed the ${batches.length} batches listed and flagged ${[...flagged].join(", ")}.`
-        : `The operator confirmed the ${batches.length} batches listed and flagged none.`;
-  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, batches, before: before.reverse() };
+  const assessmentSummary = stages.assessed?.note
+    ? stages.assessed.note
+    : !stages.assessed
+      ? "The operator has not assessed the other batches."
+      : causeType && !needsOtherBatches(causeType)
+        ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}, so Trace did not ask them about other batches.`
+        : `${causeType ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}. ` : ""}Trace listed ${listed.size} of the ${batches.length} batches for them; they flagged ${flagged.size ? [...flagged].join(", ") : "none"}.`;
+  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, causeType, batches, before: before.reverse() };
 }

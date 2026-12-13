@@ -123,7 +123,7 @@ test("a historical deviation's timeline shows only the dates its records hold", 
     capa: { id: "CAPA-1", action: "Replace seals yearly", opened_on: "2026-03-10", effectiveness_check: { plan: "Check rejects.", result: "Effective", performed_on: "2026-06-01" } },
   });
   const line = timelineFor(d, []);
-  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assessed", "Investigated", "CAPA opened", "QA approved", "Effectiveness check"]);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Investigated", "Other batches", "CAPA opened", "QA approved", "Effectiveness check"]);
   assert.deepEqual(line.map((e) => e.at), ["2026-03-02T08:00:00", null, null, "2026-03-10", "2026-03-20", "2026-06-01"]);
 });
 
@@ -140,7 +140,7 @@ test("a timeline from the action log has a point per event, returns included", (
     { at: at(12), person_id: "qa", action: "investigation_approved", target: d.id, detail: {} },
   ];
   const line = timelineFor(d, log);
-  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assigned", "Assessed", "Investigated", "Returned by QA", "Investigated", "QA approved"]);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assigned", "Other batches", "Investigated", "Returned by QA", "Investigated", "QA approved"]);
   assert.deepEqual(line[4].challenges, [4, 6]);
   assert.equal(line[4].note, "See the lot.");
 });

@@ -2,6 +2,8 @@
 // These types follow db/schema_site.sql column for column. Dates arrive as
 // text: "2026-12-11" for a date, "2026-12-11T20:50:00" for a time.
 
+import type { CauseType } from "../cause.ts";
+
 export type Department = "operations" | "quality";
 
 export type Person = {
@@ -118,10 +120,12 @@ export type Capa = {
 // (docs/plan.md). Raised and QA approved are in the deviation's own columns;
 // the app writes the rest into deviations.steps.
 export type Stages = {
-  assessed?: { by: string; at: string; flagged: string[] }; // the other batches confirmed; flagged: batch ids
+  // The other batches the cause brought up, confirmed by the operator. listed and
+  // flagged are batch ids; nothing is listed unless the cause is material or equipment.
+  assessed?: { by: string; at: string; flagged: string[]; listed?: string[] };
   // The operator's cause and correction. capa: set when the operator recommends
   // a CAPA, with what it should fix if they said.
-  investigated?: { by: string; at: string; text: string; capa?: { reason: string | null } | null };
+  investigated?: { by: string; at: string; text: string; causeType?: CauseType; capa?: { reason: string | null } | null };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
 };

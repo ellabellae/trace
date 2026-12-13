@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, openCapaForDeviation, returnInvestigation, submitInvestigation } from "@/app/actions";
+import { approveInvestigation, confirmBatches, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
+import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
 import { SubmitButton } from "@/components/submit-button";
+import { batchesForCause, causeLabel, needsOtherBatches } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
@@ -54,11 +56,22 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   // A return by QA opens the investigation again until the operator resubmits.
   const returned = returnedByQa(deviation);
   const investigated = Boolean(stages.investigated) && !returned;
+  // A material or equipment cause brings up the other batches it can reach.
+  const causeType = investigated ? (stages.investigated?.causeType ?? null) : null;
+  const needsBatches = needsOtherBatches(causeType);
+  const toConfirm = batchesForCause(affected, causeType);
+  const assessed = investigated && Boolean(stages.assessed);
 
   const points: Point[] = [
     { key: "raised", label: "Raised", done: true, who: name(deviation.raised_by), when: formatDate(deviation.raised_at) },
-    { key: "assessed", label: "Assessed", done: Boolean(stages.assessed), who: stages.assessed && name(stages.assessed.by), when: moment(stages.assessed?.at ?? null) },
     { key: "investigated", label: "Investigated", done: investigated, who: investigated ? name(stages.investigated!.by) : null, when: investigated ? moment(stages.investigated!.at) : null },
+    {
+      key: "assessed",
+      label: "Other batches",
+      done: assessed,
+      who: assessed && !(causeType && !needsBatches) ? name(stages.assessed!.by) : null,
+      when: assessed ? (causeType && !needsBatches ? "Not needed" : moment(stages.assessed!.at)) : null,
+    },
     { key: "approved", label: "QA approved", done: false },
   ];
 
@@ -112,82 +125,60 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                 <QaReview site={site} deviation={deviation} review={reviewFor(deviation, affected, recurrence)} />
               </Suspense>
             </section>
-          ) : !stages.assessed && mayWork ? (
-            <section className={CARD}>
-              <h2 className="text-base font-semibold">Other batches</h2>
-              <form action={confirmBatches} className="mt-2">
-                <input type="hidden" name="deviation_id" value={id} />
-                {affected.length === 0 ? (
-                  <p className="text-sm text-muted">None share a lot or equipment</p>
-                ) : (
-                  <table className="w-full text-left text-sm">
-                    <thead className="border-b border-line text-xs text-muted">
-                      <tr>
-                        <th className="py-1.5 pr-4 font-medium">Batch</th>
-                        <th className="py-1.5 pr-4 font-medium">Status</th>
-                        <th className="py-1.5 pr-4 font-medium">Shares</th>
-                        <th className="py-1.5 text-right font-medium">Flag</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line">
-                      {affected.map((a) => (
-                        <tr key={a.batch.id} className="align-top">
-                          <td className="py-1.5 pr-4">
-                            <Link href={`/records/sap/${a.batch.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
-                              {a.batch.id}
-                            </Link>
-                          </td>
-                          <td className={`whitespace-nowrap py-1.5 pr-4 ${a.batch.status === "Released" ? "font-medium" : "text-muted"}`}>{a.batch.status}</td>
-                          <td className="py-1.5 pr-4 text-muted">{a.reasons.join(" · ")}</td>
-                          <td className="py-1.5 text-right">
-                            <input type="checkbox" name="flagged" value={a.batch.id} aria-label={`Flag ${a.batch.id}`} className="size-4 accent-[var(--color-danger)]" />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-                <div className="mt-3">
-                  <SubmitButton>Confirm</SubmitButton>
-                </div>
-              </form>
-            </section>
           ) : mayWork ? (
-            <section className={CARD}>
-              <form action={submitInvestigation}>
-                <input type="hidden" name="deviation_id" value={id} />
-                <label htmlFor="investigation" className="text-base font-semibold">
-                  Cause and correction
-                </label>
-                <textarea
-                  id="investigation"
-                  name="text"
-                  required
-                  rows={6}
-                  defaultValue={stages.investigated?.text ?? ""}
-                  className="mt-2 block w-full rounded-md border border-line bg-surface px-3 py-2 text-sm"
-                />
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <label className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
-                    <input type="checkbox" name="recommend_capa" defaultChecked={Boolean(stages.investigated?.capa)} className="size-4 accent-[var(--color-accent)]" />
-                    Recommend a CAPA
-                  </label>
-                  <input
-                    name="capa_reason"
-                    aria-label="What the CAPA should fix"
-                    placeholder="What it should fix"
-                    defaultValue={stages.investigated?.capa?.reason ?? ""}
-                    className="min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-1.5 text-sm"
-                  />
-                </div>
-                <div className="mt-3">
-                  <SubmitButton>Submit for QA approval</SubmitButton>
-                </div>
-              </form>
-            </section>
+            <>
+              <section className={CARD}>
+                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} text={stages.investigated?.text ?? ""} causeType={stages.investigated?.causeType ?? null} capa={stages.investigated?.capa ?? null} />
+              </section>
+              {needsBatches && (
+                <section className={CARD}>
+                  <h2 className="text-base font-semibold">
+                    Other batches
+                    <span className="ml-3 text-sm font-normal text-muted">{causeType === "material" ? "Share a material lot" : "Ran on the equipment just before or after"}</span>
+                  </h2>
+                  <form action={confirmBatches} className="mt-2">
+                    <input type="hidden" name="deviation_id" value={id} />
+                    {toConfirm.length === 0 ? (
+                      <p className="text-sm text-muted">None</p>
+                    ) : (
+                      <table className="w-full text-left text-sm">
+                        <thead className="border-b border-line text-xs text-muted">
+                          <tr>
+                            <th className="py-1.5 pr-4 font-medium">Batch</th>
+                            <th className="py-1.5 pr-4 font-medium">Status</th>
+                            <th className="py-1.5 pr-4 font-medium">Shares</th>
+                            <th className="py-1.5 text-right font-medium">Flag</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-line">
+                          {toConfirm.map((a) => (
+                            <tr key={a.batch.id} className="align-top">
+                              <td className="py-1.5 pr-4">
+                                <Link href={`/records/sap/${a.batch.id}?from=${id}`} className="whitespace-nowrap font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline">
+                                  {a.batch.id}
+                                </Link>
+                              </td>
+                              <td className={`whitespace-nowrap py-1.5 pr-4 ${a.batch.status === "Released" ? "font-medium" : "text-muted"}`}>{a.batch.status}</td>
+                              <td className="py-1.5 pr-4 text-muted">{a.reasons.join(" · ")}</td>
+                              <td className="py-1.5 text-right">
+                                <input type="checkbox" name="flagged" value={a.batch.id} aria-label={`Flag ${a.batch.id}`} className="size-4 accent-[var(--color-danger)]" />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    <div className="mt-3">
+                      <SubmitButton>Submit for QA approval</SubmitButton>
+                    </div>
+                  </form>
+                </section>
+              )}
+            </>
           ) : stages.investigated ? (
             <section className={CARD}>
               <h2 className="text-base font-semibold">Cause and correction</h2>
+              {stages.investigated.causeType && <p className="mt-1 text-sm text-muted">Cause type: {causeLabel(stages.investigated.causeType)}</p>}
               <p className="mt-2 whitespace-pre-wrap text-sm">{stages.investigated.text}</p>
               {stages.investigated.capa && (
                 <p className="mt-3 text-sm">
@@ -289,6 +280,7 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
       <li>
         <h3 className="text-sm font-semibold">
           1. Other batches
+          {review.causeType && <span className="ml-3 font-normal text-muted">Cause type: {causeLabel(review.causeType)}</span>}
           {missed > 0 && <span className="ml-3 font-medium text-danger">{plural(missed, "released batch", "released batches")} not flagged</span>}
         </h3>
         {review.batches.length === 0 ? (
@@ -313,7 +305,7 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
                   </td>
                   <td className={`whitespace-nowrap py-1.5 pr-4 ${b.released ? "font-medium" : "text-muted"}`}>{b.status}</td>
                   <td className="py-1.5 pr-4 text-muted">{b.reasons.join(" · ")}</td>
-                  <td className={`whitespace-nowrap py-1.5 ${b.flagged ? "font-medium text-danger" : "text-muted"}`}>{b.flagged ? "Flagged" : "Not flagged"}</td>
+                  <td className={`whitespace-nowrap py-1.5 ${b.flagged ? "font-medium text-danger" : "text-muted"}`}>{b.flagged ? "Flagged" : b.listed ? "Not flagged" : "Not shown to the operator"}</td>
                 </tr>
               ))}
             </tbody>

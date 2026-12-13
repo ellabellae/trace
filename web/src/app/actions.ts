@@ -7,14 +7,15 @@ import { after } from "next/server";
 import { logAction } from "@/lib/action-log";
 import { sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
+import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
 import { assess } from "@/lib/queue";
 import { allLinks } from "@/lib/related";
 import { reviewFor } from "@/lib/review";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
-import type { Deviation, Site } from "@/lib/site/types";
-import { stagesFor } from "@/lib/stages";
+import type { Deviation, Site, Stages } from "@/lib/site/types";
+import { returnedByQa } from "@/lib/stages";
 
 // --- Sign-in --------------------------------------------------------------
 
@@ -63,39 +64,60 @@ export async function assignToMe(formData: FormData) {
   refresh(deviationId);
 }
 
-// Assessed: the operator confirms the other batches Trace listed, flagging any.
+// Investigated: the operator's cause and correction, with the type of cause.
+// A material or equipment cause can reach other batches, so the operator is
+// shown those next; any other cause goes straight to QA.
+export async function saveCause(formData: FormData) {
+  const deviationId = String(formData.get("deviation_id"));
+  const text = String(formData.get("text") ?? "").trim();
+  const causeType = String(formData.get("cause_type") ?? "");
+  if (!text || !isCauseType(causeType)) return; // the form requires both; this guards a direct call
+  const { session, site, deviation } = await worker(deviationId);
+  const at = new Date().toISOString();
+  const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
+  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, causeType, capa } };
+  const toQa = !needsOtherBatches(causeType);
+  if (toQa) steps.assessed = { by: session.person.id, at, flagged: [], listed: [] };
+  else delete steps.assessed; // confirmed again for this cause
+  await saveStages(deviationId, steps);
+  await updateDeviation(deviationId, { state: toQa ? "Awaiting QA approval" : "Investigating" });
+  await logAction({
+    seat: session.role,
+    personId: session.person.id,
+    action: "investigated",
+    deviationId,
+    target: deviationId,
+    detail: { cause_type: causeType, ...(capa ? { capa_recommended: capa.reason ?? "yes" } : {}) },
+  });
+  refresh(deviationId);
+  if (toQa) await evaluateAfter(site, { ...deviation, steps, state: "Awaiting QA approval" });
+}
+
+// Assessed: the operator confirms the other batches the cause brought up,
+// flagging any. That sends the investigation to QA.
 export async function confirmBatches(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
   const { session, site, deviation } = await worker(deviationId);
-  const listed = new Set(assess(site, deviation, await allLinks()).affected.map((a) => a.batch.id));
-  const flagged = formData.getAll("flagged").map(String).filter((id) => listed.has(id));
-  await saveStages(deviationId, { ...deviation.steps, assessed: { by: session.person.id, at: new Date().toISOString(), flagged } });
-  if (deviation.state !== "Investigating") await updateDeviation(deviationId, { state: "Investigating" });
-  await logAction({ seat: session.role, personId: session.person.id, action: "assessed", deviationId, target: deviationId, detail: { listed: String(listed.size), flagged: flagged.join(", ") } });
-  refresh(deviationId);
-}
-
-// Investigated: the operator's cause and correction. Submitting sends it to
-// QA; nothing stands in the way. The evaluator then prepares QA's third check.
-export async function submitInvestigation(formData: FormData) {
-  const deviationId = String(formData.get("deviation_id"));
-  const text = String(formData.get("text") ?? "").trim();
-  if (!text) return; // the form requires it; this guards a direct call
-  const { session, site, deviation } = await worker(deviationId);
-  if (!stagesFor(deviation).assessed) throw new Error("The other batches are confirmed first");
-  const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
-  const steps = { ...deviation.steps, investigated: { by: session.person.id, at: new Date().toISOString(), text, capa } };
+  const causeType = deviation.steps?.investigated?.causeType;
+  if (!needsOtherBatches(causeType) || returnedByQa(deviation)) throw new Error("The cause comes first");
+  const links = await allLinks();
+  const listed = batchesForCause(assess(site, deviation, links).affected, causeType).map((a) => a.batch.id);
+  const flagged = formData.getAll("flagged").map(String).filter((id) => listed.includes(id));
+  const steps: Stages = { ...deviation.steps, assessed: { by: session.person.id, at: new Date().toISOString(), flagged, listed } };
   await saveStages(deviationId, steps);
   await updateDeviation(deviationId, { state: "Awaiting QA approval" });
-  await logAction({ seat: session.role, personId: session.person.id, action: "investigated", deviationId, target: deviationId, detail: capa ? { capa_recommended: capa.reason ?? "yes" } : undefined });
+  await logAction({ seat: session.role, personId: session.person.id, action: "assessed", deviationId, target: deviationId, detail: { listed: String(listed.length), flagged: flagged.join(", ") } });
   refresh(deviationId);
+  await evaluateAfter(site, { ...deviation, steps, state: "Awaiting QA approval" });
+}
 
-  const submitted: Deviation = { ...deviation, steps, state: "Awaiting QA approval" };
+// Once the investigation is with QA, the evaluator prepares QA's third check.
+async function evaluateAfter(site: Site, submitted: Deviation) {
   const links = await allLinks();
   after(async () => {
     const { affected, recurrence } = assess(site, submitted, links);
     const error = await ensureEvaluation(site, submitted, reviewFor(submitted, affected, recurrence));
-    if (error) console.error(`Evaluator did not run for ${deviationId}: ${error}`);
+    if (error) console.error(`Evaluator did not run for ${submitted.id}: ${error}`);
   });
 }
 
