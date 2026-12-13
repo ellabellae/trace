@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { SeatSwitcher } from "@/components/seat-switcher";
-import { currentSeat, seatPerson } from "@/lib/seat";
+import { signOut } from "@/app/actions";
+import { NavTabs } from "@/components/nav-tabs";
+import { ROLE_LABEL } from "@/lib/rules";
+import { currentSession } from "@/lib/session";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -10,28 +12,35 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Trace",
-  description: "A workspace for investigating pharmaceutical manufacturing deviations.",
+  description: "A shared workspace for a pharmaceutical site's deviations.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ seat }, investigator, qa] = await Promise.all([currentSeat(), seatPerson("investigator"), seatPerson("qa")]);
+  const session = await currentSession();
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-2.5">
+        <header className="border-b border-line bg-surface print:border-0">
+          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-2.5">
             <Link href="/" className="text-lg font-semibold tracking-tight">
               Trace
             </Link>
-            <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">
-              Simulated site
-            </span>
-            <div className="ml-auto">
-              <SeatSwitcher seat={seat} people={{ investigator, qa }} />
-            </div>
+            <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">Simulated site</span>
+            {session && <NavTabs />}
+            {session && (
+              <form action={signOut} className="ml-auto flex items-center gap-3 text-sm print:hidden">
+                <span>
+                  <span className="font-medium">{session.person.name}</span>
+                  <span className="text-muted">, {ROLE_LABEL[session.role]}</span>
+                </span>
+                <button type="submit" className="rounded-md border border-line px-2.5 py-1 text-muted hover:bg-paper hover:text-ink">
+                  Switch person
+                </button>
+              </form>
+            )}
           </div>
         </header>
-        <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
+        <main className="mx-auto max-w-[1600px] px-5 py-6">{children}</main>
       </body>
     </html>
   );

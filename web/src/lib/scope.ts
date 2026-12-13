@@ -1,8 +1,7 @@
-// Which other batches may be affected, and the classification Trace
-// proposes. Lookups across the site's records, no AI. Each result says why
-// it was surfaced.
+// Which other batches may be affected. Lookups across the site's records,
+// no AI. Each result says why it was surfaced.
 import { siteTime } from "./format";
-import type { BatchRecord, Classification, Deviation, Site } from "./site/types";
+import type { BatchRecord, Deviation, Site } from "./site/types";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -47,23 +46,4 @@ export function affectedBatches(site: Site, deviation: Deviation): AffectedBatch
     .map(([id, reasons]) => ({ batch: site.batch_records.find((b) => b.id === id)!, reasons: [...reasons] }))
     .filter((a) => a.batch)
     .sort((a, b) => b.reasons.length - a.reasons.length || b.batch.started_at.localeCompare(a.batch.started_at));
-}
-
-export type Proposal = { classification: Classification; basis: string[] };
-
-// A proposal only: the QA approver classifies. Critical is never proposed,
-// because that judgement about patient risk belongs to the quality unit.
-export function proposeClassification(site: Site, deviation: Deviation, affected: AffectedBatch[]): Proposal {
-  const basis: string[] = [];
-  const batch = site.batch_records.find((b) => b.id === deviation.batch_id);
-  const outOfSpec = batch?.document.steps.flatMap((s) => s.readings.filter((r) => !r.in_spec).map((r) => `${r.parameter.toLowerCase()} at ${s.name.toLowerCase()}`)) ?? [];
-  if (outOfSpec.length) basis.push(`Out of specification on this batch: ${outOfSpec.join(", ")}.`);
-  const failed = site.lab_results.filter((r) => r.batch_id === deviation.batch_id && !r.passed);
-  if (failed.length) basis.push(`Failed lab result on this batch: ${failed.map((r) => r.test).join(", ")}.`);
-  if (basis.length) {
-    const released = affected.filter((a) => a.batch.status === "Released" && a.reasons.some((r) => r.startsWith("Same ")));
-    if (released.length) basis.push(`${released.length === 1 ? "One batch that shares" : `${released.length} batches that share`} a material lot with it ${released.length === 1 ? "has" : "have"} already been released.`);
-    return { classification: "major", basis };
-  }
-  return { classification: "minor", basis: ["No reading on the batch record is out of specification and no lab result failed."] };
 }
