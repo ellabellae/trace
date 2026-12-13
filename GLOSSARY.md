@@ -13,20 +13,20 @@ The written work that establishes a deviation's root cause and scope. It is the 
 _Avoid_: Case, CAPA (for the work), ticket
 
 **Investigator**:
-The operations engineer who writes the investigation. Trace's primary user.
-_Avoid_: Operator, user
+The person who works a deviation and writes its investigation. Trace's primary user. On screen the role is labelled "Operator".
+_Avoid_: User
 
-**QA approver**:
+**QA reviewer**:
 The member of the quality unit who approves or returns an investigation. Never the person who owns it.
-_Avoid_: Reviewer, QA reviewer, manager
+_Avoid_: QA approver, manager
 
 **Manager**:
 The person who decides whether a CAPA is opened. Investigators recommend; managers decide.
 _Avoid_: Leadership, director, QA approver
 
 **Operator**:
-The person on the production line named in a batch record step. Not a user of Trace.
-_Avoid_: Investigator, engineer
+In a batch record, the person named as performing a step. On Trace's sign-in screen, the role label for the investigator.
+_Avoid_: Engineer
 
 **CAPA**:
 A corrective or preventive action opened when an investigation finds a higher-risk, recurring or systemic problem. Every deviation gets an investigation; only some get a CAPA.

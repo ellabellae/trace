@@ -248,6 +248,35 @@ language sql stable as $$
 $$;
 
 -- ---------------------------------------------------------------------------
+-- The SOP sections that govern what a deviation is about, by keyword and by
+-- meaning over the deviation's description. The deviation-management SOP is
+-- left out: it governs every deviation and says nothing about this one.
+-- The table is filled by pipeline/site/embed_sops.py.
+create table if not exists sop_sections (
+  sop_id text not null, sop_title text not null, number text not null, heading text not null, body text not null,
+  embedding vector(384),
+  search tsvector generated always as (to_tsvector('english', sop_title || ' ' || heading || ' ' || body)) stored,
+  primary key (sop_id, number));
+
+create or replace function sop_sections_for_deviation(q_id text, max_results int default 2)
+returns table (sop_id text, sop_title text, number text, heading text, body text, score double precision)
+language sql stable as $$
+  with q as (select embedding, to_tsvector('english', description) as words from deviations where deviations.id = q_id),
+  query as (select to_tsquery('english', string_agg(quote_literal(lexeme), ' | ')) as any_word from q, unnest(q.words)),
+  library as (select * from sop_sections where sop_sections.sop_id <> 'SOP-QA-010'),
+  k as (select s.sop_id, s.number, row_number() over (order by ts_rank(s.search, query.any_word) desc, s.sop_id, s.number)::int as rank
+          from library s, query where s.search @@ query.any_word),
+  m as (select s.sop_id, s.number, row_number() over (order by s.embedding <=> q.embedding, s.sop_id, s.number)::int as rank
+          from library s, q where s.embedding is not null and q.embedding is not null)
+  select s.sop_id, s.sop_title, s.number, s.heading, s.body,
+         coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + m.rank), 0)
+    from library s left join k using (sop_id, number) left join m using (sop_id, number)
+   where k.rank is not null or m.rank is not null
+   order by 6 desc, 1, 3
+   limit max_results;
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Where the scoring script stores its results, for the app's results page.
 
 create table if not exists retrieval_scores (

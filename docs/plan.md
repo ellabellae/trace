@@ -5,11 +5,10 @@ Vocabulary is defined in `GLOSSARY.md`. The reasoning for the simulated site is 
 
 ## What Trace is
 
-Trace is one shared workspace for a site's deviations, built for the investigators who work them and read downstream by managers and inspectors. It has three tabs:
+Trace is one shared workspace for a site's deviations, built for the people who work them and read downstream by inspectors. It has two tabs. A third, CAPA management, is parked until these two are solid (see the end of this document):
 
 1. **Deviations**: a prioritised queue, and for each deviation a map of its linked records, the steps to work it, and how similar past deviations were handled.
 2. **Library**: every deviation with its documents, actions and approvals, laid out for an inspector.
-3. **CAPA management**: the problems managers should decide on, ranked.
 
 Design rules:
 
@@ -19,27 +18,32 @@ Design rules:
 
 ## People
 
-There are no passwords. A sign-in screen lists the site's people; you pick who you are, and the choice is remembered in the browser. The person's role decides what they can do:
+The sign-in screen offers a role and a name, nothing else. Two roles:
 
 | Role | Can do |
 |---|---|
-| Investigator | Assign a deviation to themselves, work the steps, recommend a CAPA. |
-| QA approver | Everything above, plus approve or return an investigation they do not own. |
-| Manager | Open a CAPA or decline one with a reason. |
+| Operator | Assign a deviation to themselves and work it. |
+| QA reviewer | Approve or return an investigation they do not own. |
+
+"Operator" is the label on screen for the person working a deviation (the glossary's investigator). There is no manager role while CAPA management is parked.
+
+## Words on screen
+
+Labels only. No sentences that explain the screen ("There are no passwords", "Pick a person"), no descriptions under role names, no job titles or shifts beside people's names. If a control needs a sentence to explain it, change the control.
 
 ## Tab 1: Deviations
 
-**Queue (left).** One row per open deviation: ID, short title, priority, status, owner, days left on the 30-day clock. Sorted by priority, then days left. "Assign to me" sets the owner.
+**Queue (left).** One row per open deviation: ID, short title, priority, status, owner, time left. Sorted by priority, then time left. Time left is a bar that is full at 30 days and empties as the clock runs down, so a deviation with 5 days left shows a short bar, with the number of days beside it. "Assign to me" sets the owner.
 
 Statuses: Unassigned, Investigating, Awaiting QA approval, Closed.
 
-**Steps strip (top).** Five fixed steps, each with an owner, a status and a short note:
+**Steps strip (top).** Under review with Ella on 13 December: likely to become a progress line with less to fill in. Until then: five fixed steps, each with an owner, a status and a short note:
 
 1. **Contain**: what was done to the affected batch or equipment straight away.
 2. **Find the cause**
 3. **Check other batches**: Trace lists the batches that share the lot or equipment; the investigator records the outcome. Required by 21 CFR 211.192.
-4. **Correction**: the fix for this instance, plus a tick box "Recommend a CAPA" with a reason. The tick sends the deviation to the CAPA tab; managers decide there.
-5. **QA approval**: a named sign-off by a QA approver who is not the owner. Required by 21 CFR 211.192.
+4. **Correction**: the fix for this instance.
+5. **QA approval**: a named sign-off by a QA reviewer who is not the owner. Required by 21 CFR 211.192.
 
 The steps are a common shape for a deviation record, not taken from a published source. Steps 3 and 5 are the two the rule itself requires.
 
@@ -57,7 +61,7 @@ Two marks, visually different:
 
 A node opens its records only on click, each with its source system and record number.
 
-**Right panel.** The SOP section that governs the step where the deviation occurred, and recommended next actions for the current step, drawn from that SOP and from how similar past deviations were handled.
+**Right panel.** The one SOP section that governs what the deviation is about, from `sop_sections_for_deviation`: a missing signature shows the second-person verification section, not the SOP for the process step it happened in. Below it, what was done for similar past deviations. Nothing is recommended from an SOP section that is not about the deviation.
 
 **See other deviations (bottom).** Opens the related past deviations from `related_deviations` (records, keyword and meaning, scored against the answer key). Each shows why it matched, the cause recorded, what was done, whether a CAPA was opened, and whether the problem came back afterwards.
 
@@ -91,31 +95,9 @@ Each challenge is answered with evidence or a recorded disagreement before the i
 
 ## Tab 2: Library
 
-A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page. At its top is a **timeline of how the deviation was handled**: raised, assigned, each of the five steps completed, any challenge raised and answered, a CAPA recommended and decided, and QA approval, each with the person and the date. Below it are the linked documents by source system and record number.
+A list of all deviations, newest first, searchable: ID, title, date, cause, actions taken, CAPA link, approver. Each row opens a single printable record page. At its top is a **timeline of how the deviation was handled**: raised, assigned, each of the five steps completed, any challenge raised and answered, a CAPA recommended and decided, and QA approval, each with the person and the date. Below it are the linked documents by source system and record number. The timeline is drawn as a line with a point per event, not written as a list.
 
 For deviations worked in the app, the timeline comes from the action log. For the site's historical deviations only the dates the records hold are shown (raised, CAPA opened, effectiveness check, closed); no dates are invented to fill the gaps.
-
-## Tab 3: CAPA management
-
-A ranked list of problems for managers. Two sources feed it:
-
-- Deviations where the investigator ticked "Recommend a CAPA".
-- Recurring problems Trace detects itself: groups of related deviations with no CAPA, or with a CAPA after which the problem came back.
-
-A recurring problem is the same kind of event, in the same place, at least three times. Trace finds them by unsupervised clustering (HDBSCAN) of the deviation embeddings, restricted to deviations that share a process step or equipment, with a smallest group of three. No setting is chosen from the answer key; the key is used only to score the result (seven of the eight planted problems found).
-
-Each row shows its inputs side by side and a rank built from them:
-
-| Input | Meaning |
-|---|---|
-| Batches affected | Across all deviations in the group |
-| Recurrence | How many times, and whether a past CAPA failed |
-| Cause type | As recorded by investigators; repeated "person" causes raise the rank |
-| FDA exposure | How many distinct warning letters contain a finding close in meaning to this problem, with the most-cited rule among them and its FY2025 citation count |
-
-FDA exposure measures how often FDA has acted on this kind of failure at other firms. It is not a measure of patient harm; severity and batches affected stand for that.
-
-Actions per row: **Open a CAPA** or **Decline with a reason**. Both are recorded with the manager's name. Each row also shows a count-per-month trend for its group. There is no forecast.
 
 ## Build order
 
@@ -124,7 +106,6 @@ Cut from the bottom if time runs out.
 1. Deviations tab: sign-in, queue with priority, record map, steps strip, see other deviations.
 2. Evaluator.
 3. Library.
-4. CAPA management.
 
 Then: results page (retrieval scores; held-out letters run through the evaluator beside FDA's actual criticism), deploy, two rehearsals.
 
@@ -142,10 +123,8 @@ Then: results page (retrieval scores; held-out letters run through the evaluator
 
 - `deviations.title`: a short title for the queue, generated once from the existing description.
 - `deviations.steps`: the five steps with owner, status, note and time. Closed deviations are filled from their existing sections.
-- `deviations.capa_recommended` and reason.
-- `capa_decisions` (app side): problem, decision, reason, manager, time.
 - `precedents_for_text` takes the search text as an argument, so the evaluator can include the cause and correction.
-- `fda_exposure`: for a piece of text, the count of distinct warning letters with a close finding.
+- `sop_sections` and `sop_sections_for_deviation`: the SOP section closest to a deviation's description.
 
 ## Decisions kept from earlier designs
 
@@ -179,3 +158,31 @@ Object to any of these and they change.
 
 - **Embedding retrieval of similar deviations.** Salami H, Smith-Goettler B, Yadav V (Merck & Co.). "How can language models assist with pharmaceuticals manufacturing deviations and investigations?" *International Journal of Pharmaceutics* 669:125100, 2025. doi:[10.1016/j.ijpharm.2024.125100](https://doi.org/10.1016/j.ijpharm.2024.125100), [PubMed 39701477](https://pubmed.ncbi.nlm.nih.gov/39701477/). The authors build a deviation dataset and evaluate two things: generative models (GPT, Claude) for extracting knowledge from deviation reports, and text embedding models for finding similar past incidents by similarity in vector space. They report highly accurate entity extraction, and that embeddings capture meaning in certain deviation categories, not all. Trace uses both ideas: extraction for FDA findings, embeddings as one of three retrieval methods.
 - **21 CFR 211.192**, production record review: unexplained discrepancies must be investigated, the investigation must extend to other batches that may be affected, and the quality unit reviews it.
+
+## Parked: CAPA management
+
+Parked on 13 December so the Deviations and Library tabs can be finished properly. The database side exists (`recurring_problems`, `fda_exposure`, `deviations.problem_group`); no screen is built. The design is kept below, commented out.
+
+<!--
+## Tab 3: CAPA management
+
+A ranked list of problems for managers. Two sources feed it:
+
+- Deviations where the investigator ticked "Recommend a CAPA".
+- Recurring problems Trace detects itself: groups of related deviations with no CAPA, or with a CAPA after which the problem came back.
+
+A recurring problem is the same kind of event, in the same place, at least three times. Trace finds them by unsupervised clustering (HDBSCAN) of the deviation embeddings, restricted to deviations that share a process step or equipment, with a smallest group of three. No setting is chosen from the answer key; the key is used only to score the result (seven of the eight planted problems found).
+
+Each row shows its inputs side by side and a rank built from them:
+
+| Input | Meaning |
+|---|---|
+| Batches affected | Across all deviations in the group |
+| Recurrence | How many times, and whether a past CAPA failed |
+| Cause type | As recorded by investigators; repeated "person" causes raise the rank |
+| FDA exposure | How many distinct warning letters contain a finding close in meaning to this problem, with the most-cited rule among them and its FY2025 citation count |
+
+FDA exposure measures how often FDA has acted on this kind of failure at other firms. It is not a measure of patient harm; severity and batches affected stand for that.
+
+Actions per row: **Open a CAPA** or **Decline with a reason**. Both are recorded with the manager's name. Each row also shows a count-per-month trend for its group. There is no forecast.
+-->
