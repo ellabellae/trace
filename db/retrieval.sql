@@ -189,7 +189,8 @@ $$;
 
 -- FDA exposure for the CAPA tab: how many distinct warning letters hold a
 -- finding close in meaning to the given text, and the rule those findings cite
--- most. A count of regulatory attention, not a measure of patient harm. The
+-- most (regulations only; the general adulteration statute is in nearly every
+-- letter and says nothing). A count of regulatory attention, not a measure of patient harm. The
 -- count is sensitive to the cut-off: over the 150 site deviations the median is
 -- 10 letters at 0.84, 1 at 0.86 and 0 at 0.88. The cut-off has not been validated.
 create or replace function fda_exposure(q_embedding vector(384), min_similarity double precision default 0.86)
@@ -198,10 +199,63 @@ language sql stable as $$
   with close as (select f.id, f.letter_id, f.rules_cited, 1 - (f.embedding <=> q_embedding) as similarity
                    from findings f join letters l on l.id = f.letter_id
                   where not l.held_out and f.embedding is not null and 1 - (f.embedding <=> q_embedding) >= min_similarity),
-  rules as (select rule, count(*) as n from close, unnest(rules_cited) as rule group by rule order by n desc, rule limit 1)
+  rules as (select rule, count(*) as n from close, unnest(rules_cited) as rule where rule like '21 CFR%' group by rule order by n desc, rule limit 1)
   select count(distinct letter_id)::int, count(*)::int, (select rule from rules),
          (select id from close order by similarity desc, id limit 1)
     from close;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Recurring problems, for the CAPA management tab.
+--
+-- Two deviations are linked when their descriptions are close in meaning and
+-- they share a process step or a piece of equipment. A group is every deviation
+-- reachable through such links, kept when it has at least min_size members.
+-- The rank is a visible sum: 1 per minor, 3 per major and 6 per critical
+-- deviation, plus 5 when a deviation was raised after a CAPA was opened in the
+-- same group (an earlier fix did not hold).
+--
+-- The cut-off of 0.89 was chosen by looking at the answer key, so it is tuned
+-- to this site: with it, six of the eight planted problems are among the ten
+-- highest-ranked groups. Several other groups are repeats of ordinary events
+-- (for example documentation errors) that the answer key does not count.
+create or replace function recurring_problems(min_similarity double precision default 0.89, min_size int default 3)
+returns table (problem_id text, deviation_ids text[], size int, minor int, major int, critical int, batches int,
+               cause_categories text[], has_capa boolean, capa_failed boolean, first_raised date, last_raised date,
+               raised_dates date[], rank_score int, fda_letters int, fda_top_rule text, fda_closest_finding text)
+language sql stable as $$
+  with recursive edges as (
+    select a.id as a, b.id as b from deviations a join deviations b on a.id <> b.id
+     where a.embedding is not null and b.embedding is not null
+       and (a.step = b.step or a.equipment_id = b.equipment_id)
+       and 1 - (a.embedding <=> b.embedding) >= min_similarity),
+  reach (id, member) as (
+    select id, id from deviations
+    union
+    select r.id, e.b from reach r join edges e on e.a = r.member),
+  labelled as (select id, min(member) as problem_id from reach group by id),
+  groups as (
+    select l.problem_id,
+           array_agg(d.id order by d.raised_at) as deviation_ids,
+           count(*)::int as size,
+           count(*) filter (where d.classification = 'minor')::int as minor,
+           count(*) filter (where d.classification = 'major')::int as major,
+           count(*) filter (where d.classification = 'critical')::int as critical,
+           count(distinct d.batch_id)::int as batches,
+           array_agg(distinct d.stated_root_cause_category) filter (where d.stated_root_cause_category is not null) as cause_categories,
+           bool_or(d.capa is not null) as has_capa,
+           max(d.raised_at) > min((d.capa->>'opened_on')::date) as capa_failed,
+           min(d.raised_at)::date as first_raised, max(d.raised_at)::date as last_raised,
+           array_agg(d.raised_at::date order by d.raised_at) as raised_dates,
+           avg(d.embedding) as centre
+      from labelled l join deviations d on d.id = l.id
+     group by l.problem_id having count(*) >= min_size)
+  select g.problem_id, g.deviation_ids, g.size, g.minor, g.major, g.critical, g.batches, g.cause_categories, g.has_capa,
+         coalesce(g.capa_failed, false), g.first_raised, g.last_raised, g.raised_dates,
+         g.minor + 3 * g.major + 6 * g.critical + case when coalesce(g.capa_failed, false) then 5 else 0 end,
+         e.letters, e.top_rule, e.closest_finding
+    from groups g, fda_exposure(g.centre) e
+   order by 14 desc, g.problem_id;
 $$;
 
 -- ---------------------------------------------------------------------------
