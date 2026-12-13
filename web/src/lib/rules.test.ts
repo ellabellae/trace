@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { approvalBlock, canAssign, canDecideCapa, canWork, clockFor, roleOf } from "./rules.ts";
+import { approvalBlock, canAssign, canWork, clockFor, roleOf } from "./rules.ts";
 import { priorityFor } from "./priority.ts";
-import { statusOf, stepsFor } from "./steps.ts";
+import { stagesFor, statusOf } from "./stages.ts";
+import { timelineFor, type Logged } from "./timeline.ts";
 import type { Deviation, Person } from "./site/types.ts";
 
 const engineer: Person = { id: "eng", name: "E", role: "Operations engineer", department: "operations", shift: "A", training: [] };
@@ -20,8 +21,8 @@ test("the author can never approve their own investigation, even from the qualit
 
 test("operations cannot approve, and nothing is approved before it is submitted", () => {
   const other: Person = { ...engineer, id: "other" };
-  assert.match(approvalBlock(deviation({}), other)!, /Only a QA approver/);
-  assert.match(approvalBlock(deviation({ state: "Investigating" }), qa)!, /not been sent/);
+  assert.match(approvalBlock(deviation({}), other)!, /Only a QA reviewer/);
+  assert.match(approvalBlock(deviation({ state: "Investigating" }), qa)!, /not awaiting/);
 });
 
 test("only the owner works the steps, and only before QA approval", () => {
@@ -30,17 +31,13 @@ test("only the owner works the steps, and only before QA approval", () => {
   assert.equal(canWork(deviation({ state: "Awaiting QA approval" }), engineer), false);
 });
 
-test("a deviation nobody owns can be taken by an investigator or QA approver, not by a manager or an operator", () => {
+test("a deviation nobody owns can be taken by an operator only", () => {
   const unowned = deviation({ state: "Open", owner: null });
-  const supervisor: Person = { ...engineer, id: "sup", role: "Shift supervisor" };
-  const operator: Person = { ...engineer, id: "op", role: "Filling operator" };
+  const fillingOperator: Person = { ...engineer, id: "op", role: "Filling operator" };
   assert.equal(canAssign(unowned, engineer), true);
-  assert.equal(canAssign(unowned, qa), true);
-  assert.equal(canAssign(unowned, supervisor), false);
+  assert.equal(canAssign(unowned, qa), false);
   assert.equal(canAssign(deviation({ state: "Open" }), engineer), false);
-  assert.equal(roleOf(operator), null);
-  assert.equal(canDecideCapa(supervisor), true);
-  assert.equal(canDecideCapa(qa), false);
+  assert.equal(roleOf(fillingOperator), null);
 });
 
 test("status: Open with nobody on it is Unassigned; older states show as Investigating", () => {
@@ -50,28 +47,48 @@ test("status: Open with nobody on it is Unassigned; older states show as Investi
   assert.equal(statusOf({ state: "Closed", owner: "eng" }), "Closed");
 });
 
-test("a closed deviation's steps are read from its sections", () => {
-  const steps = stepsFor(
+test("a historical deviation's stages are read from its sections, with no dates invented", () => {
+  const stages = stagesFor(
     deviation({
       state: "Closed",
       approver: "qa",
       closed_at: "2026-12-10",
-      stated_root_cause_category: "Equipment",
       steps: null,
       sections: {
         event_and_containment: "Batch held.",
-        root_cause_and_correction: "The chiller tripped. The flow switch was replaced.",
+        root_cause_and_correction: "The chiller tripped at 0.5 bar. The flow switch was replaced.",
         impact_and_classification: "This batch only.",
         capa_decision: "No CAPA was opened.",
         occurred_before: null,
       },
     }),
   );
-  assert.equal(steps.cause.note, "The chiller tripped.");
-  assert.equal(steps.cause.cause_type, "Equipment");
-  assert.equal(steps.correction.note, "The flow switch was replaced. No CAPA was opened.");
-  assert.equal(steps.qa_approval.owner, "qa");
-  assert.ok(Object.values(steps).every((s) => s.status === "Done"));
+  assert.equal(stages.immediateAction, "Batch held.");
+  assert.equal(stages.cause, "The chiller tripped at 0.5 bar.");
+  assert.equal(stages.correction, "The flow switch was replaced.");
+  assert.deepEqual(stages.assessed, { by: "eng", at: null, flagged: [], note: "This batch only." });
+  assert.deepEqual(stages.approved, { by: "qa", at: "2026-12-10" });
+});
+
+test("stages written by the app are read back, including the earlier five-step shape", () => {
+  const now = "2026-12-13T10:00:00.000Z";
+  const fresh = stagesFor(deviation({ state: "Investigating", steps: { assessed: { by: "eng", at: now, flagged: ["B1"] }, investigated: { by: "eng", at: now, text: "Seal worn. Seal replaced." } } }));
+  assert.deepEqual(fresh.assessed?.flagged, ["B1"]);
+  assert.equal(fresh.cause, "Seal worn.");
+  assert.equal(fresh.correction, "Seal replaced.");
+  const older = stagesFor(
+    deviation({
+      state: "Awaiting QA approval",
+      steps: {
+        other_batches: { owner: "eng", status: "Done", note: "None affected.", at: now },
+        cause: { owner: "eng", status: "Done", note: "Seal worn.", at: now },
+        correction: { owner: "eng", status: "Done", note: "Seal replaced.", at: now },
+      },
+    }),
+  );
+  assert.equal(older.investigated?.text, "Seal worn. Seal replaced.");
+  assert.equal(older.assessed?.by, "eng");
+  assert.equal(older.approved, null);
 });
 
 test("priority follows the rule in the plan", () => {
@@ -92,4 +109,46 @@ test("the 30-day clock counts from the day raised", () => {
   assert.equal(clockFor(deviation({ raised_at: "2026-11-15T23:10:00" }), today).status, "due_soon");
   assert.equal(clockFor(deviation({ raised_at: "2026-11-01T01:00:00" }), today).daysLeft, -11);
   assert.equal(clockFor(deviation({ raised_at: "2026-11-01T01:00:00", closed_at: "2026-11-21" }), today).closedInDays, 20);
+});
+
+test("a historical deviation's timeline shows only the dates its records hold", () => {
+  const d = deviation({
+    state: "Closed",
+    owner: "eng",
+    approver: "qa",
+    raised_by: "eng",
+    raised_at: "2026-03-02T08:00:00",
+    closed_at: "2026-03-20",
+    sections: { root_cause_and_correction: "A seal wore out. It was replaced." },
+    capa: { id: "CAPA-1", action: "Replace seals yearly", opened_on: "2026-03-10", effectiveness_check: { plan: "Check rejects.", result: "Effective", performed_on: "2026-06-01" } },
+  });
+  const line = timelineFor(d, []);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assessed", "Investigated", "CAPA opened", "QA approved", "Effectiveness check"]);
+  assert.deepEqual(line.map((e) => e.at), ["2026-03-02T08:00:00", null, null, "2026-03-10", "2026-03-20", "2026-06-01"]);
+});
+
+test("a timeline from the action log has a point per event, returns included", () => {
+  const at = (day: number) => new Date(2026, 11, day);
+  const d = deviation({ state: "Closed", owner: "eng", approver: "qa", closed_at: "2026-12-13" });
+  const log: Logged[] = [
+    { at: at(8), person_id: "eng", action: "assigned_to_self", target: d.id, detail: {} },
+    { at: at(9), person_id: "eng", action: "assessed", target: d.id, detail: {} },
+    { at: at(9), person_id: "eng", action: "investigated", target: d.id, detail: {} },
+    { at: at(9), person_id: "Trace", action: "evaluator_run", target: d.id, detail: {} },
+    { at: at(10), person_id: "qa", action: "investigation_returned", target: d.id, detail: { challenges: "4, 6", reason: "See the lot." } },
+    { at: at(11), person_id: "eng", action: "investigated", target: d.id, detail: {} },
+    { at: at(12), person_id: "qa", action: "investigation_approved", target: d.id, detail: {} },
+  ];
+  const line = timelineFor(d, log);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Assigned", "Assessed", "Investigated", "Returned by QA", "Investigated", "QA approved"]);
+  assert.deepEqual(line[4].challenges, [4, 6]);
+  assert.equal(line[4].note, "See the lot.");
+});
+
+test("a deviation QA sent back shows as Returned by QA until it is resubmitted", () => {
+  const sent = { by: "qa", at: "2026-12-10T10:00:00.000Z", note: null, challenges: [] };
+  const first = { by: "eng", at: "2026-12-09T10:00:00.000Z", text: "x" };
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: first, returns: [sent] } })), "Returned by QA");
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng", steps: { investigated: { ...first, at: "2026-12-11T10:00:00.000Z" }, returns: [sent] } })), "Investigating");
+  assert.equal(statusOf(deviation({ state: "Investigating", owner: "eng" })), "Investigating");
 });

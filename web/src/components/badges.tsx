@@ -1,10 +1,11 @@
 import { CLOCK_DAYS, type Clock } from "@/lib/rules";
-import type { Priority, PriorityLevel } from "@/lib/priority";
-import type { Status } from "@/lib/steps";
+import { DAYS_SOON, DAYS_URGENT, type Priority, type PriorityLevel } from "@/lib/priority";
+import type { Status } from "@/lib/stages";
 
 const STATUS_STYLE: Record<Status, string> = {
   Unassigned: "bg-surface text-ink border-ink/40 border-dashed",
   Investigating: "bg-accent-soft text-accent border-accent/20",
+  "Returned by QA": "bg-warn-soft text-warn border-warn/40",
   "Awaiting QA approval": "bg-ink text-surface border-ink",
   Closed: "bg-paper text-muted border-line",
 };
@@ -48,34 +49,27 @@ export function PriorityPill({ priority, align = "left" }: { priority: Priority;
   );
 }
 
-// The 30-day clock: a bar that fills as the days pass, and the days left in words.
+// Time left on the 30-day clock: a bar that is full at 30 days and empties as
+// the clock runs down, coloured by urgency, with the number of days beside it.
 export function ClockBar({ clock }: { clock: Clock }) {
   if (clock.status === "closed") {
     return <span className="text-sm text-muted">Closed in {clock.closedInDays} days</span>;
   }
-  const filled = Math.min(100, Math.max(4, (Math.min(clock.day, CLOCK_DAYS) / CLOCK_DAYS) * 100));
-  const tone =
-    clock.status === "overdue" ? "bg-danger" : clock.status === "due_soon" ? "bg-warn" : "bg-accent";
-  const text =
-    clock.status === "overdue"
-      ? `${-clock.daysLeft} days overdue`
-      : clock.daysLeft === 0
-        ? "Due today"
-        : `${clock.daysLeft} days left`;
+  const over = clock.daysLeft < 0;
+  const left = Math.min(100, Math.max(0, (clock.daysLeft / CLOCK_DAYS) * 100));
+  const urgent = clock.daysLeft <= DAYS_URGENT;
+  const soon = clock.daysLeft <= DAYS_SOON;
+  const bar = urgent ? "bg-danger" : soon ? "bg-warn" : "bg-accent";
+  const words = urgent ? "text-danger" : soon ? "text-warn" : "text-ink";
   return (
-    <div className="w-36">
-      <div className="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${filled}%` }} />
-      </div>
-      <div className="mt-1 flex justify-between text-xs">
-        <span className={clock.status === "overdue" ? "font-medium text-danger" : clock.status === "due_soon" ? "font-medium text-warn" : ""}>
-          {text}
-        </span>
-        <span className="text-muted">
-          day {clock.day} of {CLOCK_DAYS}
-        </span>
-      </div>
-    </div>
+    <span className="flex items-center gap-2" title={`Day ${clock.day} of the ${CLOCK_DAYS} days allowed to close a deviation`}>
+      <span className={`block h-1.5 w-24 overflow-hidden rounded-full ${over ? "bg-danger/25" : "bg-line"}`} aria-hidden>
+        <span className={`block h-full rounded-full ${bar}`} style={{ width: `${left}%` }} />
+      </span>
+      <span className={`whitespace-nowrap text-xs font-medium tabular-nums ${words}`}>
+        {over ? `${-clock.daysLeft} days overdue` : clock.daysLeft === 1 ? "1 day left" : `${clock.daysLeft} days left`}
+      </span>
+    </span>
   );
 }
 
