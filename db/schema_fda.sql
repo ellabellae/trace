@@ -33,6 +33,7 @@ create table findings (
   fda_requested    text,
   failure_quote    text not null,           -- copied word for word from the letter
   criticism_quote  text,
+  embedding        vector(384),             -- gte-small, filled by pipeline/fda/embed_findings.py
   -- keyword search over the parts an investigator's wording could match
   search tsvector generated always as (
     to_tsvector('english',
@@ -44,6 +45,7 @@ create table findings (
 create index findings_letter_idx on findings (letter_id);
 create index findings_search_idx on findings using gin (search);
 create index findings_rules_idx  on findings using gin (rules_cited);
+create index findings_embedding_idx on findings using hnsw (embedding vector_cosine_ops);
 
 create table citation_counts (
   fiscal_year       int  not null,
