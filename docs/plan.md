@@ -87,7 +87,7 @@ The operator never sees the evaluator. It works for the QA reviewer, who decides
 
 1. **Other batches**: the batches sharing the lot or equipment, and whether the operator's assessment covered them.
 2. **Occurred before**: the related past deviations, the cause recorded each time, and whether it came back after the fix. Above the list, one line from `cause_pattern` states the pattern, for example "3 similar deviations in 18 months, all closed as operator error, no CAPA" or "3 similar deviations in 9 months, a different cause each time, no CAPA", followed by "Consider a CAPA" when there are at least two earlier similar deviations and no CAPA was opened or the problem came back after one. It is a count from the records, not a model's opinion; the QA reviewer decides. This is the paper's untested suggestion of similarity on root cause (see Sources).
-3. **What FDA has said**: challenges from the evaluator.
+3. **What FDA has said**: findings from the evaluator. It does not run by itself. The check shows a "Check FDA findings" button; the evaluator runs only when the QA reviewer presses it, and the result stays on the deviation until the investigation is submitted again.
 
 The evaluator does not grade the investigation. It tells the QA reviewer whether anything in FDA's history bears on this deviation given what the site's records show, and "nothing related" is its normal answer. An FDA finding is shown only when a specific site fact mirrors what FDA criticised (for example three earlier deviations closed on the same cause with no CAPA); a shared topic is not enough. Its instructions are in `prompts/evaluator.md`, used by both the app and the tests.
 
