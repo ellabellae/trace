@@ -104,6 +104,11 @@ The data contract above is what lets these run in parallel.
 
 Cut order if behind: results page polish, then typed-in deviations, then letters before 2024.
 
+## Later, if time allows
+
+- Supply exposure as a fifth signal on the recurring problems list: weeks of stock per product. Left out for now to avoid adding simulated data; the evidence says it is what leadership weighs most.
+- A "view the original 483" link beside a precedent, matched by facility.
+
 ## Defaults I chose that were not discussed
 
 Object to any of these and they change.
