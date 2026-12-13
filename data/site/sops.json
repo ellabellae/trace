@@ -1,0 +1,286 @@
+[
+ {
+  "id": "SOP-MF-001",
+  "title": "Dispensing and weighing of materials",
+  "sections": [
+   {
+    "number": "4.1",
+    "heading": "Balance checks",
+    "text": "Perform the daily balance check with reference weights before first use. Record the reading. Do not use a balance that reads outside tolerance."
+   },
+   {
+    "number": "5.2",
+    "heading": "Weighing",
+    "text": "Weigh each material against the batch record target. A second person verifies material identity, lot number and weight at the time of weighing."
+   },
+   {
+    "number": "6.1",
+    "heading": "Labelling of dispensed material",
+    "text": "Label every dispensed container with material, lot, batch and weight before it leaves the dispensing booth."
+   }
+  ]
+ },
+ {
+  "id": "SOP-BR-002",
+  "title": "Batch record completion and second-person verification",
+  "sections": [
+   {
+    "number": "4.3",
+    "heading": "Contemporaneous entries",
+    "text": "Make each entry at the time the step is performed. Corrections are single line, initialled, dated and explained."
+   },
+   {
+    "number": "5.2",
+    "heading": "Second-person verification",
+    "text": "Critical steps are verified by a second trained person. The verifier signs when the verification is complete."
+   },
+   {
+    "number": "5.4",
+    "heading": "Shift handover",
+    "text": "Steps in progress at shift change are handed over at the line. The outgoing operator briefs the incoming operator on open steps."
+   },
+   {
+    "number": "6.1",
+    "heading": "Review before release",
+    "text": "Operations reviews the completed record before it is passed to quality for release."
+   }
+  ]
+ },
+ {
+  "id": "SOP-CP-002",
+  "title": "Vial washing and depyrogenation",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Washer set-up",
+    "text": "Confirm WFI pressure and temperature are within range before loading vials."
+   },
+   {
+    "number": "6.2",
+    "heading": "Tunnel temperature",
+    "text": "All heating zones must stay at or above 300 °C while vials are in the hot zone. Vials exposed during a low temperature alarm are rejected."
+   },
+   {
+    "number": "6.4",
+    "heading": "Alarms",
+    "text": "Record each tunnel alarm in the batch record. Notify the supervisor. Maintenance is called when an alarm repeats within a run."
+   }
+  ]
+ },
+ {
+  "id": "SOP-CP-003",
+  "title": "Stopper washing and sterilisation",
+  "sections": [
+   {
+    "number": "5.2",
+    "heading": "Autoclave cycle",
+    "text": "Run the validated stopper cycle. The cycle is acceptable when F0 is at least 15 minutes and the print-out is attached."
+   },
+   {
+    "number": "6.1",
+    "heading": "Transfer",
+    "text": "Transfer sterilised stopper bags into the Grade A zone using the validated transfer procedure. Do not open bags outside Grade A."
+   }
+  ]
+ },
+ {
+  "id": "SOP-MF-004",
+  "title": "Compounding of bulk solution",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Additions",
+    "text": "Add materials in the order listed. Each addition is verified by a second person."
+   },
+   {
+    "number": "5.5",
+    "heading": "In-process checks",
+    "text": "Measure pH after mixing is complete. Adjust only within the limits in the batch record."
+   },
+   {
+    "number": "6.2",
+    "heading": "Hold time",
+    "text": "Bulk solution must be filtered within the validated hold time."
+   }
+  ]
+ },
+ {
+  "id": "SOP-AS-005",
+  "title": "Sterile filtration and filter integrity testing",
+  "sections": [
+   {
+    "number": "5.2",
+    "heading": "Pre-use test",
+    "text": "Wet the filter with WFI as specified and perform the pre-use integrity test."
+   },
+   {
+    "number": "6.1",
+    "heading": "Post-use test",
+    "text": "Perform the post-use bubble point test. The filter passes at 50 psi or above. One repeat is allowed after re-wetting if a test set-up fault is documented."
+   },
+   {
+    "number": "6.3",
+    "heading": "Failure",
+    "text": "A confirmed post-use failure is a deviation. The batch is placed on hold."
+   }
+  ]
+ },
+ {
+  "id": "SOP-AS-004",
+  "title": "Aseptic filling and stoppering",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Line set-up",
+    "text": "Assemble product-contact parts aseptically. Enter the pump settings from the batch record and have them verified."
+   },
+   {
+    "number": "5.6",
+    "heading": "Fill weight checks",
+    "text": "Check fill weight from every needle at the frequency in the batch record. Act when a result is outside the alert limit."
+   },
+   {
+    "number": "6.3",
+    "heading": "Interventions",
+    "text": "Interventions are kept to a minimum and performed through the glove ports. Disinfect gloves before and after. Record each intervention."
+   },
+   {
+    "number": "6.5",
+    "heading": "Stopper bowl",
+    "text": "Charge stoppers as needed. Clear jams with sterile forceps."
+   }
+  ]
+ },
+ {
+  "id": "SOP-LY-006",
+  "title": "Lyophilisation",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Leak test",
+    "text": "Perform the chamber leak rate test before loading. The chamber passes at or below 0.020 mbar·L/s."
+   },
+   {
+    "number": "5.4",
+    "heading": "Loading",
+    "text": "Load trays shelf by shelf following the loading pattern."
+   },
+   {
+    "number": "6.2",
+    "heading": "Cycle alarms",
+    "text": "Record every cycle alarm. Do not acknowledge a pressure alarm without supervisor review."
+   }
+  ]
+ },
+ {
+  "id": "SOP-AS-007",
+  "title": "Capping",
+  "sections": [
+   {
+    "number": "5.2",
+    "heading": "Seal force",
+    "text": "Check residual seal force at start-up and hourly. Adjust the capping head when a result is outside range."
+   }
+  ]
+ },
+ {
+  "id": "SOP-VI-008",
+  "title": "Visual inspection of filled units",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Machine challenge",
+    "text": "Run the challenge set before each batch. The machine must reject every defect in the set."
+   },
+   {
+    "number": "6.2",
+    "heading": "Reject limits",
+    "text": "The batch reject rate must not exceed 2.0 % in total or 0.30 % for visible particulates. Exceeding a limit is a deviation."
+   },
+   {
+    "number": "6.4",
+    "heading": "Re-inspection",
+    "text": "A batch may be manually re-inspected once, with quality approval."
+   }
+  ]
+ },
+ {
+  "id": "SOP-PK-009",
+  "title": "Labelling and packaging",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Line clearance",
+    "text": "Clear the line of all materials from the previous batch. A second person verifies."
+   },
+   {
+    "number": "6.3",
+    "heading": "Label reconciliation",
+    "text": "Issued labels must equal used plus damaged plus returned. Any difference is a deviation."
+   }
+  ]
+ },
+ {
+  "id": "SOP-QA-010",
+  "title": "Deviation management",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Raising a deviation",
+    "text": "Raise a deviation the same day the event is found."
+   },
+   {
+    "number": "5.3",
+    "heading": "Classification",
+    "text": "Quality classifies each deviation as minor, major or critical."
+   },
+   {
+    "number": "6.1",
+    "heading": "Investigation",
+    "text": "Investigate to root cause. Assess other batches that may be affected. Check for similar previous events."
+   },
+   {
+    "number": "6.4",
+    "heading": "Closure",
+    "text": "Deviations are closed within 30 calendar days unless an extension is approved."
+   }
+  ]
+ },
+ {
+  "id": "SOP-EM-011",
+  "title": "Environmental monitoring of the filling suite",
+  "sections": [
+   {
+    "number": "5.2",
+    "heading": "Grade A limits",
+    "text": "Grade A viable limits are less than 1 CFU for settle plates, active air samples, contact plates and glove prints."
+   },
+   {
+    "number": "6.1",
+    "heading": "Excursions",
+    "text": "Any Grade A recovery is a deviation. Identify the organism to species level."
+   }
+  ]
+ },
+ {
+  "id": "SOP-MT-012",
+  "title": "Maintenance and calibration",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Preventive maintenance",
+    "text": "Perform preventive maintenance at the interval in the maintenance plan."
+   },
+   {
+    "number": "5.3",
+    "heading": "Calibration",
+    "text": "Calibrate instruments at the approved interval. Changes to an interval need an approved change control."
+   },
+   {
+    "number": "6.2",
+    "heading": "Corrective work",
+    "text": "Describe the fault found and the work done. A work order is closed only when the equipment is returned to service."
+   }
+  ]
+ }
+]

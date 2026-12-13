@@ -1,0 +1,921 @@
+[
+ {
+  "id": "P-001",
+  "name": "Maya Okafor",
+  "role": "Shift supervisor",
+  "department": "operations",
+  "shift": "A",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-10-05"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-06-12"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-09-20"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-10-08"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-09-24"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-06-10"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-09-01"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-07-19"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-06-09"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-08-19"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-09-04"
+   }
+  ]
+ },
+ {
+  "id": "P-002",
+  "name": "Daniel Lindqvist",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "A",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-08-10"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-09-26"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-09-27"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-07-13"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-06-23"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-07-23"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-07-18"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-09-08"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-10-08"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-08-23"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-08-19"
+   }
+  ]
+ },
+ {
+  "id": "P-003",
+  "name": "Priya Raman",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "A",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-11-04"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-06-06"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-08-16"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-08-07"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-11-03"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-07-22"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-07-24"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-10-02"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-10-06"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-07-12"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-11-17"
+   }
+  ]
+ },
+ {
+  "id": "P-004",
+  "name": "Tomas Novak",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "A",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-06-27"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-06-28"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-11-10"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-10-02"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-06-18"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-06-14"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-13"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-16"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-09-17"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-06-17"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-11-23"
+   }
+  ]
+ },
+ {
+  "id": "P-005",
+  "name": "Aisha Haddad",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "A",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-11-15"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-06-25"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-10-17"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-11-03"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-10-20"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-08-18"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-12"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-11-19"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-09-11"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-08-17"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-09-12"
+   }
+  ]
+ },
+ {
+  "id": "P-006",
+  "name": "Kenji Mori",
+  "role": "Shift supervisor",
+  "department": "operations",
+  "shift": "B",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-08-11"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-10-04"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-07-05"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-06-23"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-09-12"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-11-11"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-08"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-07-11"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-11-04"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-08-08"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-10-07"
+   }
+  ]
+ },
+ {
+  "id": "P-007",
+  "name": "Lucia Ferrante",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "B",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-10-22"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-11-16"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-10-14"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-09-01"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-11-28"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-08-06"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-09-02"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-09-01"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-06-08"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-09-06"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-07-08"
+   }
+  ]
+ },
+ {
+  "id": "P-008",
+  "name": "Omar Siddiqui",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "B",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-11-19"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-07-22"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-07-13"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-06-02"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-09-02"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-07-07"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-07-16"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-01"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-10-08"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-06-07"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-08-02"
+   }
+  ]
+ },
+ {
+  "id": "P-009",
+  "name": "Hannah Becker",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "B",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-11-24"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-09-02"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-08-09"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-07-12"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-09-14"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-11-17"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-06"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-09-24"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-06-04"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-08-24"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-06-16"
+   }
+  ]
+ },
+ {
+  "id": "P-010",
+  "name": "Wei Zhang",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "B",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-07-19"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-10-19"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-07-14"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-06-17"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-11-03"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-08-17"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-01"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-28"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-06-12"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-09-22"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-08-22"
+   }
+  ]
+ },
+ {
+  "id": "P-011",
+  "name": "Sofia Marin",
+  "role": "Shift supervisor",
+  "department": "operations",
+  "shift": "C",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-08-18"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-08-10"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-09-19"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-09-14"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-06-15"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-06-01"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-07-08"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-10-28"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-09-05"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-10-20"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-09-03"
+   }
+  ]
+ },
+ {
+  "id": "P-012",
+  "name": "Andre Baptiste",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "C",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-11-09"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-07-01"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-10-12"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-09-12"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-08-19"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-08-21"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-11-11"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-09-19"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-10-20"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-09-11"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-07-08"
+   }
+  ]
+ },
+ {
+  "id": "P-013",
+  "name": "Nadia Karimi",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "C",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-10-09"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-08-09"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-06-05"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-10-15"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-08-23"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-11-25"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-06-28"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-10"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-07-22"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-11-18"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-08-03"
+   }
+  ]
+ },
+ {
+  "id": "P-014",
+  "name": "Colin Doyle",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "C",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-06-11"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-11-19"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-07-05"
+   },
+   {
+    "sop": "SOP-CP-003",
+    "completed_on": "2024-06-09"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-10-03"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-07-16"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-07-16"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-06"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-08-09"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-11-15"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-10-17"
+   }
+  ]
+ },
+ {
+  "id": "P-015",
+  "name": "Ifeoma Eze",
+  "role": "Filling operator",
+  "department": "operations",
+  "shift": "C",
+  "training": [
+   {
+    "sop": "SOP-MF-001",
+    "completed_on": "2024-08-28"
+   },
+   {
+    "sop": "SOP-BR-002",
+    "completed_on": "2024-11-13"
+   },
+   {
+    "sop": "SOP-CP-002",
+    "completed_on": "2024-11-19"
+   },
+   {
+    "sop": "SOP-MF-004",
+    "completed_on": "2024-09-08"
+   },
+   {
+    "sop": "SOP-AS-005",
+    "completed_on": "2024-07-18"
+   },
+   {
+    "sop": "SOP-AS-004",
+    "completed_on": "2024-08-07"
+   },
+   {
+    "sop": "SOP-LY-006",
+    "completed_on": "2024-08-16"
+   },
+   {
+    "sop": "SOP-AS-007",
+    "completed_on": "2024-09-06"
+   },
+   {
+    "sop": "SOP-VI-008",
+    "completed_on": "2024-11-27"
+   },
+   {
+    "sop": "SOP-PK-009",
+    "completed_on": "2024-11-01"
+   }
+  ]
+ },
+ {
+  "id": "P-016",
+  "name": "Marek Kowal",
+  "role": "Maintenance technician",
+  "department": "operations",
+  "shift": "A",
+  "training": []
+ },
+ {
+  "id": "P-017",
+  "name": "Elena Petrova",
+  "role": "Maintenance technician",
+  "department": "operations",
+  "shift": "B",
+  "training": []
+ },
+ {
+  "id": "P-018",
+  "name": "Rahul Menon",
+  "role": "Maintenance technician",
+  "department": "operations",
+  "shift": "C",
+  "training": []
+ },
+ {
+  "id": "P-019",
+  "name": "Grace Abara",
+  "role": "Operations engineer",
+  "department": "operations",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-020",
+  "name": "Mateo Rojas",
+  "role": "Operations engineer",
+  "department": "operations",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-021",
+  "name": "Yuki Sato",
+  "role": "Operations engineer",
+  "department": "operations",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-022",
+  "name": "Farah Aziz",
+  "role": "Operations engineer",
+  "department": "operations",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-023",
+  "name": "Jonas Weiss",
+  "role": "QC analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-024",
+  "name": "Chloe Laurent",
+  "role": "QC analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-025",
+  "name": "Samir Nasser",
+  "role": "QC analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-026",
+  "name": "Ingrid Holm",
+  "role": "QC analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-027",
+  "name": "Victor Duarte",
+  "role": "Microbiology analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-028",
+  "name": "Leila Farouk",
+  "role": "Microbiology analyst",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-029",
+  "name": "Peter Vance",
+  "role": "QA specialist",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-030",
+  "name": "Anika Shah",
+  "role": "QA specialist",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ },
+ {
+  "id": "P-031",
+  "name": "Diego Salas",
+  "role": "QA specialist",
+  "department": "quality",
+  "shift": "day",
+  "training": []
+ }
+]
