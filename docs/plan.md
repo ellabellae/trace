@@ -86,7 +86,7 @@ Cause type (person, equipment, material, procedure) is not an input here because
 The operator never sees the evaluator. It works for the QA reviewer, who decides whether an investigation is adequate. When a deviation reaches "Awaiting QA approval", the QA reviewer opens it and sees three checks, each answered from the records and not from the operator's write-up:
 
 1. **Other batches**: the batches sharing the lot or equipment, and whether the operator's assessment covered them.
-2. **Occurred before**: the related past deviations, the cause recorded each time, and whether it came back after the fix.
+2. **Occurred before**: the related past deviations, the cause recorded each time, and whether it came back after the fix. Above the list, one line from `cause_pattern` states the pattern, for example "3 similar deviations in 18 months, all closed as operator error, no CAPA" or "3 similar deviations in 9 months, a different cause each time, no CAPA", followed by "Consider a CAPA" when there are at least two earlier similar deviations and no CAPA was opened or the problem came back after one. It is a count from the records, not a model's opinion; the QA reviewer decides. This is the paper's untested suggestion of similarity on root cause (see Sources).
 3. **What FDA has said**: challenges from the evaluator.
 
 How the evaluator produces the third check:
@@ -114,7 +114,7 @@ Cut from the bottom if time runs out.
 2. QA review with the evaluator.
 3. Library.
 
-Then: results page (retrieval scores; held-out letters run through the evaluator beside FDA's actual criticism), deploy, two rehearsals.
+Then: results page (what FDA criticises in investigations, the comparison with the paper from `paper_comparison`, retrieval scores, the site-context test, held-out letters), deploy, two rehearsals.
 
 ## What carries over
 

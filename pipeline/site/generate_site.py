@@ -15,6 +15,8 @@ never in the wording. Which deviations belong together is written only to the
 answer key, which the app never reads.
 
 Reads   data/site/deviation_text.json   optional: free text written by write_deviation_text.py
+The SOP text is in pipeline/site/site_sops.py.
+
 Writes  data/site/people.json, equipment.json, work_orders.json, sops.json,
         batch_records.json, lab_results.json, deviations.json
         data/site/answer_key.json        git-ignored
@@ -29,6 +31,8 @@ import json
 import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
+
+from site_sops import LEGACY_SECTIONS, MMR_SOP, PRODUCT_SOP, SECTION_NAME, STEP_SECTION, VAR_SOP, build_sops
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "site"
@@ -93,63 +97,6 @@ EQUIPMENT = [
     ("INC-02", "Microbiology incubator 2", "Incubator", "QC laboratory"),
 ]
 
-SOPS = [
-    ("SOP-MF-001", "Dispensing and weighing of materials", [
-        ("4.1", "Balance checks", "Perform the daily balance check with reference weights before first use. Record the reading. Do not use a balance that reads outside tolerance."),
-        ("5.2", "Weighing", "Weigh each material against the batch record target. A second person verifies material identity, lot number and weight at the time of weighing."),
-        ("6.1", "Labelling of dispensed material", "Label every dispensed container with material, lot, batch and weight before it leaves the dispensing booth.")]),
-    ("SOP-BR-002", "Batch record completion and second-person verification", [
-        ("4.3", "Contemporaneous entries", "Make each entry at the time the step is performed. Corrections are single line, initialled, dated and explained."),
-        ("5.2", "Second-person verification", "Critical steps are verified by a second trained person. The verifier signs when the verification is complete."),
-        ("5.4", "Shift handover", "Steps in progress at shift change are handed over at the line. The outgoing operator briefs the incoming operator on open steps."),
-        ("6.1", "Review before release", "Operations reviews the completed record before it is passed to quality for release.")]),
-    ("SOP-CP-002", "Vial washing and depyrogenation", [
-        ("5.1", "Washer set-up", "Confirm WFI pressure and temperature are within range before loading vials."),
-        ("6.2", "Tunnel temperature", "All heating zones must stay at or above 300 °C while vials are in the hot zone. Vials exposed during a low temperature alarm are rejected."),
-        ("6.4", "Alarms", "Record each tunnel alarm in the batch record. Notify the supervisor. Maintenance is called when an alarm repeats within a run.")]),
-    ("SOP-CP-003", "Stopper washing and sterilisation", [
-        ("5.2", "Autoclave cycle", "Run the validated stopper cycle. The cycle is acceptable when F0 is at least 15 minutes and the print-out is attached."),
-        ("6.1", "Transfer", "Transfer sterilised stopper bags into the Grade A zone using the validated transfer procedure. Do not open bags outside Grade A.")]),
-    ("SOP-MF-004", "Compounding of bulk solution", [
-        ("5.1", "Additions", "Add materials in the order listed. Each addition is verified by a second person."),
-        ("5.5", "In-process checks", "Measure pH after mixing is complete. Adjust only within the limits in the batch record."),
-        ("6.2", "Hold time", "Bulk solution must be filtered within the validated hold time.")]),
-    ("SOP-AS-005", "Sterile filtration and filter integrity testing", [
-        ("5.2", "Pre-use test", "Wet the filter with WFI as specified and perform the pre-use integrity test."),
-        ("6.1", "Post-use test", "Perform the post-use bubble point test. The filter passes at 50 psi or above. One repeat is allowed after re-wetting if a test set-up fault is documented."),
-        ("6.3", "Failure", "A confirmed post-use failure is a deviation. The batch is placed on hold.")]),
-    ("SOP-AS-004", "Aseptic filling and stoppering", [
-        ("5.1", "Line set-up", "Assemble product-contact parts aseptically. Enter the pump settings from the batch record and have them verified."),
-        ("5.6", "Fill weight checks", "Check fill weight from every needle at the frequency in the batch record. Act when a result is outside the alert limit."),
-        ("6.3", "Interventions", "Interventions are kept to a minimum and performed through the glove ports. Disinfect gloves before and after. Record each intervention."),
-        ("6.5", "Stopper bowl", "Charge stoppers as needed. Clear jams with sterile forceps.")]),
-    ("SOP-LY-006", "Lyophilisation", [
-        ("5.1", "Leak test", "Perform the chamber leak rate test before loading. The chamber passes at or below 0.020 mbar·L/s."),
-        ("5.4", "Loading", "Load trays shelf by shelf following the loading pattern."),
-        ("6.2", "Cycle alarms", "Record every cycle alarm. Do not acknowledge a pressure alarm without supervisor review.")]),
-    ("SOP-AS-007", "Capping", [
-        ("5.2", "Seal force", "Check residual seal force at start-up and hourly. Adjust the capping head when a result is outside range.")]),
-    ("SOP-VI-008", "Visual inspection of filled units", [
-        ("5.1", "Machine challenge", "Run the challenge set before each batch. The machine must reject every defect in the set."),
-        ("6.2", "Reject limits", "The batch reject rate must not exceed 2.0 % in total or 0.30 % for visible particulates. Exceeding a limit is a deviation."),
-        ("6.4", "Re-inspection", "A batch may be manually re-inspected once, with quality approval.")]),
-    ("SOP-PK-009", "Labelling and packaging", [
-        ("5.1", "Line clearance", "Clear the line of all materials from the previous batch. A second person verifies."),
-        ("6.3", "Label reconciliation", "Issued labels must equal used plus damaged plus returned. Any difference is a deviation.")]),
-    ("SOP-QA-010", "Deviation management", [
-        ("5.1", "Raising a deviation", "Raise a deviation the same day the event is found."),
-        ("5.3", "Classification", "Quality classifies each deviation as minor, major or critical."),
-        ("6.1", "Investigation", "Investigate to root cause. Assess other batches that may be affected. Check for similar previous events."),
-        ("6.4", "Closure", "Deviations are closed within 30 calendar days unless an extension is approved.")]),
-    ("SOP-EM-011", "Environmental monitoring of the filling suite", [
-        ("5.2", "Grade A limits", "Grade A viable limits are less than 1 CFU for settle plates, active air samples, contact plates and glove prints."),
-        ("6.1", "Excursions", "Any Grade A recovery is a deviation. Identify the organism to species level.")]),
-    ("SOP-MT-012", "Maintenance and calibration", [
-        ("5.1", "Preventive maintenance", "Perform preventive maintenance at the interval in the maintenance plan."),
-        ("5.3", "Calibration", "Calibrate instruments at the approved interval. Changes to an interval need an approved change control."),
-        ("6.2", "Corrective work", "Describe the fault found and the work done. A work order is closed only when the equipment is returned to service.")]),
-]
-
 PRODUCTS = {
     # Three freeze-dried live-virus vaccines filled on the one line. Generic vaccine names; all figures are invented.
     "MMR vaccine, live, freeze-dried": {"code": "A", "lyo": True, "vial": "3 mL", "fill_g": 0.72, "ph": (6.9, 7.5), "size": 90000},
@@ -157,21 +104,29 @@ PRODUCTS = {
     "MMRV vaccine, live, freeze-dried": {"code": "C", "lyo": True, "vial": "3 mL", "fill_g": 0.74, "ph": (6.8, 7.4), "size": 60000},
 }
 
-STEPS = [  # key, name, sop, equipment
-    ("dispensing", "Dispensing and weighing", "SOP-MF-001", "BAL-02"),
-    ("vial_washing", "Vial washing", "SOP-CP-002", "VW-01"),
-    ("depyrogenation", "Depyrogenation", "SOP-CP-002", "DT-01"),
-    ("stopper_prep", "Stopper sterilisation", "SOP-CP-003", "AC-01"),
-    ("compounding", "Compounding", "SOP-MF-004", None),
-    ("filtration", "Sterile filtration", "SOP-AS-005", "SF-01"),
-    ("filling", "Aseptic filling and stoppering", "SOP-AS-004", "FL-01"),
-    ("lyophilisation", "Lyophilisation", "SOP-LY-006", "LYO-01"),
-    ("capping", "Capping", "SOP-AS-007", "CP-01"),
-    ("inspection", "Visual inspection", "SOP-VI-008", "AVI-01"),
-    ("labelling", "Labelling and packaging", "SOP-PK-009", "LB-01"),
+# The SOPs are written in site_sops.py: one long SOP per product for the whole fill process, and four site-wide SOPs.
+SOPS, SOP_MAPPING = build_sops(PRODUCTS, EQUIPMENT)
+
+STEPS = [  # key, name, equipment. Each step is covered by one procedure section of the product's SOP (STEP_SECTION).
+    ("dispensing", "Dispensing and weighing", "BAL-02"),
+    ("vial_washing", "Vial washing", "VW-01"),
+    ("depyrogenation", "Depyrogenation", "DT-01"),
+    ("stopper_prep", "Stopper sterilisation", "AC-01"),
+    ("compounding", "Compounding", None),
+    ("filtration", "Sterile filtration", "SF-01"),
+    ("filling", "Aseptic filling and stoppering", "FL-01"),
+    ("lyophilisation", "Lyophilisation", "LYO-01"),
+    ("capping", "Capping", "CP-01"),
+    ("inspection", "Visual inspection", "AVI-01"),
+    ("labelling", "Labelling and packaging", "LB-01"),
 ]
-STEP_NAME = {k: n for k, n, _, _ in STEPS}
-STEP_SOP = {k: s for k, _, s, _ in STEPS}
+STEP_NAME = {k: n for k, n, _ in STEPS}
+
+# The SOPs operators were trained on before the product SOPs replaced the process-step SOPs. The training dates are
+# still drawn once per old SOP, in this order, so the shared random generator is used exactly as before; each date
+# is then recorded against the sections that replaced that SOP.
+LEGACY_TRAINING = ["SOP-MF-001", "SOP-BR-002", "SOP-CP-002", "SOP-CP-003", "SOP-MF-004", "SOP-AS-005", "SOP-AS-004",
+                   "SOP-LY-006", "SOP-AS-007", "SOP-VI-008", "SOP-PK-009"]
 
 
 def shift_at(dt: datetime) -> str:
@@ -274,14 +229,14 @@ def build_batches(people: list[dict]) -> list[dict]:
         ]
 
         steps = []
-        for key, name, sop, eq in STEPS:
+        for key, name, eq in STEPS:
             if key not in times:
                 continue
             s, e = times[key]
             team = ops[shift_at(s)]
             operator = rng.choice(team)
             verifier = rng.choice([p for p in team if p != operator] + [sups[shift_at(s)]])
-            steps.append({"step": key, "name": name, "sop": sop,
+            steps.append({"step": key, "name": name, "sop": PRODUCT_SOP[product], "sop_section": STEP_SECTION[key],
                           "equipment": eq or rng.choice(["CV-01", "CV-02"]), "operator": operator,
                           "verified_by": verifier, "start": s, "end": e, "verified_at": e + timedelta(minutes=rng.randint(2, 25)),
                           "readings": []})
@@ -846,16 +801,24 @@ def build_deviations(batches: list[dict], problems: dict[str, list[dict]], peopl
 # --------------------------------------------------------------------------- deliberate gaps, training, output
 
 def add_training_and_gaps(people: list[dict], batches: list[dict], problems: dict, lab_results: list[dict], key: dict) -> None:
+    # Training on a product SOP is recorded per procedure section (7.1 to 7.11), because an operator qualifies on one
+    # step at a time. Training on a site-wide SOP covers the whole SOP and has no section.
     for p in people:
         if p["role"] in ("Filling operator", "Shift supervisor"):
-            for sop, *_ in SOPS:
-                if sop[:6] in ("SOP-MF", "SOP-BR", "SOP-CP", "SOP-AS", "SOP-LY", "SOP-VI", "SOP-PK"):
-                    p["training"].append({"sop": sop, "completed_on": date(2024, rng.randint(6, 11), rng.randint(1, 28))})
+            completed = {sop: date(2024, rng.randint(6, 11), rng.randint(1, 28)) for sop in LEGACY_TRAINING}
+            for product_sop in (MMR_SOP, VAR_SOP):
+                for old, sections in LEGACY_SECTIONS.items():
+                    p["training"] += [{"sop": product_sop, "section": n, "completed_on": completed[old]} for n in sections]
+            p["training"].append({"sop": "SOP-BR-002", "section": None, "completed_on": completed["SOP-BR-002"]})
     demo = batches[-1]
-    charger = step_of(demo, "stopper_prep")["operator"]
+    stopper_step = step_of(demo, "stopper_prep")
+    charger, section = stopper_step["operator"], stopper_step["sop_section"]
     person = next(p for p in people if p["id"] == charger)
-    person["training"] = [t for t in person["training"] if t["sop"] != "SOP-CP-003"]
-    key["gaps"].append({"kind": "training record", "where": f"people {charger}", "detail": f"No training record for SOP-CP-003 for the operator who ran stopper sterilisation on {demo['id']}."})
+    # Deliberate gap: this operator was never trained on stopper washing and sterilisation, for either product SOP.
+    person["training"] = [t for t in person["training"] if t["section"] != section]
+    key["gaps"].append({"kind": "training record", "where": f"people {charger}",
+                        "detail": f"No training record for section {section} ({SECTION_NAME[section]}) of {stopper_step['sop']} for the operator "
+                                  f"who ran stopper sterilisation on {demo['id']}. The same section of {MMR_SOP if stopper_step['sop'] == VAR_SOP else VAR_SOP} has no record either."})
 
     second = problems["R1"][1]
     before = len(lab_results)
