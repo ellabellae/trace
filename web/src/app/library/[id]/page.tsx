@@ -114,7 +114,12 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
             ["Description", deviation.description],
             ["Immediate action", stages.immediateAction],
             ["Other batches", stages.assessed ? (stages.assessed.note ?? (stages.assessed.flagged.length ? `Flagged: ${stages.assessed.flagged.join(", ")}` : stages.assessed.listed?.length === 0 ? "None the cause could reach" : "Confirmed, none flagged")) : null],
-            ["Cause and correction", stages.investigated?.text ?? null],
+            ...(stages.investigated?.cause
+              ? ([
+                  ["Cause", stages.investigated.cause],
+                  ["Correction", stages.investigated.correction ?? null],
+                ] as [string, string | null][])
+              : ([["Cause and correction", stages.investigated?.text ?? null]] as [string, string | null][])),
             [
               "CAPA",
               deviation.capa

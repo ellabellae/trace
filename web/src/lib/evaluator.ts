@@ -62,7 +62,7 @@ function contextFor(site: Site, deviation: Deviation, review: Review, precedents
       .filter((b) => atStep.has(b.id))
       .map((b) => `${b.id} (${b.status}${b.flagged ? ", flagged by the operator" : b.listed ? ", not flagged by the operator" : ""})`)
       .join(", ") || "None found.";
-  const capa = deviation.capa ? `${deviation.capa.id} opened: ${deviation.capa.action}` : review.capaRecommended ? "The operator recommends a CAPA." : "No CAPA recommended.";
+  const capa = deviation.capa ? `${deviation.capa.id} opened: ${deviation.capa.action}` : "No CAPA opened.";
   const library = precedents
     .map((p, i) => `<finding id="${shortId(i)}">\nWhat failed: ${p.whatFailed}\nFDA's criticism: ${p.fdaCriticism ?? "Not stated."}\nFDA's words: ${p.quote}\n</finding>`)
     .join("\n");

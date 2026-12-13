@@ -70,13 +70,14 @@ export async function assignToMe(formData: FormData) {
 // shown those next; any other cause goes straight to QA.
 export async function saveCause(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
-  const text = String(formData.get("text") ?? "").trim();
+  const cause = String(formData.get("cause") ?? "").trim();
+  const correction = String(formData.get("correction") ?? "").trim();
   const causeType = String(formData.get("cause_type") ?? "");
-  if (!text || !isCauseType(causeType)) return; // the form requires both; this guards a direct call
+  if (!cause || !correction || !isCauseType(causeType)) return; // the form requires all three; this guards a direct call
+  const text = `${cause}\n${correction}`;
   const { session, deviation } = await worker(deviationId);
   const at = new Date().toISOString();
-  const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
-  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, causeType, capa } };
+  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, cause, correction, causeType } };
   const toQa = !needsOtherBatches(causeType);
   if (toQa) steps.assessed = { by: session.person.id, at, flagged: [], listed: [] };
   else delete steps.assessed; // confirmed again for this cause
@@ -89,7 +90,7 @@ export async function saveCause(formData: FormData) {
     action: "investigated",
     deviationId,
     target: deviationId,
-    detail: { cause_type: causeType, ...(capa ? { capa_recommended: capa.reason ?? "yes" } : {}) },
+    detail: { cause_type: causeType },
   });
   refresh(deviationId);
 }

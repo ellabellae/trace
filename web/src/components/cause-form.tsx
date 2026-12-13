@@ -4,28 +4,31 @@ import { useState } from "react";
 import { SubmitButton } from "./submit-button";
 import { CAUSE_TYPES, needsOtherBatches, type CauseType } from "@/lib/cause";
 
-// The operator's cause and correction. A material or equipment cause leads on
-// to the other batches that share it; any other cause goes straight to QA.
+const BOX = "mt-2 block w-full rounded border border-line bg-surface px-2.5 py-1.5 text-sm";
+
+// The operator's cause and correction, written separately. A material or
+// equipment cause leads on to the other batches that share it; any other
+// cause goes straight to QA.
 export function CauseForm({
   action,
   deviationId,
-  text,
+  cause,
+  correction,
   causeType,
-  capa,
 }: {
   action: (formData: FormData) => void | Promise<void>;
   deviationId: string;
-  text: string;
+  cause: string;
+  correction: string;
   causeType: CauseType | null;
-  capa: { reason: string | null } | null;
 }) {
   const [type, setType] = useState<CauseType | "">(causeType ?? "");
   return (
     <form action={action}>
       <input type="hidden" name="deviation_id" value={deviationId} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label htmlFor="investigation" className="text-base font-semibold">
-          Cause and correction
+        <label htmlFor="cause" className="text-base font-semibold">
+          Cause
         </label>
         <label className="flex items-center gap-2 text-sm font-medium">
           Cause type
@@ -45,20 +48,11 @@ export function CauseForm({
           </select>
         </label>
       </div>
-      <textarea id="investigation" name="text" required rows={6} defaultValue={text} className="mt-2 block w-full rounded border border-line bg-surface px-2.5 py-1.5 text-sm" />
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <label className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
-          <input type="checkbox" name="recommend_capa" defaultChecked={Boolean(capa)} className="size-4 accent-[var(--color-accent)]" />
-          Recommend a CAPA
-        </label>
-        <input
-          name="capa_reason"
-          aria-label="What the CAPA should fix"
-          placeholder="What it should fix"
-          defaultValue={capa?.reason ?? ""}
-          className="min-w-0 flex-1 rounded border border-line bg-surface px-2.5 py-1 text-sm"
-        />
-      </div>
+      <textarea id="cause" name="cause" required rows={3} defaultValue={cause} className={BOX} />
+      <label htmlFor="correction" className="mt-4 block text-base font-semibold">
+        Correction
+      </label>
+      <textarea id="correction" name="correction" required rows={3} defaultValue={correction} className={BOX} />
       <div className="mt-3">
         <SubmitButton>{type && needsOtherBatches(type) ? "Next: other batches" : "Submit for QA approval"}</SubmitButton>
       </div>

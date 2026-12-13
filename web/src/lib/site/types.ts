@@ -123,9 +123,9 @@ export type Stages = {
   // The other batches the cause brought up, confirmed by the operator. listed and
   // flagged are batch ids; nothing is listed unless the cause is material or equipment.
   assessed?: { by: string; at: string; flagged: string[]; listed?: string[] };
-  // The operator's cause and correction. capa: set when the operator recommends
-  // a CAPA, with what it should fix if they said.
-  investigated?: { by: string; at: string; text: string; causeType?: CauseType; capa?: { reason: string | null } | null };
+  // The operator's cause and correction, written separately. text holds the
+  // two together, as records written before the split have it.
+  investigated?: { by: string; at: string; text: string; cause?: string; correction?: string; causeType?: CauseType };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).

@@ -123,7 +123,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           ) : mayWork ? (
             <>
               <section className={CARD}>
-                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} text={stages.investigated?.text ?? ""} causeType={stages.investigated?.causeType ?? null} capa={stages.investigated?.capa ?? null} />
+                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} cause={stages.investigated?.cause ?? stages.investigated?.text ?? ""} correction={stages.investigated?.correction ?? ""} causeType={stages.investigated?.causeType ?? null} />
               </section>
               {needsBatches && (
                 <section className={CARD}>
@@ -172,15 +172,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </>
           ) : stages.investigated ? (
             <section className={CARD}>
-              <h2 className="text-base font-semibold">Cause and correction</h2>
-              {stages.investigated.causeType && <p className="mt-1 text-sm text-muted">Cause type: {causeLabel(stages.investigated.causeType)}</p>}
-              <p className="mt-2 whitespace-pre-wrap text-sm">{stages.investigated.text}</p>
-              {stages.investigated.capa && (
-                <p className="mt-3 text-sm">
-                  <span className="font-medium">CAPA recommended</span>
-                  {stages.investigated.capa.reason ? ` · ${stages.investigated.capa.reason}` : ""}
-                </p>
-              )}
+              <CauseAndCorrection investigated={stages.investigated} />
               {deviation.capa && (
                 <p className="mt-1 text-sm">
                   <span className="font-medium">{deviation.capa.id} opened</span> · {deviation.capa.action}
@@ -271,6 +263,31 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         </div>
       </details>
     </div>
+  );
+}
+
+// The operator's cause and correction, read-only: two blocks when they were
+// written separately, one for an investigation recorded before the split.
+function CauseAndCorrection({ investigated }: { investigated: NonNullable<ReturnType<typeof stagesFor>["investigated"]> }) {
+  const type = investigated.causeType ? causeLabel(investigated.causeType) : null;
+  if (!investigated.cause)
+    return (
+      <>
+        <h2 className="text-base font-semibold">Cause and correction</h2>
+        {type && <p className="mt-1 text-sm text-muted">Cause type: {type}</p>}
+        <p className="mt-2 whitespace-pre-wrap text-sm">{investigated.text}</p>
+      </>
+    );
+  return (
+    <>
+      <h2 className="text-base font-semibold">
+        Cause
+        {type && <span className="ml-3 text-sm font-normal text-muted">{type}</span>}
+      </h2>
+      <p className="mt-1 whitespace-pre-wrap text-sm">{investigated.cause}</p>
+      <h2 className="mt-4 text-base font-semibold">Correction</h2>
+      <p className="mt-1 whitespace-pre-wrap text-sm">{investigated.correction}</p>
+    </>
   );
 }
 
@@ -419,7 +436,6 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
   const id = deviation.id;
   // Checked: the reviewer has run the FDA check on this submission.
   const checked = await hasEvaluation(id);
-  const recommended = stagesFor(deviation).investigated?.capa ?? null;
   const challenges = checked ? (await challengesFor(id)).filter((c) => c.status === "open") : [];
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
   return (
@@ -450,7 +466,6 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
       <div className="mt-5 border-t border-line pt-4">
         <h3 className="text-sm font-semibold">
           CAPA
-          {recommended && !deviation.capa && <span className="ml-3 font-medium text-warn">Recommended by the operator</span>}
         </h3>
         {deviation.capa ? (
           <p className="mt-1 text-sm">
@@ -461,7 +476,7 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
             <input type="hidden" name="deviation_id" value={id} />
             <label className="min-w-0 flex-1 text-xs font-medium text-muted">
               Action
-              <input name="action" required defaultValue={recommended?.reason ?? ""} className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
+              <input name="action" required className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
             </label>
             <SubmitButton kind="plain">Open a CAPA</SubmitButton>
           </form>
