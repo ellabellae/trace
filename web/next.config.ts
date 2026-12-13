@@ -29,6 +29,7 @@ for (let i = 0; i < 5 && !evaluatorPrompt; i++) {
 if (!evaluatorPrompt) throw new Error("prompts/evaluator.md was not found above the app's folder");
 
 const nextConfig: NextConfig = {
+  devIndicators: false, // no Next.js badge over the demo
   env: { TRACE_EVALUATOR_PROMPT: evaluatorPrompt },
   turbopack: {
     rules: {

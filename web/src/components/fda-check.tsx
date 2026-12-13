@@ -11,8 +11,8 @@ export function FdaCheck({ action, deviationId }: { action: (previous: string | 
   return (
     <form action={run} className="mt-2">
       <input type="hidden" name="deviation_id" value={deviationId} />
-      {error && <p className="mb-2 text-sm font-medium text-danger">{error}</p>}
-      <button type="submit" className="rounded-md border border-ink/30 bg-surface px-3 py-1.5 text-sm font-medium hover:bg-paper">
+      {error && <p className="mb-2 text-sm font-medium text-warn">{error}</p>}
+      <button type="submit" className="rounded border border-line bg-surface px-3 py-1 text-sm font-medium hover:bg-paper">
         Check FDA findings
       </button>
     </form>

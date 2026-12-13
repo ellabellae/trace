@@ -1,27 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f4f0;
+  /* Cool neutrals on a white page; one accent; red only for overdue and High. */
+  --color-paper: #f4f5f8;
   --color-surface: #ffffff;
-  --color-ink: #1d1c19;
-  --color-muted: #6a675f;
-  --color-line: #e2dfd7;
-  --color-accent: #1d5c58;
-  --color-accent-soft: #e4efed;
+  --color-ink: #16181d;
+  --color-muted: #5c6370;
+  --color-line: #e3e5ea;
+  --color-accent: #1f5fbf;
+  --color-accent-soft: #e9f1fb;
   --color-warn: #8a5a00;
-  --color-warn-soft: #fbf1d9;
-  --color-danger: #a3271c;
-  --color-danger-soft: #fbe9e6;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-warn-soft: #fbf3df;
+  --color-danger: #c4291c;
+  --color-ok: #2f7d57;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* A tight scale: 12px labels, 13px body, 14px section headings. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.5rem;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.75rem;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-accent-soft);
 }
 
 :focus-visible {
@@ -30,7 +51,7 @@ body {
 }
 
 mark {
-  background: #f6e7a8;
+  background: var(--color-warn-soft);
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;
@@ -42,7 +63,6 @@ summary {
 
 @media print {
   body {
-    background: #fff;
     font-size: 12px;
   }
 }

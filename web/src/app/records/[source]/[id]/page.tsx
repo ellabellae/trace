@@ -76,7 +76,7 @@ function render(site: Site, source: SourceKey, id: string, from: string | undefi
 type Name = (id: string | null) => string;
 type LinkTo = (source: SourceKey, id: string) => string;
 
-const linkClass = "font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline";
+const linkClass = "font-mono text-xs font-medium text-accent underline-offset-2 hover:underline";
 
 function Title({ number, children }: { number: string; children: React.ReactNode }) {
   return (
@@ -89,7 +89,7 @@ function Title({ number, children }: { number: string; children: React.ReactNode
 
 function Card({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 rounded-xl border border-line bg-surface p-5">
+    <section className="mt-5 border-t border-line pt-4">
       {title && <h2 className="mb-3 text-base font-semibold">{title}</h2>}
       {children}
     </section>
@@ -132,7 +132,7 @@ function WorkOrderView({ equipment, order, name, link }: { equipment: Equipment;
                 order.status === "Completed" ? (
                   `Completed${order.completed_on ? ` ${formatDate(order.completed_on)}` : ""}`
                 ) : (
-                  <span className="font-medium text-danger">{order.status}, never closed out</span>
+                  <span className="font-medium text-warn">{order.status}, never closed out</span>
                 ),
               ],
             ]}
@@ -143,25 +143,25 @@ function WorkOrderView({ equipment, order, name, link }: { equipment: Equipment;
         <table className="w-full text-left text-sm">
           <thead className="border-b border-line text-xs text-muted">
             <tr>
-              <th className="py-2 pr-4 font-medium">Work order</th>
-              <th className="py-2 pr-4 font-medium">Date</th>
-              <th className="py-2 pr-4 font-medium">Type</th>
-              <th className="py-2 pr-4 font-medium">Work done</th>
-              <th className="py-2 font-medium">Status</th>
+              <th className="py-1.5 pr-4 font-medium">Work order</th>
+              <th className="py-1.5 pr-4 font-medium">Date</th>
+              <th className="py-1.5 pr-4 font-medium">Type</th>
+              <th className="py-1.5 pr-4 font-medium">Work done</th>
+              <th className="py-1.5 font-medium">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {logbook.map((w) => (
-              <tr key={w.id} className={`align-top ${w.id === order?.id ? "bg-accent-soft/60" : ""}`}>
-                <td className="py-2 pr-4 whitespace-nowrap">
+              <tr key={w.id} className={`align-top ${w.id === order?.id ? "bg-accent-soft" : ""}`}>
+                <td className="py-1.5 pr-4 whitespace-nowrap">
                   <Link href={link("maximo", w.id)} className={linkClass}>
                     {w.id}
                   </Link>
                 </td>
-                <td className="py-2 pr-4 whitespace-nowrap">{formatDate(w.date)}</td>
-                <td className="py-2 pr-4">{w.type}</td>
-                <td className="py-2 pr-4">{w.description}</td>
-                <td className={`py-2 ${w.status === "Completed" ? "" : "font-medium text-danger"}`}>{w.status}</td>
+                <td className="py-1.5 pr-4 whitespace-nowrap">{formatDate(w.date)}</td>
+                <td className="py-1.5 pr-4">{w.type}</td>
+                <td className="py-1.5 pr-4">{w.description}</td>
+                <td className={`py-1.5 ${w.status === "Completed" ? "" : "font-medium text-warn"}`}>{w.status}</td>
               </tr>
             ))}
           </tbody>
@@ -193,17 +193,17 @@ function BatchRecordView({ batch, site, name, link }: { batch: BatchRecord; site
         <table className="w-full text-left text-sm">
           <thead className="border-b border-line text-xs text-muted">
             <tr>
-              <th className="py-2 pr-4 font-medium">Material</th>
-              <th className="py-2 pr-4 font-medium">Lot</th>
-              <th className="py-2 font-medium">Supplier</th>
+              <th className="py-1.5 pr-4 font-medium">Material</th>
+              <th className="py-1.5 pr-4 font-medium">Lot</th>
+              <th className="py-1.5 font-medium">Supplier</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {doc.materials.map((m) => (
               <tr key={m.lot}>
-                <td className="py-1.5 pr-4">{m.material}</td>
-                <td className="py-1.5 pr-4 font-mono text-[13px]">{m.lot}</td>
-                <td className="py-1.5">{m.supplier}</td>
+                <td className="py-1 pr-4">{m.material}</td>
+                <td className="py-1 pr-4 font-mono text-xs">{m.lot}</td>
+                <td className="py-1">{m.supplier}</td>
               </tr>
             ))}
           </tbody>
@@ -230,13 +230,13 @@ function BatchRecordView({ batch, site, name, link }: { batch: BatchRecord; site
                 {s.verified_by ? (
                   `Verified by ${name(s.verified_by)}${s.verified_at ? `, ${formatDateTime(s.verified_at)}` : ""}.`
                 ) : (
-                  <span className="font-medium text-danger">Second-person verification is blank.</span>
+                  <span className="font-medium text-warn">Second-person verification is blank.</span>
                 )}
               </p>
               {s.readings.length > 0 && (
                 <ul className="mt-1 text-sm">
                   {s.readings.map((r) => (
-                    <li key={r.parameter} className={r.in_spec ? "" : "font-medium text-danger"}>
+                    <li key={r.parameter} className={r.in_spec ? "" : "font-medium text-warn"}>
                       {r.parameter}: {r.value}
                       {r.unit ? ` ${r.unit}` : ""}
                       {r.low !== null || r.high !== null
@@ -279,32 +279,32 @@ function LabView({ batchId, results, selected, name, link }: { batchId: string; 
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-xs text-muted">
               <tr>
-                <th className="py-2 pr-4 font-medium">Result</th>
-                <th className="py-2 pr-4 font-medium">Test</th>
-                <th className="py-2 pr-4 font-medium">Value</th>
-                <th className="py-2 pr-4 font-medium">Limit</th>
-                <th className="py-2 pr-4 font-medium">Outcome</th>
-                <th className="py-2 font-medium">Analyst</th>
+                <th className="py-1.5 pr-4 font-medium">Result</th>
+                <th className="py-1.5 pr-4 font-medium">Test</th>
+                <th className="py-1.5 pr-4 font-medium">Value</th>
+                <th className="py-1.5 pr-4 font-medium">Limit</th>
+                <th className="py-1.5 pr-4 font-medium">Outcome</th>
+                <th className="py-1.5 font-medium">Analyst</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {results.map((r) => (
-                <tr key={r.id} className={`align-top ${r.id === selected ? "bg-accent-soft/60" : ""}`}>
-                  <td className="py-2 pr-4 whitespace-nowrap">
+                <tr key={r.id} className={`align-top ${r.id === selected ? "bg-accent-soft" : ""}`}>
+                  <td className="py-1.5 pr-4 whitespace-nowrap">
                     <Link href={link("labware", r.id)} className={linkClass}>
                       {r.id}
                     </Link>
                   </td>
-                  <td className="py-2 pr-4">
+                  <td className="py-1.5 pr-4">
                     {r.test}
                     {r.note && <p className="text-xs text-muted">{r.note}</p>}
                   </td>
-                  <td className="py-2 pr-4 whitespace-nowrap">
+                  <td className="py-1.5 pr-4 whitespace-nowrap">
                     {r.value} {r.unit}
                   </td>
-                  <td className="py-2 pr-4 whitespace-nowrap">{r.limit_text}</td>
-                  <td className={`py-2 pr-4 ${r.passed ? "" : "font-medium text-danger"}`}>{r.passed ? "Pass" : "Fail"}</td>
-                  <td className="py-2 whitespace-nowrap">
+                  <td className="py-1.5 pr-4 whitespace-nowrap">{r.limit_text}</td>
+                  <td className={`py-1.5 pr-4 ${r.passed ? "" : "font-medium text-warn"}`}>{r.passed ? "Pass" : "Fail"}</td>
+                  <td className="py-1.5 whitespace-nowrap">
                     {name(r.analyst)}, {formatDate(r.tested_on)}
                   </td>
                 </tr>
@@ -334,7 +334,7 @@ function SopView({ sop, section }: { sop: Sop; section?: string }) {
             <div
               key={s.number}
               id={`section-${s.number}`}
-              className={`scroll-mt-24 rounded-md px-3 py-2 ${s.number === section ? "border-l-4 border-accent bg-accent-soft/60" : ""}`}
+              className={`scroll-mt-24 rounded px-3 py-1.5 ${s.number === section ? "bg-accent-soft outline outline-1 outline-accent/40" : ""}`}
             >
               <dt className="font-medium">
                 {s.number} {s.heading}
@@ -369,22 +369,22 @@ function PersonView({ person, site, link }: { person: Person; site: Site; link: 
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-xs text-muted">
               <tr>
-                <th className="py-2 pr-4 font-medium">SOP</th>
-                <th className="py-2 pr-4 font-medium">Title</th>
-                <th className="py-2 font-medium">Completed</th>
+                <th className="py-1.5 pr-4 font-medium">SOP</th>
+                <th className="py-1.5 pr-4 font-medium">Title</th>
+                <th className="py-1.5 font-medium">Completed</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {person.training.map((t) => (
                 <tr key={`${t.sop} ${t.section ?? ""}`}>
-                  <td className="py-1.5 pr-4 whitespace-nowrap">
+                  <td className="py-1 pr-4 whitespace-nowrap">
                     <Link href={link("veeva", t.sop)} className={linkClass}>
                       {t.sop}
                     </Link>
                     {t.section ? ` section ${t.section}` : ""}
                   </td>
-                  <td className="py-1.5 pr-4">{title(t.sop)}</td>
-                  <td className="py-1.5 whitespace-nowrap">{formatDate(t.completed_on)}</td>
+                  <td className="py-1 pr-4">{title(t.sop)}</td>
+                  <td className="py-1 whitespace-nowrap">{formatDate(t.completed_on)}</td>
                 </tr>
               ))}
             </tbody>

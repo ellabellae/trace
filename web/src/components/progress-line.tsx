@@ -28,11 +28,11 @@ export function ProgressLine({ points, label }: { points: Point[]; label: string
         return (
           <li key={p.key} className="min-w-0 flex-1" aria-current={i === next ? "step" : undefined}>
             <div className="flex items-center" aria-hidden>
-              <span className={`h-0.5 flex-1 ${i === 0 ? "invisible" : p.done ? "bg-accent" : "bg-line"}`} />
-              <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 text-[11px] font-bold leading-none ${dot}`}>
+              <span className={`h-px flex-1 ${i === 0 ? "invisible" : p.done ? "bg-accent" : "bg-line"}`} />
+              <span className={`grid size-4 shrink-0 place-items-center rounded-full border-2 text-[10px] font-bold leading-none ${dot}`}>
                 {returned ? "↩" : p.done ? "✓" : ""}
               </span>
-              <span className={`h-0.5 flex-1 ${i === points.length - 1 ? "invisible" : points[i + 1].done ? "bg-accent" : "bg-line"}`} />
+              <span className={`h-px flex-1 ${i === points.length - 1 ? "invisible" : points[i + 1].done ? "bg-accent" : "bg-line"}`} />
             </div>
             <div className="mt-1.5 px-1 text-center">
               <p className={`text-sm font-medium ${p.done ? "" : "text-muted"} ${returned ? "text-warn" : ""}`}>
