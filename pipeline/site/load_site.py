@@ -82,6 +82,10 @@ def main() -> None:
             [(d["id"], d["raised_at"], d["raised_by"], d["batch_id"], d["step"], d["equipment_id"], d["description"], d["classification"], d["state"],
               d["stated_root_cause_category"], Jsonb(d["sections"]), Jsonb(d["capa"]) if d["capa"] else None, d["owner"], d["approver"], d["closed_at"]) for d in deviations])
         cur.executemany("insert into batch_usage values (%s,%s,%s,%s,%s,%s,%s,%s,%s)", [row for b in batches for row in usage_rows(b)])
+        titles = SITE / "deviation_titles.json"
+        if titles.exists():
+            cur.executemany("update deviations set title = %s where id = %s",
+                            [(t, i) for i, t in json.loads(titles.read_text(encoding="utf-8")).items()])
         conn.commit()
 
         headers = {"Authorization": f"Bearer {key}", "apikey": key}

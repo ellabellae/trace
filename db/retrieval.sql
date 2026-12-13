@@ -165,6 +165,45 @@ language sql stable as $$
    limit max_results;
 $$;
 
+-- The same search for any text, such as a description plus the recorded cause
+-- and correction. The caller embeds the text with the same model as the
+-- findings and passes both.
+create or replace function precedents_for_text(q_text text, q_embedding vector(384), max_results int default 8)
+returns table (finding_id text, score double precision, keyword_rank int, meaning_rank int)
+language sql stable as $$
+  with query as (select to_tsquery('english', string_agg(quote_literal(lexeme), ' | ')) as any_word
+                   from unnest(to_tsvector('english', q_text))),
+  library as (select f.* from findings f join letters l on l.id = f.letter_id where not l.held_out),
+  k as (select f.id, row_number() over (order by ts_rank(f.search, query.any_word) desc, f.id)::int as rank
+          from library f, query where f.search @@ query.any_word
+         order by 2 limit 30),
+  m as (select f.id, row_number() over (order by f.embedding <=> q_embedding, f.id)::int as rank
+          from library f where f.embedding is not null and q_embedding is not null
+         order by 2 limit 30),
+  ids as (select k.id from k union select m.id from m)
+  select ids.id, coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + m.rank), 0), k.rank, m.rank
+    from ids left join k using (id) left join m using (id)
+   order by 2 desc, 1
+   limit max_results;
+$$;
+
+-- FDA exposure for the CAPA tab: how many distinct warning letters hold a
+-- finding close in meaning to the given text, and the rule those findings cite
+-- most. A count of regulatory attention, not a measure of patient harm. The
+-- count is sensitive to the cut-off: over the 150 site deviations the median is
+-- 10 letters at 0.84, 1 at 0.86 and 0 at 0.88. The cut-off has not been validated.
+create or replace function fda_exposure(q_embedding vector(384), min_similarity double precision default 0.86)
+returns table (letters int, findings int, top_rule text, closest_finding text)
+language sql stable as $$
+  with close as (select f.id, f.letter_id, f.rules_cited, 1 - (f.embedding <=> q_embedding) as similarity
+                   from findings f join letters l on l.id = f.letter_id
+                  where not l.held_out and f.embedding is not null and 1 - (f.embedding <=> q_embedding) >= min_similarity),
+  rules as (select rule, count(*) as n from close, unnest(rules_cited) as rule group by rule order by n desc, rule limit 1)
+  select count(distinct letter_id)::int, count(*)::int, (select rule from rules),
+         (select id from close order by similarity desc, id limit 1)
+    from close;
+$$;
+
 -- ---------------------------------------------------------------------------
 -- Where the scoring script stores its results, for the app's results page.
 

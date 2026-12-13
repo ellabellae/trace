@@ -1,6 +1,6 @@
 # Trace
 
-Trace helps a pharmaceutical manufacturing engineer investigate a deviation: it gathers the related site records, shows what was tried before, and challenges the draft against what FDA has cited at other firms.
+Trace is a shared workspace for a pharmaceutical site's deviations: it links each deviation to its site records, shows what was tried before, challenges the investigation against what FDA has cited at other firms, and ranks the problems managers should decide on.
 
 ## Language
 
@@ -17,8 +17,16 @@ The operations engineer who writes the investigation. Trace's primary user.
 _Avoid_: Operator, user
 
 **QA approver**:
-The member of the quality unit who classifies a deviation and approves or returns its investigation. Never the person who wrote it.
+The member of the quality unit who approves or returns an investigation. Never the person who owns it.
 _Avoid_: Reviewer, QA reviewer, manager
+
+**Manager**:
+The person who decides whether a CAPA is opened. Investigators recommend; managers decide.
+_Avoid_: Leadership, director, QA approver
+
+**Operator**:
+The person on the production line named in a batch record step. Not a user of Trace.
+_Avoid_: Investigator, engineer
 
 **CAPA**:
 A corrective or preventive action opened when an investigation finds a higher-risk, recurring or systemic problem. Every deviation gets an investigation; only some get a CAPA.
@@ -49,5 +57,21 @@ A documented FDA criticism of another firm, taken from a warning letter. A prece
 _Avoid_: Evidence, reference, citation (for the criticism itself)
 
 **Challenge**:
-A specific gap Trace raises in a draft investigation, tied to a precedent. The investigator answers it with evidence or a recorded disagreement before the investigation goes to QA.
+A specific gap the evaluator raises in an investigation, tied to a precedent. The investigator answers it with evidence or a recorded disagreement before the investigation goes to QA.
 _Avoid_: Flag, warning, FDA review
+
+**Evaluator**:
+The check that compares an investigation with the closest precedents and raises challenges. It raises at most three, and none when no precedent applies.
+_Avoid_: Reviewer, FDA check
+
+**Priority**:
+High, Medium or Low for an open deviation, from a visible rule over batches exposed, severity, time left and recurrence.
+_Avoid_: Risk score, status
+
+**FDA exposure**:
+How often FDA warning letters contain a finding close to a given problem. It measures regulatory attention, not patient harm.
+_Avoid_: Risk, harm score
+
+**Record map**:
+The fixed layout showing a deviation and one node per source system holding its linked records.
+_Avoid_: Ontology, graph, evidence panel
