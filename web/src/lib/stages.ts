@@ -36,8 +36,9 @@ export type StageView = {
 
 type OldStep = { owner?: string | null; status?: string; note?: string | null; at?: string | null };
 
-// Where a deviation stands, from what the app wrote, or, for the site's
-// historical deviations, from the sections recorded at the time. Historical
+// Where a deviation stands, from what the app wrote, or, for deviations the
+// site recorded before Trace (closed, or already written up and awaiting QA),
+// from the sections recorded at the time. Historical
 // stages carry no date because the records hold none.
 export function stagesFor(d: Deviation): StageView {
   const closed = d.state === "Closed";
@@ -48,13 +49,13 @@ export function stagesFor(d: Deviation): StageView {
   let assessed: StageView["assessed"] = null;
   if (stored.assessed) assessed = { ...stored.assessed, note: null };
   else if (old.other_batches?.status === "Done") assessed = { by: old.other_batches.owner ?? d.owner, at: old.other_batches.at ?? null, flagged: [], note: old.other_batches.note ?? null };
-  else if (closed) assessed = { by: d.owner, at: null, flagged: [], note: sections.impact_and_classification ?? null };
+  else if (closed || sections.impact_and_classification) assessed = { by: d.owner, at: null, flagged: [], note: sections.impact_and_classification ?? null };
 
   let investigated: StageView["investigated"] = null;
   if (stored.investigated) investigated = stored.investigated;
   else if (old.cause?.status === "Done" && old.correction?.status === "Done") {
     investigated = { by: old.correction.owner ?? d.owner, at: old.correction.at ?? null, text: [old.cause.note, old.correction.note].filter(Boolean).join(" ") };
-  } else if (closed && sections.root_cause_and_correction) investigated = { by: d.owner, at: null, text: sections.root_cause_and_correction };
+  } else if (sections.root_cause_and_correction) investigated = { by: d.owner, at: null, text: sections.root_cause_and_correction };
 
   const parts = sentences(investigated?.text ?? "");
   return {

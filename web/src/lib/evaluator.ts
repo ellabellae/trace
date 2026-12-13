@@ -44,6 +44,10 @@ How to work:
 - Rate seriousness by what it would mean for product already released or for the cause being wrong: high, medium or low.
 - Raise at most three challenges in all, one per precedent, and none if the investigation holds up. An empty list is a good answer when it is true.`;
 
+// Claude sees the precedents as P1 to P8. A long finding id copied by hand
+// can come back with a digit wrong, and the challenge would then be dropped.
+const shortId = (index: number) => `P${index + 1}`;
+
 function contextFor(site: Site, deviation: Deviation, review: Review, precedents: Precedent[]): string {
   const evidence = gatherEvidence(site, deviation);
   const records = evidence.records
@@ -59,8 +63,8 @@ function contextFor(site: Site, deviation: Deviation, review: Review, precedents
       .join("\n") || "No related past deviation was found.";
   const library = precedents
     .map(
-      (p) =>
-        `<precedent id="${p.id}">\nFirm: ${p.firm}\nWhat failed: ${p.whatFailed}\nFDA's criticism: ${p.fdaCriticism ?? "Not stated."}\nFDA's words: ${p.quote}\n</precedent>`,
+      (p, i) =>
+        `<precedent id="${shortId(i)}">\nFirm: ${p.firm}\nWhat failed: ${p.whatFailed}\nFDA's criticism: ${p.fdaCriticism ?? "Not stated."}\nFDA's words: ${p.quote}\n</precedent>`,
     )
     .join("\n");
 
@@ -141,9 +145,13 @@ export async function evaluate(site: Site, deviation: Deviation, review: Review)
 
   // A challenge with no retrieved precedent behind it is dropped. The three
   // most serious are kept, one per precedent.
-  const known = new Set(precedents.map((p) => p.id));
+  const byShortId = new Map(precedents.map((p, i) => [shortId(i), p.id]));
   const raised = message.parsed_output.challenges;
-  const grounded = raised.filter((c) => known.has(c.finding_id));
+  const grounded = raised.flatMap((c) => {
+    const id = byShortId.get(c.finding_id.trim());
+    if (!id) console.warn(`Evaluator: dropped a challenge on ${deviation.id} citing "${c.finding_id}", which is not a precedent it was given`);
+    return id ? [{ ...c, finding_id: id }] : [];
+  });
   const order = { high: 0, medium: 1, low: 2 };
   const seen = new Set<string>();
   const challenges = grounded

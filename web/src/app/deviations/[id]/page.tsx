@@ -393,7 +393,7 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
   if (found.length === 0) return <p className="text-sm text-muted">None found</p>;
   return (
     <ul className="divide-y divide-line">
-      {found.map(({ deviation: d }) => {
+      {found.map(({ deviation: d, reasons }) => {
         const s = stagesFor(d);
         return (
           <li key={d.id} className="py-3 first:pt-0 last:pb-0">
@@ -405,6 +405,8 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
               <span className="text-sm text-muted">{formatDate(d.raised_at)}</span>
             </p>
             <dl className="mt-1.5 grid gap-x-6 gap-y-1 text-sm md:grid-cols-[9rem_minmax(0,1fr)]">
+              <dt className="text-muted">Why related</dt>
+              <dd>{reasons.join(" · ")}</dd>
               <dt className="text-muted">Cause recorded</dt>
               <dd>
                 {d.stated_root_cause_category ? <span className="font-medium">{d.stated_root_cause_category}. </span> : null}
