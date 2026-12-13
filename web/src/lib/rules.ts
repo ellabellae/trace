@@ -13,9 +13,9 @@ export const SEAT_LABEL: Record<Seat, string> = {
 // are in. Approval also needs a member of the quality unit and an
 // investigation that has been submitted.
 export function approvalBlock(deviation: Deviation, person: Person): string | null {
-  if (person.id === deviation.owner_id) return "You wrote this investigation, so you cannot approve it.";
+  if (person.id === deviation.owner) return "You wrote this investigation, so you cannot approve it.";
   if (person.department !== "quality") return "Only a member of the quality unit can approve an investigation.";
-  if (deviation.state !== "awaiting_qa_approval") return "This investigation has not been submitted for QA approval.";
+  if (deviation.state !== "Awaiting QA approval") return "This investigation has not been submitted for QA approval.";
   return null;
 }
 
@@ -24,9 +24,9 @@ export function approvalBlock(deviation: Deviation, person: Person): string | nu
 export function canWrite(deviation: Deviation, seat: Seat, person: Person): boolean {
   return (
     seat === "investigator" &&
-    person.id === deviation.owner_id &&
-    deviation.state !== "awaiting_qa_approval" &&
-    deviation.state !== "closed"
+    person.id === deviation.owner &&
+    deviation.state !== "Awaiting QA approval" &&
+    deviation.state !== "Closed"
   );
 }
 
@@ -40,15 +40,18 @@ export type Clock = {
   closedInDays: number | null;
 };
 
+// The calendar date where the server runs, so "today" does not flip at UTC midnight.
+const localDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const dayNumber = (iso: string) => Math.floor(Date.parse(iso.slice(0, 10)) / DAY);
 
-export function clockFor(deviation: Pick<Deviation, "raised_on" | "closed_on">, today: Date): Clock {
-  const raised = dayNumber(deviation.raised_on);
-  if (deviation.closed_on) {
-    const taken = dayNumber(deviation.closed_on) - raised;
+export function clockFor(deviation: Pick<Deviation, "raised_at" | "closed_at">, today: Date): Clock {
+  const raised = dayNumber(deviation.raised_at);
+  if (deviation.closed_at) {
+    const taken = dayNumber(deviation.closed_at) - raised;
     return { day: taken + 1, daysLeft: CLOCK_DAYS - taken, status: "closed", closedInDays: taken };
   }
-  const elapsed = dayNumber(today.toISOString()) - raised;
+  const elapsed = dayNumber(localDate(today)) - raised;
   const daysLeft = CLOCK_DAYS - elapsed;
   const status = daysLeft < 0 ? "overdue" : daysLeft <= 7 ? "due_soon" : "on_track";
   return { day: elapsed + 1, daysLeft, status, closedInDays: null };

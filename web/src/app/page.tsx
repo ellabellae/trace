@@ -13,13 +13,13 @@ export default async function QueuePage() {
   const today = siteToday();
 
   if (seat === "qa") {
-    const submitted = site.deviations.filter((d) => d.state === "awaiting_qa_approval");
+    const submitted = site.deviations.filter((d) => d.state === "Awaiting QA approval");
     return (
       <>
         <h1 className="text-2xl font-semibold tracking-tight">Investigations awaiting QA approval</h1>
         <p className="mt-1 max-w-2xl text-muted">
-          {plural(submitted.length, "investigation")} submitted. Classifying, approving and returning are built next;
-          for now this seat can read each one and see whether it may approve it.
+          {plural(submitted.length, "investigation")} submitted, oldest first. Open one to classify it, then approve or
+          return it. You cannot approve an investigation you wrote.
         </p>
         <Table site={site} rows={submitted} today={today} approvalFor={(d) => approvalBlock(d, person)} />
       </>
@@ -27,11 +27,11 @@ export default async function QueuePage() {
   }
 
   // The investigator's queue: their own investigations, most urgent first.
-  const mine = site.deviations.filter((d) => d.owner_id === person.id);
+  const mine = site.deviations.filter((d) => d.owner === person.id);
   const active = mine
-    .filter((d) => d.state !== "closed")
-    .sort((a, b) => a.raised_on.localeCompare(b.raised_on));
-  const closed = mine.filter((d) => d.state === "closed").sort((a, b) => b.raised_on.localeCompare(a.raised_on));
+    .filter((d) => d.state !== "Closed")
+    .sort((a, b) => a.raised_at.localeCompare(b.raised_at));
+  const closed = mine.filter((d) => d.state === "Closed").sort((a, b) => b.raised_at.localeCompare(a.raised_at));
 
   return (
     <>
@@ -42,10 +42,10 @@ export default async function QueuePage() {
       </p>
       <Table site={site} rows={active} today={today} />
       {closed.length > 0 && (
-        <>
-          <h2 className="mt-10 text-sm font-medium text-muted">Closed</h2>
+        <details className="mt-10">
+          <summary className="text-sm font-medium text-muted">{plural(closed.length, "closed investigation")}</summary>
           <Table site={site} rows={closed} today={today} />
-        </>
+        </details>
       )}
     </>
   );
@@ -65,8 +65,8 @@ function Table({
   if (rows.length === 0) {
     return <p className="mt-6 rounded-lg border border-line bg-surface p-6 text-muted">Nothing here.</p>;
   }
-  const name = (id: string) => site.people.find((p) => p.id === id)?.name ?? id;
-  const equipmentName = (id: string) => site.equipment.find((e) => e.id === id)?.name ?? id;
+  const name = (id: string | null) => site.people.find((p) => p.id === id)?.name ?? id ?? "Not assigned";
+  const equipmentName = (id: string | null) => site.equipment.find((e) => e.id === id)?.name ?? id ?? "";
   return (
     <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface">
       <table className="w-full text-left text-sm">
@@ -90,10 +90,10 @@ function Table({
                     {d.id}
                   </Link>
                   <p className="mt-0.5 line-clamp-2">{d.description}</p>
-                  <p className="mt-0.5 text-xs text-muted">Raised {formatDate(d.raised_on)}</p>
+                  <p className="mt-0.5 text-xs text-muted">Raised {formatDate(d.raised_at)}</p>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="font-mono text-[13px]">{d.batch_id}</span>
+                  <span className="font-mono text-[13px]">{d.batch_id ?? "No batch"}</span>
                   <p className="text-xs text-muted">{equipmentName(d.equipment_id)}</p>
                 </td>
                 <td className="px-4 py-3">
@@ -103,7 +103,7 @@ function Table({
                   <StatePill state={d.state} />
                 </td>
                 <td className="px-4 py-3">
-                  {approvalFor ? name(d.owner_id) : <ClockBar clock={clockFor(d, today)} />}
+                  {approvalFor ? name(d.owner) : <ClockBar clock={clockFor(d, today)} />}
                 </td>
                 {approvalFor && (
                   <td className="max-w-56 px-4 py-3">

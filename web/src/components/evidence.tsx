@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { raiseRequest, recordGapAsFinding } from "@/app/actions";
 import type { LoggedAction } from "@/lib/action-log";
 import { formatDate } from "@/lib/format";
@@ -36,9 +37,14 @@ export function EvidenceBySource({
             </header>
             <ul className="divide-y divide-line">
               {records.map((r) => (
-                <li key={r.recordNumber} className="grid gap-x-4 gap-y-1 px-3 py-2.5 sm:grid-cols-[8.5rem_1fr]">
+                <li key={`${r.recordNumber}:${r.title}`} className="grid gap-x-4 gap-y-1 px-3 py-2.5 sm:grid-cols-[8.5rem_1fr]">
                   <div>
-                    <span className="font-mono text-[13px] font-medium">{r.recordNumber}</span>
+                    <Link
+                      href={`/records/${r.source}/${encodeURIComponent(r.recordNumber)}?from=${deviationId}`}
+                      className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {r.recordNumber}
+                    </Link>
                   </div>
                   <div>
                     <p className="font-medium">{r.title}</p>
@@ -46,7 +52,7 @@ export function EvidenceBySource({
                     <dl className="mt-1.5 space-y-0.5 text-sm">
                       {r.lines.map((l, i) => (
                         <div key={i} className="flex gap-2">
-                          <dt className="w-32 shrink-0 text-muted">{l.label}</dt>
+                          <dt className="w-36 shrink-0 text-muted">{l.label}</dt>
                           <dd className={l.flag ? "font-medium text-danger" : ""}>{l.value}</dd>
                         </div>
                       ))}
@@ -78,12 +84,17 @@ function GapRow({
   canAct: boolean;
   personName: (id: string) => string;
 }) {
-  const owner = gap.owner ? `${gap.owner.name}, ${gap.owner.role}` : gap.ownerRole;
+  const owner = gap.owner ? `${gap.owner.name}, ${gap.owner.role}` : "not identified";
   return (
     <li className="grid gap-x-4 gap-y-1 bg-warn-soft/60 px-3 py-2.5 sm:grid-cols-[8.5rem_1fr]">
       <div>
-        <span className="font-mono text-[13px] font-medium">{gap.recordNumber}</span>
-        <p className="text-xs font-medium text-warn">Missing record</p>
+        <Link
+                      href={`/records/${gap.source}/${encodeURIComponent(gap.recordNumber)}?from=${deviationId}`}
+                      className="font-mono text-[13px] font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {gap.recordNumber}
+                    </Link>
+        <p className="text-xs font-medium text-warn">{gap.kind}</p>
       </div>
       <div>
         <p className="font-medium">{gap.what}</p>

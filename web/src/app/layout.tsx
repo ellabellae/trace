@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { SeatSwitcher } from "@/components/seat-switcher";
 import { currentSeat, seatPerson } from "@/lib/seat";
-import { getSite } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,12 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ seat }, investigator, qa, site] = await Promise.all([
-    currentSeat(),
-    seatPerson("investigator"),
-    seatPerson("qa"),
-    getSite(),
-  ]);
+  const [{ seat }, investigator, qa] = await Promise.all([currentSeat(), seatPerson("investigator"), seatPerson("qa")]);
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
@@ -30,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               Trace
             </Link>
             <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">
-              Simulated site{site.placeholder ? ", placeholder records" : ""}
+              Simulated site
             </span>
             <div className="ml-auto">
               <SeatSwitcher seat={seat} people={{ investigator, qa }} />

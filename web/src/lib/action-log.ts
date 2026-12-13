@@ -40,3 +40,10 @@ export async function gapActions(deviationId: string): Promise<Map<string, Logge
     order by at`;
   return new Map(rows.map((r) => [r.target ?? "", r]));
 }
+
+// Everything done on an investigation, oldest first.
+export async function historyFor(deviationId: string): Promise<LoggedAction[]> {
+  return db()<LoggedAction[]>`
+    select id, at, seat, person_id, action, deviation_id, target, detail
+    from action_log where deviation_id = ${deviationId} order by at, id`;
+}
