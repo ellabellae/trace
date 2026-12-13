@@ -99,7 +99,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         <div className="mt-4">
           <ProgressLine label="Progress" points={points} />
         </div>
-        <dl className="mt-4 max-w-3xl">
+        <dl className="mt-4">
           <div>
             <dt className={LABEL}>Description</dt>
             <dd className="mt-1 text-sm">{deviation.description}</dd>
