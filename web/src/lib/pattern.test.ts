@@ -12,7 +12,7 @@ test("the pattern line states the count, the causes and the CAPAs, as in the pla
   );
   assert.equal(
     patternLine({ ...base, top_cause: "Material", top_cause_count: 2, causes: { Material: 2, Equipment: 1 }, with_capa: 1, came_back_after_capa: true }),
-    "3 similar deviations in 18 months, 2 of 3 closed as material, came back after a CAPA",
+    "3 similar deviations in 18 months, closed as material (2), equipment (1), came back after a CAPA",
   );
 });
 

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { href: "/deviations", label: "Deviations" },
   { href: "/library", label: "Library" },
+  { href: "/results", label: "Results" },
 ];
 
 export function NavTabs() {

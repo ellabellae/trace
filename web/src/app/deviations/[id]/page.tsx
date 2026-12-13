@@ -228,7 +228,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                   {section.number} {section.heading}
                 </p>
                 <p className="text-xs text-muted">
-                  <Link href={`/records/veeva/${section.sop_id}?from=${id}`} className="font-mono text-accent underline-offset-2 hover:underline">
+                  <Link href={`/records/veeva/${section.sop_id}?from=${id}&section=${section.number}#section-${section.number}`} className="font-mono text-accent underline-offset-2 hover:underline">
                     {section.sop_id}
                   </Link>{" "}
                   {section.sop_title}
