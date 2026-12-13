@@ -383,7 +383,7 @@ async function QaReview({ site, deviation, review }: { site: Site; deviation: De
           error ? (
             <p className="mt-1 text-sm font-medium text-danger">{error}</p>
           ) : challenges.length === 0 ? (
-            <p className="mt-1 text-sm text-muted">Nothing applies</p>
+            <p className="mt-1 text-sm text-muted">No related FDA findings</p>
           ) : (
             <ul className="mt-2 space-y-3">
               {challenges.map((c) => (

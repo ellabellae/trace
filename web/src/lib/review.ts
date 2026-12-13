@@ -14,6 +14,7 @@ export type Review = {
   // Check 1: the batches sharing a lot or equipment, and whether the operator flagged each.
   // listed: whether the operator's cause type brought the batch up for them to flag.
   causeType: CauseType | null;
+  capaRecommended: boolean;
   batches: { id: string; status: string; released: boolean; sharesLot: boolean; reasons: string[]; listed: boolean; flagged: boolean }[];
   // Check 2: related past deviations, the cause each time, and whether it came back.
   before: {
@@ -68,5 +69,5 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], recur
       : causeType && !needsOtherBatches(causeType)
         ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}, so Trace did not ask them about other batches.`
         : `${causeType ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}. ` : ""}Trace listed ${listed.size} of the ${batches.length} batches for them; they flagged ${flagged.size ? [...flagged].join(", ") : "none"}.`;
-  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, causeType, batches, before: before.reverse() };
+  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, causeType, capaRecommended: Boolean(stages.investigated?.capa), batches, before: before.reverse() };
 }

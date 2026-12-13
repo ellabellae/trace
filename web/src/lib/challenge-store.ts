@@ -9,7 +9,7 @@ export type Challenge = {
   id: number;
   deviation_id: string;
   finding_id: string;
-  text: string; // the gap, then what would answer it
+  text: string; // the site fact, then the relevance (lib/challenge-text.ts)
   status: "open" | "sent";
   created_at: Date;
 };
