@@ -91,7 +91,7 @@ The operator never sees the evaluator. It works for the QA reviewer, who decides
 
 The evaluator does not grade the investigation. It tells the QA reviewer whether anything in FDA's history bears on this deviation given what the site's records show, and "nothing related" is its normal answer. An FDA finding is shown only when a specific site fact mirrors what FDA criticised (for example three earlier deviations closed on the same cause with no CAPA); a shared topic is not enough. Its instructions are in `prompts/evaluator.md`, used by both the app and the tests.
 
-Tested on the simulated site (`pipeline/site/evaluator_test.py`): with the site context it spoke on 41 of 44 deviations that repeat an earlier one and on 3 of 13 that are the first of their kind; without the context, 8 of 44 and 0 of 13.
+Tested on the simulated site (`pipeline/site/evaluator_test.py`): with the site context it spoke on 27 of 44 deviations that repeat an earlier one and on 0 of 13 that are the first of their kind; without the context, 5 of 44 and 0 of 13. An earlier, looser version of the instructions spoke on 41 of 44 and 3 of 13, but paired some site facts with FDA quotes about a different kind of failure; the rule that FDA's words must fit the site fact trades coverage for fit.
 
 How the evaluator produces the third check:
 
@@ -180,7 +180,7 @@ Object to any of these and they change.
   | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 87% of cases |
   | Unrelated pairs also score high | Seen here too: embeddings alone grouped the particulates deviation with filter failures |
   | Suggests metadata and keyword search alongside | Built and scored: records (shared equipment, lots, step) and keyword search merged with embeddings |
-  | Proposes passing retrieved cases to a generative model | Built and tested on the simulated site: with the retrieved site context the evaluator flagged 41 of 44 repeat deviations, without it 8 of 44 |
+  | Proposes passing retrieved cases to a generative model | Built and tested on the simulated site: with the retrieved site context the evaluator flagged 27 of 44 repeat deviations, without it 5 of 44 |
   | An evaluation study, no tool | A workflow for operators and QA reviewers |
 
   The preprint used real records without ground truth; Trace uses simulated records with ground truth. Neither is a test on real records with known answers.
