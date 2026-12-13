@@ -10,7 +10,8 @@ export type Person = {
   role: string;
   department: Department;
   shift: string;
-  training: { sop: string; completed_on: string }[];
+  // One record per SOP, or per process section ("7.1" to "7.11") of a product SOP.
+  training: { sop: string; section?: string | null; completed_on: string }[];
 };
 
 export type MaintenanceWorkOrder = {
@@ -50,7 +51,8 @@ export type Reading = {
 export type BatchStep = {
   step: string; // short key, e.g. "filling"
   name: string; // e.g. "Aseptic filling and stoppering"
-  sop: string;
+  sop: string; // the product's SOP for the whole fill process
+  sop_section?: string; // the section of it for this step, e.g. "7.4"
   equipment: string;
   operator: string;
   start: string;

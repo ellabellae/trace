@@ -223,6 +223,7 @@ function BatchRecordView({ batch, site, name, link }: { batch: BatchRecord; site
                 <Link href={link("veeva", s.sop)} className="text-accent underline-offset-2 hover:underline">
                   {s.sop}
                 </Link>
+                {s.sop_section ? ` section ${s.sop_section}` : ""}
               </p>
               <p className="text-sm">
                 Operator {name(s.operator)}.{" "}
@@ -369,11 +370,12 @@ function PersonView({ person, site, link }: { person: Person; site: Site; link: 
             </thead>
             <tbody className="divide-y divide-line">
               {person.training.map((t) => (
-                <tr key={t.sop}>
+                <tr key={`${t.sop} ${t.section ?? ""}`}>
                   <td className="py-1.5 pr-4 whitespace-nowrap">
                     <Link href={link("veeva", t.sop)} className={linkClass}>
                       {t.sop}
                     </Link>
+                    {t.section ? ` section ${t.section}` : ""}
                   </td>
                   <td className="py-1.5 pr-4">{title(t.sop)}</td>
                   <td className="py-1.5 whitespace-nowrap">{formatDate(t.completed_on)}</td>

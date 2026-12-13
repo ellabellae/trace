@@ -59,6 +59,12 @@ function readingText(r: Reading): string {
   return `${r.value}${r.unit ? ` ${r.unit}` : ""}${limit ? ` (${limit})` : ""}${r.in_spec ? "" : ", out of specification"}`;
 }
 
+// Training on a product SOP is recorded per process section, so a record for
+// another section of the same SOP does not count.
+const trainedOn = (t: Person["training"][number], step: BatchStep) =>
+  t.sop === step.sop && (!t.section || !step.sop_section || t.section === step.sop_section);
+const sopRef = (step: BatchStep) => `${step.sop}${step.sop_section ? ` section ${step.sop_section}` : ""}`;
+
 export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
   const records: GatheredRecord[] = [];
   const gaps: Gap[] = [];
@@ -225,8 +231,10 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
       source: "veeva",
       recordNumber: sop.id,
       title: sop.title,
-      why: `The SOP for the ${step.name.toLowerCase()} step`,
-      lines: sop.sections.map((s) => ({ label: `Section ${s.number}`, value: `${s.heading}. ${s.text}` })),
+      why: `The SOP for the ${step.name.toLowerCase()} step${step.sop_section ? `, section ${step.sop_section}` : ""}`,
+      lines: sop.sections
+        .filter((s) => !step.sop_section || s.number === step.sop_section || s.number.startsWith(`${step.sop_section}.`))
+        .map((s) => ({ label: `Section ${s.number}`, value: `${s.heading}. ${s.text}` })),
     });
   }
 
@@ -241,7 +249,7 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
   for (const [id, why] of involved) {
     const p = person(id);
     if (!p) continue;
-    const trained = step ? p.training.find((t) => t.sop === step.sop) : null;
+    const trained = step ? p.training.find((t) => trainedOn(t, step)) : null;
     records.push({
       source: "hr",
       recordNumber: p.id,
@@ -249,20 +257,20 @@ export function gatherEvidence(site: Site, deviation: Deviation): Evidence {
       why,
       lines: [
         { label: "Role", value: `${p.role}, ${p.department}, shift ${p.shift}` },
-        ...(trained && step ? [{ label: "Training", value: `${step.sop} completed ${formatDate(trained.completed_on)}` }] : []),
+        ...(trained && step ? [{ label: "Training", value: `${sopRef(step)} completed ${formatDate(trained.completed_on)}` }] : []),
       ],
     });
   }
   for (const s of step ? [step] : []) {
     const operator = person(s.operator);
-    if (!operator || operator.training.some((t) => t.sop === s.sop)) continue;
+    if (!operator || operator.training.some((t) => trainedOn(t, s))) continue;
     gaps.push({
-      key: `hr:${operator.id}:${s.sop}`,
+      key: `hr:${operator.id}:${s.sop}:${s.sop_section ?? ""}`,
       source: "hr",
       recordNumber: operator.id,
       kind: "Missing record",
-      what: `No training record on ${s.sop} for ${operator.name}, who ran the ${s.name.toLowerCase()} step of this batch.`,
-      request: `Please provide the training record on ${s.sop} for ${operator.name}, who ran the ${s.name.toLowerCase()} step of batch ${batch?.id}, or confirm there is none. ${needed}`,
+      what: `No training record on ${sopRef(s)} for ${operator.name}, who ran the ${s.name.toLowerCase()} step of this batch.`,
+      request: `Please provide the training record on ${sopRef(s)} for ${operator.name}, who ran the ${s.name.toLowerCase()} step of batch ${batch?.id}, or confirm there is none. ${needed}`,
       owner: supervisorFor(operator.id),
     });
   }

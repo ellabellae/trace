@@ -36,7 +36,8 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   if (!deviation) notFound();
   if (deviation.state === "Closed") redirect(`/library/${id}`); // a closed deviation lives in the Library
 
-  const [links, section] = await Promise.all([allLinks(), governingSection(id)]);
+  const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
+  const [links, section] = await Promise.all([allLinks(), governingSection(id, productSop)]);
   const { clock, affected, recurrence, priority } = assess(site, deviation, links);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
