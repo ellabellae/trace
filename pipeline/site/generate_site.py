@@ -151,9 +151,10 @@ SOPS = [
 ]
 
 PRODUCTS = {
-    "Altrevin 100 mg/10 mL solution for injection": {"code": "A", "lyo": False, "vial": "10 mL", "fill_g": 10.30, "ph": (6.8, 7.4), "size": 24000},
-    "Bexanol 40 mg/4 mL solution for injection": {"code": "B", "lyo": False, "vial": "4 mL", "fill_g": 4.15, "ph": (5.6, 6.2), "size": 36000},
-    "Corvitide 1 mg powder for solution for injection": {"code": "C", "lyo": True, "vial": "10 mL", "fill_g": 2.05, "ph": (7.0, 7.6), "size": 18000},
+    # Three freeze-dried live-virus vaccines filled on the one line. Generic vaccine names; all figures are invented.
+    "MMR vaccine, live, freeze-dried": {"code": "A", "lyo": True, "vial": "3 mL", "fill_g": 0.72, "ph": (6.9, 7.5), "size": 90000},
+    "Varicella vaccine, live, freeze-dried": {"code": "B", "lyo": True, "vial": "3 mL", "fill_g": 0.70, "ph": (6.6, 7.2), "size": 75000},
+    "MMRV vaccine, live, freeze-dried": {"code": "C", "lyo": True, "vial": "3 mL", "fill_g": 0.74, "ph": (6.8, 7.4), "size": 60000},
 }
 
 STEPS = [  # key, name, sop, equipment
@@ -217,7 +218,7 @@ def build_batches(people: list[dict]) -> list[dict]:
         last = day + timedelta(days=4) > LAST_BATCH
         if last:
             day = LAST_BATCH
-        product = "Altrevin 100 mg/10 mL solution for injection" if last else rng.choices(list(PRODUCTS), [45, 35, 20])[0]
+        product = "Varicella vaccine, live, freeze-dried" if last else rng.choices(list(PRODUCTS), [45, 35, 20])[0]
         spec = PRODUCTS[product]
         yy = day.year % 100
         seq[yy] = seq.get(yy, 0) + 1
@@ -250,27 +251,25 @@ def build_batches(people: list[dict]) -> list[dict]:
         # Kessler stoppers: some lots from February 2026, and all lots from late November 2026.
         if day >= date(2026, 11, 25):
             kessler_sticky["on"] = True
-        stopper_key = "stopper_lyo" if spec["lyo"] else "stopper_liquid"
+        stopper_key = "stopper"
         cur = lots.current.get(stopper_key, ("", 0))
-        if not spec["lyo"] and cur[1] <= 0 and date(2026, 2, 1) <= day < date(2026, 11, 25):
+        if cur[1] <= 0 and date(2026, 2, 1) <= day < date(2026, 11, 25):
             kessler_sticky["on"] = rng.random() < 0.38
-        if spec["lyo"]:
-            stopper_lot = lots.take(stopper_key, lambda d: "SL-H", (3, 5), day)
-        else:
+        if True:
             want = "ST-K" if kessler_sticky["on"] else "ST-H"
             stopper_lot = lots.take(stopper_key, stopper_prefix, (3, 5), day,
                                     force_new_prefix=want if not cur[0].startswith(want) else None)
         code = spec["code"]
         materials = [
-            {"material": f"Drug substance, {product.split()[0]}", "lot": lots.take(f"ds{code}", lambda d: f"DS{code}", (3, 5), day), "supplier": "Internal, drug substance plant", "step": "dispensing"},
+            {"material": f"Bulk vaccine, {product.split()[0]}", "lot": lots.take(f"ds{code}", lambda d: f"DS{code}", (3, 5), day), "supplier": "Internal, drug substance plant", "step": "dispensing"},
             {"material": "Polysorbate 80", "lot": lots.take("ps80", lambda d: "PS", (8, 12), day), "supplier": "Corvane Chemicals", "step": "dispensing"},
             {"material": "Sucrose" if spec["lyo"] else "Sodium chloride", "lot": lots.take("exc" + ("s" if spec["lyo"] else "n"), lambda d: "SU" if spec["lyo"] else "NA", (8, 12), day), "supplier": "Corvane Chemicals", "step": "dispensing"},
             {"material": f"Glass vial, {spec['vial']}", "lot": lots.take("vial" + spec["vial"], lambda d: "VL" + spec["vial"].split()[0], (6, 9), day), "supplier": "Stratum Glass", "step": "vial_washing"},
-            {"material": "Lyophilisation stopper, 20 mm" if spec["lyo"] else "Stopper, 20 mm", "lot": stopper_lot,
+            {"material": "Lyophilisation stopper, 13 mm", "lot": stopper_lot,
              "supplier": "Kessler Polymer" if stopper_lot.startswith("ST-K") else "Halden Elastomers", "step": "stopper_prep"},
             {"material": "Sterilising filter, 0.22 µm", "lot": lots.take("filter", filter_prefix, (5, 7), day),
              "supplier": "Norvane Filtration" if filter_prefix(day) == "SF-N" else "Meridian Filter", "step": "filtration"},
-            {"material": "Aluminium seal, 20 mm", "lot": lots.take("seal", lambda d: "AS", (9, 12), day), "supplier": "Stratum Glass", "step": "capping"},
+            {"material": "Aluminium seal, 13 mm", "lot": lots.take("seal", lambda d: "AS", (9, 12), day), "supplier": "Stratum Glass", "step": "capping"},
             {"material": f"Label reel, {product.split()[0]}", "lot": lots.take(f"label{code}", lambda d: f"LR{code}", (3, 5), day), "supplier": "Printwell Labels", "step": "labelling"},
         ]
 
@@ -530,7 +529,7 @@ ONE_OFFS = [
     ("wfi_conductivity", "minor", None, "WFI-01", "Conductivity alert on the water for injection loop for {n} minutes. Returned to normal without intervention.", "Air entered at a sample valve during sampling.", "Equipment", "Valve diaphragm replaced. Loop results reviewed, all within limits."),
     ("autoclave_abort", "minor", "stopper_prep", None, "Stopper autoclave cycle aborted on low steam pressure.", "Site steam supply dipped during boiler changeover.", "Environment", "Load reprocessed in a full validated cycle."),
     ("sample_label", "minor", None, "HPLC-04", "A QC sample was received in the laboratory with the wrong batch number on its label.", "Labels for two batches were printed together.", "Operator error", "Sample identity confirmed from the sampling record and relabelled. Labels now printed one batch at a time."),
-    ("hplc_suitability", "minor", None, "HPLC-04", "System suitability failed for the assay run. No sample results were reported.", "Column at end of life.", "Equipment", "Column replaced and the run repeated successfully."),
+    ("hplc_suitability", "minor", None, "HPLC-04", "System suitability failed for an excipient assay run. No sample results were reported.", "Column at end of life.", "Equipment", "Column replaced and the run repeated successfully."),
     ("cold_room", "minor", None, "CR-01", "Cold room temperature reached {n} °C for 25 minutes against a limit of 8 °C.", "Door left ajar after a delivery.", "Operator error", "Stored materials assessed with no impact. Door alarm delay shortened."),
     ("late_ipc", "minor", "compounding", None, "The in-process pH check was performed {n} minutes later than the batch record specifies.", "The pH meter was in use for another batch.", "Procedure", "Result within limits. A second meter assigned to compounding."),
     ("glass_breakage", "minor", "filling", None, "A vial broke at the infeed turntable. Line stopped and cleared.", "A vial with a damaged base in the incoming lot.", "Material", "Line cleared per procedure. Units within the clearance zone removed."),
@@ -548,7 +547,7 @@ ONE_OFFS = [
     ("pest_trap", "minor", None, "CR-01", "An insect was found in a monitoring trap in the warehouse receiving bay.", "Dock door seal worn.", "Environment", "Seal replaced. No activity in adjacent traps."),
     ("gown_stock", "minor", "filling", None, "Sterile gowns of one size ran out and the start of filling was delayed {n} minutes.", "Stock level not checked at the previous shift.", "Procedure", "Stock replenished. Minimum stock added to the shift checklist."),
     # major
-    ("assay_lab_error", "major", None, "HPLC-04", "Assay result out of specification at {n}% of label claim.", "Laboratory investigation confirmed a dilution error by the analyst. Retest by a second analyst passed.", "Operator error", "Original result invalidated with documented evidence. Analyst retrained."),
+    ("assay_lab_error", "major", None, "INC-02", "Potency result out of specification at {n}% of target.", "Laboratory investigation confirmed a dilution error by the analyst. Retest by a second analyst passed.", "Operator error", "Original result invalidated with documented evidence. Analyst retrained."),
     ("bioburden", "major", "filtration", None, "Pre-filtration bioburden of {n} CFU/100 mL against an action limit of 10.", "A sample valve on the compounding vessel was not steamed before sampling. Confirmed by resample and valve swab.", "Procedure", "Filtration validated for this load. Valve steaming added as a recorded step."),
     ("needle_block", "major", "filling", None, "Needle 5 delivered low fill weights from mid-run. {n} units segregated.", "Partial blockage of the needle by a fragment of silicone tubing, found on strip-down.", "Equipment", "Needle replaced. Segregated units weight-checked. Tubing cutting tool replaced."),
     ("glass_particles", "major", "inspection", None, "Particulate reject rate of 0.{n}% against the 0.30% limit. Particles identified as glass.", "A vial breakage inside the filling zone was not followed by full clearance. Particle identification by microscopy matched the vial glass.", "Operator error", "Batch re-inspected. Clearance zone for breakages enlarged."),
@@ -657,7 +656,7 @@ def build_lab_results(batches: list[dict], people: list[dict]) -> list[dict]:
         add("Bacterial endotoxins", endo, "EU/mL", "≤ 0.50", True, rng.choice(micro))
         if b["flags"].get("skip_particles") is None:
             add("Sub-visible particles ≥ 10 µm", rng.randint(180, 900), "per container", "≤ 6000", True, rng.choice(qc))
-        add("Assay", round(rng.uniform(97.5, 102.5), 1), "% of label claim", "95.0 to 105.0", True, rng.choice(qc), 1)
+        add("Potency", round(rng.uniform(92.0, 112.0), 1), "% of target", "80 to 125", True, rng.choice(qc), 1)
         lo, hi = spec["ph"]
         add("pH", round(rng.uniform(lo + 0.1, hi - 0.1), 2), "", f"{lo} to {hi}", True, rng.choice(qc))
         if spec["lyo"]:
@@ -768,7 +767,7 @@ def build_deviations(batches: list[dict], problems: dict[str, list[dict]], peopl
         n = {"em_plate_late": rng.randint(5, 20), "gauge_overdue": rng.randint(12, 60), "balance_check": rng.randint(6, 14), "wfi_conductivity": rng.randint(3, 12),
              "cold_room": rng.randint(9, 12), "late_ipc": rng.randint(20, 55), "capper_jam": rng.randint(8, 30), "print_quality": rng.randint(15, 80),
              "washer_pressure": rng.randint(20, 90), "sampling_qty": rng.randint(5, 30), "temp_probe": rng.randint(4, 15), "gown_stock": rng.randint(25, 70),
-             "assay_lab_error": rng.choice([92.1, 93.4, 106.8]), "bioburden": rng.randint(14, 32), "needle_block": rng.randint(400, 1300),
+             "assay_lab_error": rng.choice([71.5, 76.2, 131.0]), "bioburden": rng.randint(14, 32), "needle_block": rng.randint(400, 1300),
              "glass_particles": rng.randint(34, 46), "hepa_excursion": rng.randint(7, 12), "hold_time": rng.randint(26, 31), "mixing_speed": rng.choice([140, 150, 260]),
              "closure_integrity": rng.randint(2, 4), "chiller_trip": rng.randint(4, 8), "belt_speed": rng.randint(12, 25)}.get(key, 0)
         if step:
@@ -789,14 +788,14 @@ def build_deviations(batches: list[dict], problems: dict[str, list[dict]], peopl
         if key == "glass_particles":
             next(r for r in step_of(b, "inspection")["readings"] if r["parameter"] == "Particulate reject rate").update(value=n / 100, in_spec=False)
         if key == "assay_lab_error":
-            lab_results.append({"batch_id": b["id"], "test": "Assay", "value": str(n), "unit": "% of label claim", "limit": "95.0 to 105.0", "passed": False,
+            lab_results.append({"batch_id": b["id"], "test": "Potency", "value": str(n), "unit": "% of target", "limit": "80 to 125", "passed": False,
                                 "analyst": rng.choice(qc), "tested_on": raised.date(), "note": "Invalidated by laboratory investigation. See retest."})
         if key == "sterility_positive":
             b["status"] = "Rejected"
             next(r for r in lab_results if r["batch_id"] == b["id"] and r["test"] == "Sterility").update(value="Growth in 1 container", passed=False)
         if cls == "critical" or (cls == "major" and rng.random() < 0.55):
             d["capa"] = {"action": {"sterility_positive": "Introduce a glove integrity test before every filling run and replace all RABS gloves on a fixed schedule.",
-                                    "assay_lab_error": "Add a second-analyst check of dilutions for assay testing.",
+                                    "assay_lab_error": "Add a second-analyst check of dilutions for potency testing.",
                                     "bioburden": "Add sample valve steaming as a recorded, verified step in compounding.",
                                     "label_revision": "Introduce a controlled withdrawal step for superseded label revisions."}.get(key, f"Make the correction permanent: {correction.split('.')[-2].strip() if correction.count('.') > 1 else correction}"),
                          "effectiveness_check": {"plan": "No recurrence in the 90 days after implementation.", "result": "Effective"}}
