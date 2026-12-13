@@ -141,7 +141,7 @@ Then: results page (retrieval scores; held-out letters run through the evaluator
 
 | Area | Decision |
 |---|---|
-| Retrieval | Three methods, nothing trained: records, keyword, meaning, merged by rank position. Follows Salami et al. 2025 for the embedding method. |
+| Retrieval | Three methods, nothing trained: records, keyword, meaning, merged by rank position. Follows Salami et al. for the embedding method and their suggested additions (see Sources). |
 | Real data | FDA drug CGMP warning letters since 2021 to prescription, biologic, ingredient, sterile over-the-counter and compounding manufacturers. FY2025 inspection observation counts. |
 | Site data | Fully simulated and labelled "simulated" in the app. System names (Veeva, SAP, LabWare, Maximo) are examples, not a claim about any company's setup. |
 | Email | Not a source and not an output. |
@@ -166,7 +166,24 @@ Object to any of these and they change.
 
 ## Sources
 
-- **Embedding retrieval of similar deviations.** Salami H, Smith-Goettler B, Yadav V (Merck & Co.). "How can language models assist with pharmaceuticals manufacturing deviations and investigations?" *International Journal of Pharmaceutics* 669:125100, 2025. doi:[10.1016/j.ijpharm.2024.125100](https://doi.org/10.1016/j.ijpharm.2024.125100), [PubMed 39701477](https://pubmed.ncbi.nlm.nih.gov/39701477/). The authors build a deviation dataset and evaluate two things: generative models (GPT, Claude) for extracting knowledge from deviation reports, and text embedding models for finding similar past incidents by similarity in vector space. They report highly accurate entity extraction, and that embeddings capture meaning in certain deviation categories, not all. Trace uses both ideas: extraction for FDA findings, embeddings as one of three retrieval methods.
+- **The paper Trace builds on.** Salami H, Smith-Goettler B, Yadav V, et al. (Merck & Co.). Preprint: "Can Foundational Large Language Models Assist with Conducting Pharmaceuticals Manufacturing Investigations?", [arXiv:2404.15578](https://arxiv.org/abs/2404.15578v1), April 2024 (full text read). Published as "How can language models assist with pharmaceuticals manufacturing deviations and investigations?", *International Journal of Pharmaceutics* 669:125100, 2025, doi:[10.1016/j.ijpharm.2024.125100](https://doi.org/10.1016/j.ijpharm.2024.125100) (abstract read only).
+
+  What the preprint did:
+  - 20 real investigation reports. GPT-3.5, GPT-4 and Claude-2 extracted five facts from each (date, site, batches, quality impact, root cause), scored by hand as accurate, acceptable or inaccurate. GPT-4 and Claude-2 did best; one Claude-2 answer inferred a site that the report never stated.
+  - For similarity, a short paragraph describing each incident was embedded with OpenAI's ada-002 and every pair compared by cosine similarity. Pairs with high similarity had related descriptions when inspected by hand, but not always the same root cause, and many unrelated pairs also scored around 0.9 because all the text is from one narrow domain.
+  - Suggested improvements, not tested: similarity on root cause, filtering on metadata such as product line, and keyword filters. Giving the retrieved cases to a generative model to help with a new investigation is proposed, not evaluated.
+
+  How Trace relates:
+
+  | Preprint | Trace |
+  |---|---|
+  | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 87% of cases |
+  | Unrelated pairs also score high | Seen here too: embeddings alone grouped the particulates deviation with filter failures |
+  | Suggests metadata and keyword search alongside | Built and scored: records (shared equipment, lots, step) and keyword search merged with embeddings |
+  | Proposes passing retrieved cases to a generative model | Built and tested on the simulated site: with the retrieved site context the evaluator flagged 41 of 44 repeat deviations, without it 8 of 44 |
+  | An evaluation study, no tool | A workflow for operators and QA reviewers |
+
+  The preprint used real records without ground truth; Trace uses simulated records with ground truth. Neither is a test on real records with known answers.
 - **21 CFR 211.192**, production record review: unexplained discrepancies must be investigated, the investigation must extend to other batches that may be affected, and the quality unit reviews it.
 
 ## Parked: CAPA management
