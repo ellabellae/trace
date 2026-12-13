@@ -128,7 +128,13 @@ export type Stages = {
   investigated?: { by: string; at: string; text: string; causeType?: CauseType; capa?: { reason: string | null } | null };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
+  // Recommended action, when the operator asked for it (lib/next-steps.ts).
+  // covered is false when the site's SOPs and records do not cover the deviation.
+  recommended?: { by: string; at: string; covered: boolean; steps: NextStep[]; error?: string };
 };
+
+// One suggested step and the single source it rests on.
+export type NextStep = { text: string; source: string; href: string };
 
 export type Deviation = {
   id: string;

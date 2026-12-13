@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
+import { approveInvestigation, confirmBatches, openCapaForDeviation, recommendAction, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
@@ -61,6 +61,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const needsBatches = needsOtherBatches(causeType);
   const toConfirm = batchesForCause(affected, causeType);
   const assessed = investigated && Boolean(stages.assessed);
+  const recommended = deviation.steps?.recommended ?? null;
 
   const points: Point[] = [
     { key: "raised", label: "Raised", done: true, who: name(deviation.raised_by), when: formatDate(deviation.raised_at) },
@@ -127,6 +128,36 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </section>
           ) : mayWork ? (
             <>
+              <section className={CARD}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-base font-semibold">Recommended action</h2>
+                  <form action={recommendAction}>
+                    <input type="hidden" name="deviation_id" value={id} />
+                    <SubmitButton kind="plain">{recommended ? "Ask again" : "Recommend"}</SubmitButton>
+                  </form>
+                </div>
+                {recommended?.error && <p className="mt-2 text-sm font-medium text-danger">{recommended.error}</p>}
+                {recommended && !recommended.error && (
+                  <>
+                    {!recommended.covered && <p className="mt-2 text-sm font-medium text-warn">The SOPs and records do not cover this deviation</p>}
+                    {recommended.steps.length === 0 ? (
+                      recommended.covered && <p className="mt-2 text-sm text-muted">None found</p>
+                    ) : (
+                      <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+                        {recommended.steps.map((s, i) => (
+                          <li key={i}>
+                            {s.text}{" "}
+                            <Link href={s.href} className="whitespace-nowrap font-mono text-[12px] font-medium text-accent underline-offset-2 hover:underline">
+                              {s.source}
+                            </Link>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                    <p className="mt-3 text-xs text-muted">Written by Claude from the linked records</p>
+                  </>
+                )}
+              </section>
               <section className={CARD}>
                 <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} text={stages.investigated?.text ?? ""} causeType={stages.investigated?.causeType ?? null} capa={stages.investigated?.capa ?? null} />
               </section>
