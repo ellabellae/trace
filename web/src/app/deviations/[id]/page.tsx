@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassificationText, ClockBar, StatePill } from "@/components/badges";
 import { EvidenceBySource } from "@/components/evidence";
+import { PrecedentsPanel } from "@/components/precedents-panel";
 import { SectionEditor } from "@/components/section-editor";
 import { gapActions } from "@/lib/action-log";
 import { CLASSIFICATION_LABEL, formatDate, plural } from "@/lib/format";
@@ -80,7 +82,8 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         </p>
       )}
 
-      <div className="mt-8 max-w-4xl space-y-6">
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_25rem]">
+      <div className="space-y-6">
         <Section number={1} title="Event and containment" by="Filled by Trace">
           {deviation.sections.event_containment && (
             <p>
@@ -214,6 +217,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <Written text={deviation.sections.capa_decision} />
           )}
         </Section>
+      </div>
+      <aside className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+        <Suspense fallback={<p className="rounded-xl border border-line bg-surface p-5 text-muted">Searching FDA warning letters for precedents.</p>}>
+          <PrecedentsPanel text={`${deviation.description} ${equipment?.type ?? ""}`} />
+        </Suspense>
+      </aside>
       </div>
     </>
   );
