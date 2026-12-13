@@ -53,8 +53,7 @@ export function PriorityPill({ priority, align = "left" }: { priority: Priority;
 
 // Time left on the 30-day clock: a bar that is full at 30 days and empties as
 // the clock runs down, coloured by urgency, with the number of days beside it.
-// Compact, for the queue: the days alone.
-export function ClockBar({ clock, compact = false }: { clock: Clock; compact?: boolean }) {
+export function ClockBar({ clock }: { clock: Clock }) {
   if (clock.status === "closed") {
     return <span className="text-sm text-muted">Closed in {clock.closedInDays} days</span>;
   }
@@ -66,9 +65,9 @@ export function ClockBar({ clock, compact = false }: { clock: Clock; compact?: b
   const words = over ? "text-danger" : soon ? "text-warn" : "text-muted";
   return (
     <span className="flex items-center gap-2" title={`Day ${clock.day} of the ${CLOCK_DAYS} days allowed to close a deviation`}>
-      {!compact && <span className={`block h-1 w-20 overflow-hidden rounded-full ${over ? "bg-danger" : "bg-line"}`} aria-hidden>
+      <span className={`block h-1 w-20 overflow-hidden rounded-full ${over ? "bg-danger" : "bg-line"}`} aria-hidden>
         <span className={`block h-full rounded-full ${bar}`} style={{ width: `${left}%` }} />
-      </span>}
+      </span>
       <span className={`whitespace-nowrap text-xs font-medium tabular-nums ${words}`}>
         {over ? `${-clock.daysLeft} days overdue` : clock.daysLeft === 1 ? "1 day left" : `${clock.daysLeft} days left`}
       </span>
