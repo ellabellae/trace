@@ -156,9 +156,9 @@ export async function evaluate(site: Site, deviation: Deviation, review: Review)
   return { ok: true, challenges, precedents: precedents.length, dropped: raised.length - grounded.length };
 }
 
-// The evaluator runs once for each time an investigation is submitted: when
-// the operator submits, after the response has gone, and failing that when
-// the QA reviewer opens it. Both callers share one run.
+// The evaluator runs only when the QA reviewer asks (checkFdaFindings in
+// app/actions.ts), once for each time an investigation is submitted. Two
+// presses at once share one run.
 const running = globalThis as unknown as { traceEvaluations?: Map<string, Promise<string | null>> };
 
 export async function hasEvaluation(deviationId: string): Promise<boolean> {

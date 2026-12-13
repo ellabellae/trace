@@ -3,9 +3,8 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { after } from "next/server";
 import { logAction } from "@/lib/action-log";
-import { sendChallenges } from "@/lib/challenge-store";
+import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
 import { assess } from "@/lib/queue";
@@ -74,7 +73,7 @@ export async function saveCause(formData: FormData) {
   const text = String(formData.get("text") ?? "").trim();
   const causeType = String(formData.get("cause_type") ?? "");
   if (!text || !isCauseType(causeType)) return; // the form requires both; this guards a direct call
-  const { session, site, deviation } = await worker(deviationId);
+  const { session, deviation } = await worker(deviationId);
   const at = new Date().toISOString();
   const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
   const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, causeType, capa } };
@@ -82,6 +81,7 @@ export async function saveCause(formData: FormData) {
   if (toQa) steps.assessed = { by: session.person.id, at, flagged: [], listed: [] };
   else delete steps.assessed; // confirmed again for this cause
   await saveStages(deviationId, steps);
+  await replaceOpen(deviationId, []); // the FDA check's result belonged to the earlier submission
   await updateDeviation(deviationId, { state: toQa ? "Awaiting QA approval" : "Investigating" });
   await logAction({
     seat: session.role,
@@ -92,7 +92,6 @@ export async function saveCause(formData: FormData) {
     detail: { cause_type: causeType, ...(capa ? { capa_recommended: capa.reason ?? "yes" } : {}) },
   });
   refresh(deviationId);
-  if (toQa) await evaluateAfter(site, { ...deviation, steps, state: "Awaiting QA approval" });
 }
 
 // Recommended action: the operator asks what to check next. Claude suggests
@@ -127,17 +126,6 @@ export async function confirmBatches(formData: FormData) {
   await updateDeviation(deviationId, { state: "Awaiting QA approval" });
   await logAction({ seat: session.role, personId: session.person.id, action: "assessed", deviationId, target: deviationId, detail: { listed: String(listed.length), flagged: flagged.join(", ") } });
   refresh(deviationId);
-  await evaluateAfter(site, { ...deviation, steps, state: "Awaiting QA approval" });
-}
-
-// Once the investigation is with QA, the evaluator prepares QA's third check.
-async function evaluateAfter(site: Site, submitted: Deviation) {
-  const links = await allLinks();
-  after(async () => {
-    const { review } = await reviewData(site, submitted, assess(site, submitted, links).affected);
-    const error = await ensureEvaluation(site, submitted, review);
-    if (error) console.error(`Evaluator did not run for ${submitted.id}: ${error}`);
-  });
 }
 
 async function reviewer(deviationId: string) {
@@ -155,6 +143,19 @@ export async function approveInvestigation(formData: FormData) {
   await logAction({ seat: session.role, personId: session.person.id, action: "investigation_approved", deviationId, target: deviationId });
   refresh(deviationId);
   redirect(`/library/${deviationId}`);
+}
+
+// The FDA check. It never runs by itself: only when the QA reviewer presses
+// "Check FDA findings". The result is kept on the deviation, so opening it
+// again does not re-run. Returns an error message, or null.
+export async function checkFdaFindings(_previous: string | null, formData: FormData): Promise<string | null> {
+  const deviationId = String(formData.get("deviation_id"));
+  const { site, deviation } = await reviewer(deviationId);
+  const links = await allLinks();
+  const { review } = await reviewData(site, deviation, assess(site, deviation, links).affected);
+  const error = await ensureEvaluation(site, deviation, review);
+  if (!error) refresh(deviationId);
+  return error;
 }
 
 // The QA reviewer opens a CAPA on the deviation under review. The operator

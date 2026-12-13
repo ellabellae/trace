@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, openCapaForDeviation, recommendAction, returnInvestigation, saveCause } from "@/app/actions";
+import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, recommendAction, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
+import { FdaCheck } from "@/components/fda-check";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
 import { SubmitButton } from "@/components/submit-button";
 import { batchesForCause, causeLabel, needsOtherBatches } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
-import { ensureEvaluation } from "@/lib/evaluator";
+import { hasEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
 import { patternLine, type CausePattern } from "@/lib/pattern";
@@ -23,12 +24,12 @@ import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
-import type { Deviation, Site } from "@/lib/site/types";
+import type { Deviation } from "@/lib/site/types";
 import { governingSection } from "@/lib/sop";
 import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 180; // the evaluator can run from this page
+export const maxDuration = 180; // the FDA check and Recommended action run from this page
 
 const CARD = "rounded-xl border border-line bg-surface p-5";
 const LABEL = "text-xs font-medium uppercase tracking-wide text-muted";
@@ -125,9 +126,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {mayReview ? (
             <section className={CARD}>
               <h2 className="text-base font-semibold">QA review</h2>
-              <Suspense fallback={<ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} third={<p className="mt-1 text-sm text-muted">Checking…</p>} />}>
-                <QaReview site={site} deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
-              </Suspense>
+              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
             </section>
           ) : mayWork ? (
             <>
@@ -424,11 +423,12 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
   );
 }
 
-async function QaReview({ site, deviation, review, pattern }: { site: Site; deviation: Deviation; review: Review; pattern: CausePattern | null }) {
+async function QaReview({ deviation, review, pattern }: { deviation: Deviation; review: Review; pattern: CausePattern | null }) {
   const id = deviation.id;
-  const error = await ensureEvaluation(site, deviation, review);
+  // Checked: the reviewer has run the FDA check on this submission.
+  const checked = await hasEvaluation(id);
   const recommended = stagesFor(deviation).investigated?.capa ?? null;
-  const challenges = error ? [] : (await challengesFor(id)).filter((c) => c.status === "open");
+  const challenges = checked ? (await challengesFor(id)).filter((c) => c.status === "open") : [];
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
   return (
     <>
@@ -437,8 +437,8 @@ async function QaReview({ site, deviation, review, pattern }: { site: Site; devi
         review={review}
         pattern={pattern}
         third={
-          error ? (
-            <p className="mt-1 text-sm font-medium text-danger">{error}</p>
+          !checked ? (
+            <FdaCheck action={checkFdaFindings} deviationId={id} />
           ) : challenges.length === 0 ? (
             <p className="mt-1 text-sm text-muted">No related FDA findings</p>
           ) : (
