@@ -1,0 +1,1194 @@
+{
+ "DEV-2024-0001": {
+  "description": "Temp display on CV-02 froze during compounding. Stayed stuck for about 12 min before it started updating again.",
+  "event_and_containment": "The temperature reading on compounding vessel 2 stopped updating for 12 minutes during compounding. The shift supervisor raised the event and the temperature was checked against a reference probe once the display was back.",
+  "impact_and_classification": "Batch B24-0001 was later released. The assessment covered this batch only, and the event was classed as minor because the temperature was confirmed with a reference probe.",
+  "root_cause_and_correction": "The site recorded the cause as a loose probe connector. The connector was secured and the temperature was confirmed with a reference probe.",
+  "occurred_before": "One event of the same type was recorded in the previous 12 months, and it had a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. The correction dealt with the cause and there was no trend."
+ },
+ "DEV-2024-0002": {
+  "description": "Mixer on CV-02 was running at 140 rpm for part of the mixing step. Range is 180 to 220 rpm.",
+  "event_and_containment": "During the mixing step on compounding vessel 2, the mixer speed was found at 140 rpm against a required range of 180 to 220 rpm for part of the step. The shift supervisor raised the event and the mixing was repeated within range.",
+  "impact_and_classification": "Batch B24-0001 was released after the mixing was repeated. The assessment covered this batch only, and the event was classed as major because the mixing speed was outside its range.",
+  "root_cause_and_correction": "The cause recorded was that the wrong recipe had been selected at the vessel panel. Mixing was repeated within range, and recipe selection now requires a second-person check.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "A CAPA was opened to make the second-person check on recipe selection permanent. The effectiveness check was no recurrence in the 90 days after implementation, and the result was effective."
+ },
+ "DEV-2024-0003": {
+  "description": "Residual seal force low on capping head 4 at the hourly check, CP-01. Out of range.",
+  "event_and_containment": "At the hourly check on the capping machine, residual seal force on head 4 was below its range. The filling operator reported it, and units produced since the last good check were rejected.",
+  "impact_and_classification": "Batch B24-0002 was released after the affected units were rejected. The assessment covered this batch only, and the event was classed as major because seal force was out of range on a sterile product.",
+  "root_cause_and_correction": "The site recorded the cause as a worn spring in the capping head. The spring was replaced and the units since the last good check were rejected.",
+  "occurred_before": "One event of the same type was recorded in the previous 12 months, with a different confirmed cause. No trend was found.",
+  "capa_decision": "A CAPA was opened to make the rejection of units since the last good check a permanent step. The effectiveness check was no recurrence in the 90 days after implementation, and the result was effective."
+ },
+ "DEV-2024-0004": {
+  "description": "QC sample came into the lab with the wrong batch number on the label.",
+  "event_and_containment": "A QC sample arrived in the laboratory labelled with an incorrect batch number. The analyst raised it, and the identity of the sample was confirmed from the sampling record before the sample was relabelled.",
+  "impact_and_classification": "Batch B24-0002 was not affected and was released. The assessment covered this batch only, and the event was classed as minor because identity was confirmed from the sampling record.",
+  "root_cause_and_correction": "The cause was recorded as labels for two batches having been printed together. The sample was relabelled and labels are now printed one batch at a time.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. Printing one batch at a time dealt with the cause and the impact was minor."
+ },
+ "DEV-2024-0005": {
+  "description": "Conductivity alert on WFI loop lasting 10 min. Went back to normal by itself.",
+  "event_and_containment": "A conductivity alert was seen on the water for injection loop and lasted 10 minutes. The reading returned to normal without any intervention, and the maintenance technician raised the event.",
+  "impact_and_classification": "No batch was linked to the event. It was classed as minor because the loop results reviewed were all within limits.",
+  "root_cause_and_correction": "The site recorded the cause as air entering at a sample valve during sampling. The valve diaphragm was replaced and the loop results were reviewed, all being within limits.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. The valve repair corrected the cause and the loop results were within limits."
+ },
+ "DEV-2024-0006": {
+  "description": "Grade C corridor EM plates read 12 h after the incubation window ended. Incubator INC-02.",
+  "event_and_containment": "Environmental monitoring plates from the Grade C corridor were read 12 hours after the incubation window had finished. The microbiology analyst raised it and the plates were read straight away.",
+  "impact_and_classification": "No batch was linked to the event. It was classed as minor because the plates showed no growth.",
+  "root_cause_and_correction": "The cause was recorded as the plates having been missed on the weekend reading list. The plates were read with no growth, and the weekend reading list is now printed from the system.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The reading list change dealt with the cause and the plates showed no growth."
+ },
+ "DEV-2024-0007": {
+  "description": "HPLC-04 assay run failed system suitability. No sample results reported.",
+  "event_and_containment": "The assay run on HPLC system 4 did not pass system suitability. No sample results were reported from the run, and the analyst raised the event.",
+  "impact_and_classification": "Batch B24-0004 was released after the assay was repeated successfully. The assessment covered this batch only, and the event was classed as minor because no results were reported from the failed run.",
+  "root_cause_and_correction": "The site recorded the cause as a column at the end of its life. The column was replaced and the run was repeated successfully.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. Replacing the column resolved the event and no results had been reported."
+ },
+ "DEV-2024-0008": {
+  "description": "CCI test failed on 3 of 20 samples, Corvitide, after capping on CP-01.",
+  "event_and_containment": "Container closure integrity testing failed for 3 of 20 samples from the capping run on CP-01. The shift supervisor raised the event, and the capping head was reset and checked. The units from head 2 were identified and rejected.",
+  "impact_and_classification": "Batch B24-0005 was released after the units from head 2 were rejected. The assessment covered this batch only, and the event was classed as major because closure integrity is critical for a sterile product.",
+  "root_cause_and_correction": "The cause recorded was that capping head 2 had been set too high after a changeover. The head was reset and verified, and the units from head 2 were rejected.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. The head was reset and verified and the affected units were rejected."
+ },
+ "DEV-2025-0001": {
+  "description": "Faint lot number print found on 67 labels at the in-process check on LB-01.",
+  "event_and_containment": "At the in-process check on the labelling machine, 67 labels were found with a faint lot number print. The affected labels were removed and reconciled.",
+  "impact_and_classification": "Batch B24-0005 was released after the faint labels were removed and reconciled. The assessment covered this batch only, and the event was classed as minor because the labels were removed before use.",
+  "root_cause_and_correction": "The site recorded the cause as a printer ribbon near its end. The ribbon was changed and the affected labels were removed and reconciled.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. Changing the ribbon corrected the fault and the affected labels were reconciled."
+ },
+ "DEV-2025-0002": {
+  "description": "Insect found in a monitoring trap in the warehouse receiving bay.",
+  "event_and_containment": "An insect was found in a monitoring trap in the warehouse receiving bay and was reported by the shift supervisor. The adjacent traps were checked for activity.",
+  "impact_and_classification": "No batch was linked to the event. It was classed as minor because no activity was seen in the adjacent traps.",
+  "root_cause_and_correction": "The cause was recorded as a worn dock door seal. The seal was replaced and no activity was found in adjacent traps.",
+  "occurred_before": "One event of the same type was recorded in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. The seal was replaced and there was no trend or further activity."
+ },
+ "DEV-2025-0003": {
+  "description": "Found an out-of-date buffer solution sitting on the bench in the QC lab. Not used for anything.",
+  "event_and_containment": "During work on the QC laboratory bench an analyst noticed a buffer solution that was past its expiry date. It had not been used in any test. The solution was taken out of use straight away.",
+  "impact_and_classification": "As the buffer was never used, no results were affected. The assessment covered this event only and it was classified as minor because nothing was impacted.",
+  "root_cause_and_correction": "The site concluded that the weekly expiry check had been missed. The solution was discarded and a check was added to the laboratory start-of-week list.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened, since the event was minor and the checklist change corrected the gap."
+ },
+ "DEV-2025-0004": {
+  "description": "During line clearance, a label left over from the last batch was found under the guard on the labeller.",
+  "event_and_containment": "At line clearance on the labelling machine LB-01, a label from the previous batch was seen under the labeller guard. It was removed before the start of labelling, and the line was cleared again before the batch went ahead.",
+  "impact_and_classification": "The label was removed before labelling began, so batch B25-0004 was not affected and was released. The assessment covered this batch only. Classified as minor because the label was found and removed before use.",
+  "root_cause_and_correction": "The site recorded that the guard area was not on the line clearance checklist. The label was removed before start and the checklist was updated to include the guard area.",
+  "occurred_before": "The deviation history for LB-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because the checklist update corrected the gap and the event was minor."
+ },
+ "DEV-2025-0005": {
+  "description": "Capping machine logbook has no entry for one of the cleanings.",
+  "event_and_containment": "On review of the CP-01 equipment logbook, one cleaning had no entry. The batch record was checked to see whether the cleaning had been carried out.",
+  "impact_and_classification": "The batch record confirmed the cleaning had been done, so there was no product impact. The assessment covered the equipment record only. Classified as minor because it was a documentation gap.",
+  "root_cause_and_correction": "The site concluded the entry was missed at the end of shift. The cleaning was confirmed from the batch record and a late entry was made.",
+  "occurred_before": "The deviation history for CP-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened as the gap was a one-off documentation miss and was corrected with a late entry."
+ },
+ "DEV-2025-0006": {
+  "description": "WFI pressure at VW-01 fell below set point for 53 seconds during vial washing.",
+  "event_and_containment": "During vial washing on VW-01, the WFI pressure at the washer dropped below its set point for 53 seconds. The vials that were washed while the pressure was low were identified.",
+  "impact_and_classification": "Vials washed during the drop were rewashed, so batch B25-0006 was not affected and was released. The assessment covered this batch only. Classified as minor since the affected vials were reprocessed.",
+  "root_cause_and_correction": "The site recorded that a second user point had been opened at the same time. The vials washed during the drop were rewashed.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the affected vials were rewashed and the event was minor."
+ },
+ "DEV-2025-0007": {
+  "description": "Ran out of sterile gowns in one size, so filling started 43 minutes late.",
+  "event_and_containment": "Before filling on FL-01, the sterile gowns of one size ran out and the start of filling was delayed by 43 minutes. Filling began once gowns were available.",
+  "impact_and_classification": "The delay was a scheduling issue only and batch B25-0006 was released. The assessment covered this batch only. Classified as minor because product quality was not affected.",
+  "root_cause_and_correction": "The site concluded that the stock level had not been checked at the previous shift. Stock was replenished and a minimum stock check was added to the shift checklist.",
+  "occurred_before": "The deviation history for FL-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because the checklist addition addressed the cause and the event was minor."
+ },
+ "DEV-2025-0008": {
+  "description": "pH check at compounding was done 48 minutes after the time given in the batch record.",
+  "event_and_containment": "On compounding vessel CV-02, the in-process pH check was carried out 48 minutes later than the batch record specifies. The pH was measured and the result was recorded.",
+  "impact_and_classification": "The result was within limits, so batch B25-0008 was not affected and was released. The assessment covered this batch only. Classified as minor because the result met the limits.",
+  "root_cause_and_correction": "The site recorded that the pH meter was in use for another batch. A second meter was assigned to compounding.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the second meter removed the cause and the event was minor."
+ },
+ "DEV-2025-0009": {
+  "description": "Nick found in a filter housing gasket at the pre-use check on the filtration skid.",
+  "event_and_containment": "At the pre-use check on sterile filtration skid SF-01, a gasket on the filter housing was found nicked. The gasket was not used.",
+  "impact_and_classification": "The gasket was replaced before use, so batch B25-0010 was not affected and was released. The assessment covered this batch only. Classified as minor because the fault was caught before use.",
+  "root_cause_and_correction": "The site concluded the gasket was damaged during storage. It was replaced before use.",
+  "occurred_before": "The deviation history for SF-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because the pre-use check caught the fault and the event was minor."
+ },
+ "DEV-2025-0010": {
+  "description": "No logbook entry on the capping machine for one cleaning.",
+  "event_and_containment": "A check of the CP-01 equipment logbook showed one cleaning with no entry. The batch record was used to check whether the cleaning had taken place.",
+  "impact_and_classification": "The cleaning was confirmed from the batch record, so there was no product impact. The assessment covered the equipment record only. Classified as minor as it was a documentation gap.",
+  "root_cause_and_correction": "The site recorded that the entry was missed at the end of shift. The cleaning was confirmed from the batch record and a late entry was made.",
+  "occurred_before": "The deviation history for CP-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened as the gap was corrected by the late entry and the event was minor."
+ },
+ "DEV-2025-0011": {
+  "description": "Conductivity alert on the WFI loop lasted 7 minutes and cleared by itself.",
+  "event_and_containment": "A conductivity alert came up on the water for injection loop WFI-01 and lasted 7 minutes. It returned to normal without any intervention.",
+  "impact_and_classification": "Loop results were reviewed and all were within limits. The assessment covered the loop only. Classified as minor because the alert was short and results were in limits.",
+  "root_cause_and_correction": "The site concluded that air entered at a sample valve during sampling. The valve diaphragm was replaced and the loop results were reviewed.",
+  "occurred_before": "The deviation history for WFI-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because the diaphragm replacement dealt with the cause and the event was minor."
+ },
+ "DEV-2025-0012": {
+  "description": "QC sample arrived in the lab labelled with the wrong batch number.",
+  "event_and_containment": "A QC sample was received in the laboratory carrying the wrong batch number on its label. The sample was held while its identity was checked against the sampling record.",
+  "impact_and_classification": "Identity was confirmed from the sampling record and the sample was relabelled, so batch B25-0012 was not affected and was released. The assessment covered this batch only. Classified as minor since identity was confirmed.",
+  "root_cause_and_correction": "The site recorded that labels for two batches were printed together. The sample was relabelled and labels are now printed one batch at a time.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because printing one batch at a time removed the cause and the event was minor."
+ },
+ "DEV-2025-0013": {
+  "description": "Gasket on the filter housing had a nick in it when checked before use on SF-01.",
+  "event_and_containment": "During the pre-use check of the sterile filtration skid (SF-01), a nick was found in a filter housing gasket. The gasket was not used and the skid was held until it was dealt with.",
+  "impact_and_classification": "The damaged gasket was found before filtration began, so there was no effect on the product. Classified as minor because the fault was caught at the pre-use check. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the gasket was damaged while in storage. It was replaced before use and the skid then went ahead.",
+  "occurred_before": "Deviation history for SF-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened, as this was an isolated event caught by the pre-use check."
+ },
+ "DEV-2025-0014": {
+  "description": "Vial broke at the infeed turntable on FL-01. Stopped the line and cleared it.",
+  "event_and_containment": "A vial broke at the infeed turntable of the aseptic filling line (FL-01) and the line was stopped. It was cleared following procedure, and units within the clearance zone were removed.",
+  "impact_and_classification": "The broken vial and nearby units were removed, so the batch was not affected beyond that. Classified as minor since the line was cleared per procedure. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause recorded was a vial with a damaged base in the incoming lot. The line was cleared as per procedure and the units in the clearance zone were taken out.",
+  "occurred_before": "The deviation history for FL-01 was checked and showed no related events.",
+  "capa_decision": "No CAPA was opened because this was a single breakage with no recurrence on the equipment."
+ },
+ "DEV-2025-0015": {
+  "description": "Settle plate at the stopper bowl position (Grade A) grew 1 CFU during filling. Limit is less than 1.",
+  "event_and_containment": "A Grade A settle plate at the stopper bowl position on FL-01 recovered 1 CFU during filling, against a limit of less than 1. The event was raised by the shift supervisor and linked to a stopper bowl intervention carried out during the run.",
+  "impact_and_classification": "The excursion was assessed against batch B25-0014, which was later released. Classified as major because a Grade A limit was exceeded during aseptic filling. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the cause was the aseptic technique of one operator during a stopper bowl intervention. That operator was retrained and then observed over three runs.",
+  "occurred_before": "No Grade A excursions were recorded in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as retraining and observation of the operator were considered sufficient for an isolated event."
+ },
+ "DEV-2025-0016": {
+  "description": "Daily check on the balance read 11 mg out of tolerance.",
+  "event_and_containment": "At the daily check of dispensing balance BAL-02, the reading was 11 mg outside tolerance. The balance was not used for dispensing until the problem had been looked at.",
+  "impact_and_classification": "No material was weighed on the balance while it was out of tolerance, so batch B25-0015 was not affected. Classified as minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The balance was found not level after cleaning. It was levelled and rechecked, and was within tolerance before being used.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since the cause was simple and was corrected before use."
+ },
+ "DEV-2025-0017": {
+  "description": "During line clearance a label left from the last batch turned up under the guard on the labeller LB-01.",
+  "event_and_containment": "A label from the previous batch was found under the guard of labelling machine LB-01 during line clearance. It was removed before the start of the run.",
+  "impact_and_classification": "The label was found and taken away before labelling began, so no mix-up reached the batch. Classified as minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The guard area had not been included on the line clearance checklist. The label was removed and the checklist was updated to cover that area.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as the checklist update was taken as the correction for this gap."
+ },
+ "DEV-2025-0018": {
+  "description": "Second-person check of the last excipient addition in CV-02 was not signed when done. It was signed the next shift.",
+  "event_and_containment": "The second-person verification of the final excipient addition in compounding vessel 2 (CV-02) was not signed at the time of the step. The verifier signed it on the following shift.",
+  "impact_and_classification": "This was a documentation lapse and the batch was released. Classified as minor since the entry was completed, only late. The assessment covered this batch only.",
+  "root_cause_and_correction": "The verifier forgot to sign. The verifier was coached on making entries at the time of the activity.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because coaching was judged enough for a single late signature."
+ },
+ "DEV-2025-0019": {
+  "description": "No logbook entry for one cleaning of the capping machine CP-01.",
+  "event_and_containment": "The equipment logbook for capping machine CP-01 was found to have no entry for one cleaning. The cleaning was confirmed from the batch record.",
+  "impact_and_classification": "The cleaning was confirmed as done, so the equipment status was not in doubt. No batch was linked to the event. Classified as minor as a record gap only.",
+  "root_cause_and_correction": "The entry was missed at the end of shift. A late entry was made in the logbook once the cleaning was confirmed from the batch record.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since this was a one-off missed entry that was corrected."
+ },
+ "DEV-2025-0020": {
+  "description": "27 labels with a faint lot number print found at the in-process check on LB-01.",
+  "event_and_containment": "At the in-process check, 27 labels were found with a faint lot number print on labelling machine LB-01. The affected labels were taken out and reconciled.",
+  "impact_and_classification": "The faint labels were removed before they could be used, and batch B25-0019 was released. Classified as minor as the labels were caught at the in-process check. The assessment covered this batch only.",
+  "root_cause_and_correction": "The printer ribbon was near its end. The ribbon was changed and the affected labels were removed and reconciled.",
+  "occurred_before": "Deviation history for LB-01 was reviewed. No related events were found.",
+  "capa_decision": "No CAPA was opened because the ribbon change resolved the problem."
+ },
+ "DEV-2025-0021": {
+  "description": "At end of run label count came up 6 short.",
+  "event_and_containment": "Label reconciliation at the end of the run on labelling machine LB-01 was short by 6 labels. A recount was carried out and documented.",
+  "impact_and_classification": "The recount resolved the shortfall, so no labels were unaccounted for on batch B25-0019, which was released. Classified as minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the packaging operator had made a counting error. The recount was documented and the operator was coached.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as the event was a one-off counting error handled by coaching."
+ },
+ "DEV-2025-0022": {
+  "description": "Stopper autoclave AC-01 cycle aborted, low steam pressure.",
+  "event_and_containment": "The stopper autoclave (AC-01) cycle aborted because of low steam pressure. The load was kept aside as not sterilised pending reprocessing.",
+  "impact_and_classification": "The stoppers were reprocessed before use, so batch B25-0020 was not affected and was released. Classified as minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site steam supply dipped during a boiler changeover. The load was reprocessed in a full validated cycle.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as the abort was linked to a temporary supply dip and the load was reprocessed."
+ },
+ "DEV-2025-0023": {
+  "description": "AHU-03 differential pressure alarm between the Grade B room and the corridor in the filling suite. Lasted less than a minute.",
+  "event_and_containment": "The differential pressure alarm between the Grade B room and the corridor came up on AHU-03 for under one minute. Pressure came back on its own and the alarm cleared. The shift supervisor raised the event and the cause was looked into straight away.",
+  "impact_and_classification": "No batch was affected and the assessment covered the room and alarm event only. Classified minor because the excursion was brief and pressure recovered without intervention.",
+  "root_cause_and_correction": "Both airlock doors were opened at the same time during a material transfer, which caused the drop. Pressure recovered, and staff were reminded of the airlock interlock practice.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened. The cause was a one-off door handling lapse and the reminder to staff was judged sufficient."
+ },
+ "DEV-2025-0024": {
+  "description": "Temp display on CV-02 froze for about 5 min during compounding of B25-0021.",
+  "event_and_containment": "During compounding of B25-0021 the temperature display on compounding vessel 2 (CV-02) stopped updating for 5 minutes. The event was reported by the shift supervisor and the vessel temperature was checked against a reference probe.",
+  "impact_and_classification": "Batch B25-0021 was released and the assessment covered this batch only. Classified minor because the temperature was confirmed with the reference probe.",
+  "root_cause_and_correction": "The cause was recorded as a loose probe connector. The connector was secured and the temperature was confirmed with a reference probe.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause, so no trend was seen.",
+  "capa_decision": "No CAPA was opened. The fault was simple, was corrected on the spot and showed no trend."
+ },
+ "DEV-2025-0025": {
+  "description": "In-process check on B25-0021 found 36 labels with a faint lot number print on LB-01.",
+  "event_and_containment": "At the in-process check during labelling and packaging of B25-0021, 36 labels from labelling machine LB-01 were found with faint lot number printing. The affected labels were identified and set aside.",
+  "impact_and_classification": "Batch B25-0021 was released and the assessment covered this batch only. Classified minor because the faint labels were removed and reconciled before use.",
+  "root_cause_and_correction": "The printer ribbon was near its end, which was recorded as the cause. The ribbon was changed and the affected labels were removed and reconciled.",
+  "occurred_before": "One event of the same type was found in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. Ribbon replacement resolved the issue and there was no trend."
+ },
+ "DEV-2025-0026": {
+  "description": "Tear spotted in an outer glove while setting up FL-01 for B25-0023. Product not yet exposed.",
+  "event_and_containment": "During line set-up on the aseptic filling line (FL-01) with RABS, an operator noticed a tear in an outer glove. This was before any product was exposed. The glove was changed and the operator's hands were disinfected.",
+  "impact_and_classification": "Batch B25-0023 was released and the assessment covered this batch only. Classified minor because the tear was found before product exposure.",
+  "root_cause_and_correction": "The glove caught on a clamp during assembly, which was the recorded cause. The glove was replaced and the clamp edge was deburred.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The clamp edge was corrected and the event was isolated."
+ },
+ "DEV-2025-0027": {
+  "description": "Walk-round found a pressure gauge on CV-02 that was 28 days over its calibration due date.",
+  "event_and_containment": "During a walk-round a maintenance technician found that a pressure gauge on compounding vessel 2 (CV-02) was 28 days past its calibration due date. The gauge was taken for calibration.",
+  "impact_and_classification": "No batch was named in the event and the assessment covered the gauge only. Classified minor because the gauge was found within tolerance on calibration.",
+  "root_cause_and_correction": "The gauge was added during a modification and was not entered in the calibration plan. It was calibrated, found within tolerance and added to the plan.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The gauge was added to the plan and was within tolerance."
+ },
+ "DEV-2025-0028": {
+  "description": "Batch record review of B25-0028: verification signature for the pH check was dated the day after.",
+  "event_and_containment": "On batch record review for B25-0028, the verification signature for the pH check at compounding on CV-02 carried the next day's date. The entry was queried with the staff involved.",
+  "impact_and_classification": "Batch B25-0028 was released and the assessment covered this batch only. Classified minor as a documentation error with no effect on product.",
+  "root_cause_and_correction": "The cause was recorded as human error. The late entry was explained and countersigned.",
+  "occurred_before": "One earlier late signature was recorded, by a different person.",
+  "capa_decision": "No CAPA was opened. This was an isolated documentation error and the entry was corrected."
+ },
+ "DEV-2025-0029": {
+  "description": "AC-01 stopper autoclave cycle aborted, low steam pressure. Batch B25-0030.",
+  "event_and_containment": "The stopper autoclave (AC-01) cycle aborted on low steam pressure during stopper sterilisation for B25-0030. The load was held and not used.",
+  "impact_and_classification": "Batch B25-0030 was released and the assessment covered this batch only. Classified minor because the load was reprocessed in a full validated cycle.",
+  "root_cause_and_correction": "The site steam supply dipped during a boiler changeover, which was the recorded cause. The load was reprocessed in a full validated cycle.",
+  "occurred_before": "The deviation history for this equipment was reviewed and showed no related events.",
+  "capa_decision": "No CAPA was opened. The cause was an external utility dip and the load was reprocessed."
+ },
+ "DEV-2025-0030": {
+  "description": "DT-01 belt speed alarm. Belt ran 22% fast for three minutes during depyrogenation of B25-0031.",
+  "event_and_containment": "A belt speed alarm occurred on depyrogenation tunnel DT-01 while B25-0031 was running, and the belt ran 22% fast for three minutes. The vials that passed through during the alarm were identified and rejected.",
+  "impact_and_classification": "Batch B25-0031 was released and the assessment covered this batch only. Classified major because vials passed through the tunnel at above-range belt speed.",
+  "root_cause_and_correction": "A drive encoder fault was recorded as the cause. The encoder was replaced and the vials that passed during the alarm were rejected.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "No CAPA was opened. The faulty part was replaced, the affected vials were rejected and there was no trend."
+ },
+ "DEV-2025-0031": {
+  "description": "B25-0031 filling: active air sample in the filling zone gave 2 CFU and one operator's glove print gave 1 CFU on FL-01.",
+  "event_and_containment": "During aseptic filling of B25-0031 on FL-01, the active air sample in the filling zone recovered 2 CFU and the glove print of one operator recovered 1 CFU. The results were reported to the shift supervisor and investigated.",
+  "impact_and_classification": "Batch B25-0031 was released and the assessment covered this batch only. Classified major because of the microbial recovery in the filling zone.",
+  "root_cause_and_correction": "The gowning practice of the operator was recorded as the cause. The operator was requalified in gowning.",
+  "occurred_before": "One earlier excursion involved a different operator and was judged unrelated.",
+  "capa_decision": "No CAPA was opened. The cause was attributed to the one operator and requalification was the correction."
+ },
+ "DEV-2025-0032": {
+  "description": "CP-01 jammed during capping of B25-0032. 9 units crushed.",
+  "event_and_containment": "The capping machine (CP-01) jammed during capping of B25-0032 and 9 units were crushed. The machine was stopped and the jam was cleared.",
+  "impact_and_classification": "Batch B25-0032 was released and the assessment covered this batch only. Classified minor because only the 9 crushed units were lost.",
+  "root_cause_and_correction": "A deformed seal lodged in the chute, which was the recorded cause. The jam was cleared and the seal force was rechecked and found within range.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "No CAPA was opened. The jam was cleared, the seal force was within range and there was no trend."
+ },
+ "DEV-2025-0033": {
+  "description": "Sterility test for B25-0035 positive in one test container. Seen on read of incubator INC-02 samples.",
+  "event_and_containment": "The positive result was reported by the microbiology analyst after reading the sterility test containers held in INC-02. The batch was kept on hold while the laboratory work was reviewed and the filling equipment was checked. After the run, the RABS gloves were integrity tested.",
+  "impact_and_classification": "Batch B25-0035 was rejected. Classified critical because a sterility test failure on a sterile injectable affects product sterility assurance. The assessment covered this batch only.",
+  "root_cause_and_correction": "Laboratory error was excluded. Integrity testing after the run found a pinhole in the RABS glove at port 2, which the site recorded as the cause. The batch was rejected and a glove integrity test was added before every run.",
+  "occurred_before": "Deviation history for the incubator was reviewed and no related events were found.",
+  "capa_decision": "A CAPA was opened to introduce a glove integrity test before every filling run and to replace all RABS gloves on a fixed schedule. The effectiveness check was no recurrence in the 90 days after implementation, and the result was Effective."
+ },
+ "DEV-2025-0034": {
+  "description": "QC sample came into the lab with the wrong batch number on the label.",
+  "event_and_containment": "The sample was received in the laboratory carrying a batch number that did not match its batch. It was set aside and not tested until its identity was checked against the sampling record.",
+  "impact_and_classification": "No effect on the product results since the identity was confirmed before testing. Classified minor as it was a labelling error caught on receipt. The assessment covered this batch only.",
+  "root_cause_and_correction": "Labels for two batches had been printed together, which the site recorded as the cause. Identity was confirmed from the sampling record and the sample relabelled. Labels are now printed one batch at a time.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the cause was a simple printing practice, corrected immediately, and the event was isolated."
+ },
+ "DEV-2025-0035": {
+  "description": "Assay run on HPLC-04 failed system suitability. No sample results reported.",
+  "event_and_containment": "The assay run for B25-0036 did not meet system suitability criteria on HPLC-04. The analyst stopped and no sample results were reported from the run.",
+  "impact_and_classification": "No results were reported so there was no effect on batch B25-0036, which was later released. Classified minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The column was at end of life, which the site recorded as the cause. The column was replaced and the run repeated with a passing result.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as column wear is expected consumable behaviour and the repeat run was successful."
+ },
+ "DEV-2025-0036": {
+  "description": "Weight entry in batch record overwritten, not struck through with a single line. Dispensing and weighing, BAL-02.",
+  "event_and_containment": "During review of the batch record for B25-0037, a weight entry from dispensing was found to have been written over rather than corrected with a single line. The entry was flagged for correction before the record moved on.",
+  "impact_and_classification": "No effect on product quality, the batch was released. Classified minor as a documentation practice error. The assessment covered this batch only.",
+  "root_cause_and_correction": "The operator did not follow the correction practice, which the site recorded as the cause. The entry was corrected properly with an explanation and the operator was coached.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the issue was a single documentation lapse resolved by coaching."
+ },
+ "DEV-2025-0037": {
+  "description": "Differential pressure alarm, Grade B room to corridor, lasted under a minute. AHU-03.",
+  "event_and_containment": "The differential pressure alarm between the Grade B room and the corridor sounded for less than one minute. Pressure recovered by itself, and the shift supervisor looked into what had been happening in the area at the time.",
+  "impact_and_classification": "No batch was linked to the event. Classified minor because the excursion was very brief and the pressure recovered.",
+  "root_cause_and_correction": "Both airlock doors were opened together during a material transfer, which the site recorded as the cause. Pressure recovered and staff were reminded of the airlock interlock practice.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened because the event was brief, self-recovering and addressed by a reminder to staff."
+ },
+ "DEV-2025-0038": {
+  "description": "Pre-filtration bioburden result 26 CFU/100 mL, action limit 10. Sterile filtration, SF-01, B25-0038.",
+  "event_and_containment": "The pre-filtration bioburden sample for B25-0038 gave 26 CFU/100 mL against the action limit of 10. A resample was taken and the sample valve on the compounding vessel was swabbed to investigate.",
+  "impact_and_classification": "The batch was released after filtration was validated for this load. Classified major because the action limit was exceeded before sterile filtration. The assessment covered this batch only.",
+  "root_cause_and_correction": "A sample valve on the compounding vessel had not been steamed before sampling, confirmed by the resample and the valve swab. Filtration was validated for this load and valve steaming was added as a recorded step.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to add sample valve steaming as a recorded, verified step in compounding. The effectiveness check was no recurrence in the 90 days after implementation, and the result was Effective."
+ },
+ "DEV-2025-0039": {
+  "description": "Expired buffer solution found on bench in QC lab near HPLC-04. Not used.",
+  "event_and_containment": "An analyst found a buffer solution past its expiry date on the QC laboratory bench. Checks confirmed it had not been used for any testing, and it was removed from the bench.",
+  "impact_and_classification": "No product or test results were affected since the solution was not used. Classified minor. No batch was involved.",
+  "root_cause_and_correction": "The weekly expiry check was missed, which the site recorded as the cause. The solution was discarded and the check was added to the laboratory start-of-week list.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because nothing was used and the added checklist step addressed the gap."
+ },
+ "DEV-2025-0040": {
+  "description": "Differential pressure alarm Grade B room vs corridor, under 1 min. AHU-03.",
+  "event_and_containment": "The alarm for differential pressure between the Grade B room and the corridor was active for less than a minute. Pressure came back on its own and the supervisor reviewed activity in the area.",
+  "impact_and_classification": "No batch was involved. Classified minor given the very short duration and the recovery of pressure.",
+  "root_cause_and_correction": "Both airlock doors were opened together during a material transfer, which the site recorded as the cause. Pressure recovered and staff were reminded of the airlock interlock practice.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened as the event was short, recovered and handled by a staff reminder."
+ },
+ "DEV-2025-0041": {
+  "description": "HPLC-04 assay run for B25-0040 failed system suitability. Nothing reported.",
+  "event_and_containment": "System suitability was not met on the assay run on HPLC-04. The run was stopped and no sample results were reported.",
+  "impact_and_classification": "There was no effect on batch B25-0040, which was released, as no results came from the failed run. Classified minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The column was at end of life, which the site recorded as the cause. It was replaced and the run repeated successfully.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because the column simply reached the end of its life and the repeat run passed."
+ },
+ "DEV-2025-0042": {
+  "description": "Temperature display on CV-01 froze for 14 min during compounding.",
+  "event_and_containment": "The temperature display on compounding vessel CV-01 stopped updating for 14 minutes during compounding of B25-0042. The operator reported it and the actual temperature was checked with a reference probe.",
+  "impact_and_classification": "The reference probe confirmed the temperature, and the batch was released. Classified minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "A loose probe connector was recorded as the cause. The connector was secured and the temperature was confirmed with a reference probe.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as the fault was a loose connector fixed on the spot."
+ },
+ "DEV-2025-0043": {
+  "description": "Operator ran capping on B25-0043 before finishing training on the newest SOP revision. Found by shift supervisor.",
+  "event_and_containment": "During the capping step on CP-01, an operator was found to have carried out the work without having completed training on the current SOP revision. The supervisor reviewed how the step had been performed and arranged for the operator to complete the training.",
+  "impact_and_classification": "The step was found to have been performed correctly, so there was no effect on the batch, which was released. Classified minor because the work met the procedure despite the training gap. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the training assignment was issued after the SOP had already become effective. The operator was trained and the step was reviewed and found correctly performed.",
+  "occurred_before": "The deviation history for CP-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. The event was isolated, the step was correct and the operator was trained."
+ },
+ "DEV-2025-0044": {
+  "description": "Lot number print faint on 36 labels, picked up at the in-process check on LB-01.",
+  "event_and_containment": "At the in-process check during labelling and packaging, 36 labels from LB-01 were found with a faint lot number print. The affected labels were removed from the line and the printer was checked.",
+  "impact_and_classification": "The faint labels were taken out and reconciled, so none went onto product. B25-0043 was released. Classified minor as the defect was caught at the check and fully contained. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause recorded was that the printer ribbon was near its end. The ribbon was changed, and the affected labels were removed and reconciled.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the cause was simple consumable wear and the labels were fully reconciled."
+ },
+ "DEV-2025-0045": {
+  "description": "AQL sample after inspection of B25-0044 came up 30 units short of what the plan requires.",
+  "event_and_containment": "After automated inspection on AVI-01, the AQL sample drawn was found to be 30 units fewer than the sampling plan required. Additional units were pulled and inspected to make up the sample.",
+  "impact_and_classification": "With the full sample inspected, the batch was unaffected and was released. Classified minor as the shortfall was corrected before disposition. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the sample table for the new batch size was not used. The shortfall was corrected by sampling and inspecting the additional units.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The shortfall was made good and no recurrence was seen in the history."
+ },
+ "DEV-2025-0046": {
+  "description": "pH check on CV-02 done 20 min later than the batch record says.",
+  "event_and_containment": "During compounding in vessel CV-02, the in-process pH check was carried out 20 minutes after the time given in the batch record. The result was recorded and the delay was reported to the supervisor.",
+  "impact_and_classification": "The pH result was within limits and B25-0045 was released. Classified minor because the late timing did not affect the product result. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause recorded was that the pH meter was being used for another batch at the scheduled time. A second meter was assigned to compounding.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as the result was in limits and the second meter removes the conflict."
+ },
+ "DEV-2025-0047": {
+  "description": "Vial broke at the infeed turntable on FL-01. Stopped the line and cleared it.",
+  "event_and_containment": "A vial broke at the infeed turntable of the filling line during filling of B25-0046. The line was stopped and cleared according to procedure, and units inside the clearance zone were removed.",
+  "impact_and_classification": "Units in the clearance zone were taken out and the batch was released. Classified minor as the breakage was contained and handled per procedure. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as a vial with a damaged base in the incoming lot. The line was cleared per procedure and the clearance zone units were removed.",
+  "occurred_before": "The deviation history for FL-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened because this was a single incoming vial defect and was handled by line clearance."
+ },
+ "DEV-2025-0048": {
+  "description": "Label rec out by 4 labels (over) on B25-0046.",
+  "event_and_containment": "At label reconciliation for labelling and packaging on LB-01, the count came out 4 labels over the expected figure. The count was checked and the difference documented.",
+  "impact_and_classification": "The extra labels did not affect the product and the batch was released. Classified minor as it was a small count difference with no product impact. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that the reel quantity printed on the supplier label was inaccurate. The supplier was notified.",
+  "occurred_before": "One earlier difference was recorded and was attributed to counting.",
+  "capa_decision": "No CAPA was opened as the difference was small and the supplier had been informed."
+ },
+ "DEV-2025-0049": {
+  "description": "WFI loop conductivity alert for 7 min, went back to normal by itself.",
+  "event_and_containment": "A conductivity alert was triggered on the water for injection loop WFI-01 and lasted 7 minutes. The reading returned to normal without any intervention, and the loop data were pulled for review.",
+  "impact_and_classification": "The loop results were reviewed and were all within limits. No batch was named in the facts, so the assessment covered the loop itself. Classified minor because the alert was brief and results stayed in limits.",
+  "root_cause_and_correction": "The recorded cause was air entering at a sample valve during sampling. The valve diaphragm was replaced and the loop results were reviewed and found within limits.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the cause was identified and fixed by replacing the diaphragm."
+ },
+ "DEV-2025-0050": {
+  "description": "Grade C corridor EM plates were read 10 h after the incubation window ended. Incubator INC-02.",
+  "event_and_containment": "Environmental monitoring plates from the Grade C corridor, incubated in INC-02, were read 10 hours after the incubation window had ended. The plates were read once the miss was noticed and the result was recorded.",
+  "impact_and_classification": "The plates showed no growth, so there was no impact on the monitoring conclusion. Classified minor as the plates were clean and the delay was short. No batch was involved.",
+  "root_cause_and_correction": "The site recorded that the plates were missed on the weekend reading list. The plates were read with no growth, and the weekend reading list is now printed from the system.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. The plates were clean and the list change addresses the miss."
+ },
+ "DEV-2025-0051": {
+  "description": "During a walk-round a pressure gauge on a compounding vessel was found 43 days past calibration due.",
+  "event_and_containment": "A walk-round by the shift supervisor found a pressure gauge on compounding vessel CV-02 that was 43 days beyond its calibration due date. The gauge was taken for calibration and its use was checked.",
+  "impact_and_classification": "The gauge was calibrated and found within tolerance, so earlier readings were not affected. No batch was named in the facts. Classified minor as the gauge was in tolerance.",
+  "root_cause_and_correction": "The cause recorded was that the gauge was added during a modification and never entered in the calibration plan. It was calibrated and added to the plan.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as the gauge was in tolerance and was added to the plan."
+ },
+ "DEV-2025-0052": {
+  "description": "Contact plate from RABS glove, port 3, grew 3 CFU after an intervention during filling of B25-0050.",
+  "event_and_containment": "After an intervention on the aseptic filling line FL-01, the contact plate taken from the RABS glove at port 3 recovered 3 CFU. The event was reported by the shift supervisor and investigated.",
+  "impact_and_classification": "B25-0050 was released after assessment. Classified major because a Grade A glove recovered growth after an intervention during aseptic filling. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the operator did not disinfect gloves before the intervention. A CAPA was opened to requalify night shift operators in aseptic technique, with supervisor observation of interventions.",
+  "occurred_before": "Two earlier excursions were recorded on the same shift, and aseptic technique was identified as the common factor.",
+  "capa_decision": "A CAPA was opened because of the repeat excursions on the same shift. It requalified all night shift filling operators in aseptic technique, with supervisor observation of interventions for one month. The effectiveness check was no Grade A excursions in the five batches filled in the 30 days after requalification, and the result was effective."
+ },
+ "DEV-2025-0053": {
+  "description": "During line clearance a label left over from the previous batch was found under the guard on labeller LB-01.",
+  "event_and_containment": "The leftover label was spotted by the shift supervisor while line clearance was being carried out ahead of the next batch. It was removed before the line was started, so no labelling was done with it in place.",
+  "impact_and_classification": "B25-0051 was not affected and was later released. Classified as minor because the label was found and removed before start and the assessment covered this batch only.",
+  "root_cause_and_correction": "The area under the labeller guard was not listed on the line clearance checklist. The label was taken out before start and the checklist was revised to cover the guard area.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened, since the checklist update was considered enough to deal with the gap."
+ },
+ "DEV-2025-0054": {
+  "description": "Stopper autoclave AC-01 cycle aborted, low steam pressure.",
+  "event_and_containment": "The stopper sterilisation cycle on AC-01 stopped automatically when steam pressure fell too low. The stoppers from the aborted run were not used and were held for reprocessing.",
+  "impact_and_classification": "The batch, B25-0052, was not affected and was released. Classified as minor because the load was reprocessed in a full validated cycle, and the assessment covered this batch only.",
+  "root_cause_and_correction": "The site steam supply dipped while the boiler changeover was under way. The load was run again in a full validated cycle.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was raised as the cause was a one-off dip in the site supply and the load was reprocessed successfully."
+ },
+ "DEV-2025-0055": {
+  "description": "Pre-use integrity test on filter at SF-01 failed. Retest after wetting it fully passed.",
+  "event_and_containment": "The pre-use filter integrity test on sterile filtration skid SF-01 gave a fail result. The filter was wetted fully and the test was repeated, and it passed. Filtration went ahead only after the passing result.",
+  "impact_and_classification": "B25-0052 was released with no impact on quality. Classified as major because a pre-use integrity test is a critical control on a sterile filtration step. Assessment covered this batch only.",
+  "root_cause_and_correction": "The flush record confirmed that the wetting volume was below the specified volume. Wetting was redone correctly, and the flush volume is now recorded by a second person.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the cause was confirmed and the second-person check on flush volume was put in place as the correction."
+ },
+ "DEV-2025-0056": {
+  "description": "AC-01 stopper cycle aborted again, low steam pressure.",
+  "event_and_containment": "A stopper sterilisation cycle on autoclave AC-01 aborted on low steam pressure. The stoppers from that run were kept aside and not used for filling.",
+  "impact_and_classification": "B25-0054 was not impacted and was released. Classified as minor since the stoppers were reprocessed fully, and the assessment covered this batch only.",
+  "root_cause_and_correction": "The site steam supply dipped during a boiler changeover. The load was reprocessed in a full validated cycle.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as the event was put down to the site steam dip during changeover and the load was successfully reprocessed."
+ },
+ "DEV-2025-0057": {
+  "description": "Ran out of sterile gowns in one size. Filling start on FL-01 held up by 52 minutes.",
+  "event_and_containment": "Operators could not enter the filling area because no sterile gowns in one size were left. The start of aseptic filling on FL-01 was held back by 52 minutes until gowns became available.",
+  "impact_and_classification": "There was no effect on B25-0054, which was released. Classified as minor because the delay was only a loss of time with no product or sterility impact. Assessment covered this batch only.",
+  "root_cause_and_correction": "The gown stock level was not checked at the previous shift. Stock was replenished and a minimum stock level was added to the shift checklist.",
+  "occurred_before": "One event of this type occurred in the previous 12 months, and its confirmed cause was different. No trend was seen.",
+  "capa_decision": "No CAPA was opened, because the checklist change dealt with the cause and no trend was seen."
+ },
+ "DEV-2025-0058": {
+  "description": "No logbook entry for one cleaning of capping machine CP-01.",
+  "event_and_containment": "A review of the CP-01 equipment logbook showed that one cleaning had not been entered. The batch record was checked to see whether the cleaning had taken place.",
+  "impact_and_classification": "No batch was affected. Classified as minor since this was a documentation gap only and the cleaning itself was confirmed. Assessment covered this equipment record only.",
+  "root_cause_and_correction": "The entry was missed at the end of the shift. The cleaning was confirmed from the batch record and a late entry was made in the logbook.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as this was an isolated missed entry that was corrected by the late entry."
+ },
+ "DEV-2025-0059": {
+  "description": "Insect in a monitoring trap in the warehouse receiving bay.",
+  "event_and_containment": "An insect was found in one of the monitoring traps in the receiving bay of the warehouse. The adjacent traps were checked as part of the follow-up.",
+  "impact_and_classification": "No batch was affected. Classified as minor because only one trap had an insect and the other nearby traps showed no activity. Assessment covered the receiving bay area only.",
+  "root_cause_and_correction": "The dock door seal was worn. The seal was replaced and no activity was found in adjacent traps.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because replacing the seal dealt with the cause and no further activity was seen."
+ },
+ "DEV-2025-0060": {
+  "description": "Out-of-date buffer solution on the bench in QC lab by HPLC-04. Not used.",
+  "event_and_containment": "An expired buffer solution was found on a bench in the QC laboratory. Checks showed it had not been used for any testing, and it was taken out of use.",
+  "impact_and_classification": "No test results or batches were affected as the solution was never used. Classified as minor because there was no use and no impact on data.",
+  "root_cause_and_correction": "The weekly expiry check was missed. The solution was discarded and a check was added to the laboratory start-of-week list.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened since the added start-of-week check addressed the missed check."
+ },
+ "DEV-2025-0061": {
+  "description": "Verification of an addition in compounding on CV-02 was left blank at end of step. Supervisor noticed at record review and it was then completed.",
+  "event_and_containment": "At the end of the compounding step the verification signature for an addition was blank. The shift supervisor noticed this during record review and the verification was then completed.",
+  "impact_and_classification": "B25-0057 was not affected and was released. Classified as minor because it was a late signature and the assessment covered this batch only.",
+  "root_cause_and_correction": "The verifier was called away at the time of the addition. A reminder was given at the shift briefing.",
+  "occurred_before": "Two earlier late signatures were on record, each involving different people.",
+  "capa_decision": "No CAPA was opened as the event was minor and a reminder at the shift briefing was judged sufficient."
+ },
+ "DEV-2025-0062": {
+  "description": "Cold room CR-01 reached 9 °C for 25 minutes, limit is 8 °C.",
+  "event_and_containment": "The cold room temperature rose to 9 °C and stayed there for 25 minutes, above the 8 °C limit. The materials stored in the room were assessed for the effect of the excursion.",
+  "impact_and_classification": "The stored materials were assessed with no impact. Classified as minor because the excursion was short and small and no impact was found.",
+  "root_cause_and_correction": "The door was left ajar following a delivery. The door alarm delay was shortened.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, as the shortened door alarm delay was taken to be adequate and there was no impact on stored materials."
+ },
+ "DEV-2025-0063": {
+  "description": "After AVI-01 inspection of B25-0060 the AQL sample came up 24 units short of what the plan calls for.",
+  "event_and_containment": "The shortfall was noticed on checking the AQL sample taken after automated visual inspection of Altrevin 100 mg/10 mL batch B25-0060. The sample count was compared with the plan and found to be 24 units below it. Additional units were then pulled to complete the sample.",
+  "impact_and_classification": "The extra units were inspected and the batch was later released. Classified as minor because the sampling gap was closed before disposition. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the sample table for the new batch size had not been used. The missing units were sampled and inspected to bring the sample up to the plan.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened. The sampling gap was corrected on this batch."
+ },
+ "DEV-2025-0064": {
+  "description": "Weight entry in the batch record for B25-0061 had been written over, not struck through with a single line and corrected. Found during dispensing and weighing on BAL-02.",
+  "event_and_containment": "During review of the dispensing record for Bexanol 40 mg/4 mL batch B25-0061, a weight value recorded from BAL-02 was found to have been overwritten. The proper correction method is a single line through the entry. The record was held for correction by the supervisor.",
+  "impact_and_classification": "This was a documentation error only, with no effect on the batch, which was released. Classified as minor because the entry could be corrected with an explanation. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the operator did not follow the correction practice. The entry was corrected properly with an explanation added, and the operator was coached.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as the error was isolated and was handled by correction and coaching."
+ },
+ "DEV-2025-0065": {
+  "description": "1 CFU on the settle plate at the needle position on FL-01 during the filling run, B25-0061.",
+  "event_and_containment": "A settle plate exposed at the needle position of the aseptic filling line FL-01 showed 1 CFU after the run of Bexanol 40 mg/4 mL batch B25-0061. The result was reported to the shift supervisor and the deviation was raised. The sanitisation of the RABS was repeated under timed contact.",
+  "impact_and_classification": "The batch was assessed and later released. Classified as major because growth was recovered at a critical filling position. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that disinfectant contact time had not been achieved during RABS sanitisation before the run. Sanitisation was repeated with timed contact and the shift was re-briefed.",
+  "occurred_before": "Earlier excursions had been addressed through the requalification CAPA, which was verified effective. Their cause was different from this one.",
+  "capa_decision": "No new CAPA was opened. The cause was handled by correction and re-briefing, and the earlier requalification CAPA had been verified effective."
+ },
+ "DEV-2025-0066": {
+  "description": "CR-01 cold room temp hit 11 °C and stayed up for 25 min. Limit is 8 °C.",
+  "event_and_containment": "The temperature in cold room CR-01 was found to have reached 11 °C for 25 minutes, above the 8 °C limit. The excursion was identified by maintenance and a deviation was raised. Materials stored in the room were checked as part of the assessment.",
+  "impact_and_classification": "The stored materials were assessed and no impact was found. Classified as minor because of the short duration and absence of impact. No batch was involved.",
+  "root_cause_and_correction": "The site recorded that the door had been left ajar after a delivery. The door alarm delay was shortened.",
+  "occurred_before": "There were no similar events in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The shortened alarm delay was considered sufficient."
+ },
+ "DEV-2026-0001": {
+  "description": "Grade B settle plate gave 9 CFU, action limit 5, during filling of B26-0001 on FL-01. This was the day after the HEPA filter change.",
+  "event_and_containment": "A Grade B settle plate exposed during aseptic filling on FL-01 recovered 9 CFU, above the action limit of 5. The filling took place the day after a HEPA filter change. The organisms recovered were matched to those from the ceiling void, and the room was sanitised and re-monitored.",
+  "impact_and_classification": "Batch B26-0001 of Bexanol 40 mg/4 mL was assessed and released. Classified as major because the action limit was exceeded in a Grade B area during filling. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that the room was not fully sanitised after the filter change, supported by the match to ceiling void organisms. The room was sanitised and re-monitored, and sanitisation after ceiling work was made a release condition.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. Making sanitisation a release condition after ceiling work was considered an adequate correction."
+ },
+ "DEV-2026-0002": {
+  "description": "Short power dip, AVI-01 stopped mid-batch during inspection of B26-0001.",
+  "event_and_containment": "A brief power dip stopped the automated visual inspection machine AVI-01 in the middle of the batch. The machine was restarted and the challenge set was repeated. Units that had been in the machine at the time were re-inspected.",
+  "impact_and_classification": "The challenge set was repeated and the units re-inspected, with no effect on the released batch. Classified as minor because the interruption was recovered fully. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as a utility supply disturbance. The machine was restarted, the challenge set repeated and the units in the machine re-inspected.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the cause was an external utility disturbance and the recovery was complete."
+ },
+ "DEV-2026-0003": {
+  "description": "Fill weight checks at needles 3 and 4 below the lower alert limit three checks in a row on B26-0002, FL-01. Mean fill 1.2% under target.",
+  "event_and_containment": "Three consecutive in-process fill weight checks from needles 3 and 4 were under the lower alert limit during filling of Corvitide 1 mg batch B26-0002, with a mean fill 1.2% below target. Filling was stopped to address the trend. Units filled since the last good check were segregated and weight-checked.",
+  "impact_and_classification": "The segregated units were weight-checked and the batch was released. Classified as minor because the low fills were limited and contained. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that pump speed was entered incorrectly at set-up. The set-up was corrected and the operator was retrained.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as this was an isolated set-up error corrected by retraining."
+ },
+ "DEV-2026-0004": {
+  "description": "AQL sample after inspection on B26-0002 was short by 30 units against the plan.",
+  "event_and_containment": "The AQL sample taken after automated visual inspection of Corvitide 1 mg batch B26-0002 was found to be 30 units below the sampling plan. Additional units were sampled and inspected to make up the difference.",
+  "impact_and_classification": "With the additional units inspected, the batch was released. Classified as minor because the shortfall was made good before disposition. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the sample table for the new batch size had not been used. The additional units were sampled and inspected.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The shortfall was corrected on the batch."
+ },
+ "DEV-2026-0005": {
+  "description": "Fill weights drifted down during the B26-0005 run on FL-01 and hit the alert limit midway. 1,150 units set aside.",
+  "event_and_containment": "During aseptic filling of Bexanol 40 mg/4 mL batch B26-0005, fill weights trended downward and reached the alert limit mid-run, with a mean fill 1.5% below target. The affected units, 1,150 in total, were segregated. The pump tubing was then replaced.",
+  "impact_and_classification": "The segregated units were 100% weight-checked and the batch was released. Classified as major because of the number of units affected by the low fill. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as wear of the pump tubing. The tubing was replaced and the segregated units were 100% weight-checked.",
+  "occurred_before": "One earlier fill weight alert was attributed to a set-up error and was not considered related.",
+  "capa_decision": "No CAPA was opened. Replacing the worn tubing and checking all segregated units were considered sufficient."
+ },
+ "DEV-2026-0006": {
+  "description": "AQL sample after AVI inspection of B26-0005 was 5 units short of plan.",
+  "event_and_containment": "The AQL sample taken after automated visual inspection of Bexanol 40 mg/4 mL batch B26-0005 was 5 units below the plan. Further units were sampled and inspected to complete it.",
+  "impact_and_classification": "After the additional units were inspected, the batch was released. Classified as minor because the shortfall was small and fully corrected. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the sample table for the new batch size had not been used. The additional units were sampled and inspected.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "No CAPA was opened as the gap was closed on the batch and no trend was seen."
+ },
+ "DEV-2026-0007": {
+  "description": "At unloading of LYO-01, around 3% of vials from shelves 1 and 2 had collapsed, shrunken cakes.",
+  "event_and_containment": "The collapsed and shrunken cakes were found when the lyophiliser was unloaded and were limited to shelves 1 and 2. The affected units were set aside and removed during inspection.",
+  "impact_and_classification": "Defective units were removed at inspection and the batch was released. The assessment covered this batch only. Classified as major because of the proportion of vials affected on two shelves.",
+  "root_cause_and_correction": "The site concluded the cause was the positioning of trays during loading. The operator was retrained on the loading pattern and the defective units were taken out at inspection.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The cause was handled by retraining the operator and removing the defective units."
+ },
+ "DEV-2026-0008": {
+  "description": "Pre-use integrity test on the filter failed on SF-01. Repeated after full wetting and it passed.",
+  "event_and_containment": "The pre-use filter integrity test failed on the sterile filtration skid. The filter was wetted fully and the test repeated, and the repeat passed.",
+  "impact_and_classification": "The repeat test passed and the batch was released. The assessment covered this batch only. Classified as major because a failed pre-use integrity test affects the sterilising filtration step.",
+  "root_cause_and_correction": "The flush record confirmed that the wetting volume was below the specified volume. Wetting was repeated correctly, and the flush volume is now recorded by a second person.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "A CAPA was opened to make the second-person recording of flush volume permanent. The effectiveness check looked for no recurrence in the 90 days after implementation and the result was effective."
+ },
+ "DEV-2026-0009": {
+  "description": "Labels of a superseded revision were issued to the line for B26-0008.",
+  "event_and_containment": "Labels of an old revision were issued to the labelling line. They were caught at line clearance before use. The label store was reconciled.",
+  "impact_and_classification": "The labels were not used and the batch was released. The assessment covered this batch only. Classified as major because superseded labelling reached the line.",
+  "root_cause_and_correction": "The old revision had not been removed from the label store when the new one was approved. The error was caught at line clearance before use and the label store was reconciled.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to introduce a controlled withdrawal step for superseded label revisions. The effectiveness check looked for no recurrence in the 90 days after implementation and the result was effective."
+ },
+ "DEV-2026-0010": {
+  "description": "A weight entry in the batch record on BAL-02 dispensing was written over rather than corrected with a single line.",
+  "event_and_containment": "A dispensing weight entry in the batch record had been overwritten instead of being corrected with a single line. The entry was identified during review of the record.",
+  "impact_and_classification": "There was no effect on the product and the batch was released. The assessment covered this batch only. Classified as minor as it was a documentation error only.",
+  "root_cause_and_correction": "The operator did not follow the correction practice. The entry was corrected properly with an explanation and the operator was coached.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. The coaching of the operator and the correction of the entry were considered enough."
+ },
+ "DEV-2026-0011": {
+  "description": "EM plates from the Grade C corridor in INC-02 were read 12 hours after the incubation window had ended.",
+  "event_and_containment": "Environmental monitoring plates from the Grade C corridor stayed in incubator INC-02 and were read 12 hours after the end of the incubation window. They were read as soon as the omission was noticed.",
+  "impact_and_classification": "The plates showed no growth, so there was no effect on any batch. Classified as minor because the late read did not change the result.",
+  "root_cause_and_correction": "The plates were missed on the weekend reading list. They were read with no growth, and the weekend reading list is now printed from the system.",
+  "occurred_before": "The deviation history for this equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. Printing the reading list from the system was judged sufficient."
+ },
+ "DEV-2026-0012": {
+  "description": "FL-01 fill weight alert at the second IPC check. Mean fill was 1.1% under target.",
+  "event_and_containment": "A fill weight alert was raised at the second in-process check on the filling line, with the mean fill 1.1% below target. The low fill was found late because the check frequency had not been followed at the start of the run.",
+  "impact_and_classification": "The batch was released. The assessment covered this batch only. Classified as minor because the shortfall was small.",
+  "root_cause_and_correction": "The in-process check frequency was not followed at the start of the run, so the low fill was found late. The operators were retrained.",
+  "occurred_before": "Two earlier fill weight alerts occurred in the last three months. The common factor was identified as operator practice.",
+  "capa_decision": "A CAPA was opened because of the repeat alerts, to retrain all filling operators on line set-up and in-process fill weight checks. The effectiveness check looked for no fill weight alerts in the four batches filled in the 30 days after retraining and the result was effective."
+ },
+ "DEV-2026-0013": {
+  "description": "Short power dip stopped AVI-01 partway through the batch.",
+  "event_and_containment": "A brief power dip stopped the automated inspection machine during the batch. The machine was restarted and the challenge set was repeated. The units that were in the machine were inspected again.",
+  "impact_and_classification": "With the challenge set repeated and the units re-inspected, the batch was released. The assessment covered this batch only. Classified as minor.",
+  "root_cause_and_correction": "The site recorded the cause as a disturbance in the utility supply. The machine was restarted, the challenge set repeated and the units in the machine re-inspected.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "No CAPA was opened. The cause was an external supply disturbance and the correction restored the machine to its qualified state."
+ },
+ "DEV-2026-0014": {
+  "description": "AVI-01 particulate reject rate on B26-0011 was 0.37%, over the 0.30% limit. Particles identified as glass.",
+  "event_and_containment": "The reject rate at automated visual inspection was 0.37% against a limit of 0.30%. The particles were identified as glass by microscopy. The batch was held for re-inspection.",
+  "impact_and_classification": "After re-inspection the batch was released. The assessment covered this batch only. Classified as major because the reject rate exceeded the limit and the particles were glass.",
+  "root_cause_and_correction": "A vial breakage in the filling zone was not followed by full clearance, and microscopy matched the particles to the vial glass. The batch was re-inspected and the clearance zone for breakages was enlarged.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to make the enlarged clearance zone for breakages permanent. The effectiveness check looked for no recurrence in the 90 days after implementation and the result was effective."
+ },
+ "DEV-2026-0015": {
+  "description": "Grade B settle plate at FL-01 grew 12 CFU, action limit 5, the day after the HEPA filter change.",
+  "event_and_containment": "A Grade B settle plate recovered 12 CFU against an action limit of 5, the day after a HEPA filter change. The room was sanitised and monitored again.",
+  "impact_and_classification": "After the room was sanitised and re-monitored, the batch was released. The assessment covered this batch only. Classified as major because the action limit was exceeded in Grade B.",
+  "root_cause_and_correction": "The room was not fully sanitised after the filter change, and the recovery matched organisms from the ceiling void. The room was sanitised and re-monitored, and sanitisation after ceiling work was made a release condition.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "A CAPA was opened to make sanitisation after ceiling work a permanent release condition. The effectiveness check looked for no recurrence in the 90 days after implementation and the result was effective."
+ },
+ "DEV-2026-0016": {
+  "description": "LB-01 label reconciliation was 12 labels short after changing the reel.",
+  "event_and_containment": "Label reconciliation was short by 12 labels following a reel change on the labelling machine. The difference was investigated at reconciliation.",
+  "impact_and_classification": "The batch was released. The assessment covered this batch only. Classified as minor because the shortfall was explained by damaged labels.",
+  "root_cause_and_correction": "Not all damaged labels from the reel change had been recorded. The operator was reminded to record damaged labels.",
+  "occurred_before": "Two earlier differences were recorded, each with different causes.",
+  "capa_decision": "No CAPA was opened. A reminder to the operator was considered enough for this minor recording error."
+ },
+ "DEV-2026-0017": {
+  "description": "Zone 3 low temp alarm on DT-01 during depyrogenation, lasted 40 sec. Min reading 298 °C, limit 300 °C. Vials in the hot zone pulled out.",
+  "event_and_containment": "During depyrogenation of B26-0015 on the depyrogenation tunnel DT-01, zone 3 went into low temperature alarm for 40 seconds. The lowest temperature recorded was 298 °C against a limit of 300 °C. The vials that were in the hot zone at the time were rejected and the alarm was reset.",
+  "impact_and_classification": "Only the vials in the hot zone were affected and they were rejected, so the rest of B26-0015 was unaffected and the batch was released. Classified minor because the excursion was 2 °C below the limit and short, and the exposed vials were removed. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the dip was a transient caused by the infeed door being opened. The alarm was reset and the affected vials were rejected.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened. The event was a one-off transient and the affected vials were removed."
+ },
+ "DEV-2026-0018": {
+  "description": "Ran out of sterile gowns in one size. Start of filling held up by 40 min.",
+  "event_and_containment": "Before filling on FL-01 for B26-0015, the stock of sterile gowns in one size was found to be used up. Filling start was delayed by 40 minutes until gowns were available. Gowning requirements were not relaxed.",
+  "impact_and_classification": "The delay had no effect on product quality and B26-0015 was released. Classified minor as it was a supply delay only. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause recorded was that the stock level had not been checked at the previous shift. Stock was replenished and a minimum stock check was added to the shift checklist.",
+  "occurred_before": "One event of this type was found in the previous 12 months, and its confirmed cause was different. No trend was identified.",
+  "capa_decision": "No CAPA was opened. The checklist change was considered sufficient for a minor event with no trend."
+ },
+ "DEV-2026-0019": {
+  "description": "CCIT failed on 4 out of 20 samples from the capping run.",
+  "event_and_containment": "Container closure integrity testing on samples from B26-0017 failed for 4 of 20 units taken from the capping machine CP-01. The capping head responsible was traced to head 2. Units from that head were identified and rejected.",
+  "impact_and_classification": "Units from head 2 were removed, and B26-0017 was released after that. Classified major because of the integrity failures on a sterile product. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as capping head 2 set too high after a changeover. The head was reset and verified, and the units from head 2 were rejected.",
+  "occurred_before": "One event of the same type was found in the previous 12 months, with a different confirmed cause. No trend.",
+  "capa_decision": "A CAPA was opened to make the correction permanent. The effectiveness check was no recurrence in the 90 days after implementation, and the result was effective."
+ },
+ "DEV-2026-0020": {
+  "description": "Second-person signature on the compounding step was signed late, 26 h after the step finished.",
+  "event_and_containment": "The second-person verification on the compounding step in CV-02 for B26-0017 was found to have been signed 26 hours after the step ended. The batch record entry was reviewed and the late signature was documented.",
+  "impact_and_classification": "The compounding step itself was not affected and B26-0017 was released. Classified minor because it was a documentation timing issue only. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause was recorded as human error. The individual was retrained on batch record completion.",
+  "occurred_before": "Earlier cases were recorded as individual lapses.",
+  "capa_decision": "No CAPA was opened because the cause was an individual lapse addressed by retraining."
+ },
+ "DEV-2026-0021": {
+  "description": "Conductivity alert on WFI-01 for 9 min. Cleared by itself.",
+  "event_and_containment": "A conductivity alert was raised on the water for injection loop WFI-01 and lasted 9 minutes. The reading returned to normal with no intervention. Loop results were then reviewed.",
+  "impact_and_classification": "All loop results were within limits. No batch was linked to the event. Classified minor because the alert was brief and results stayed within limits.",
+  "root_cause_and_correction": "The site concluded that air entered at a sample valve during sampling. The valve diaphragm was replaced and the loop results were reviewed and found within limits.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. The cause was found and corrected at the valve, and the event was isolated."
+ },
+ "DEV-2026-0022": {
+  "description": "Operator did the capping step on CP-01 but had not finished training on the newest SOP revision.",
+  "event_and_containment": "During B26-0019, an operator performed the capping step on CP-01 before completing training on the latest revision of the SOP. The operator was trained and the step was reviewed.",
+  "impact_and_classification": "The review found the step had been correctly performed, so B26-0019 was released. Classified minor as there was no product impact. The assessment covered this batch only.",
+  "root_cause_and_correction": "The cause recorded was that the training assignment was issued after the SOP became effective. The operator was trained and the capping step was reviewed and found correctly performed.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since the step was correct and the event was isolated."
+ },
+ "DEV-2026-0023": {
+  "description": "HPLC-04 failed system suitability on the assay run. No sample results reported.",
+  "event_and_containment": "The assay run for B26-0018 on HPLC system 4 did not meet system suitability. No sample results were reported from the run.",
+  "impact_and_classification": "Since no results were reported, there was no effect on B26-0018, which was released. Classified minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The column was concluded to be at end of life. It was replaced and the run was repeated successfully.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the column replacement resolved the issue and no results had been reported."
+ },
+ "DEV-2026-0024": {
+  "description": "CR-01 temp hit 10 °C for 25 min, limit is 8 °C.",
+  "event_and_containment": "The temperature in cold room CR-01 rose to 10 °C and stayed there for 25 minutes, against a limit of 8 °C. The stored materials were assessed.",
+  "impact_and_classification": "The assessment found no impact on the stored materials. No batch was linked to the event. Classified minor.",
+  "root_cause_and_correction": "The door had been left ajar after a delivery, which the site recorded as the cause. The door alarm delay was shortened.",
+  "occurred_before": "One event of the same type was found in the previous 12 months, with a different confirmed cause. No trend.",
+  "capa_decision": "No CAPA was opened. The shorter alarm delay was judged enough for a minor event with no trend."
+ },
+ "DEV-2026-0025": {
+  "description": "Found a label from the last batch under the labeller guard at line clearance.",
+  "event_and_containment": "At line clearance on LB-01, a label left from the previous batch was found under the labeller guard before B26-0019 started. The label was removed before start.",
+  "impact_and_classification": "The label was found and removed before the batch began, so B26-0019 was not affected and was released. Classified minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The guard area was not on the line clearance checklist, which the site recorded as the cause. The checklist was updated to include the guard area.",
+  "occurred_before": "One event of the same type was found in the previous 12 months, with a different confirmed cause. No trend.",
+  "capa_decision": "No CAPA was opened as the checklist update addressed the gap and there was no trend."
+ },
+ "DEV-2026-0026": {
+  "description": "Capping done on CP-01 by an operator who hadn't completed training on the current SOP revision.",
+  "event_and_containment": "On B26-0020, an operator ran the capping step on CP-01 without having completed training on the latest SOP revision. The operator was then trained and the step was reviewed.",
+  "impact_and_classification": "The review showed the step was correctly performed and B26-0020 was released. Classified minor as there was no product impact. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the training assignment was issued after the SOP became effective. The operator was trained and the step was found correctly performed on review.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the step was correct and the event was isolated."
+ },
+ "DEV-2026-0027": {
+  "description": "During primary drying on LYO-01 the shelf temp went 6 °C over set point and stayed there about 20 min. Batch B26-0021 Corvitide 1 mg.",
+  "event_and_containment": "A shelf temperature excursion of 6 °C above set point lasting 20 minutes was seen on the lyophiliser (LYO-01) while batch B26-0021 was in primary drying. The product temperature record was reviewed against the critical temperature as part of containment.",
+  "impact_and_classification": "Product temperature stayed below the critical temperature, and the batch was released. Classified major because of the excursion on a critical process parameter; the assessment covered this batch only.",
+  "root_cause_and_correction": "The chiller tripped on a cooling water flow switch, which caused the shelf temperature rise. The flow switch was replaced.",
+  "occurred_before": "The investigator found no similar events in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to make the flow switch replacement permanent. The effectiveness check was no recurrence in the 90 days after implementation, and the result was Effective."
+ },
+ "DEV-2026-0028": {
+  "description": "Insect found in one of the monitoring traps in the warehouse receiving bay.",
+  "event_and_containment": "An insect was caught in a monitoring trap in the warehouse receiving bay and reported by the shift supervisor. The adjacent traps were checked as part of the immediate response.",
+  "impact_and_classification": "No batch or product was involved, and no activity was seen in the adjacent traps. Classified minor as a single catch with no product exposure.",
+  "root_cause_and_correction": "The dock door seal was worn, which was recorded as the cause. The seal was replaced.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since the seal replacement corrected the cause and the adjacent traps showed no activity."
+ },
+ "DEV-2026-0029": {
+  "description": "HPLC-04 assay for B26-0023 Altrevin 100 mg/10 mL came out at 93.4% of label claim, which is OOS.",
+  "event_and_containment": "The assay result for batch B26-0023 on HPLC-04 was out of specification at 93.4% of label claim. A laboratory investigation was started and the sample was retested by a second analyst.",
+  "impact_and_classification": "The retest by the second analyst passed, the original result was invalidated, and the batch was released. Classified major because it was a confirmed OOS result; the assessment covered this batch only.",
+  "root_cause_and_correction": "The laboratory investigation confirmed a dilution error by the analyst. The original result was invalidated with documented evidence and the analyst was retrained.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to add a second-analyst check of dilutions for assay testing. Effectiveness was checked as no recurrence in the 90 days after implementation, and the result was Effective."
+ },
+ "DEV-2026-0030": {
+  "description": "DT-01 zone 3 dropped to 296 °C for about 2 min during the run. Two trays of vials had already gone to filling by the time the alarm was dealt with.",
+  "event_and_containment": "Zone 3 of the depyrogenation tunnel (DT-01) fell to 296 °C for about two minutes during the run on batch B26-0024. Two trays of vials had passed to filling before the alarm was acted on, and those units were traced and identified.",
+  "impact_and_classification": "The units from the two trays were rejected and the rest of the batch was released. Classified major because vials went forward after a temperature drop in depyrogenation; the assessment covered this batch only.",
+  "root_cause_and_correction": "The belt was overloaded by the operator, which reduced heat recovery. The operator was retrained on loading and the units from the two trays were rejected.",
+  "occurred_before": "One earlier alarm was attributed to the infeed door and was not related.",
+  "capa_decision": "No CAPA was opened. The cause was handled by operator retraining and rejection of the affected units."
+ },
+ "DEV-2026-0031": {
+  "description": "QC sample arrived in the lab with the wrong batch number on the label (B26-0025 Bexanol 40 mg/4 mL).",
+  "event_and_containment": "A QC sample for batch B26-0025 was received in the laboratory carrying the wrong batch number on its label. The sample identity was confirmed from the sampling record and the sample was relabelled.",
+  "impact_and_classification": "Identity was confirmed and the batch was released. Classified minor because the error was caught on receipt and had no effect on results; the assessment covered this batch only.",
+  "root_cause_and_correction": "Labels for two batches had been printed together. The sample was relabelled and labels are now printed one batch at a time.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the change to printing one batch at a time dealt with the cause."
+ },
+ "DEV-2026-0032": {
+  "description": "Out-of-date buffer solution on the bench in QC lab. Not used.",
+  "event_and_containment": "An expired buffer solution was found on the bench in the QC laboratory near HPLC-04. It had not been used, and it was removed from the bench.",
+  "impact_and_classification": "No batch was affected as the solution was not used. Classified minor, with no impact on any result.",
+  "root_cause_and_correction": "The weekly expiry check was missed. The solution was discarded and the check was added to the laboratory start-of-week list.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since adding the check to the start-of-week list covered the gap."
+ },
+ "DEV-2026-0033": {
+  "description": "pH check at compounding on CV-02 (B26-0026) done 45 min later than the batch record says.",
+  "event_and_containment": "The in-process pH check for batch B26-0026 in compounding vessel 2 (CV-02) was carried out 45 minutes later than the batch record specifies. The pH result was taken and checked against limits.",
+  "impact_and_classification": "The result was within limits and the batch was released. Classified minor as a timing deviation with a conforming result; the assessment covered this batch only.",
+  "root_cause_and_correction": "The pH meter was in use for another batch at the time. A second meter was assigned to compounding.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened because the second meter addressed the cause and there was no trend."
+ },
+ "DEV-2026-0034": {
+  "description": "Batch record for B26-0026 handed to next shift with the second signature for mixing time verification missing. Signed afterwards.",
+  "event_and_containment": "At shift handover the record for batch B26-0026 on compounding vessel 2 (CV-02) lacked the second signature verifying mixing time. The missing signature was added afterwards.",
+  "impact_and_classification": "The batch was released and the mixing step itself was not in question. Classified minor as a documentation omission; the assessment covered this batch only.",
+  "root_cause_and_correction": "The cause was recorded as an oversight at handover. The individual was coached.",
+  "occurred_before": "Previous cases were closed with coaching.",
+  "capa_decision": "No CAPA was opened, as coaching was the response used for earlier cases of this kind."
+ },
+ "DEV-2026-0035": {
+  "description": "Post-use bubble point on SF-01 filter was 46 psi, min is 50. Retest after re-wetting gave 51 psi. Batch B26-0028.",
+  "event_and_containment": "The post-use bubble point test on the sterile filtration skid (SF-01) for batch B26-0028 read 46 psi against a minimum of 50. The filter was re-wetted and the test repeated, giving 51 psi.",
+  "impact_and_classification": "The repeat test passed and was accepted, and the batch was released. Classified major because the first integrity test failed; the assessment covered this batch only.",
+  "root_cause_and_correction": "The filter had not been wetted sufficiently by the operator. The operator was retrained on wetting and the repeat test was accepted.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the repeat test passed and retraining addressed the cause."
+ },
+ "DEV-2026-0036": {
+  "description": "Residual seal force low on capping head 4 at the hourly check, CP-01, B26-0028.",
+  "event_and_containment": "At the hourly check on the capping machine (CP-01), head 4 gave residual seal force below range on batch B26-0028. Units produced since the last good check were set aside.",
+  "impact_and_classification": "Units since the last good check were rejected and the batch was released. Classified major because of a seal force failure on a critical container closure check; the assessment covered this batch only.",
+  "root_cause_and_correction": "A worn spring in the capping head was recorded as the cause. The spring was replaced and the units since the last good check were rejected.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "A CAPA was opened to make the correction permanent, including rejection of units since the last good check. The effectiveness check was no recurrence in the 90 days after implementation, and the result was Effective."
+ },
+ "DEV-2026-0037": {
+  "description": "Meltback on vials taken from the door side of LYO-01 after the cycle. Residual moisture came out at 1.9%, limit 2.0%.",
+  "event_and_containment": "QC found meltback on vials from the door side of the LYO-01 chamber after lyophilisation. Residual moisture was 1.9% against a limit of 2.0%, so the result was inside specification but close to the limit. The affected vials were identified for the investigation.",
+  "impact_and_classification": "The residual moisture result was within limit and the batch was released. Assessment covered this batch only. Classified major because of the visible cake defect and the result sitting close to the limit.",
+  "root_cause_and_correction": "The site concluded that the stoppers had not been dried sufficiently after sterilisation. Stopper drying time was extended.",
+  "occurred_before": "One earlier cake defect event was recorded, attributed to loading, and judged not related.",
+  "capa_decision": "No CAPA was opened. The correction of the extended stopper drying time was considered sufficient."
+ },
+ "DEV-2026-0038": {
+  "description": "Shelf temp on LYO-01 went 5 °C over set point for about 20 min during primary drying.",
+  "event_and_containment": "During primary drying on LYO-01 the shelf temperature rose 5 °C above set point and stayed there for 20 minutes. The excursion was recorded and the batch was held pending investigation. The chiller was checked as part of the review.",
+  "impact_and_classification": "Product temperature stayed below the critical temperature. The batch was rejected. Assessment covered this batch only. Classified major because of the shelf temperature excursion during primary drying.",
+  "root_cause_and_correction": "The chiller tripped on a cooling water flow switch. The flow switch was replaced.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was identified.",
+  "capa_decision": "No CAPA was opened. Replacing the flow switch was taken as the correction and no trend was seen."
+ },
+ "DEV-2026-0039": {
+  "description": "Residual moisture OOS on this batch, 2.4% vs limit of 2.0%.",
+  "event_and_containment": "QC testing gave a residual moisture of 2.4% against a limit of 2.0%, an out of specification result. The batch was held and the lyophilisation cycle record was reviewed. The review covered the alarms raised during secondary drying.",
+  "impact_and_classification": "The result was out of specification and the batch was rejected. Assessment covered this batch only. Classified critical because the product failed a release specification.",
+  "root_cause_and_correction": "The site concluded that secondary drying was shortened because the operator acknowledged a pressure alarm. The batch was rejected and the operator was retrained on cycle alarms.",
+  "occurred_before": "Two earlier events were recorded, both with different causes.",
+  "capa_decision": "No CAPA was opened. Rejection of the batch and retraining of the operator were taken as the actions."
+ },
+ "DEV-2026-0040": {
+  "description": "Weight entry in the batch record was written over rather than corrected with a single line.",
+  "event_and_containment": "A weight value in the batch record had been overwritten instead of being struck through with a single line. This was noticed during record review on the dispensing balance BAL-02 entries. The entry was flagged for correction.",
+  "impact_and_classification": "There was no effect on product and the batch was released. Assessment covered this batch only. Classified minor as a documentation error only.",
+  "root_cause_and_correction": "The site recorded that the operator did not follow the correction practice. The entry was corrected properly with an explanation and the operator was coached.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the issue was a single documentation error handled by coaching."
+ },
+ "DEV-2026-0041": {
+  "description": "Label reconciliation off by 3 labels on LB-01 at end of run.",
+  "event_and_containment": "At reconciliation after labelling on LB-01 the label count differed by 3. The figures were rechecked against the batch record as part of the investigation.",
+  "impact_and_classification": "The batch was released. Assessment covered this batch only. Classified minor as the difference was a record matter.",
+  "root_cause_and_correction": "The difference was traced to an entry error in the batch record. The record was corrected with an explanation.",
+  "occurred_before": "Earlier differences were recorded as isolated.",
+  "capa_decision": "No CAPA was opened as this was an isolated record error."
+ },
+ "DEV-2026-0042": {
+  "description": "Vial broke at the infeed turntable on FL-01. Line stopped and cleared.",
+  "event_and_containment": "A vial broke at the infeed turntable of FL-01 and the line was stopped. It was cleared according to procedure and the units within the clearance zone were removed.",
+  "impact_and_classification": "The batch was released. Assessment covered this batch only. Classified minor because the clearance was completed per procedure and no product was affected beyond the removed units.",
+  "root_cause_and_correction": "The site concluded that a vial with a damaged base in the incoming lot caused the breakage. The line was cleared per procedure and the units in the clearance zone were removed.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because this was a single event with an identified cause."
+ },
+ "DEV-2026-0043": {
+  "description": "First in-process check on FL-01 showed low fill weights on every needle, mean 1.6% under target. Start of run segregated.",
+  "event_and_containment": "The first in-process check on FL-01 gave low fill weights on all needles, with a mean fill 1.6% below target. The units from the start of the run were segregated while the check was investigated.",
+  "impact_and_classification": "The batch was released after the segregated units were dealt with. Assessment covered this batch only. Classified major because all needles were low at the start of the run.",
+  "root_cause_and_correction": "The recorded cause was a viscosity difference between bulk lots. Pump speed was adjusted within the validated range and the segregated units were weight-checked.",
+  "occurred_before": "Earlier events were addressed by the retraining CAPA, which was verified effective. This event has a different cause.",
+  "capa_decision": "No new CAPA was opened because the cause differed from the earlier events and the pump adjustment was within the validated range."
+ },
+ "DEV-2026-0044": {
+  "description": "Insect found in a monitoring trap in the warehouse receiving bay.",
+  "event_and_containment": "An insect was found in a monitoring trap in the warehouse receiving bay. The adjacent traps were checked for activity as part of the follow up.",
+  "impact_and_classification": "No batch was involved. Classified minor as a single insect was found in a trap outside the production areas.",
+  "root_cause_and_correction": "The site recorded the cause as a worn dock door seal. The seal was replaced and no activity was seen in the adjacent traps.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the seal was replaced and there was no further activity."
+ },
+ "DEV-2026-0045": {
+  "description": "Post-use integrity test on SF-01 filter failed at 47 psi, failed again on repeat. Third test after longer flush passed.",
+  "event_and_containment": "The post-use filter integrity test on SF-01 failed at 47 psi and failed again when repeated. A third test after an extended flush passed. The set-up was inspected after the failures.",
+  "impact_and_classification": "The batch was released after quality approved the passing result. Assessment covered this batch only. Classified major because the filter integrity test failed twice before passing.",
+  "root_cause_and_correction": "The site concluded that a tubing connection in the test set-up leaked. The connection was remade and the passing result was accepted with quality approval.",
+  "occurred_before": "One earlier failure was attributed to wetting and was judged not related.",
+  "capa_decision": "No CAPA was opened because the cause was a test set-up leak that was corrected."
+ },
+ "DEV-2026-0046": {
+  "description": "pH check in compounding done 46 min later than the batch record says.",
+  "event_and_containment": "The in-process pH check on CV-01 was carried out 46 minutes later than the batch record specifies. The result was reviewed once the check was done.",
+  "impact_and_classification": "The pH result was within limits and the batch was released. Assessment covered this batch only. Classified minor because the result met limits and only the timing was missed.",
+  "root_cause_and_correction": "The pH meter was in use for another batch. A second meter was assigned to compounding.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause. No trend was seen.",
+  "capa_decision": "No CAPA was opened because the result was in limits and assigning a second meter addressed the cause."
+ },
+ "DEV-2026-0047": {
+  "description": "Settle plates from FL-01 showed 4 CFU across two Grade A positions after the run. 14 interventions were logged during the fill. ID came back as skin flora.",
+  "event_and_containment": "The settle plates exposed during the filling and stoppering run on the FL-01 RABS line were incubated and read, giving 4 CFU across two Grade A positions. The run had 14 recorded interventions. The organisms were identified as skin flora. The batch was held pending the investigation.",
+  "impact_and_classification": "Batch B26-0035 was rejected. Classified critical because growth was recovered in Grade A during open aseptic processing. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the cause was the aseptic technique of the operator who carried out the interventions. The batch was rejected and the operator was taken off aseptic duties until requalified.",
+  "occurred_before": "Earlier excursions were reviewed, and each had its own individual cause which had been corrected.",
+  "capa_decision": "No CAPA was opened. The corrections taken were considered sufficient for this event."
+ },
+ "DEV-2026-0048": {
+  "description": "AVI-01 particulate rejects at 0.42%, limit is 0.30%. Particles found to be glass.",
+  "event_and_containment": "Automated visual inspection of B26-0035 on AVI-01 gave a particulate reject rate of 0.42% against the 0.30% limit. The rejected units were examined and the particles were identified as glass. The batch was held while the cause was looked into.",
+  "impact_and_classification": "Batch B26-0035 was rejected. Classified major because the reject rate exceeded the limit with glass particles confirmed. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that a vial breakage inside the filling zone was not followed by full clearance of the area. Microscopy of the particles matched the vial glass. The batch was re-inspected and the clearance zone for breakages was enlarged.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, and its confirmed cause was different. No trend was seen.",
+  "capa_decision": "No CAPA was opened, as the enlarged clearance zone was taken as an adequate correction and no trend existed."
+ },
+ "DEV-2026-0049": {
+  "description": "Daily check on BAL-02 was 6 mg out of tolerance.",
+  "event_and_containment": "During the daily check of the dispensing balance BAL-02, the reading was 6 mg outside tolerance. The balance was not used for dispensing until the cause was dealt with.",
+  "impact_and_classification": "Batch B26-0037 was released. Classified minor because the balance was brought back within tolerance before use. The assessment covered this batch only.",
+  "root_cause_and_correction": "The balance was found not level after cleaning. It was levelled and rechecked within tolerance before use.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened because the issue was simple, fully corrected and had not occurred before."
+ },
+ "DEV-2026-0050": {
+  "description": "Needle 2 fill weight under the alert limit at two checks on FL-01. Mean fill 1.3% under target.",
+  "event_and_containment": "In-process checks on the FL-01 filling line showed fill weight below the alert limit on needle 2 at two consecutive checks. The mean fill was 1.3% below target. The set-up of the needle was examined.",
+  "impact_and_classification": "Batch B26-0037 was released. Classified minor as the low fills were limited and corrected at set-up. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as a set-up error by the operator. The set-up was corrected and the operator was coached.",
+  "occurred_before": "A retraining CAPA from an earlier event was verified effective, so this was treated as an isolated lapse.",
+  "capa_decision": "No new CAPA was opened, as the earlier retraining CAPA had been effective and this was seen as an isolated lapse."
+ },
+ "DEV-2026-0051": {
+  "description": "BAL-02 daily check off by 13 mg, outside tolerance.",
+  "event_and_containment": "The daily check on dispensing balance BAL-02 read 13 mg outside tolerance. The balance was taken out of use for dispensing until it could be investigated and corrected.",
+  "impact_and_classification": "Batch B26-0040 was released. Classified minor because the balance was back in tolerance before it was used. The assessment covered this batch only.",
+  "root_cause_and_correction": "The balance was found not level after cleaning. It was levelled and rechecked within tolerance before use.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened as the cause was simple and fully corrected."
+ },
+ "DEV-2026-0052": {
+  "description": "AVI-01 rejected 0.41% for visible particles, limit 0.30%. On manual check some rejects had dark specks under the stoppers.",
+  "event_and_containment": "Automated inspection of B26-0040 rejected 0.41% of units for visible particles against the 0.30% limit. Manual re-inspection of the rejects found dark specks on the underside of the stoppers in part of them. The batch was held for full manual re-inspection.",
+  "impact_and_classification": "Batch B26-0040 was released after 100% manual re-inspection. Classified major because the reject rate exceeded the limit. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that the stopper bag was opened outside the Grade A zone while the bowl was being charged. The operator was retrained on stopper transfer and the batch was 100% manually re-inspected before release.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened. Operator retraining and the full re-inspection were judged sufficient."
+ },
+ "DEV-2026-0053": {
+  "description": "Filter integrity test after use failed on SF-01, twice: 44 psi and 45 psi.",
+  "event_and_containment": "The post-use integrity test on the sterile filter on SF-01 failed, and a repeat also failed, with results of 44 and 45 psi. The filtered product was held while the failure was investigated.",
+  "impact_and_classification": "Batch B26-0041 was rejected. Classified critical because a failed post-use integrity test means sterility of the filtrate could not be assured. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the filter was damaged by the operator during installation. The batch was rejected and the operator was retrained on filter installation.",
+  "occurred_before": "Two earlier failures passed when tested again, and they had different causes.",
+  "capa_decision": "No CAPA was opened. Retraining of the operator was taken as the corrective action."
+ },
+ "DEV-2026-0054": {
+  "description": "DT-01 low temp alarm in zone 3, went down to 299 °C. Maintenance came to check.",
+  "event_and_containment": "A low temperature alarm occurred in zone 3 of tunnel DT-01, with a minimum of 299 °C. Maintenance attended the tunnel and checked it. Vials that were in the zone at the time were set aside.",
+  "impact_and_classification": "Batch B26-0042 was released after the affected vials were removed. Classified minor because the affected vials were rejected. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as a fluctuation in the thermocouple reading, with no fault found by maintenance. The alarm was reset and the vials in the zone were rejected.",
+  "occurred_before": "Two earlier alarms had occurred, each with a different cause.",
+  "capa_decision": "No CAPA was opened since no equipment fault was found and the affected vials were rejected."
+ },
+ "DEV-2026-0055": {
+  "description": "CP-01 jammed, 11 units crushed.",
+  "event_and_containment": "The capping machine CP-01 jammed during capping and 11 units were crushed. The machine was stopped and the jam was cleared.",
+  "impact_and_classification": "Batch B26-0042 was released. Classified minor as only the 11 crushed units were affected. The assessment covered this batch only.",
+  "root_cause_and_correction": "A deformed seal was found lodged in the chute. The jam was cleared and seal force was rechecked and found within range.",
+  "occurred_before": "The deviation history for CP-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened as this was a one-off jam with no related history."
+ },
+ "DEV-2026-0056": {
+  "description": "Operator spotted a tear in an outer glove on FL-01 while setting up the line. No product exposed yet.",
+  "event_and_containment": "During set-up of the FL-01 RABS line, an operator noticed a tear in an outer glove before any product was exposed. The glove was replaced and the operator's hands were disinfected.",
+  "impact_and_classification": "Batch B26-0043 was released. Classified minor because the tear was found before product exposure. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded the glove caught on a clamp during assembly. The glove was changed and hands disinfected, and the clamp edge was deburred.",
+  "occurred_before": "The deviation history for the equipment was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened as the clamp was fixed and there was no related history."
+ },
+ "DEV-2026-0057": {
+  "description": "Manual AQL check after AVI-01 found foreign matter in filled units. AQL failed for particulate, reject rate 0.38%.",
+  "event_and_containment": "During the manual AQL check carried out after automated inspection, foreign matter was seen in filled units and the sample failed for particulate. The particulate reject rate was 0.38%. The batch was held pending investigation.",
+  "impact_and_classification": "The affected batch was re-inspected and subsequently released. Classified as major because the AQL check failed for particulate. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that glass fragments came from a vial breakage at the infeed earlier in the run, and that line clearance after the breakage had been incomplete. The line clearance requirement was re-briefed to the shift, and the batch was re-inspected and released.",
+  "occurred_before": "One earlier particulate event was on record, attributed to stopper handling, and it was judged unrelated.",
+  "capa_decision": "No CAPA was opened. The correction of re-briefing the shift and re-inspecting the batch was considered sufficient."
+ },
+ "DEV-2026-0058": {
+  "description": "Operator ran capping on CP-01 before finishing training on the newest SOP revision.",
+  "event_and_containment": "An operator performed the capping step before having completed training on the latest SOP revision. The gap was identified and the training status was checked against the SOP effective date.",
+  "impact_and_classification": "The step was reviewed and found to have been performed correctly, so there was no effect on the batch. Classified as minor because only the training requirement was missed. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the training assignment was issued after the SOP had become effective. The operator was trained, and the capping step was reviewed and found correctly performed.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause, and no trend was seen.",
+  "capa_decision": "No CAPA was opened, as this was a one-off event with no trend and the correction was complete."
+ },
+ "DEV-2026-0059": {
+  "description": "CR-01 cold room temp hit 9 °C for 25 min. Limit is 8 °C.",
+  "event_and_containment": "The temperature in cold room CR-01 reached 9 °C and stayed there for 25 minutes against a limit of 8 °C. The excursion was reported by the shift supervisor and the materials stored in the room were put under assessment.",
+  "impact_and_classification": "Stored materials were assessed and no impact was found. Classified as minor because the excursion was short and the materials were unaffected. No batch was linked to the event.",
+  "root_cause_and_correction": "The site concluded that the door had been left ajar after a delivery. The door alarm delay was shortened, and the stored materials were assessed with no impact.",
+  "occurred_before": "The deviation history for the cold room was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened, since the cause was simple, the materials were unaffected and the alarm delay change addressed it."
+ },
+ "DEV-2026-0060": {
+  "description": "Active air sample at the stopper bowl on FL-01 gave 2 CFU during filling.",
+  "event_and_containment": "An active air sample taken at the stopper bowl of the RABS filling line FL-01 recovered 2 CFU while filling was under way. The event was escalated by the shift supervisor and the result was recorded for investigation.",
+  "impact_and_classification": "The batch was released after assessment. Classified as major because of microbial recovery in the critical zone during filling. The assessment covered this batch only.",
+  "root_cause_and_correction": "No root cause was identified, and the site considered the result an isolated recovery. Additional monitoring was put in place for the next three runs.",
+  "occurred_before": "Previous excursions were on record and had been closed with their corrective actions completed.",
+  "capa_decision": "No CAPA was opened because no cause was found and the recovery was treated as isolated, with extra monitoring in place."
+ },
+ "DEV-2026-0061": {
+  "description": "LYO-01 chamber pressure went up in secondary drying and the pressure alarm went off. Meltback cakes found when unloading, moisture 1.8%.",
+  "event_and_containment": "Chamber pressure rose during secondary drying on LYO-01 and the pressure alarm sounded. At unloading, cakes showing meltback were found and moisture was measured at 1.8%. The affected product was segregated and the cycle was reviewed.",
+  "impact_and_classification": "The batch was subsequently released. Classified as major because of the pressure excursion in the cycle and the meltback seen in the cakes. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as the door gasket not being seated correctly. The gasket was cleaned and re-seated, and the leak test passed.",
+  "occurred_before": "Earlier events on this equipment were attributed to loading, stoppers and an operator action.",
+  "capa_decision": "No CAPA was opened, as the cause was identified and fixed and the leak test passed."
+ },
+ "DEV-2026-0062": {
+  "description": "CV-01 temperature display froze for about 5 minutes.",
+  "event_and_containment": "The temperature display on compounding vessel CV-01 froze for 5 minutes during compounding. The supervisor reported it and the actual temperature was checked independently.",
+  "impact_and_classification": "The temperature was confirmed with a reference probe and the batch was released. Classified as minor because there was no effect on the product. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that a loose probe connector caused the display to freeze. The connector was secured and the temperature was confirmed with a reference probe.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since the fault was a simple loose connector that was fixed and verified."
+ },
+ "DEV-2026-0063": {
+  "description": "Labels of an old revision were issued to LB-01 line.",
+  "event_and_containment": "Labels of a superseded revision were issued to the labelling line. They were caught at line clearance before being used, and the label store was reconciled.",
+  "impact_and_classification": "No incorrect labels were applied and the batch was released. Classified as major because superseded labels reached the line. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded that the old revision had not been removed from the label store when the new one was approved. The mistake was caught at line clearance and the label store was reconciled.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause, and no trend was seen.",
+  "capa_decision": "A CAPA was opened to introduce a controlled withdrawal step for superseded label revisions. The effectiveness check is no recurrence in the 90 days after implementation, and the result is pending."
+ },
+ "DEV-2026-0064": {
+  "description": "AVI-01 reject trend up for fibres and particles, 0.52% for the batch.",
+  "event_and_containment": "A raised reject trend for fibres and particles was seen on the automated inspection machine, reaching 0.52% for the batch. The inspection recipe was checked against the challenge set.",
+  "impact_and_classification": "The batch was released after re-inspection. Classified as major because of the raised particulate reject trend. The assessment covered this batch only.",
+  "root_cause_and_correction": "No assignable cause was found. The site considered the machine's sensitivity after a recent recipe adjustment to be a contributing factor. The recipe was verified with the challenge set and the batch was re-inspected.",
+  "occurred_before": "Two earlier events had different assigned causes, and no common factor was identified.",
+  "capa_decision": "No CAPA was opened. The recipe was verified with the challenge set and no common factor with earlier events was found."
+ },
+ "DEV-2026-0065": {
+  "description": "BAL-02 daily check was 14 mg out of tolerance.",
+  "event_and_containment": "The daily check of dispensing balance BAL-02 read 14 mg outside tolerance. The balance was taken out of use until it was rechecked.",
+  "impact_and_classification": "The balance was rechecked within tolerance before use, so dispensing was not affected, and the batch was released. Classified as minor. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site concluded that the balance was not level after cleaning. It was levelled and rechecked within tolerance before use.",
+  "occurred_before": "One event of the same type occurred in the previous 12 months, with a different confirmed cause, and no trend was seen.",
+  "capa_decision": "No CAPA was opened, as the cause was simple and corrected and there was no trend."
+ },
+ "DEV-2026-0066": {
+  "description": "DT-01 belt speed alarm. Belt ran 23% fast for 3 minutes.",
+  "event_and_containment": "The belt speed alarm sounded on depyrogenation tunnel DT-01, with the belt running 23% fast for three minutes. Vials that passed through the tunnel during the alarm were identified.",
+  "impact_and_classification": "The vials that passed during the alarm were rejected and the rest of the batch was released. Classified as major because of the belt running fast through the depyrogenation step. The assessment covered this batch only.",
+  "root_cause_and_correction": "The site recorded the cause as a drive encoder fault. The encoder was replaced and the vials that passed during the alarm were rejected.",
+  "occurred_before": "No similar events were found in the previous 12 months.",
+  "capa_decision": "No CAPA was opened, since the encoder fault was corrected by replacement and there was no history of similar events."
+ },
+ "DEV-2026-0067": {
+  "description": "Diff pressure alarm on AHU-03 between the Grade B room and the corridor, lasted less than a minute. Seen in the filling suite.",
+  "event_and_containment": "The differential pressure alarm between the Grade B room and the adjoining corridor was raised from the filling suite air handling unit AHU-03 and cleared in under one minute. The shift supervisor reported it and checked that the pressure had returned to normal.",
+  "impact_and_classification": "No batch was linked to the event and the assessment covered the room and equipment only. It was classed as minor because the alarm was brief and pressure recovered.",
+  "root_cause_and_correction": "The site recorded that both airlock doors had been opened at the same time during a material transfer. Pressure recovered, and staff were reminded of the airlock interlock practice.",
+  "occurred_before": "A search of the previous 12 months found no similar events.",
+  "capa_decision": "No CAPA was opened. The cause was a one-off handling error that was corrected by the reminder to staff."
+ },
+ "DEV-2026-0068": {
+  "description": "AVI-01 rejects for particles were 0.47% of B26-0051. Inspectors said several rejected vials had small rubber-like specks.",
+  "event_and_containment": "Visual inspection of batch B26-0051 on AVI-01 produced particulate rejects at 0.47% of the batch. Inspectors reported small rubber-like particles in several of the rejected units. The rejected units were set aside and the inspection findings were passed on for investigation.",
+  "impact_and_classification": "The assessment covered this batch only. The batch was re-inspected and released. It was classed as major because of the level of particulate rejects.",
+  "root_cause_and_correction": "The site recorded the cause as stopper bowl vibration set at the upper end of its range. The bowl vibration was reduced to mid-range, and the batch was re-inspected and released.",
+  "occurred_before": "Earlier deviations on the filling line were reviewed, and none had the same cause.",
+  "capa_decision": "No CAPA was opened. The cause was corrected by the vibration adjustment, and no earlier events with the same cause were found."
+ },
+ "DEV-2026-0069": {
+  "description": "DT-01 gave two zone 3 low temp alarms in the one run, lowest reading 297 °C. Run stopped and restarted.",
+  "event_and_containment": "Two zone 3 low temperature alarms occurred during a single run of depyrogenation tunnel DT-01, with a minimum of 297 °C recorded. The run was stopped and then restarted. The vials exposed to the low temperature were rejected.",
+  "impact_and_classification": "The assessment covered batch B26-0053 only, and the batch was released. It was classed as major because the tunnel temperature fell below its limit during the run.",
+  "root_cause_and_correction": "No root cause was identified. The alarms were reset and the exposed vials were rejected.",
+  "occurred_before": "Earlier alarms on the tunnel had each been closed with a cause, and no trend was identified.",
+  "capa_decision": "No CAPA was opened, as no root cause was identified and no trend was found."
+ },
+ "DEV-2026-0070": {
+  "description": "Vial broke at the FL-01 infeed turntable. Line stopped and cleared.",
+  "event_and_containment": "A vial broke at the infeed turntable of filling line FL-01 during batch B26-0053. The line was stopped and cleared following procedure, and units in the clearance zone were removed.",
+  "impact_and_classification": "The assessment covered this batch only, and the batch was released. It was classed as minor because the breakage was confined to the infeed and the affected units were removed.",
+  "root_cause_and_correction": "The site recorded the cause as a vial with a damaged base in the incoming lot. The line was cleared per procedure and the units within the clearance zone were removed.",
+  "occurred_before": "The deviation history for FL-01 was reviewed and no related events were found.",
+  "capa_decision": "No CAPA was opened. This was a single damaged vial and no related events were found."
+ },
+ "DEV-2026-0071": {
+  "description": "EM plates from the Grade C corridor were read 8 h after the incubation window ended. Plates were in INC-02.",
+  "event_and_containment": "Environmental monitoring plates taken from the Grade C corridor and held in incubator INC-02 were read 8 hours after the incubation window had finished. The event was reported by the microbiology analyst and an investigation was started.",
+  "impact_and_classification": null,
+  "root_cause_and_correction": null,
+  "occurred_before": null,
+  "capa_decision": null
+ },
+ "DEV-2026-0072": {
+  "description": "WFI pressure at VW-01 dropped under set point for 53 seconds during B26-0054 washing.",
+  "event_and_containment": "During vial washing for batch B26-0054, WFI pressure at vial washer VW-01 fell below its set point for 53 seconds. The shift supervisor reported the event and an investigation was opened.",
+  "impact_and_classification": null,
+  "root_cause_and_correction": null,
+  "occurred_before": null,
+  "capa_decision": null
+ },
+ "DEV-2026-0073": {
+  "description": "Short power dip, AVI-01 stopped part way through the batch.",
+  "event_and_containment": "A brief power dip stopped automated visual inspection machine AVI-01 partway through the inspection of batch B26-0054. The shift supervisor reported it and the event is under investigation.",
+  "impact_and_classification": null,
+  "root_cause_and_correction": null,
+  "occurred_before": null,
+  "capa_decision": null
+ },
+ "DEV-2026-0074": {
+  "description": "CP-01 jammed during capping of B26-0055, 17 units crushed.",
+  "event_and_containment": null,
+  "impact_and_classification": null,
+  "root_cause_and_correction": null,
+  "occurred_before": null,
+  "capa_decision": null
+ },
+ "DEV-2026-0075": {
+  "description": "Brief power dip, inspection machine AVI-01 stopped mid-batch on B26-0055.",
+  "event_and_containment": null,
+  "impact_and_classification": null,
+  "root_cause_and_correction": null,
+  "occurred_before": null,
+  "capa_decision": null
+ }
+}

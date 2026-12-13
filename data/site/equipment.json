@@ -1,0 +1,104 @@
+[
+ {
+  "id": "BAL-02",
+  "name": "Dispensing balance",
+  "type": "Balance",
+  "area": "Dispensing"
+ },
+ {
+  "id": "VW-01",
+  "name": "Vial washer",
+  "type": "Washer",
+  "area": "Component preparation"
+ },
+ {
+  "id": "DT-01",
+  "name": "Depyrogenation tunnel",
+  "type": "Tunnel",
+  "area": "Component preparation"
+ },
+ {
+  "id": "AC-01",
+  "name": "Stopper autoclave",
+  "type": "Autoclave",
+  "area": "Component preparation"
+ },
+ {
+  "id": "CV-01",
+  "name": "Compounding vessel 1",
+  "type": "Vessel",
+  "area": "Compounding"
+ },
+ {
+  "id": "CV-02",
+  "name": "Compounding vessel 2",
+  "type": "Vessel",
+  "area": "Compounding"
+ },
+ {
+  "id": "SF-01",
+  "name": "Sterile filtration skid",
+  "type": "Filtration skid",
+  "area": "Filling suite"
+ },
+ {
+  "id": "FL-01",
+  "name": "Aseptic filling line with RABS",
+  "type": "Filling line",
+  "area": "Filling suite"
+ },
+ {
+  "id": "LYO-01",
+  "name": "Lyophiliser",
+  "type": "Freeze dryer",
+  "area": "Filling suite"
+ },
+ {
+  "id": "CP-01",
+  "name": "Capping machine",
+  "type": "Capper",
+  "area": "Capping"
+ },
+ {
+  "id": "AVI-01",
+  "name": "Automated visual inspection machine",
+  "type": "Inspection machine",
+  "area": "Inspection"
+ },
+ {
+  "id": "LB-01",
+  "name": "Labelling machine",
+  "type": "Labeller",
+  "area": "Packaging"
+ },
+ {
+  "id": "AHU-03",
+  "name": "Air handling unit, filling suite",
+  "type": "HVAC",
+  "area": "Utilities"
+ },
+ {
+  "id": "WFI-01",
+  "name": "Water for injection loop",
+  "type": "Water system",
+  "area": "Utilities"
+ },
+ {
+  "id": "CR-01",
+  "name": "Cold room",
+  "type": "Storage",
+  "area": "Warehouse"
+ },
+ {
+  "id": "HPLC-04",
+  "name": "HPLC system 4",
+  "type": "Chromatograph",
+  "area": "QC laboratory"
+ },
+ {
+  "id": "INC-02",
+  "name": "Microbiology incubator 2",
+  "type": "Incubator",
+  "area": "QC laboratory"
+ }
+]
