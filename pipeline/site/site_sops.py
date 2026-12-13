@@ -204,7 +204,7 @@ def product_sop(sop_id: str, products: dict[str, dict], equipment: list[tuple], 
         121 °C. Grade A: the zone where product and sterilised components are exposed. QA: quality assurance. QC: quality control.
         RABS: restricted access barrier system. WFI: water for injection.""")
 
-    b.add("5.1", "Safety", f"""Wear heat-resistant gloves when unloading the stopper autoclave AC-01 and when working at the outfeed of
+    b.add("5.1", "Safety", """Wear heat-resistant gloves when unloading the stopper autoclave AC-01 and when working at the outfeed of
         the depyrogenation tunnel DT-01. Do not pick up broken glass by hand. Treat bulk vaccine, filled vials and rejects as live
         virus material and send all waste through the decontamination route.""")
     b.add("5.2", "Gowning", """Enter the filling suite only with a current gowning qualification. Put on a sterile gown, hood, mask,
