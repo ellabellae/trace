@@ -89,12 +89,16 @@ The operator never sees the evaluator. It works for the QA reviewer, who decides
 2. **Occurred before**: the related past deviations, the cause recorded each time, and whether it came back after the fix.
 3. **What FDA has said**: challenges from the evaluator.
 
+The evaluator does not grade the investigation. It tells the QA reviewer whether anything in FDA's history bears on this deviation given what the site's records show, and "nothing related" is its normal answer. An FDA finding is shown only when a specific site fact mirrors what FDA criticised (for example three earlier deviations closed on the same cause with no CAPA); a shared topic is not enough. Its instructions are in `prompts/evaluator.md`, used by both the app and the tests.
+
+Tested on the simulated site (`pipeline/site/evaluator_test.py`): with the site context it spoke on 41 of 44 deviations that repeat an earlier one and on 3 of 13 that are the first of their kind; without the context, 8 of 44 and 0 of 13.
+
 How the evaluator produces the third check:
 
 1. Search text = the deviation's description plus the operator's cause and correction.
 2. `precedents_for_text` ranks the 1,188 FDA findings by keyword and by meaning, merges the two rankings by position, and keeps the top 8. Held-out letters are excluded.
 3. Claude receives those 8 findings, the investigation, and the results of checks 1 and 2, and returns a challenge only where FDA's criticism applies to what this investigation did or left out. Each challenge carries the word-for-word FDA quote and the letter it came from.
-4. At most three challenges are shown. If nothing applies, the check says so.
+4. At most three are shown. If nothing applies, the check says "No related FDA findings".
 
 The QA reviewer then approves, or returns the investigation with the challenges they choose attached. The operator sees only what QA sent back. There is no gate on the operator and no browsable precedents panel.
 
