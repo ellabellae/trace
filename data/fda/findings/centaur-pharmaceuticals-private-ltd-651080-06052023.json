@@ -1,0 +1,24 @@
+{
+  "slug": "centaur-pharmaceuticals-private-ltd-651080-06052023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6217,
+    "output_tokens": 117
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "document control inadequate",
+      "what_failed": "",
+      "firm_response": "",
+      "fda_criticism": "",
+      "fda_requested": "",
+      "failure_quote": "",
+      "criticism_quote": ""
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "shree-jaya-laboratories-pvt-ltd-698690-02282025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6452,
+    "output_tokens": 2364
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Equipment logged as \"Cleaned as per SOP\" still had colored residues inside on the same day, and a second piece of equipment had residue in its discharge area after being logged as cleaned.",
+      "firm_response": "Firm said the equipment is dedicated and the residue is the same compound, so no cross-contamination is expected. It acknowledged insufficient oversight of cleaning and inadequate monitoring of cleaning intervals, and said daily sanitation would be reinforced.",
+      "fda_criticism": "Product carryover and unknown impurities may form from buildup on unclean equipment. The firm did not explain why personnel signed logs saying equipment was clean when it was not.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness, covering residue identity, other equipment, and possible release of cross-contaminated product. Also a CAPA plan to fix the cleaning program and its lifecycle management.",
+      "failure_quote": "was documented on the equipment usage log as “Cleaned as per SOP” on September 5, 2024; however, excessive (b)(4) colored residues were observed inside the (b)(4) later this same day.",
+      "criticism_quote": "Although you indicate cross-contamination may not be expected, product carryover and unknown impurities may form as a result of product build up on unclean equipment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Equipment used for an intermediate was logged as cleaned on August 30, 2024, but material was observed on the inside and outside of its product discharge area.",
+      "firm_response": "Firm acknowledged insufficient oversight of cleaning procedures and said sanitation procedures would be reinforced.",
+      "fda_criticism": "The firm did not explain why personnel signed off logs showing equipment as clean when it was not.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness and a CAPA plan to remediate the cleaning program.",
+      "failure_quote": "was documented on the equipment usage log as “Cleaned as per SOP” on August 30, 2024; however, (b)(4) was observed on the inside and outside of the equipment’s product discharge area.",
+      "criticism_quote": "You also do not acknowledge why personnel signed off on equipment usage logs as equipment being clean when it was not clean."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "building disrepair",
+      "what_failed": "The ceiling above a redacted area outside a production block, used for key starting materials and intermediates, was heavily stained, cracked and had fallen plaster.",
+      "firm_response": "Firm said it repaired and restored the ceiling as an immediate corrective action.",
+      "fda_criticism": "No evidence of the ceiling repair was provided.",
+      "fda_requested": null,
+      "failure_quote": "the ceiling above (b)(4) located outside Production Block- (b)(4) was observed to be heavily stained, and with cracks and fallen plaster.",
+      "criticism_quote": "In addition, no evidence of the ceiling repair was provided."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "complaint investigation deficient",
+      "what_failed": "The investigation of a particle complaint in an intermediate batch did not extend to other batches as the procedure required and did not identify other potential causes. A rusty, worn outdoor piece of equipment containing a dead insect was not evaluated as a source.",
+      "firm_response": "Firm acknowledged its procedure did not account for environmental conditions. It provided an addendum investigation extending to other batches and environmental conditions, and said the equipment would be upgraded and enclosed.",
+      "fda_criticism": "The firm did not commit to a retrospective review of all complaints to confirm they were adequately investigated, extended to other batches, and considered environmental conditions.",
+      "fda_requested": "A comprehensive assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "The complaint investigation was deficient because it did not extend to other batches, as required by your procedure, and it failed to identify other potential causes of the (b)(4) particles.",
+      "criticism_quote": "You do not commit to conduct a retrospective review of all complaints to ensure they were adequately investigated, extended to other batches, and considered environmental conditions, if necessary."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "torn batch records duplicated",
+      "what_failed": "Torn original batch production records were found in the scrapyard, and management supplied a second set of the same records. No explanation was given for two sets or who authorized disposal of the originals.",
+      "firm_response": "Firm said pages damaged by chemical spills were replaced by QA and the damaged pages were sent to the scrapyard instead of back to QA.",
+      "fda_criticism": "The firm gave no evidence of chemical spill incidents or deviations. It did not address the practice of tearing CGMP documents or ensure accurate results when the records were recreated.",
+      "fda_requested": "A current risk assessment of the effects of the failures on drug quality, including patient risk from release of drugs affected by data integrity lapses and risks from ongoing operations.",
+      "failure_quote": "Several original batch production records were found torn in your scrapyard.",
+      "criticism_quote": "You failed to provide supporting evidence of any incident or deviation regarding chemical spills on CGMP documents."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "records not contemporaneous",
+      "what_failed": "Batch records were kept in QA during manufacturing and operator tasks were recorded later by a supervisor overseeing five production rooms at once.",
+      "firm_response": "Firm said the supervisor fills in the records because operators lack English proficiency, and that illness among staff meant one supervisor covered multiple areas.",
+      "fda_criticism": "There is no assurance CGMP activities are adequately performed and documented when records are in a language the executing employees do not understand. Records must be contemporaneous.",
+      "fda_requested": "A current risk assessment of the effects of the failures on drug quality, including data integrity risks to patients and risks from ongoing operations.",
+      "failure_quote": "batch production records are not completed contemporaneously. Batch records were observed to be stored in the Quality Assurance (QA) department while manufacturing operations were ongoing.",
+      "criticism_quote": "there is no assurance that CGMP activities are adequately performed and documented, given that the records are not in a language understood by your employees executing such activities."
+    }
+  ]
+}

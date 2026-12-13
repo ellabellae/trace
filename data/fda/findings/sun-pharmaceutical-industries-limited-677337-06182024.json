@@ -1,0 +1,38 @@
+{
+  "slug": "sun-pharmaceutical-industries-limited-677337-06182024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7737,
+    "output_tokens": 1121
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "equipment cleaning and maintenance",
+      "what_failed": "About 450 mL of stagnant liquid was found in a nondedicated redacted piece of equipment used to make many different drug products. Analysis showed numerous unknown chemical peaks and uncountable microbial counts (TAMC and TYMC).",
+      "firm_response": "The firm attributed the liquid to a faulty valve that failed to close and seal after its last disassembly on June 26, 2023, and found it only after starting an investigation. It identified prior product API, degradants and microorganisms in the liquid. It recalled some batches and rejected others made between June 2023 and December 2023. A third-party consultant found numerous gaps in the maintenance program, but the firm concluded no critical or major findings.",
+      "fda_criticism": "The response does not sufficiently address cross-contamination. The firm did not fully characterize each unknown peak from its chemical analysis. Its investigations need to be comprehensive to prevent recurrence of inadequate equipment maintenance.",
+      "fda_requested": "A retrospective independent assessment of cleaning effectiveness across all multi-product equipment. A CAPA plan for cleaning and for operations management oversight of equipment and facilities. A CAPA plan for the consultant's identified gaps. Independent review of CAPA effectiveness, including investigation of the unknown peaks.",
+      "failure_quote": "our investigator observed approximately 450 mL of a (b)(4) stagnant liquid within the (b)(4) of your nondedicated (b)(4) .",
+      "criticism_quote": "However, your response does not sufficiently address the cross-contamination issue. You failed to provide a full characterization of each unknown peak from your chemical analysis."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "An OOS investigation of an unknown impurity in a 12-month stability sample concluded dirty glassware was the root cause without scientific justification. The reopened investigation blamed contamination from another product whose retention time did not match the impurity peak.",
+      "firm_response": "The firm did additional testing of other products tested in the same laboratory and period. It identified laboratory contamination as the root cause and the unknown impurity as a redacted substance. It hired a third-party consultant to review invalidated OOS results from April 1, 2019 to December 26, 2023.",
+      "fda_criticism": "The response is inadequate. The firm did not explain why insufficiently justified root cause determinations were accepted multiple times. The quality system failed to ensure appropriate investigations, impact evaluation of OOS results and effective CAPA.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results for U.S. products over the last three years. A remediation plan for OOS investigation systems. An assessment of the overall investigation system, the CAPA program and laboratory practices.",
+      "failure_quote": "Your investigation concluded, without adequate scientific justification, that dirty glassware was the probable root cause.",
+      "criticism_quote": "Your response is inadequate. You did not explain why root cause determinations in the OOS investigation were accepted by your firm multiple times, although insufficiently justified."
+    }
+  ]
+}

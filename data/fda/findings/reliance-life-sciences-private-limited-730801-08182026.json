@@ -1,0 +1,80 @@
+{
+  "slug": "reliance-life-sciences-private-limited-730801-08182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9969,
+    "output_tokens": 2362
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inaccurate Microbiology Laboratory Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "inaccurate microbiology records",
+      "what_failed": "Environmental monitoring and other microbiology samples were logged as collected and incubated, with colony counts recorded, but the plates could not be found and analysts confirmed the samples were never collected.",
+      "firm_response": "Said the unaccounted samples may have been misplaced, and committed to hire third parties for a data integrity remediation plan, risk assessment and product impact assessment.",
+      "fda_criticism": "The misplaced-samples explanation contradicts analysts' confirmation that samples were not collected and ignores the broader pattern of inaccurate records. The remediation commitments lack timelines, deliverables, scope of third-party oversight and accountability measures.",
+      "fda_requested": "A comprehensive investigation into the extent of data inaccuracies, a risk assessment, a global CAPA plan, an assessment of documentation systems, and an independent laboratory practices assessment.",
+      "failure_quote": "multiple environmental monitoring and (b)(4) samples were documented in logbooks as collected and incubated; however, the corresponding plates could not be located in incubators during the inspection.",
+      "criticism_quote": "This explanation is contradictory as it does not address the fact that your own analysts confirmed during management interviews that the microbiological samples were never collected"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inaccurate Microbiology Laboratory Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "missing dilution factor in LIMS",
+      "what_failed": "The LIMS did not include the dilution factor needed to compute cfus per gram or milliliter for microbial limit tests, so products were released on raw plate count averages.",
+      "firm_response": null,
+      "fda_criticism": "Releasing products on raw plate counts without the dilution factor leaves no scientific evidence that batches meet specifications, and indicates a risk of systematic underreporting of microbial findings.",
+      "fda_requested": "A retrospective review of all microbial limit test results applying the proper dilution factor for products on the U.S. market and within expiry, with a summary report and an action plan for any risks.",
+      "failure_quote": "By releasing drug products based solely on raw plate count averages entered into your LIMS without applying the required dilution factor, you lack scientific evidence that each batch conforms to predetermined specifications prior to distribution.",
+      "criticism_quote": "Collectively, these deficiencies indicate a significant risk of systematic underreporting of microbial findings, which directly undermines your firm's ability to ensure the safety and quality of drug products distributed to patients."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Electronic Records Controls",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "electronic data overwritten",
+      "what_failed": "Integrity testing reports of a redacted item were not saved with unique file names, so data was overwritten after every set of tests. Integrity testing was not performed for one plant, so failed leak tests cannot be tracked or retrieved.",
+      "firm_response": "Acknowledged deficiencies in its integrity testing controls and did a retrospective review concluding there was no evidence of product contamination attributable to failure.",
+      "fda_criticism": "The review cannot support a definitive risk-based conclusion because the firm acknowledged historical traceability was incomplete.",
+      "fda_requested": "A comprehensive risk assessment of the effects of the failures on drug quality, and a global CAPA plan to ensure data reliability and completeness.",
+      "failure_quote": "Your firm did not have adequate controls to prevent the deletion or overwriting of (b)(4) integrity testing electronic data.",
+      "criticism_quote": "the thoroughness of this review cannot fully support a definitive risk-based conclusion since you acknowledge that “historical traceability was incomplete”."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Practices",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic behavior",
+      "what_failed": "During a mock filling and review of smoke studies, operators blocked unidirectional airflow at critical locations (over the stopper bowl, during forceps passes and vial removal, and during transfer operations) without corrective measures such as discarding potentially compromised vials.",
+      "firm_response": "Acknowledged procedures did not define hand positioning, intervention speed, first-air protection, rejection criteria or actions after airflow interruption, and acknowledged equipment design and ergonomic limitations. It will not resume operations until a successful aseptic process simulation under worst-case conditions is done.",
+      "fda_criticism": "The response lacks detail and deliverables on the third-party risk assessment of all aseptic filling lines, and does not address the lack of oversight of operator aseptic behavior, manual activities and intervention ergonomics.",
+      "fda_requested": "An independent risk assessment of all contamination hazards in aseptic processes, equipment and facilities, a remediation plan with timelines, and design changes including the barrier system.",
+      "failure_quote": "our investigators observed multiple instances of inappropriate aseptic behavior in which operators blocked unidirectional airflow at critical locations without implementing appropriate corrective measures, including discarding potentially compromised vials.",
+      "criticism_quote": "Additionally, your response does not sufficiently address the lack of oversight of operator aseptic behavior, equipment cleaning and maintenance, various manual activities, and intervention ergonomics."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "equipment deterioration and cleaning",
+      "what_failed": "Aseptic manufacturing equipment showed deterioration and damage not addressed by cleaning and maintenance, including deteriorated supports, excess sealant near HEPA filters and nonsterile wipes used for cleaning. Standing water and staining were also seen near pipelines in the HVAC area.",
+      "firm_response": "Committed to update sanitization procedures to use sterile materials and wipes, repaired sealant joints, smoothed internal surfaces, and updated maintenance checklists for wear, damage and cleanability.",
+      "fda_criticism": "The response is inadequate, lacking detail and deliverables on the third-party risk assessment, and does not sufficiently address oversight of equipment cleaning and maintenance.",
+      "fda_requested": "A CAPA plan for management oversight of facilities and equipment, and a CAPA plan to remediate the cleaning and disinfection program with timelines.",
+      "failure_quote": "You failed to adequately clean, decontaminate, and maintain your (b)(4) used for aseptic drug product manufacturing.",
+      "criticism_quote": "Your response is inadequate. You do not provide sufficient detail including deliverables on your third-party risk assessment of all aseptic filling lines."
+    }
+  ]
+}

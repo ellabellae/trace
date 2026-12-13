@@ -1,0 +1,113 @@
+{
+  "slug": "hanlim-pharm-co-ltd-734782-10022026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9063,
+    "output_tokens": 2869
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Poor Aseptic Practices and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Operators broke first air by reaching over open sterile components, used a redacted item directly over open bottles and caps, and one operator worked in the Grade A area in a visibly stained gown.",
+      "firm_response": "The firm said it would redesign the filling line and conduct classroom and hands-on training and qualification to improve aseptic operator behavior.",
+      "fda_criticism": "The response lacks a comprehensive program to monitor personnel practices during commercial production, which is especially concerning given past findings of poor aseptic behavior.",
+      "fda_requested": "A systematic plan, with independent assessment and CAPA, to ensure adherence to aseptic practices, cleanroom behavior and written procedures, including retrospective review, production and QU oversight, procedure and ergonomics adequacy, and impact on product sterility.",
+      "failure_quote": "Operators repeatedly broke first air by reaching their arms, torsos, and heads over open sterile tubes, (b)(4) , and open (b)(4) during (b)(4) interventions.",
+      "criticism_quote": "Your response is inadequate. It lacks a comprehensive program to effectively monitor personnel practices during commercial production, which is especially concerning given our past inspectional findings of poor aseptic behavior."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Smoke Studies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Dynamic smoke studies showed air moving at a sharp angle toward return vents when barriers were open, leaving critical areas unprotected and allowing lower-grade air into the ISO 5 line. The studies were also incomplete in evaluating airflow directionality during critical activities.",
+      "firm_response": "The firm said it would redesign the filling line, perform smoke studies on the redesigned line, and decommission some solution lines.",
+      "fda_criticism": "The response lacked sufficient plans to improve the airflow visualization program, including better QA oversight and thorough, objective evaluation of future studies by qualified subject matter experts.",
+      "fda_requested": "An independent, comprehensive evaluation of airflow unidirectionality, with dynamic smoke studies covering interventions and room interactions, conducted after remediation using neutrally buoyant media.",
+      "failure_quote": "The studies showed air moving at a sharp angle upward toward return vents, leaving critical areas of your aseptic processing lines unprotected throughout the period in which the (b)(4) are opened.",
+      "criticism_quote": "Further, your response failed to provide sufficient plans to improve your airflow visualization program."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Equipment Cleaning and Sterilization",
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "equipment not sterilized",
+      "what_failed": "Critical container-closure contact surfaces such as bowls and tracks were wiped with sporicidal disinfectants rather than sterilized.",
+      "firm_response": "The firm said it would assess and improve the filling line design and revise cleaning and disinfection procedures.",
+      "fda_criticism": "Only sterilized equipment should contact the sterile product, containers and closures; the response lacks details on how sterilizable equipment will be used in future.",
+      "fda_requested": "A CAPA plan based on a retrospective assessment of the cleaning and disinfection program, a risk assessment of contamination hazards, and a remediation plan with timelines.",
+      "failure_quote": "you did not appropriately sterilize critical container-closure contact surfaces, such as the (b)(4) , bowl, track and (b)(4) equipment",
+      "criticism_quote": "To ensure sterility, it is imperative that only sterilized equipment comes into direct contact with the sterile formulation, containers, and closures."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The firm did not justify its sampling locations and frequencies for viable air, surface and non-viable particulate monitoring. Sampling did not cover areas near containers and closures or barrier surfaces facing ISO 5 spaces.",
+      "firm_response": "The firm said it would conduct an EM risk assessment and subsequent EM performance qualification.",
+      "fda_criticism": "Without a sufficient EM program the firm lacked evidence of daily environmental control. The response lacks details on conducting EM with sufficient frequency where significant activity occurs.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, including air quality, facility layout, personnel and material flow, and disinfection practices, with CAPA and a remediation plan.",
+      "failure_quote": "sampling was not adequate to evaluate the environment in proximity to containers and closures, nor on the surfaces of barriers facing your ISO 5 (Grade A) spaces.",
+      "criticism_quote": "Because you had not established a sufficient EM program, you lacked evidence of daily environmental control that is foundational to assuring sterility of aseptically processed products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Visual Inspection Program",
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "deficient visual inspection program",
+      "what_failed": "The firm did not routinely categorize defects and did not set appropriate acceptance criteria in its visual inspection program, despite significant defect rates.",
+      "firm_response": "The firm committed to improved inspection equipment, better categorization of rejects and established acceptance criteria.",
+      "fda_criticism": "The response did not detail the improved visual inspection program, including how thorough investigations would be ensured.",
+      "fda_requested": "An independent, comprehensive assessment and remediation plan for visual inspection, including defect classification and limits, qualification studies, destructive testing for hard-to-inspect products, and the consultant's review summary.",
+      "failure_quote": "Your firm failed to routinely categorize defects as part of your visual inspection program. In addition, you did not establish appropriate acceptance criteria.",
+      "criticism_quote": "Additionally, you failed to provide the details of your improved visual inspection program, including how you will ensure thorough investigations, when appropriate."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program not followed",
+      "what_failed": "The quality unit failed to ensure adherence to a stability program that supports drug product expiration dating.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate, and the quality unit is not enabled to exercise proper authority or has insufficiently implemented its responsibilities.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the QU has authority, independence and resources, including independent oversight, final batch review before disposition, and oversight of investigations.",
+      "failure_quote": "Adherence to a stability program that supports the drug products’ expiration dating (21 CFR 211.166(a)).",
+      "criticism_quote": "we found your QU is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "non-contemporaneous EM records",
+      "what_failed": "The quality unit failed to ensure environmental and personnel monitoring sampling data were documented contemporaneously in laboratory records.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate, and the quality unit is not enabled to exercise proper authority or has insufficiently implemented its responsibilities.",
+      "fda_requested": "A comprehensive assessment of documentation systems with a detailed CAPA plan to ensure ALCOA records throughout operations.",
+      "failure_quote": "Contemporaneous documentation of EM and personnel monitoring sampling data in laboratory records (21 CFR 211.194(a)).",
+      "criticism_quote": "we found your QU is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities."
+    }
+  ]
+}

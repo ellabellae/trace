@@ -1,0 +1,96 @@
+{
+  "slug": "carsgen-therapeutics-corporation-686504-07262024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5425,
+    "output_tokens": 1956
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.56(a)"
+      ],
+      "failure_type": "insect infestation sanitation",
+      "what_failed": "A box of food covered in scuttle fly pupae sat in the mechanical room housing air handling units and was not removed for over two weeks. Scuttle fly larvae were then found in ten cleanroom environmental and personnel monitoring samples, and a live fly was seen in a clean room.",
+      "firm_response": null,
+      "fda_criticism": "Adequate control of insect infestation is needed to ensure product quality and safety.",
+      "fda_requested": null,
+      "failure_quote": "your Quality Assurance team observed a box of food from June 16, 2023, covered in scuttle fly pupae in the mechanical room which houses the air handling units and failed to remove the box of food until July 31, 2023.",
+      "criticism_quote": "Adequate control of insect infestation is needed to ensure product quality and safety."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "no non-viable particulate monitoring",
+      "what_failed": "Non-viable particulate monitoring was not performed during open manufacturing manipulations in the aseptic processing area used for CT041 production.",
+      "firm_response": null,
+      "fda_criticism": "Non-viable particulate monitoring is critical for detecting particulates, which pose patient harm for intravenous products because microorganisms can travel on particulates.",
+      "fda_requested": null,
+      "failure_quote": "Non-viable particulate monitoring is not being conducted during open manufacturing manipulations within the Grade (b)(4) utilized as the aseptic processing area for production of Humanized Anti-claudin 18.2 Autologous CAR T Cells (CT041).",
+      "criticism_quote": "Non-viable particulate monitoring is critical for the detection of particulates in the manufacturing area as they pose patient harm for products administered intravenously as microorganisms can travel on particulates to contaminate the product."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "no viable air monitoring",
+      "what_failed": "Viable microbial active air monitoring was not performed during open manufacturing manipulations in the aseptic processing area used for the firm's products.",
+      "firm_response": null,
+      "fda_criticism": "Viable microbial active air monitoring is important for detecting microorganisms in the environment around exposed product.",
+      "fda_requested": null,
+      "failure_quote": "Viable microbial active air monitoring is not being conducted during open manufacturing manipulations within the Grade (b)(4) utilized as the aseptic processing area for production of your products.",
+      "criticism_quote": "Viable microbial active air monitoring is important for the detection of microorganisms in the environment surrounding the product that is exposed to the manufacturing environment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "The firm had not validated the cleaning process for a redacted item used to produce its sterile products, and had not done cleaning validation for its equipment and cleanroom.",
+      "firm_response": "The firm responded with a cleaning gap assessment, cleaning validation protocol and SOP revisions, and indicated the program would assess removal of bacteria and fungi through a disinfectant efficacy study.",
+      "fda_criticism": "The firm provided no results from the disinfectant efficacy study, so it is unclear whether the disinfection process effectively removes microorganisms that may contaminate product.",
+      "fda_requested": null,
+      "failure_quote": "you have not validated the cleaning process for the (b)(4) used in the production of your products purported to be sterile.",
+      "criticism_quote": "While you indicate the cleaning program will assess the effective removal of bacteria and fungi from surfaces through a disinfectant efficacy study, you have failed to provide any results from this study."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "no visual inspection procedure",
+      "what_failed": "No procedure existed for 100% visual inspection of the final drug product to ensure it is essentially free from visible particulates.",
+      "firm_response": null,
+      "fda_criticism": "Such inspection is necessary to ensure quality and purity before intravascular administration.",
+      "fda_requested": null,
+      "failure_quote": "there was no procedure for 100% visual inspection of the final drug product to ensure that it is essentially free from visible particulates",
+      "criticism_quote": "which is necessary to ensure quality and purity prior to intravascular administration."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate excursion investigation CAPA",
+      "what_failed": "Personnel microbial monitoring action limit excursions in the Grade (b)(4) area were investigated, but proposed CAPAs were never implemented. Further excursions occurred and products were released after them.",
+      "firm_response": "The April 15, 2024 response said the Deviation and CAPA SOPs became effective January 31, 2024, with added controls to ensure CAPA implementation and effectiveness checks.",
+      "fda_criticism": "The updated SOPs were not provided, so FDA could not determine whether the response suitably addresses the violation.",
+      "fda_requested": null,
+      "failure_quote": "During the investigation of these excursions, CAPAs were proposed but never implemented.",
+      "criticism_quote": "However, the updated SOPs have not been provided for review to determine suitability of the response in addressing this violation and providing for appropriate corrective action."
+    }
+  ]
+}

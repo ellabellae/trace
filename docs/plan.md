@@ -21,17 +21,17 @@ Design rule: Trace must not add work. It may ask the investigator for something 
 | Workflow | Investigation states: open, investigating, challenged, awaiting QA approval, closed. A 30-day clock is shown. Nothing is exported; the last step is "submit for QA approval". |
 | Sections | (1) event and containment, (2) impact and classification, (3) root cause and correction, (4) has it occurred before, (5) CAPA decision: whether a CAPA is needed and why. A CAPA and its effectiveness check plan are written only when one is opened; most deviations close without one. Trace fills 1 and 4 and proposes 2. |
 | Gate | An investigation cannot be submitted until each challenge has evidence attached or a recorded disagreement. Challenges are capped at the few most serious; the rest are collapsed. |
-| Retrieval | Three methods, nothing trained: relational (shared equipment, material lot, operator, time window), keyword (Postgres text search), embedding (vector search). Each result shows why it matched. |
+| Retrieval | Three methods, nothing trained: relational (shared equipment, material lot, operator, time window), keyword (Postgres text search), embedding (vector search). Each result shows why it matched. Embedding search for similar deviations follows Salami et al. 2025 (see Sources). |
 | Affected batches | Computed by lookup across batch records. No AI. |
 | Challenge | Two steps: retrieve the most similar precedents, then have Claude compare the draft against only those. A challenge with no precedent behind it is dropped. Runs live. |
 | Learning | No separate feature. Section 4 shows, for each similar past deviation, the CAPA applied and whether the failure recurred afterwards. Every keep, dismiss and answer is written to an action log. |
-| Real data | All drug CGMP warning letters since 2021 (about 540), plus the FY2025 inspection observations spreadsheet. |
+| Real data | FDA drug CGMP warning letters since 2021 to prescription, biologic, ingredient, sterile over-the-counter and compounding manufacturers (198 of 537). Consumer-product and contract testing lab letters are excluded. Plus the FY2025 inspection observations spreadsheet. |
 | Site data | Fully simulated, six sources, labelled "simulated" in the app. |
 | Source systems | Each source is read through its own connector and every record shows its source system and record number there. Tiles say "simulated connection". Real product names where known. |
 | Email | Not a source and not an output. Trace does not draft emails. |
 | Missing records | When a record that should exist is absent or incomplete in a source system, Trace shows the gap and its owner. The investigator can raise a request on the investigation, tied to that record, or treat the gap as a finding. The site includes a few deliberate gaps. |
 | System names | Tiles read Veeva Vault (deviations, SOPs), SAP (batch records), LabWare (lab results), IBM Maximo (maintenance), and a generic HR and training system (people). Examples, not a claim about any company's setup. |
-| Recurring problems | The QA seat lists groups of deviations Trace believes share a cause and that have no CAPA: how many, over what period, what was tried, whether it recurred. Trace does not recommend a CAPA. Built last, cut first. Scored against the answer key. |
+| Recurring problems | The QA seat lists groups of deviations Trace believes share a cause and that have no CAPA. Each shows four signals side by side, with no combined score: severity, recurrence (including whether an earlier fix failed), batch impact, and regulatory exposure from the FDA findings library and citation counts. Trace does not recommend a CAPA. Recalls are not used: they are rare for an innovator site. Built last, cut first. Scored against the answer key. |
 | Stack | Python scripts for data; Next.js app on Vercel; Supabase (Postgres) as the only database and the contract between them. |
 | Cut | Manager seat, CAPA tracking screen, engineer profiles and quizzes, meeting scheduling, Form 483 PDFs, FDA dashboard, recalls API, printable export. |
 
@@ -74,7 +74,7 @@ The data contract above is what lets these run in parallel.
 
 1. Fetch the letter list from fda.gov's table feed and each letter page, slowly, once. Re-running fetches only new letters.
 2. Set aside 20 letters as held out.
-3. Extract findings: agents take about 20 letters each with identical written instructions and output format.
+3. Extract findings: `pipeline/fda/extract_findings.py` sends each letter to the Claude API once with identical written instructions and a fixed output format (about $0.12 a letter).
 4. One script checks every quote against its letter and rejects failures for redoing.
 5. Load the inspection observations spreadsheet.
 6. Compute embeddings and load everything.
@@ -104,6 +104,11 @@ The data contract above is what lets these run in parallel.
 
 Cut order if behind: results page polish, then typed-in deviations, then letters before 2024.
 
+## Later, if time allows
+
+- Supply exposure as a fifth signal on the recurring problems list: weeks of stock per product. Left out for now to avoid adding simulated data; the evidence says it is what leadership weighs most.
+- A "view the original 483" link beside a precedent, matched by facility.
+
 ## Defaults I chose that were not discussed
 
 Object to any of these and they change.
@@ -125,3 +130,7 @@ Object to any of these and they change.
 - Say "investigations", not "CAPAs", when describing what FDA cites: Part 211 does not use the term CAPA.
 - The notice of inspection is Form 482. FDA writes the Form 483; responding within 15 business days is FDA policy, not law.
 - No published figures exist for time per deviation or throughput gains. Present reluctance to use AI as first-hand observation.
+
+## Sources
+
+- **Embedding retrieval of similar deviations.** Salami H, Smith-Goettler B, Yadav V (Merck & Co.). "How can language models assist with pharmaceuticals manufacturing deviations and investigations?" *International Journal of Pharmaceutics* 669:125100, 2025. doi:[10.1016/j.ijpharm.2024.125100](https://doi.org/10.1016/j.ijpharm.2024.125100), [PubMed 39701477](https://pubmed.ncbi.nlm.nih.gov/39701477/). The authors build a deviation dataset and evaluate two things: generative models (GPT, Claude) for extracting knowledge from deviation reports, and text embedding models for finding similar past incidents by similarity in vector space. They report highly accurate entity extraction, and that embeddings capture meaning in certain deviation categories, not all. Trace uses both ideas: extraction for FDA findings, embeddings as one of three retrieval methods.

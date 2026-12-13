@@ -1,0 +1,66 @@
+{
+  "slug": "professional-disposables-international-inc-617201-01072022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7750,
+    "output_tokens": 1780
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS investigation inadequate",
+      "what_failed": "OOS investigation for a Prevantics Swabstick batch with a low CHG assay blamed pipetting or dilution error without evidence since no glassware was retained. The batch was retested and released on the passing retest, with no manufacturing investigation or CAPA.",
+      "firm_response": "The firm's response suggested possible root causes and said it plans a CAPA for each cited OOS investigation.",
+      "fda_criticism": "The firm lacked scientific evidence for laboratory error, failed to initiate appropriate CAPAs, and released the batch on passing retest results. The CAPA plan has no action on batches already released.",
+      "fda_requested": "Independent assessment of the investigation system, retrospective review of invalidated OOS results, and testing of retain samples of all batches within expiry.",
+      "failure_quote": "Your quality unit (QU) attributed the OOS result to a pipetting error or incorrect dilution without appropriate supporting evidence, as your analyst did not retain any of the glassware used for sample preparation.",
+      "criticism_quote": "Although you suggested possible root causes, you lacked scientific evidence to support your conclusions that laboratory errors had occurred."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS investigation inadequate",
+      "what_failed": "OOS investigation for a Prevantics Swab batch with a failing CHG result had no assignable lab root cause, was retested, and closed almost four months later. Variation among analysts and HPLC was blamed without evidence, other batches on the same HPLC were not assessed, and there was no manufacturing investigation or CAPA.",
+      "firm_response": "The firm's response suggested possible root causes and said it plans a CAPA for each cited OOS investigation.",
+      "fda_criticism": "There was no scientific evidence for the lab error conclusion, no appropriate CAPA, and no evaluation of other marketed batches associated with the stability OOS failure.",
+      "fda_requested": "Independent assessment of the investigation system, a revised procedure on when lab OOS triggers a manufacturing investigation, retrospective review of invalidated OOS results, and retain sample testing.",
+      "failure_quote": "You concluded that the initial OOS result was due to variation among analysts and within the HPLC instrument, without supporting evidence.",
+      "criticism_quote": "For the stability timepoint OOS result batches, there was no evaluation to determine if any other marketed batches were associated with the failure."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS investigation delayed, invalidated",
+      "what_failed": "An OOS for a Prevantics Swab batch was opened months after a miscalculated result was reported as passing. The OOS was invalidated as analyst calculation error on retesting, with the investigation delayed unexplained, no manufacturing investigation or CAPA, and no check of other batches. The annual report carried the incorrect passing result.",
+      "firm_response": "The firm's response suggested possible root causes and said it plans a CAPA for each cited OOS investigation.",
+      "fda_criticism": "Lab error was concluded without adequate scientific justification, no appropriate CAPA was initiated, and no evaluation of other marketed batches was made. The firm did not file a FAR or annual report amendment.",
+      "fda_requested": "Independent assessment of the investigation system, retrospective review of invalidated OOS results, and retain sample testing.",
+      "failure_quote": "Your firm invalidated the initial OOS result and closed the investigation on August 19, 2020, two months after the OOS investigation was initiated, with no explanation for the delay.",
+      "criticism_quote": "In all three investigations, you concluded, without adequate scientific justification, that analytical error was the most probable root cause for the original OOS results."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS invalidation and procedure weakness",
+      "what_failed": "Across the OOS investigations, approximately 55 of 78 OOS results were invalidated over two years. The revised OOS SOP does not clearly say when a manufacturing investigation starts or limit invalidation to clear evidence.",
+      "firm_response": "The firm revised its OOS investigation SOP (version 9) and did not evaluate whether other OOS results were wrongly invalidated.",
+      "fda_criticism": "The revised SOP remains deficient, and the response lacks a comprehensive quality system assessment to ensure timely OOS handling.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results from the last three years and a revised procedure on when lab investigations trigger manufacturing investigations.",
+      "failure_quote": "Further, your response did not evaluate whether other OOS results were inappropriately invalidated (approximately 55 of 78 OOS results were invalidated from May 5, 2019, to May 4, 2021).",
+      "criticism_quote": "The procedure is not clear on how or when an OOS (b)(4) investigation should be initiated and does not ensure that an invalidation of OOS results due to a laboratory error is only based on clear evidence."
+    }
+  ]
+}

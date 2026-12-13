@@ -1,0 +1,136 @@
+{
+  "slug": "vitae-enim-vitae-scientific-inc-620576-03172022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10067,
+    "output_tokens": 3517
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Smoke Study Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "smoke studies not performed",
+      "what_failed": "Procedures did not require smoke studies in ISO 5 areas and none were done before the inspection; only a cursory static study was done during the inspection after questions, while sterile product had been distributed since January 2020.",
+      "firm_response": "Submitted a limited static smoke study recording and a revised procedure requiring a smoke study only at HEPA requalification; stated in February 2022 that smoke studies would not be conducted and that HEPA filter tests, gauge calibration and verification checks would be relied on instead.",
+      "fda_criticism": "The study was static, did not evaluate interventions, lacked adequate airflow visualization, and did not show unidirectional airflow; the replacement tests do not assess unidirectional airflow and are not a substitute for smoke studies.",
+      "fda_requested": "Independent risk assessment of contamination hazards, detailed remediation plan, plan for static and dynamic smoke studies after remediation with full records.",
+      "failure_quote": "Your procedures did not include a requirement for smoke studies to be performed in ISO 5 classified areas. You also failed to perform smoke studies prior to the inspection.",
+      "criticism_quote": "This conclusion is flawed as these activities do not provide an assessment of unidirectional airflow protection of the aseptic processing line and are not a substitute for smoke studies."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Smoke Study Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic line design deficiencies",
+      "what_failed": "The ISO 5 cabinet and aseptic line had design flaws: insufficient HEPA airflow, a filling machine that frequently alarmed possibly from airflow disrupting load cells (impact not evaluated), and inadequate operator gowning with some non-sterile components.",
+      "firm_response": null,
+      "fda_criticism": "These design deficiencies represent fundamental contamination risks; flaws in cleanroom and line design can bring contamination into the critical ISO 5 area and endanger sterility.",
+      "fda_requested": "Independent risk assessment of equipment placement, airflow, layout, personnel and material flows, gowning; remediation plan with qualification and validation.",
+      "failure_quote": "The HEPA-filtered airflow is insufficient to ensure robust ISO 5 aseptic conditions throughout the aseptic processing line.",
+      "criticism_quote": "Flaws in the design of cleanrooms and aseptic processing lines can lead to an influx of contamination into the critical ISO 5 aseptic processing area and pose a significant hazard to product sterility."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Process Simulation Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill examiner qualification",
+      "what_failed": "No procedure set out training for personnel examining media fill vials, and qualified individuals such as a microbiologist were not required to inspect incubated vials for growth.",
+      "firm_response": "Committed to revise procedures, train employees, and have microbiology laboratory personnel inspect the next set of media fills.",
+      "fda_criticism": "The firm did not assess the whole media fill program or the impact of untrained personnel on past results, gave no training content or implementation dates, and did not commit to permanent microbiologist oversight.",
+      "fda_requested": "Independent review of the media fill program and evaluation of the impact of unqualified personnel examining media fill units.",
+      "failure_quote": "You failed to establish a procedure which outlines specific training for personnel responsible for the microbiological examination of media fill vials.",
+      "criticism_quote": "you failed to perform a full assessment of your media fill program and you did not evaluate the impact of untrained personnel on the reliability of past media fill results."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "no active air sampling",
+      "what_failed": "No active viable air sampling was performed during aseptic processing.",
+      "firm_response": "Responded but did not comprehensively address environmental monitoring deficiencies or their effect on distributed products.",
+      "fda_criticism": "Response failed to comprehensively address the deficiencies and the impact on distributed drug products; monitoring should give meaningful data on control of the aseptic environment.",
+      "fda_requested": "Independent review of personnel and environmental monitoring, remediation plan and timeline, and retrospective risk assessment of data since sterile manufacturing began in November 2019.",
+      "failure_quote": "You did not perform active viable air sampling during aseptic processing.",
+      "criticism_quote": "Your response is inadequate because you failed to comprehensively address your environmental monitoring deficiencies and the effect of your deficient practices on the quality of distributed drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "incomplete monitoring procedures",
+      "what_failed": "Environmental monitoring procedures for viable and non-viable sampling lacked alert levels, sampling frequency, timing, duration, sample size, deviation response, data review and trending.",
+      "firm_response": "Responded but did not comprehensively address environmental monitoring deficiencies.",
+      "fda_criticism": "Monitoring programs should identify adverse trends and contamination routes promptly; the response did not comprehensively address the deficiencies.",
+      "fda_requested": "Independent review and plan to remediate the monitoring programs, with updated implementation timeline.",
+      "failure_quote": "your environmental monitoring procedures for viable and non-viable sampling lacked adequate information on: • Alert levels • Frequency of sampling",
+      "criticism_quote": "Adverse trends and potential routes of contamination should be identified promptly, allowing for implementation of appropriate follow-up measures to prevent contamination."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate oversight of contract testing laboratory",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "contract lab method validation",
+      "what_failed": "The quality unit did not ensure analytical and microbiological methods used by the contract lab for release, stability and raw material testing of sterile products were validated or verified, and did not evaluate method validation in the lab audit despite accepting that duty in the quality agreement.",
+      "firm_response": "Acknowledged lacking verification and validation records and requested them from the lab; said it would move critical testing in-house and develop a change control and risk assessment, without timelines.",
+      "fda_criticism": "No details of in-house testing capabilities or timelines were given; without validated methods batch release and stability decisions cannot be made; a similar observation was cited in 2019.",
+      "fda_requested": "Independent assessment of contract lab methods, equipment and data reliability, list of specifications and methods, method validation list, and summary of the contractor oversight program.",
+      "failure_quote": "you failed to ensure analytical and microbiological test methods used by your contract testing laboratory for sterile drug products were validated (or verified).",
+      "criticism_quote": "Without appropriate validated (or, as appropriate, verified) methods, you cannot make appropriate batch release decisions, stability decisions, and other decisions that are fundamental to an ongoing assurance of quality."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate qualification of suppliers",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "supplier qualification and change control",
+      "what_failed": "The quality unit did not adequately qualify a new supplier of a sterile redacted component, no water testing was documented in the change control, and removal of pH from the component specification was not evaluated.",
+      "firm_response": "Committed to revise change management procedures and retrospectively assess the sterile component from the vendor.",
+      "fda_criticism": "The firm did not retrospectively assess other supplied materials that may affect product quality.",
+      "fda_requested": "Independent assessment of the change management system, retrospective assessment of the supplier change and pH removal, and review of the material system and supplier qualification.",
+      "failure_quote": "Your QU failed to adequately evaluate the potential quality impact of a new sterile (b)(4) supplier on your sterile drug products.",
+      "criticism_quote": "However, you failed to perform a retrospective assessment of other supplied materials that may impact product quality."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate deviation investigation",
+      "what_failed": "Investigation of ink leaching from transfer tubing into a solution lacked root cause and scope; other batches and products using the same tubing were not reviewed and the toxicity of the contaminant was not assessed.",
+      "firm_response": "Committed to a risk assessment of the tubing change but did not provide it in later responses.",
+      "fda_criticism": "The firm did not evaluate the potential for ink leaching into previously manufactured batches.",
+      "fda_requested": "Risk assessment of leaching ink effects, list of affected products and batches, contaminant identity and toxicity, description of the transfer process, and assessment of the deviation investigation system with a remediation plan.",
+      "failure_quote": "Although you rejected the sub-batch, the investigation lacked a determination of the root cause.",
+      "criticism_quote": "Your response is inadequate because you failed to evaluate the potential of ink leaching into previously manufactured batches of drug products."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "inadequate visual inspection",
+      "what_failed": "Post-fill visual inspection of aseptically filled products was limited: only a few vials were inspected, not against black and white backgrounds, and no procedures existed.",
+      "firm_response": "Committed to create a visual inspection procedure.",
+      "fda_criticism": "No details or interim controls were provided, no risk assessment of released products was done, and no explanation of how personnel would reliably identify defects.",
+      "fda_requested": "Formal 100% visual inspection program, retrospective review of released batches, and visual inspection of retain samples for batches in distribution.",
+      "failure_quote": "only a small number of vials were inspected, and they were not inspected against solid color backgrounds (i.e., white and black)",
+      "criticism_quote": "Although you committed to create a visual inspection procedure, you did not provide details or interim controls until your remediated program is in place."
+    }
+  ]
+}

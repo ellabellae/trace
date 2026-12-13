@@ -1,0 +1,108 @@
+{
+  "slug": "exela-pharma-sciences-llc-709859-07022025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11337,
+    "output_tokens": 3012
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "growth promotion failures invalidated",
+      "what_failed": "Failing growth promotion results for a sterility-test media lot were invalidated without an adequate root cause. The lot was used for release sterility testing of many products after failing twice and passing on a third test. Human performance was cited as the cause but no specific error was identified.",
+      "firm_response": "The firm acknowledged the investigation did not adequately document evidence for the root cause. It committed to revise SOP-000147 to require investigations of any growth promotion failure, and to hire a third-party consultant for a retrospective review and personnel training.",
+      "fda_criticism": "The response was inadequate: it did not include the revised SOP-000147 or support for the training commitments. The investigation did not review all failing growth promotion media against all product batches tested with those lots. No protocols for the retrospective assessments were provided.",
+      "fda_requested": "A retrospective, independent review of all invalidated OOS results for US products on the market and within expiry. Also a comprehensive review and remediation plan for the OOS investigation systems.",
+      "failure_quote": "You invalidated, without an adequate root cause investigation, failing growth promotion results, which are used to determine suitability of media used for sterility testing of finished drug products.",
+      "criticism_quote": "Additionally, your investigation does not include a review of all failing growth promotion media for all application drug product batches tested using these media lots."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS result invalidated",
+      "what_failed": "OOS sub-visible particulate results for sodium bicarbonate injection batches were invalidated without an adequate root cause investigation. A retest of the vial did not confirm the failure and new vials passed. Human error was identified as the cause but no corrective action or training was implemented.",
+      "firm_response": "The firm stated the root cause was an issue in the sample and that the analyst failed to follow the procedure. It said it would revise the testing procedure to address future human errors.",
+      "fda_criticism": "The response was inadequate. Two quality events in a 10-day span for high particulate counts were judged to show no formal trend and no corrective action. The response did not include the revised procedure QCMET-000074 or documentation that all analysts were retrained.",
+      "fda_requested": "A retrospective, independent review of all invalidated OOS results for US products on the market and within expiry. Also a comprehensive review and remediation plan for the OOS investigation systems.",
+      "failure_quote": "You invalidated, without an adequate root cause investigation, out-of-specification (OOS) results for sub-visible particulate matter testing of (b)(4) batches of sodium bicarbonate injection when one of (b)(4) vials failed.",
+      "criticism_quote": "However, your initial response did not include a copy of your revised procedure, QCMET-000074, “Determination of Particulate Matter in Finished Drug Products,” and documentation to show all analysts who perform this test method have been retrained to prevent recurrence."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "inaccurate microbiology records",
+      "what_failed": "An analyst recorded fewer colony forming units for active air environmental monitoring samples than the investigator observed. No second analyst independently verified the plate count.",
+      "firm_response": "The firm acknowledged that contemporaneous second-person verification is fundamental to data integrity. It committed to revise procedures to require second-person review for all tests and to retrospectively review microbiology lab activities not recorded electronically or contemporaneously.",
+      "fda_criticism": "The response failed to address the misread viable air plate counts or identify corrective and preventive actions. It also lacked an assessment of data integrity concerns from one-person verification.",
+      "fda_requested": "A comprehensive assessment of laboratory practices, procedures, methods, equipment, documentation, and analyst competencies, with a detailed remediation and effectiveness plan.",
+      "failure_quote": "Specifically, on November 6, 2024, your analyst recorded fewer colony forming units for active air environmental monitoring samples than what was observed by our investigator during the examination.",
+      "criticism_quote": "Your initial response was inadequate because it failed to address the misread plate counts observed during the inspection for viable air and identify corrective and preventative actions for this failure."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "II. Outsourcing Facility Operations - C. Corrective Actions",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media failures without root cause",
+      "what_failed": "A media lot used for release sterility testing of sodium acetate injection had two invalidated tests and passed on the third without scientific rationale. Human performance was named as the root cause without any specific error documented. Three other media lots failed initial growth promotion and passed retest with no root cause documented.",
+      "firm_response": "The firm said there was no impact to finished product because the cause was human error rather than the media.",
+      "fda_criticism": "The firm gave no evidence that human error was the sole reason for the failures. It did not identify the source of the error or any improper analyst techniques.",
+      "fda_requested": null,
+      "failure_quote": "However, two tests of lot (b)(4) were invalidated and the third test was passed without scientific rationale.",
+      "criticism_quote": "In your responses, you state there was no impact to finished drug product since the observation resulted from human error rather than the media itself, however, you did not provide in your response evidence as to how you determined human error was the sole reason for the failed tests."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "II. Outsourcing Facility Operations - C. Corrective Actions",
+      "rules_cited": [
+        "21 CFR 211.194(a)(8)"
+      ],
+      "failure_type": "no contemporaneous second-person check",
+      "what_failed": "A single analyst read environmental plate counts, photographed only positive plates, and entered results in software, with QC review only later. An investigator saw miscounted plates on November 6, 2024 that the analyst later corrected.",
+      "firm_response": "The firm revised section 6.8.7.5 of SOP-000189 to add a second verifier of microbial growth.",
+      "fda_criticism": "The revision does not define when or how the second verifier checks growth, nor the timeframes for verification and data entry. As written the SOP fails to ensure contemporaneous QC review of plate counts and data accuracy.",
+      "fda_requested": null,
+      "failure_quote": "You failed to perform contemporaneous two-person checks during the reading of environmental (b)(4) plates and subsequent data entry of the results in your (b)(4) software system.",
+      "criticism_quote": "As written, the SOP fails to ensure contemporaneous QC review of plate counts and data accuracy."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "II. Outsourcing Facility Operations - C. Corrective Actions",
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "missing stability data",
+      "what_failed": "There was no stability data to support a six-month expiration date for Sodium Chloride 0.9% in 500 mL bags, and the firm did not follow its own stability SOP requiring protocols and studies.",
+      "firm_response": "The firm said it discontinued the 503B program and is no longer 503B registered.",
+      "fda_criticism": "If the firm resumes 503B production, stability protocols are expected to be established and studies underway before producing and distributing finished product.",
+      "fda_requested": null,
+      "failure_quote": "Regarding your failing to have stability data to support a six-month expiration date for Sodium Chloride 0.9%, USP packaged in 500 mL polypropylene IV bags",
+      "criticism_quote": "If you decide to produce drugs in accordance with 503B, the establishment of stability protocols are expected to be completed and studies to be in process before producing and distributing finished product."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "II. Outsourcing Facility Operations - C. Corrective Actions",
+      "rules_cited": [
+        "21 CFR 211.25(a)"
+      ],
+      "failure_type": "deficient visual inspection program",
+      "what_failed": "The visual inspection program had flawed risk assessments: defects missing from the test sets, unclear rationale for defect classification, and unconsidered particulate types. Training and requalification conditions did not reflect actual inspection conditions.",
+      "firm_response": "The firm committed to developing improvements to its visual inspection program and said defect rates would follow certain standards.",
+      "fda_criticism": "No interim measures were described before corrections are made. No rationale was given for the standards chosen. The risk assessment is flawed and does not justify defect classifications.",
+      "fda_requested": null,
+      "failure_quote": "Your training or requalification time of (b)(4) periods does not reflect actual visual inspection conditions as documented in your batch record visual inspection worksheets.",
+      "criticism_quote": "This assessment appears flawed as it is based on test sets not including an example of each defect type and based on (b)(4) data rather than data collected during the visual inspection phase."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "marcus-research-laboratory-inc-615153-09302021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5477,
+    "output_tokens": 1364
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "deviation released without investigation",
+      "what_failed": "After PVP-I in a reactor cabinet smoldered and a fire extinguisher was used on lot 100017872R, and again when smoke occurred on lot 100017911C, the firm tested only for percent available iodine and released the lots without testing for contamination or assessing the risk of exposure to heat, smoke, debris and extinguisher residue.",
+      "firm_response": "The firm said it was seeking advice from a consultant on the best path forward. It gave no documentation evaluating the released lots.",
+      "fda_criticism": "The response was inadequate because it had no supporting documentation showing the material was free of harmful particulate matter and extraneous contamination, given the API's intended use, including possible use in sterile drug products.",
+      "fda_requested": "A comprehensive assessment and remediation plan to give the QU authority and resources, including a review of procedures, concurrent stability data for the affected lots, QU oversight, full batch review before disposition, and management support. Also an action plan for product in U.S. distribution, including customer notifications and recalls or withdrawals.",
+      "failure_quote": "The QU released lots 100017872R and 100017911C without ensuring the critical deviation was fully resolved, and any residual chemical contaminants and particulate risks were fully addressed.",
+      "criticism_quote": "You did not provide any supporting documentation that evaluated the impacted lots that you released."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "rusty corroded equipment surfaces",
+      "what_failed": "Critical povidone iodine equipment, including a blender and hoppers, was discolored and rusty. The firm had to hire a third party to remove corrosion, so contact surfaces could contaminate product with particulate such as rust.",
+      "firm_response": "The firm said its corrosion-removal method was adequate and that it would evaluate the use of plastic liners.",
+      "fda_criticism": "The response lacked scientific justification or supporting documentation that the corrosion-removal method is adequate. FDA had raised these concerns at the December 2019 inspection and the July 2020 regulatory meeting, and the firm failed to address them adequately.",
+      "fda_requested": "A full evaluation of the materials of construction of all drug contact surfaces, focused on additive, absorptive or reactive factors. Also a CAPA plan for routine management oversight of facilities and equipment.",
+      "failure_quote": "critical povidone iodine manufacturing equipment, such as the (b)(4) blender, (b)(4) , hoppers, and (b)(4) , were discolored and rusty.",
+      "criticism_quote": "Your response is inadequate, because it lacked scientific justification or supportive documentation for your assertion that (b)(4) is adequate."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "torn plastic tray liners",
+      "what_failed": "Plastic liners wrapped around trays used in a processing stage touch the povidone directly. They were tattered and torn, exposing product to plastic particulate matter.",
+      "firm_response": "The firm said it would evaluate the use of plastic liners.",
+      "fda_criticism": "FDA had raised these concerns at the December 2019 inspection and the July 2020 regulatory meeting, and the firm failed to address them adequately.",
+      "fda_requested": "A full evaluation of the materials of construction of all drug contact surfaces, focused on additive, absorptive or reactive factors. Also a CAPA plan for routine management oversight of facilities and equipment.",
+      "failure_quote": "FDA investigators observed the plastic liners were tattered and torn, exposing product to plastic particulate matter.",
+      "criticism_quote": "Furthermore, FDA raised these concerns during the December 2019 inspection and July 2020 regulatory meeting, and you have failed to adequately address them."
+    }
+  ]
+}

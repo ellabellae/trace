@@ -1,0 +1,122 @@
+{
+  "slug": "almon-healthcare-private-limited-729291-07132026",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 7133,
+    "output_tokens": 4680
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming component identity testing",
+      "what_failed": "Since 2024 the firm knowingly accepted lots of a redacted raw material that the supplier deliberately mislabeled as a different redacted material, to get around the firm's lack of a required license. It did no identity testing and used the material in API batches shipped to the United States.",
+      "firm_response": "The firm acknowledged the mislabeling practice, said it has since obtained the required license, and committed to identity testing of all future lots. It said a retrospective review of residual solvent chromatograms attributes the peaks in the affected batches to a redacted substance.",
+      "fda_criticism": "The analytical conclusions are unsubstantiated because no chromatograms or identity test results were provided. There is no risk assessment for batches already distributed to the US. The response also does not address the systemic quality failure that let the firm knowingly accept and recode mislabeled material.",
+      "fda_requested": "A comprehensive assessment and remediation plan ensuring the QU has authority and resources. It should cover the robustness of procedures, QU oversight throughout operations, final batch review before disposition, oversight of investigations, and top management support for quality.",
+      "failure_quote": "Specifically, your firm intentionally accepted lots of (b)(4) that were deliberately mislabeled by your supplier as (b)(4) .",
+      "criticism_quote": "Your response also does not address the systemic quality failure that allowed your firm to knowingly accept and recode mislabeled materials without performing identity testing."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification not performed",
+      "what_failed": "The quality unit relied on the supplier's certificate of analysis without qualifying the supplier, as its own SOP requires.",
+      "firm_response": null,
+      "fda_criticism": "The firm proposed no substantive corrective actions to fix its supplier qualification program and prevent recurrence.",
+      "fda_requested": "A comprehensive assessment and remediation plan ensuring the QU has authority and resources, including the robustness of procedures and QU oversight throughout operations.",
+      "failure_quote": "Furthermore, your QU relied on your supplier’s certificate of analysis without conducting supplier qualification as your standard operating procedure requires.",
+      "criticism_quote": "Finally, you fail to propose any substantive corrective actions to remediate your supplier qualification program to prevent a recurrence of this critical failure."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analytical method validation missing",
+      "what_failed": "In-house analytical methods were not validated, including the stability-indicating methods used to support retest dates for APIs shipped to the US.",
+      "firm_response": "The firm committed to forced degradation studies, to reassessing the retest dates, and to running validation and verification protocols for compendial and in-house methods.",
+      "fda_criticism": "The response does not comprehensively assess the laboratory systems to ensure all methods are validated or verified. No interim controls were set for ongoing production during the retrospective review.",
+      "fda_requested": "An independent assessment of the laboratory system and a remediation plan. Also requested: a list of validated or verified specifications and methods, and a plan and timelines for full chemical testing of retain samples with a summary of results. FDA further asked for a stability program CAPA and confirmation of retest dates using a revalidated stability-indicating method.",
+      "failure_quote": "Specifically, you did not validate the in-house analytical methods, including the stability-indicating methods, used to support the (b)(4) retest dates for your products shipped to the United States.",
+      "criticism_quote": "Your response is inadequate because it fails to comprehensively assess your laboratory systems to ensure that all test methods are appropriately validated or verified."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "method transfer verification inadequate",
+      "what_failed": "An analytical method transferred from the contract testing laboratory was not adequately implemented and verified. The in-house version, used for routine and stability testing of a redacted API, failed to detect multiple unknown impurities that the lab's validated method found.",
+      "firm_response": "The firm attributed the discrepancy to an incorrectly set processing threshold and provided reprocessed data suggesting the results are now comparable.",
+      "fda_criticism": "The firm explained the threshold differences but did not address whether the methods are truly equivalent.",
+      "fda_requested": "An independent assessment of the laboratory system and a remediation plan, plus a list of validated or verified methods. FDA also asked for retain sample testing of distributed batches.",
+      "failure_quote": "Your implemented method was unable to detect multiple unknown impurities that your CTL’s validated method identified.",
+      "criticism_quote": "Additionally, while you attempt to explain the threshold differences between the CTL and the in-house verification study for (b)(4) , you fail to address whether the methods are truly equivalent."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "residue on cleaned equipment",
+      "what_failed": "The investigator saw particles on product contact surfaces, including the lid, of non-dedicated equipment. Liquid was also draining from equipment documented as \"empty and cleaned.\"",
+      "firm_response": "The firm attributed the residues to the previous batch of the same non-US API, saying only gross cleaning is done between batches in a campaign, and concluded there was no carryover risk.",
+      "fda_criticism": "The firm addressed only some of the particles and did not test the observed liquid or other deposits. It did not extend the investigation to other equipment or do a retrospective review of released batches.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness, covering residue identity, other equipment, and released product. FDA also asked for cleaning validation improvements based on worst-case conditions and updated cleaning SOPs.",
+      "failure_quote": "For example, our investigator observed (b)(4) and (b)(4) particles on product contact surfaces, including the lid and (b)(4) of (b)(4) , and (b)(4) liquid draining from the (b)(4) even though the (b)(4) was documented as “empty and cleaned.”",
+      "criticism_quote": "It addresses only the (b)(4) particles observed in the (b)(4) , attributing them to a non-U.S. API campaign, while failing to test the observed (b)(4) liquid and other particle deposits."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning records not maintained",
+      "what_failed": "No cleaning records were kept for a non-dedicated product transfer pipe.",
+      "firm_response": "The firm said the transfer pipe is dedicated, concluded there is no cross-contamination risk, and confirmed it does not use cleaning logs.",
+      "fda_criticism": "The claim that the pipe is dedicated is unsubstantiated and contradicts what was said during the inspection.",
+      "fda_requested": "An independent retrospective cleaning effectiveness assessment covering all manufacturing equipment, and updated cleaning SOPs.",
+      "failure_quote": "Additionally, your firm failed to maintain cleaning records for a non-dedicated (b)(4) product transfer pipe.",
+      "criticism_quote": "Your claim that the (b)(4) transfer pipe is dedicated to a (b)(4) is unsubstantiated and contradicts information provided during the inspection."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning verification inadequate",
+      "what_failed": "The cleaning verification report for a redacted piece of equipment covered only batch-to-batch cleaning, not product changeover. It did not scientifically justify product selection or residue limits based on solubility, difficulty of cleaning and toxicity, as the firm's procedure requires.",
+      "firm_response": "The firm stated it \"executed cleaning validation/verification activities for selected products\" made on shared equipment.",
+      "fda_criticism": "The firm did not explain why validation was limited to selected products and gave no documentation showing its cleaning removes residues.",
+      "fda_requested": "Cleaning validation program improvements covering worst-case toxicity, potency, solubility, difficulty of cleaning, swab locations and hold times, plus updated cleaning SOPs.",
+      "failure_quote": "It also lacked scientific justification for product selection and residue limit calculations based on solubility, difficulty of cleaning, and toxicity, as required by your cleaning validation procedure.",
+      "criticism_quote": "Further, you do not explain why cleaning validation was limited to selected products, nor do you provide supporting documentation to support or demonstrate that your cleaning practices adequately remove product residues."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "No formal cleaning validation had been performed and no maximum allowable carryover limit had been set, despite the firm's procedure requiring both, on equipment shared by multiple APIs.",
+      "firm_response": "The firm stated it \"executed cleaning validation/verification activities for selected products\" made on shared equipment.",
+      "fda_criticism": "The firm did not explain why validation was limited to selected products and gave no documentation showing its cleaning removes residues.",
+      "fda_requested": "Cleaning validation program improvements based on worst-case conditions, an independent retrospective assessment of cleaning effectiveness, and updated cleaning SOPs.",
+      "failure_quote": "Your firm affirmed to our investigator that no formal cleaning validation has been performed and that you have not established a maximum allowable carryover limit as required by your procedure.",
+      "criticism_quote": "Further, you do not explain why cleaning validation was limited to selected products, nor do you provide supporting documentation to support or demonstrate that your cleaning practices adequately remove product residues."
+    }
+  ]
+}

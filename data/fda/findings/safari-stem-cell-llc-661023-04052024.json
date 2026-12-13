@@ -1,0 +1,124 @@
+{
+  "slug": "safari-stem-cell-llc-661023-04052024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8853,
+    "output_tokens": 1972
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "missing production procedures",
+      "what_failed": "No written procedures describing the manufacture of stem cells from umbilical cord and bone marrow.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "You have not established written procedures that describe the manufacture of stem cells from umbilical cord and bone marrow.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm did not validate manufacturing processes for isolating stem cells from culture expanded adipose tissue, umbilical cord, and bone marrow; no in-process control procedures established.",
+      "firm_response": null,
+      "fda_criticism": "In-process control procedures are required to monitor output and validate performance of processes that may cause variability in in-process material and drug product.",
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "Our investigation found that you do not validate the manufacturing processes for isolating the stem cells derived from culture expanded adipose tissue, umbilical cord, and bone marrow.",
+      "criticism_quote": "You are required to establish such control procedures to monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)"
+      ],
+      "failure_type": "sterility testing not performed",
+      "what_failed": "No appropriate laboratory testing, including sterility testing, on batches of stem cell products given intravenously or intrathecally.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "you failed to perform appropriate laboratory testing, including sterility testing, on at least (b)(4) batches of the stem cell products derived from adipose tissue, umbilical cord, and bone marrow which are administered intravenously or intrathecally.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "no environmental monitoring",
+      "what_failed": "No environmental monitoring system in the aseptic processing area where stem cell products are made.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "your firm has not established a system for environmental monitoring in the aseptic processing area where stem cell products derived from adipose tissue, umbilical cord, and bone marrow are manufactured.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "no release specifications",
+      "what_failed": "No written specifications or procedures defining analytical or documentation criteria for release of stem cell batches.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "there are no written specifications or procedures that define all analytical or documentation criteria for release for distribution of (b)(4) batches of stem cells derived from adipose tissue, umbilical cord, and bone marrow.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 6,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)",
+        "21 CFR 211.67(c)"
+      ],
+      "failure_type": "no cleaning procedures",
+      "what_failed": "No written cleaning procedures for manufacturing the culture expanded allogeneic adipose-derived cell product, and no cleaning records kept.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "You do not have written cleaning procedures for the manufacturing of your culture expanded allogeneic adipose-derived animal cell product.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 7,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.198(a)",
+        "21 CFR 211.180(e)(2)"
+      ],
+      "failure_type": "no complaint procedures",
+      "what_failed": "No written procedures for handling or investigating complaints.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "Our investigation found that you do not have written procedures for handling or investigating complaints.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 8,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.188(b)"
+      ],
+      "failure_type": "incomplete batch records",
+      "what_failed": "Batch production records lacked documentation of each significant manufacturing step and who performed it for stem cell products.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Notify FDA within 15 working days of specific steps taken to address violations, with preventive steps and copies of documentation.",
+      "failure_quote": "your batch production records do not include documentation of the accomplishment of each significant step in the manufacture, processing, packing, or holding your products",
+      "criticism_quote": null
+    }
+  ]
+}

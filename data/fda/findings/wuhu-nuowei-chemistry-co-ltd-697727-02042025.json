@@ -1,0 +1,81 @@
+{
+  "slug": "wuhu-nuowei-chemistry-co-ltd-697727-02042025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6254,
+    "output_tokens": 1949
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test methods not equivalent to USP",
+      "what_failed": "The firm used impurity test methods based on the Chinese Pharmacopeia and did not establish that they are equivalent to or better than the current USP compendial methods.",
+      "firm_response": "Provided an updated method verification report and supporting data for impurity testing.",
+      "fda_criticism": "The response gave no information showing the method is equivalent to or better than the USP method, and did not characterize the impurity profile of the API to show it poses no safety risk.",
+      "fda_requested": "Commit to using current USP methods until alternatives are shown equivalent or better; provide a comprehensive equivalence study; retest all reserve samples of APIs released to the U.S. market with a validated method; provide an action plan for quality and patient safety risks; provide a procedure for investigating laboratory deviations.",
+      "failure_quote": "Your test method for impurities analysis for (b)(4) is based on methods and specifications in the Chinese Pharmacopeia. However, you failed to establish that these test methods are equivalent to or better than the current United States Pharmacopeia (USP) compendial methods.",
+      "criticism_quote": "Your response is inadequate because it did not provide any information to demonstrate that your method is equivalent to or better than the USP compendial method."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)",
+        "FD&C Act 501(b)"
+      ],
+      "failure_type": "impurity specifications exceed USP",
+      "what_failed": "The firm's limits for any single impurity and total impurities were looser than the USP limits, and a lot shipped to the U.S. exceeded the USP single-impurity limit, making the drug adulterated.",
+      "firm_response": "Provided an updated method verification report and supporting data for impurity testing.",
+      "fda_criticism": "The response did not characterize the impurity profile of the API to show it poses no potential safety risk to patients.",
+      "fda_requested": "Commit to using current USP methods; retest reserve samples of all APIs released to the U.S. market with a validated method; provide an action plan for risks to APIs in U.S. distribution, including notifications, recalls or withdrawals.",
+      "failure_quote": "Specifically, your specification limits for any single impurity ( (b)(4) %) and for total impurities ( (b)(4) %) exceed the USP specification limits of (b)(4) % and (b)(4) %, respectively.",
+      "criticism_quote": "Your response also did not characterize the impurity profile of (b)(4) manufactured at your facility to demonstrate that your API does not pose a potential safety risk to patients."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "release testing omitted related compounds",
+      "what_failed": "Release testing did not include redacted related compounds that the USP requires.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Retest reserve samples of all APIs released to the U.S. market using a validated method such as USP.",
+      "failure_quote": "Further, your release testing did not include the related compound (b)(4) and (b)(4) , as required by the USP.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate stability data",
+      "what_failed": "The quality unit did not ensure adequate stability data supported the retest date; stability data tables existed for two lots but no raw data records could be provided.",
+      "firm_response": "Provided stability test data for one lot shipped to the United States.",
+      "fda_criticism": "The response did not provide analytical testing data for the two lots used to support the retest date, nor any other data supporting retest dates.",
+      "fda_requested": "Provide an independent assessment and CAPA plan for the stability program (stability-indicating methods, studies in marketed container-closure, ongoing program, defined attributes per timepoint) and all related procedures.",
+      "failure_quote": "While you provided stability data tables for (b)(4) lots (b)(4) and (b)(4) , you were unable to provide any records of raw data pertaining to these batches.",
+      "criticism_quote": "You did not provide the analytical testing data for lots (b)(4) and (b)(4) that was used to support your (b)(4) retest date, nor any other data to support your retest dates."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation inadequate",
+      "what_failed": "The cleaning protocol for a redacted tank had no carryover residue acceptance criteria; the firm relied on visual inspection and had no analytical or microbiological data supporting cleaning efficacy.",
+      "firm_response": "Provided an updated cleaning protocol and report for the tank with supporting microbiological data.",
+      "fda_criticism": "The firm did not consider analytical testing of potential carryover residues to show the cleaning is effective, and gave no cleaning procedures for other equipment used to make its APIs.",
+      "fda_requested": "Improve the cleaning validation program addressing worst-case conditions, describe change management steps for new equipment or products, summarize updated SOPs for cleaning verification and validation, and provide a cross-contamination risk evaluation for APIs in U.S. distribution.",
+      "failure_quote": "Instead, you relied on visual inspection to determine cleanliness of your equipment and could not provide any analytical or microbiological data to support the efficacy of your cleaning procedures.",
+      "criticism_quote": "Your response is inadequate because you did not consider performing analytical testing of potential carryover residues to demonstrate that your cleaning procedure is effective."
+    }
+  ]
+}

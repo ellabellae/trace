@@ -1,0 +1,68 @@
+{
+  "slug": "centaur-pharmaceuticals-private-ltd-655231-07252023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6844,
+    "output_tokens": 1903
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Cleaning and maintenance of non-dedicated equipment was inadequate. Residues of apparently different products, including multiple active ingredients, were found on product contact and other surfaces. Some sections had not been cleaned or examined since installation over 14 years ago. Placebo batch samples also showed active ingredient cross-contamination.",
+      "firm_response": "The firm took the shared equipment out of service, cleaned, replaced and improved the equipment, revised cleaning procedures, and added inspection of cleanliness. It ran placebo batches and concluded there was no quality impact on distributed alprazolam and clobazam batches and no risk to patients.",
+      "fda_criticism": "Cross-contamination is not uniform, so the control and placebo testing did not scientifically prove the products are free of contaminants. The firm did not adequately address contamination on product contact surfaces and did not acknowledge that other locations and sampling might show higher contamination.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness and a CAPA plan. Also improvements to cleaning validation covering worst-case conditions, updated SOPs, and a holistic review of cleaning procedures and validation for all equipment.",
+      "failure_quote": "Your firm acknowledged that sections of the (b)(4) , (b)(4) , and (b)(4) have not been cleaned or examined for cleanliness since they were installed over 14 years ago.",
+      "criticism_quote": "Cross-contamination is not uniform, and your testing of control samples and placebo batches failed to scientifically prove your products are free of contaminants from your visibly dirty equipment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "faulty equipment causing backflow",
+      "what_failed": "Redacted components were missing or faulty and material flowed back, contaminating equipment. A manually operated component in one piece of equipment was always left open, and powder built up from backflow during operation.",
+      "firm_response": "The firm said it cleaned, replaced and improved processing and cleaning equipment and took shared equipment out of service.",
+      "fda_criticism": "Robust design, cleaning and maintenance of equipment is critical to prevent cross-contamination. The firm's response did not adequately address the contamination.",
+      "fda_requested": "A retrospective assessment of cleaning effectiveness including other equipment that may have been improperly cleaned. A CAPA plan with remediation of cleaning processes and practices.",
+      "failure_quote": "You also indicated the buildup of powder inside the (b)(4) and (b)(4) of this equipment was caused by the back flow of materials during equipment (b)(4) .",
+      "criticism_quote": "Robust design, cleaning, and maintenance of this and other equipment is critical to prevent cross-contamination."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "inadequate cleaning procedures",
+      "what_failed": "The quality unit allowed a cleaning procedure that lacked requirements to clean certain equipment not cleaned in over 14 years. Its visual cleanliness procedure also failed to identify visible contamination.",
+      "firm_response": "The firm said it improved its visual verification standards for equipment part cleanliness, documented the verification in cleaning records, and updated cleaning procedures.",
+      "fda_criticism": "The firm gave no evidence of CAPA to ensure written procedures are adequately written and reviewed before being implemented.",
+      "fda_requested": "An independent assessment and remediation plan so the quality unit has authority and resources, covering procedure robustness, oversight of operations, batch review before disposition, and investigation oversight.",
+      "failure_quote": "Your procedure to clean (b)(4) lacked sufficient requirements to clean (b)(4) and (b)(4) , which had not been cleaned since they were installed more than 14 years ago.",
+      "criticism_quote": "You failed to provide evidence you have implemented CAPA measures to ensure written procedures are sufficiently written and reviewed for adequacy prior to implementing."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "inadequate stability investigation",
+      "what_failed": "The quality unit did not adequately investigate extraneous HPLC peaks in long-term stability dissolution samples. It attributed them to excipient interference and concluded no quality impact without a scientific explanation.",
+      "firm_response": "The firm performed further investigations and concluded the inconsistent peaks were due to insufficient saturation of the filter used to prepare samples.",
+      "fda_criticism": "The firm lacked an appropriate assessment of its procedures for investigating discrepancies. It gave no evidence of sufficient corrective actions or interim controls to ensure adequate root cause determination, CAPA and effectiveness checks.",
+      "fda_requested": "A comprehensive assessment and action plan for the system for investigating deviations, discrepancies, complaints, OOS results and failures. Also an independent assessment of all test methods, including whether stability methods are stability-indicating.",
+      "failure_quote": "Your QU failed to adequately investigate extraneous peaks observed in long-term stability samples tested for dissolution by high-performance liquid chromatography (HPLC).",
+      "criticism_quote": "You lacked an appropriate assessment of your procedures for investigating discrepancies."
+    }
+  ]
+}

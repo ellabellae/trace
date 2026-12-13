@@ -1,0 +1,152 @@
+{
+  "slug": "eyepoint-pharmaceuticals-inc-679747-07122024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8400,
+    "output_tokens": 3641
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "atypical result not investigated",
+      "what_failed": "An atypically high release rate for a drug core in YUTIQ batch 2022-00008 was averaged and reported without comment or investigation. The batch was released and later drew two complaints about lack of therapeutic effect.",
+      "firm_response": "Committed to add a specification for individual core release rate based on standard deviations from the specification.",
+      "fda_criticism": "No scientific justification was given for the proposed acceptance criterion, and the firm did not commit to investigate other batches with atypical individual core release rates.",
+      "fda_requested": "Retrospective review of all OOS and unexplained discrepancy investigations over three years, and a retrospective review of historical release rate results to identify atypical results.",
+      "failure_quote": "You did not investigate an atypically high release rate value for (b)(4) drug cores tested during release testing of the YUTIQ (fluocinolone acetonide intravitreal implant, 0.18 mg) drug product batch 2022-00008.",
+      "criticism_quote": "However, you do not provide scientific justification for this acceptance criterion. You also do not commit to investigate and assess the impact of atypical release rates for individual cores observed in finished product testing for all similarly affected batches."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "no preventive action identified",
+      "what_failed": "Investigations into three roof leaks that let moisture into environmentally controlled manufacturing areas since July 2023 identified no long-term preventive actions.",
+      "firm_response": "Committed to work with the building owner on a comprehensive roof assessment.",
+      "fda_criticism": "The firm did not commit to regular facility inspections, including of roofs, to ensure proper maintenance and suitability for manufacturing.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, including prompt detection of problems, effective repairs, and adherence to preventive maintenance.",
+      "failure_quote": "investigations into three roof leaks, which resulted in moisture ingress to environmentally controlled manufacturing areas since July 2023, did not identify any long-term preventive action(s).",
+      "criticism_quote": "You do not commit to establish regular facility inspections to assure an appropriate state of maintenance and continued suitability to manufacture drug products, including and not limited to the inspection of roof(s)."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "untimely OOS investigation",
+      "what_failed": "OOS investigation OOS-23-003 into YUTIQ batch 2023-00008 failing release rate stayed open past its due date with no documented extension. The firm kept manufacturing and releasing other batches before determining whether they were affected.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not complete the investigation in time to determine whether other batches were similarly affected. FDA also found the firm's overall investigation response inadequate.",
+      "fda_requested": "An independent assessment of the investigation system with a remediation plan, and a retrospective review of OOS and discrepancy investigations over three years.",
+      "failure_quote": "The (b)(4) investigation was due by December 12, 2023,and remained open through February 8, 2024, despite no documentation of an extension.",
+      "criticism_quote": "Investigations were not consistently conducted in a timely manner to ensure other batches of the same product were not similarly affected."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "inadequate process validation",
+      "what_failed": "The YUTIQ process, including mixing that supplies the active substance, was studied on a single batch. The sampling plan did not demonstrate blend uniformity, and an abnormally low yield of about 30% was not investigated.",
+      "firm_response": "Retrospectively reviewed past batches instead of doing validation studies.",
+      "fda_criticism": "The retrospective review did not scientifically establish blend uniformity or other critical process indicators, and the firm did not commit to further process performance qualification studies.",
+      "fda_requested": "A summary of the validation program, a PPQ timeline for each marketed product, PPQ protocols, and equipment qualification procedures.",
+      "failure_quote": "This did not scientifically demonstrate blend uniformity due to a sampling plan that failed to take into account the depth of the mixing bowl, and lacked justification for the number of samples collected",
+      "criticism_quote": "In lieu of process validation studies, you attempted to retrospectively review past batches without scientifically establishing blend uniformity and other critical process performance indicators."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "equipment operated outside parameters",
+      "what_failed": "Machines applying the silicone cap and the release-rate-controlling polyvinyl alcohol cap ran at air line pressures below the vendor and procedure minimum. The vendor said this may give inconsistent deposits that affect drug delivery.",
+      "firm_response": "Committed to review all master batch records for unspecified critical control parameters and revise them.",
+      "fda_criticism": "The firm did not scientifically establish machine reliability at sub-minimum pressure for released batches, and did not investigate why the batch record lacked this critical parameter.",
+      "fda_requested": "A remediation plan for management oversight and process control, including equipment suitability and process capability.",
+      "failure_quote": "The (b)(4) machine vendor stated operation of the machines with air supply line pressures below (b)(4) may not yield a consistent deposit.",
+      "criticism_quote": "However, you do not scientifically establish the reliability of the (b)(4) machines when operated at sub-minimum air supply pressure for batches of YUTIQ that were released and distributed"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "statistical control charts not generated",
+      "what_failed": "Manufacturing and Engineering did not generate the statistical process control charts required by procedure. Charts made during the inspection revealed four unrecognized adverse trends needing investigation.",
+      "firm_response": "Committed to follow the procedure requiring control charts.",
+      "fda_criticism": "The firm did not commit to investigate why the procedure was not followed.",
+      "fda_requested": "Investigations into personnel failing to follow procedures for generating control charts used to trigger investigation of adverse trends.",
+      "failure_quote": "Your Manufacturing Operations and Engineering organizations did not generate statistical process control charts to monitor manufacturing process performance (and control) as required by procedure.",
+      "criticism_quote": "but you do not commit to investigate why this procedure was not followed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "undocumented dispenser tip wiping",
+      "what_failed": "Operators wiped dispenser tips of the capping machines with a cleanroom wipe after each core, a practice no procedure describes.",
+      "firm_response": "Committed to add a wiping instruction to the YUTIQ master batch record.",
+      "fda_criticism": "The firm did not explain the significance of the practice or evaluate the risk of not performing it.",
+      "fda_requested": null,
+      "failure_quote": "Operators were observed to wipe the (b)(4) machine dispenser tips with a cleanroom wipe after each use on an individual core.",
+      "criticism_quote": "but you do not explain the significance of this practice in the manufacturing process or evaluate the risk of not performing this step."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "written procedure not followed",
+      "what_failed": "Operators placed items used to remove debris from cut cores directly on YUTIQ manufacturing tables, contrary to the written procedure. The firm had committed to correct this after the 2021 inspection.",
+      "firm_response": "Committed to retrain operators on handling of the items.",
+      "fda_criticism": "The firm did not investigate why previous commitments failed or discuss quality unit oversight of manufacturing operations.",
+      "fda_requested": "Investigations into personnel failing to follow procedures for handling of the items.",
+      "failure_quote": "Operators did not follow the written procedure as they were observed to place (b)(4) used to remove debris from cut cores directly on tables where the YUTIQ implants are manufactured.",
+      "criticism_quote": "but you do not investigate why previous commitments to address this practice failed or discuss the implementation of quality unit oversight of manufacturing operations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "100% Manual Visual Inspection",
+      "rules_cited": [
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "no visual inspection action levels",
+      "what_failed": "Procedures for 100% manual visual inspection lack action levels for individual and cumulative defects. A YUTIQ batch had many cores rejected for poor PVA caps with no investigation.",
+      "firm_response": "Committed to establish action levels for defects found in visual inspection.",
+      "fda_criticism": "The firm gave neither the actual action levels nor an implementation date, and did not commit to investigate the high rejection rate or other similarly affected batches.",
+      "fda_requested": "An independent assessment of in-process monitoring and sampling, and investigations into batches released despite high rejection counts at visual inspection.",
+      "failure_quote": "Your procedures governing the conduct of 100% manual visual inspection of in-process materials and finished drug products lack action levels for significant individual as well as cumulative defects",
+      "criticism_quote": "You commit to establish relevant action levels for defects identified during 100% manual visual inspection, but you do not provide the actual action levels or the date by which this change will be implemented."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Drug Core Release Rate Testing",
+      "rules_cited": [
+        "21 CFR 211.110(a)"
+      ],
+      "failure_type": "analytical procedure not followed",
+      "what_failed": "Centrifuge tubes holding YUTIQ cores for release rate testing were incubated differently than the analytical procedure required. This could bias results toward a slower release rate.",
+      "firm_response": null,
+      "fda_criticism": "The required incubation approximates the physiological temperature of the eye, and the deviation can artificially bias results toward slower release.",
+      "fda_requested": "An independent assessment of laboratory practices, and an investigation into the impact on release rate data supporting applications, validations, and released batches within expiry.",
+      "failure_quote": "Analytical procedures for the evaluation of finished product critical quality attributes are not consistently followed.",
+      "criticism_quote": "can artificially bias test results towards a slower release rate."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "amneal-pharmaceuticals-llc-709894-08272025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7128,
+    "output_tokens": 2429
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "particulate investigation inadequate, batches released",
+      "what_failed": "Two ropivacaine injection batches in polypropylene bags exceeded visual inspection acceptance criteria for particulates. The firm blamed the bags, then released the batches on an additional inspection and a risk assessment that downplayed the severity for an epidural product.",
+      "firm_response": "The firm filed a Field Alert Report on March 26, 2025 and recalled two lots on April 18, 2025. It also submitted a health hazard assessment.",
+      "fda_criticism": "The risk assessment minimized the severity of particulates in a product that can be given epidurally and ignored route of administration and patient population. The firm's actions came only after FDA identified the problems, and the health hazard assessment also minimized the risk.",
+      "fda_requested": "Assess the overall investigation system and provide a remediation plan. Provide interim controls to keep lots essentially free of visible particulates. Revise risk assessment procedures to cover route of administration, patient population and particle characteristics. Train relevant personnel.",
+      "failure_quote": "However, your risk assessment was inadequate as it minimized the severity associated with particle contamination in a sterile injectable drug product that can be administered into the epidural space.",
+      "criticism_quote": "However, these actions were initiated only after FDA identified these problems during the current inspection."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "recurring particulate CAPA lacking",
+      "what_failed": "The firm knew for over a year that its vendor's polypropylene bags shed white fibers, having rejected batches in late 2022 and early 2023. It kept using the bags without effective CAPA.",
+      "firm_response": null,
+      "fda_criticism": "The firm knew of the risk and continued using the bags without appropriate corrective and preventive action to prevent recurrence. Visible particulates should be avoided through preventive measures in process design and production controls.",
+      "fda_requested": "Review all material suppliers and the supplier qualification program independently. Provide systemic CAPA for the vendor qualification program to prevent use of unsuitable components, containers and closures.",
+      "failure_quote": "However, you continued to use these polypropylene bags to produce sterile injectable drug products and did not implement appropriate corrective action and preventive action (CAPA) to prevent recurrence.",
+      "criticism_quote": "Visible particulates in injectable products should be avoided through appropriate preventive measures built into your process design and production controls."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "relaxed defect acceptance limits",
+      "what_failed": "Because of high particulate rates in bag lots from an unreliable vendor, the firm relaxed its major defect and overall rejection limits so that poor-quality bags could still be used for parenteral batches.",
+      "firm_response": "The firm said it would revise its major and total defect limits for bag visual inspection and reject batches failing its acceptable quality limit.",
+      "fda_criticism": "Raising lot acceptance limits to excessive levels so unsuitable bags can be used is unacceptable. The revised defect levels remain unacceptably high.",
+      "fda_requested": "Have a third party review the defect categorization of the visual inspection program, including critical, major and minor defects.",
+      "failure_quote": "You implemented these significantly relaxed limits due to the high rate of particulate contamination in polypropylene bag lots received from your unreliable vendor.",
+      "criticism_quote": "It is unacceptable to increase lot acceptance specifications to excessive levels to enable use of unsuitable polypropylene bags received from your supplier."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "endotoxin test technique deficiencies",
+      "what_failed": "During bacterial endotoxin testing, the analyst did not fully discharge the micropipette solution when preparing water for injection samples. Gel-clot tubes were moved from the incubator to waste in one rapid motion with no pause to check gel firmness.",
+      "firm_response": "The firm revised procedures, trained staff, retested reserve samples of potentially impacted products and bought new equipment to increase laboratory automation.",
+      "fda_criticism": "The response was inadequate because its scope was limited to the specific observations. The firm did not evaluate other laboratory operations for similar deficiencies or address further automation opportunities.",
+      "fda_requested": "Assess laboratory practices, procedures, methods, equipment, documentation and analyst competencies. Provide a remediation and effectiveness plan.",
+      "failure_quote": "Failure to completely discharge the micropipette solution during preparation of water for injection samples, which may compromise the accuracy and reproducibility of the test results.",
+      "criticism_quote": "Your response is inadequate due to its limited scope, which primarily addressed the specific deficiencies identified during the FDA inspection."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "inadequate second-person verification",
+      "what_failed": "The second analyst could not observe the gel-clot reading because the primary analyst assessed it so quickly, yet still signed off on the verification.",
+      "firm_response": "The firm revised procedures, trained staff, retested reserve samples and bought automation equipment.",
+      "fda_criticism": "The response was limited to the specific deficiencies and did not evaluate other laboratory operations for similar problems.",
+      "fda_requested": "Assess laboratory practices, procedures, methods, equipment, documentation and analyst competencies. Provide a remediation and effectiveness plan.",
+      "failure_quote": "Despite this basic deficiency, the secondary analyst signed off on the verification.",
+      "criticism_quote": "You did not conduct a comprehensive evaluation to determine if similar deficiencies exist in other laboratory operations or address additional opportunities for laboratory equipment automation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "endotoxin documentation practices inadequate",
+      "what_failed": "Endotoxin results for water for injection were recorded non-contemporaneously for negative samples, and a passing result was assigned to a positive control before the result was observed and confirmed.",
+      "firm_response": "The firm revised procedures, trained staff, retested reserve samples and bought automation equipment.",
+      "fda_criticism": "The response was limited in scope and did not evaluate other laboratory operations for similar documentation deficiencies.",
+      "fda_requested": "Assess all documentation systems across manufacturing and laboratory operations. Provide a CAPA plan to ensure records are attributable, legible, complete, original, accurate and contemporaneous.",
+      "failure_quote": "Inadequate documentation practices when recording sample results of bacterial endotoxin tests for water for injection, including non-contemporaneous documenting of negative sample results",
+      "criticism_quote": "It is imperative that your organization conducts a more thorough and systemic review of all laboratory processes, testing methodologies, equipment capabilities, and documentation practices"
+    }
+  ]
+}

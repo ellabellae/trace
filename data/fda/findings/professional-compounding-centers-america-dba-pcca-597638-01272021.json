@@ -1,0 +1,73 @@
+{
+  "slug": "professional-compounding-centers-america-dba-pcca-597638-01272021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10436,
+    "output_tokens": 1858
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Receipt of Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 301(c)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "receipt of import-alert drugs",
+      "what_failed": "The firm received drugs in July 2018 from a redacted supplier whose drugs were later listed on Import Alert 66-40 for significant CGMP deviations, making them adulterated.",
+      "firm_response": null,
+      "fda_criticism": "The supplier's drugs were adulterated due to CGMP deviations, and receiving and delivering them violates section 301(c).",
+      "fda_requested": "Provide lot numbers, distribution dates, customers, and notification of customers; submit a plan to prevent receipt of adulterated drugs, including supplier program evaluation, audits, and reconciliation of drugs from import-alert firms.",
+      "failure_quote": "Your receipt in interstate commerce of adulterated drugs (i.e., those listed on an import alert) and the delivery or proffered delivery thereof, is a violation of section 301(c) of the FD&C Act, 21 U.S.C. 331(c).",
+      "criticism_quote": "For manufacturers whose drugs are listed on IA 66-40 for failure to conform to CGMP within the meaning of section 501(a)(2)(B), FDA has evidence that the drugs listed in the import alert appear to be adulterated."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Other Drug Suppliers in Your Supply Chain with a History of Non-Compliance",
+      "rules_cited": [
+        "FD&C Act 301(c)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "noncompliant supplier base",
+      "what_failed": "At least 23 other API suppliers used by the firm had been subject to FDA regulatory action, such as import alerts or warning letters, for adulterated drugs, creating a pattern of adulterated drugs in the supply chain.",
+      "firm_response": null,
+      "fda_criticism": "FDA found a pattern of drug manufacturers with serious CGMP or other adulteration violations in the supply chain, and the firm is responsible for ensuring the drugs it distributes meet CGMP.",
+      "fda_requested": "Provide lot numbers, distribution dates, customers, and notification of customers for drugs from the 23 facilities; provide a detailed plan including supplier program evaluation, audits, and reconciliation of import-alert drugs.",
+      "failure_quote": "FDA has, in the past, taken regulatory action against at least 23 of your other API suppliers for the manufacture of adulterated drugs under section 501 of the FD&C Act",
+      "criticism_quote": "Considering that FDA has found a pattern of drug manufacturers with serious CGMP or other adulteration violations in your supply chain"
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulteration and Misbranding of Glycerin API",
+      "rules_cited": [
+        "FD&C Act 501(b)",
+        "FD&C Act 501(a)(2)(B)",
+        "FD&C Act 502(e)(3)(B)",
+        "FD&C Act 502(g)",
+        "21 CFR 299.5"
+      ],
+      "failure_type": "incomplete glycerin identity testing",
+      "what_failed": "The firm's identity testing of repackaged glycerin USP was incomplete and could not detect DEG and EG at USP limits, so conformance to the compendial identity standard was not shown.",
+      "firm_response": "The firm said it tested each lot for identity, that suppliers had tested each lot, that it qualified the supplier using a third-party lab, and that DEG/EG testing is superfluous and not required. It committed to requalify its supplier periodically.",
+      "fda_criticism": "The identity test cannot detect DEG/EG contamination. The firm does not independently verify supplier reports, and relying solely on the COA is inadequate. It is unclear whether requalification would include an adequate identity test.",
+      "fda_requested": "Provide an update on implementing DEG and EG testing for all glycerin lots, a risk assessment of unexpired glycerin-containing drug products in the U.S. market, and test results of reserve samples of all glycerin lots for DEG and EG.",
+      "failure_quote": "While your (b)(4) test using (b)(4) can identify glycerin, it is not an adequate test for detecting DEG and EG in glycerin at USP specified limits.",
+      "criticism_quote": "Relying solely on the manufacturer’s COA is not adequate to comply with applicable requirements as described above."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Misbranding Due to False or Misleading Labeling of Drug Products",
+      "rules_cited": [
+        "FD&C Act 502(a)",
+        "21 CFR 201.1(h)(2)"
+      ],
+      "failure_type": "misleading manufacturer labeling",
+      "what_failed": "Labels on repackaged/relabeled API (tramadol HCl, fentanyl citrate, buprenorphine HCl, morphine sulfate) bore only the firm's name without stating its role, though other firms manufactured the API.",
+      "firm_response": null,
+      "fda_criticism": "Labels with only the PCCA name falsely represent that PCCA is the sole manufacturer, making the products misbranded.",
+      "fda_requested": null,
+      "failure_quote": "Because these API labels bear only the PCCA name without further qualifications, the labels falsely represent that PCCA is the sole drug manufacturer.",
+      "criticism_quote": "Because these API labels bear only the PCCA name without further qualifications, the labels falsely represent that PCCA is the sole drug manufacturer."
+    }
+  ]
+}

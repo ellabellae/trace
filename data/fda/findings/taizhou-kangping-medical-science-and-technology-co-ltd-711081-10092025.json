@@ -1,0 +1,64 @@
+{
+  "slug": "taizhou-kangping-medical-science-and-technology-co-ltd-711081-10092025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5795,
+    "output_tokens": 1495
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterility assurance missing",
+      "what_failed": "Products labeled as sterile were not sterilized, as the firm confirmed, and no sterility testing was done. Release testing was only microbial limits under USP <61>.",
+      "firm_response": "The firm confirmed in its May 10, 2025 response that the product is nonsterile. After a July 16, 2025 teleconference, it agreed to recall all affected product within expiry in U.S. distribution.",
+      "fda_criticism": "Products labeled sterile must have controls to ensure sterility, and drugs purported to be sterile must meet CGMP requirements including sterility assurance.",
+      "fda_requested": null,
+      "failure_quote": "The inspection documented that you do not perform sterility testing of the drug product, and that the Specification and Analysis Method on (b)(4) tests the Finished Product Quality Standards to Microbial Limits USP <61> method",
+      "criticism_quote": "Drugs purported to be sterile must comply with applicable 21 CFR 211 CGMP requirements (including sterility assurance)."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "unsound HPLC test method",
+      "what_failed": "HPLC assay analyses lacked proper system suitability per USP <621> before sample injection. The standard curve was run at an infrequent interval, which can mask system drift and performance problems.",
+      "firm_response": "The firm committed to running the standard curve at the same time as each sample test, but did not extend this to the GC assay.",
+      "fda_criticism": "The response is inadequate because the firm did not commit to extending the same-time standard curve to gas chromatography, which is used for assay content.",
+      "fda_requested": "A comprehensive investigation of data inaccuracies, a risk assessment of the effects on drug quality, and a global CAPA plan ensuring data reliability.",
+      "failure_quote": "Your high-performance liquid chromatography (HPLC) analyses for (b)(4) Assay Content lacked an appropriate determination of system suitability, as outlined in USP <621>, before sample injections.",
+      "criticism_quote": "However, your response is inadequate because you have not committed to ensuring that standard curves (linear solution tests) performed “ at the same time with each sample test ” are extended to include gas chromatography (GC)"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "lab data integrity controls",
+      "what_failed": "Excel worksheets used for chromatogram calculations were deleted or not retained, and were not validated or controlled. GC and HPLC workstation accounts were shared by job title, and the sole analyst held administrative privileges.",
+      "firm_response": null,
+      "fda_criticism": "The quality system does not adequately ensure the accuracy and integrity of data supporting the safety, effectiveness, and quality of the drugs.",
+      "fda_requested": "A comprehensive investigation of data inaccuracies and their root causes, a risk assessment of the effects on drug quality, and a global CAPA plan ensuring data reliability.",
+      "failure_quote": "Excel worksheets used to perform chromatogram calculations were not retained, and access accounts to the GC and HPLC workstations were shared by job title and were not attributable to the individual analyst.",
+      "criticism_quote": "Your quality system does not adequately ensure the accuracy and integrity of data to support the safety, effectiveness, and quality of the drugs you manufacture."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Product Specifications",
+      "rules_cited": [],
+      "failure_type": "specifications exceed monograph limits",
+      "what_failed": "The specification allowed release of product with an active ingredient concentration above the allowable OTC monograph range. The annual quality review and process validation reports showed values well above that range.",
+      "firm_response": null,
+      "fda_criticism": "Operations and process controls deviate from the conditions for an OTC product marketed under section 505G, so the product must conform to monograph conditions for lawful distribution without an approved application.",
+      "fda_requested": null,
+      "failure_quote": "your Specification and Analysis Method allows for the release of products with concentrations of (b)(4) up to (b)(4) %.",
+      "criticism_quote": "your operations and process controls appear to deviate from the proposed conditions and requirements for an OTC (b)(4) product."
+    }
+  ]
+}

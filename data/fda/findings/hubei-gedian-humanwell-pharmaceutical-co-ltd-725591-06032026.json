@@ -1,0 +1,52 @@
+{
+  "slug": "hubei-gedian-humanwell-pharmaceutical-co-ltd-725591-06032026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5589,
+    "output_tokens": 1486
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment surface damage contamination risk",
+      "what_failed": "Interior API-contact surfaces of redacted vessels had numerous scratches and stains, and markings on a lid and rim, showing compromised surface integrity that could contaminate the API with particulates or leachables.",
+      "firm_response": "The firm said the equipment's material of construction was insufficiently compatible with the chemical process, which weakened the surfaces and caused stains and scratches. It treated the interior walls, planned preventive maintenance, addressed the markings on the lid, and replaced the lid gasket. It also rationalized the risk as low based on release testing.",
+      "fda_criticism": "The response did not support the preventive maintenance frequency with scientific rationale based on process chemistry, did not evaluate reactivity of all interior surfaces in the equipment train, and relied on release testing to call the risk low. The materials of construction are inadequate because product-contact surfaces may be additive, absorptive, or reactive.",
+      "fda_requested": "A CAPA plan for operations management oversight of facilities and equipment; a retrospective independent review of all in-expiry batches potentially affected, including retain sample evaluation and a three-year complaint review; a review of all processes for reactivity with product-contact surfaces; an evaluation of process and equipment changes, with a list of product-contact surfaces and a timeline for changing to appropriate materials of construction.",
+      "failure_quote": "During the inspection, our investigator observed numerous scratches and (b)(4) stains on the interior API-contact surfaces of your (b)(4) vessels, as well as (b)(4) markings on the lid and rim",
+      "criticism_quote": "Your response is inadequate because you do not support the frequency of your preventive (b)(4) maintenance schedule with scientific rationale based on your processes’ chemistry."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "facility maintenance oversight lapse",
+      "what_failed": "The quality unit failed to ensure buildings and facilities used for API manufacture were properly maintained, for example gaps around windows and doors.",
+      "firm_response": "The firm revised the quality unit's job responsibilities to increase spot check frequency and inspect production floor equipment conditions.",
+      "fda_criticism": "The revised QU checklist only asks whether equipment is under normal working conditions, which is vague and gives no guidance to identify discoloration, scratches, markings, and production room structural issues.",
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the QU has authority and resources to function, including whether procedures are robust and provisions for QU oversight throughout operations.",
+      "failure_quote": "Buildings and facilities used in the manufacture of APIs have been properly maintained (e.g., no gaps around windows and doors).",
+      "criticism_quote": "This statement is vague and does not specify or provide appropriate guidance to identify discoloration, scratches, markings, and production room structural issues."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment compatibility not evaluated",
+      "what_failed": "The quality unit did not evaluate whether equipment product-contact surface materials were compatible with the chemical processes used for API manufacture, to ensure suitability for intended use.",
+      "firm_response": "The firm revised the quality unit's job responsibilities to increase spot check frequency and inspect production floor equipment conditions.",
+      "fda_criticism": "The revised QU checklist only asks whether equipment is under normal working conditions, which is vague and gives no guidance to identify discoloration, scratches, markings, and production room structural issues.",
+      "fda_requested": "An assessment of each drug product process to ensure equipment suitability for intended use and sufficient detectability in monitoring and testing systems; a QU assessment and remediation plan covering authority, resources, and oversight.",
+      "failure_quote": "You did not evaluate the compatibility between the equipment product contact surface material of construction and the chemical processes used in the manufacture of APIs to ensure suitability for its intended use.",
+      "criticism_quote": "This statement is vague and does not specify or provide appropriate guidance to identify discoloration, scratches, markings, and production room structural issues."
+    }
+  ]
+}

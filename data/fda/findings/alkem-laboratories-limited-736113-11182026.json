@@ -1,0 +1,122 @@
+{
+  "slug": "alkem-laboratories-limited-736113-11182026",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 9416,
+    "output_tokens": 4711
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "delayed dissolution investigation",
+      "what_failed": "The firm ignored quality signals, including a 2021 feasibility study and a low 2022 batch result showing slower dissolution with excipients from new suppliers. It did not investigate until OOS and OOT dissolution results appeared in March 2025. FDA testing later found failing dissolution, recalls followed, and potentially impacted batches stayed on the market through their full shelf life.",
+      "firm_response": "The firm said the batch did not reach the OOS threshold until the six-month stability interval in August 2025. It said it had not assessed all material attributes from new component suppliers because its procedure did not require it, and that this procedural gap has since been fixed.",
+      "fda_criticism": "The response does not account for the systemic failure to identify and investigate related quality trends across marketed tablets. The updated supplier assessment procedure does not include a retrospective evaluation of earlier assessments that failed to evaluate component or finished product attributes when new suppliers were introduced.",
+      "fda_requested": "A retrospective independent review of all OOS results for the last three years; a remediation plan for the OOS and OOT investigation systems; an independent assessment of the overall investigation system; an independent CAPA program assessment; and a comprehensive independent review of the material and supplier qualification system.",
+      "failure_quote": "Despite these quality signals, you did not initiate an investigation until you obtained out-of-specification (OOS) dissolution results during release testing in March 2025 for (b)(4) tablets, USP, batches # (b)(4) , and out-of-trend (OOT) dissolution results in March 2025",
+      "criticism_quote": "You state that batch # (b)(4) did not fail dissolution until August 2025, but this does not account for the systemic failure to identify and investigate related quality trends across your marketed (b)(4) tablets, USP."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "About 38 complaints of broken and wet tablets were attributed to transport stress and excess bottle headspace. The CAPA increased a redacted content of the tablets, but broken-tablet complaints continued after it was implemented, and previously manufactured lots are still being distributed.",
+      "firm_response": "The firm committed to suspend manufacturing of the tablets during the inspection.",
+      "fda_criticism": "Continued complaints after the CAPA indicate the CAPA may be inadequate, and the firm continues to distribute previously manufactured lots.",
+      "fda_requested": "An independent assessment of the overall investigation system, including complaints and CAPA effectiveness; an independent CAPA program assessment; and clarification of whether the firm intends to resume manufacturing these tablets for the U.S. market.",
+      "failure_quote": "However, you continued to receive complaints for broken tablets after the CAPAs were implemented, indicating your CAPA may be inadequate.",
+      "criticism_quote": "Although you committed to suspend manufacturing of (b)(4) tablets during this inspection, you continue to distribute previously manufactured lots."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process parameter not justified",
+      "what_failed": "The tablet manufacturing process is not in a state of control, with multiple batches failing dissolution since 2021. A redacted tableting parameter was never evaluated for its impact on dissolution, and its specification changed between 2016 and 2023 without scientific justification.",
+      "firm_response": "The firm acknowledged the specifications were derived from historical trend data rather than science-based studies. It said its initial feasibility studies prioritized another parameter, and this one was added later only for trend monitoring.",
+      "fda_criticism": "Although the firm says the limits were added through change control, it gave no evidence that the limits are scientifically justified.",
+      "fda_requested": "A comprehensive independent review of process capability and product quality performance; a summary of the validation program; and a timeline for process performance qualification of each marketed product.",
+      "failure_quote": "The (b)(4) specification evolved without clear scientific justification from (b)(4) in your 2016 feasibility study to (b)(4) in an October 2023 batch record.",
+      "criticism_quote": "While you state that (b)(4) limits were added through a change control, you provide no evidence that these limits are scientifically justified."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "parameter criticality misclassified",
+      "what_failed": "An August 2024 investigation named a higher redacted parameter as the probable root cause of a dissolution failure and revised its range without scientific justification. In 2026 the firm then classified the same parameter as non-critical.",
+      "firm_response": null,
+      "fda_criticism": "The pattern of setting or changing process parameters without adequate scientific justification shows a deficient process validation program.",
+      "fda_requested": "A comprehensive independent review of process capability; a summary of the validation program; and a timeline for process performance qualification.",
+      "failure_quote": "Notably, in 2026, you classified (b)(4) as “non-critical” despite being previously identified as the root cause of the dissolution failure.",
+      "criticism_quote": "Your firm’s pattern of establishing or changing process parameters without adequate scientific justification indicates a deficient process validation program."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process parameter not justified",
+      "what_failed": "A redacted number of additional tablet formulations also had parameter ranges that were not scientifically justified.",
+      "firm_response": null,
+      "fda_criticism": "The pattern of setting or changing process parameters without adequate scientific justification shows a deficient process validation program.",
+      "fda_requested": "A comprehensive independent review of process capability for each marketed product; a summary of the validation program; and a timeline for process performance qualification.",
+      "failure_quote": "In addition to (b)(4) tablets, USP, you also provided documentation regarding approximately (b)(4) additional tableted drug product formulations where the (b)(4) ranges were not scientifically justified.",
+      "criticism_quote": "Your firm’s pattern of establishing or changing process parameters without adequate scientific justification indicates a deficient process validation program."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "damaged equipment impact unassessed",
+      "what_failed": "Between January 2024 and April 2026, a redacted number of machine parts were reported damaged and destroyed. No adequate system was in place to assess the quality and safety impact on products made with that equipment.",
+      "firm_response": "The firm updated its procedures for categorizing damaged equipment and assessing its impact. It noted design deficiencies, such as the lack of reinforced edges, may accelerate wear.",
+      "fda_criticism": "The firm does not adequately ensure effective oversight to prevent the use of unsuitable equipment.",
+      "fda_requested": "A CAPA plan for routine, vigilant operations management oversight of facilities and equipment.",
+      "failure_quote": "between January 2024 and April 2026, approximately (b)(4) machine parts, including (b)(4) were reported as damaged and removed for destruction, without an adequate system in place to assess the quality and safety impact",
+      "criticism_quote": "Your response is inadequate. You fail to adequately ensure your firm is exercising effective oversight to prevent the use of unsuitable equipment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "contamination control system inadequate",
+      "what_failed": "A redacted system failed to catch contamination in distributed product, which came to light through a 2022 complaint. The batch was recalled, but the investigation never evaluated whether the system could handle contamination of the complaint particle's size.",
+      "firm_response": "The firm admitted no corrective action was taken to evaluate the system's capability against the complaint particle's size and composition.",
+      "fda_criticism": "The response does not give adequate assurance that the system can prevent contaminated drug products from reaching patients.",
+      "fda_requested": "A CAPA plan for routine, vigilant operations management oversight of facilities and equipment.",
+      "failure_quote": "Although the batch was recalled, your investigation failed to evaluate whether the (b)(4) system could (b)(4) contamination of the complaint sample’s physical dimensions.",
+      "criticism_quote": "Furthermore, your response does not provide adequate assurance that your (b)(4) system is adequate to prevent (b)(4) -contaminated drug products from reaching patients."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "equipment rust after cleaning",
+      "what_failed": "A redacted piece of dedicated equipment was cleaned and stored on March 27, 2026, and was found with rust-like discoloration on April 20, 2026. This shows inadequate post-cleaning inspection and maintenance.",
+      "firm_response": null,
+      "fda_criticism": "The firm does not adequately ensure effective oversight to prevent the use of unsuitable equipment.",
+      "fda_requested": "A CAPA plan for routine, vigilant operations management oversight of facilities and equipment.",
+      "failure_quote": "a (b)(4) dedicated to (b)(4) production, which was cleaned and stored on March 27, 2026, was found with rust-like discoloration on April 20, 2026, demonstrating inadequate post-cleaning inspection",
+      "criticism_quote": "Your response is inadequate. You fail to adequately ensure your firm is exercising effective oversight to prevent the use of unsuitable equipment."
+    }
+  ]
+}

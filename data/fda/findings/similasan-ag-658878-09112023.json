@@ -1,0 +1,115 @@
+{
+  "slug": "similasan-ag-658878-09112023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10267,
+    "output_tokens": 2487
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill interventions unrepresentative",
+      "what_failed": "Media fills did not accurately simulate commercial aseptic manufacturing. The number of interventions in the cap area during commercial batches (38 and 40) exceeded those simulated in the supportive media fills (14 and 23).",
+      "firm_response": "Said it would include these and other interventions in the next media fill simulation, scheduled for June 2023.",
+      "fda_criticism": "The response did not include a risk assessment or investigation of whether product safety was affected by the excessive manual interventions during aseptic operations. Inadequate media fills compromise assessment of validation and process control.",
+      "fda_requested": "A comprehensive risk assessment of all contamination hazards in aseptic processes, equipment and facilities, including an independent assessment, plus a detailed remediation plan with timelines.",
+      "failure_quote": "The written procedures for your media fills were not appropriate because they failed to accurately simulate commercial manufacturing.",
+      "criticism_quote": "Your response failed to include a risk assessment or investigation to determine whether the safety of your drug products are impacted by the excessive manual interventions during aseptic operations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no 100% visual inspection",
+      "what_failed": "The firm did not conduct 100% visual inspection of ophthalmic products for visible particulates. Since at least June 2022 its in-process inspection was limited to AQL sampling.",
+      "firm_response": "Said its automated particle inspection system was too slow and gave too many false positives, so it suspended it and used manual AQL inspection. It planned to re-introduce the system on May 1, 2023.",
+      "fda_criticism": "The response was inadequate because it made no commitment to a retrospective review of released products that relied only on AQL sampling, and it lacked supporting documentation for routine osmolarity testing.",
+      "fda_requested": "Improved in-process testing and monitoring; data showing the particle inspection system can detect particles in the container closure; 100% visual inspection of retain samples for batches not so inspected, with OOS investigations and market action; documentation on routine osmolarity testing.",
+      "failure_quote": "You failed to establish and conduct 100% visual inspections of your ophthalmic drug products to ensure that each container is essentially free of visible particulates.",
+      "criticism_quote": "There is no commitment to conduct a retrospective review for your released drug products that only relied on the AQL sampling to try and assure product quality and limit patient risk."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "incomplete laboratory records",
+      "what_failed": "Laboratory records lacked complete testing data. Negative controls for sterility testing were not documented at the time of performance.",
+      "firm_response": "Said it would implement new test method records for standard preparations, follow compendial test procedures, and accurately record finished product sterility results.",
+      "fda_criticism": "The response was inadequate because it made no commitment to retrospective reviews of tested products or to training employees to correct the deficient practices.",
+      "fda_requested": "A complete assessment of documentation systems with a detailed CAPA plan, and an action plan addressing product quality or patient safety risks for products in U.S. distribution, including notifications and recalls.",
+      "failure_quote": "For example, negative controls for sterility testing are not documented at the time of performance.",
+      "criticism_quote": "Your response is inadequate because there is no commitment to conduct retrospective reviews for tested products and training of employees to correct deficient practices."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)",
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "quality unit oversight, sterility procedures",
+      "what_failed": "The quality unit failed to ensure adequate procedures to prevent microbiological contamination of drug products purporting to be sterile.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has authority and resources, including procedure review, oversight, batch review and investigation approval, and management support.",
+      "failure_quote": "Adequate procedures for that are designed to prevent microbiological contamination of drug products purporting to be sterile (21 CFR 211.113(b)).",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)",
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "quality unit oversight, laboratory controls",
+      "what_failed": "The quality unit failed to ensure adequate procedures establishing laboratory controls with scientifically sound specifications, standards, sampling plans and test procedures.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has authority and resources, including procedure review, oversight, batch review and investigation approval, and management support.",
+      "failure_quote": "Adequate procedures to establish laboratory controls that include scientifically sound and appropriate specifications, standards, and sampling plans sampling plans, and test procedures",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)",
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "quality unit oversight, lab records",
+      "what_failed": "The quality unit failed to ensure adequate procedures so that laboratory records included complete data.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has authority and resources, including procedure review, oversight, batch review and investigation approval, and management support.",
+      "failure_quote": "Adequate procedures to ensure that laboratory records included complete data (21 CFR 211.194(a)).",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "harmless components oversight",
+      "what_failed": "The quality unit did not provide adequate oversight to ensure harmless components were used in the drug products. A footnote raises concern over silver sulfate as an ophthalmic preservative.",
+      "firm_response": null,
+      "fda_criticism": "The firm's quality systems are inadequate. FDA is concerned that silver sulfate use is inconsistent with 21 CFR 200.50(b)(1), which requires suitable and harmless ophthalmic preservatives.",
+      "fda_requested": "Prompt and appropriate action for all batches containing unacceptable levels of harmful ingredients, including customer notifications and other market actions.",
+      "failure_quote": "Adequate QU oversight to ensure the use of harmless components1 in your drug products.",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    }
+  ]
+}

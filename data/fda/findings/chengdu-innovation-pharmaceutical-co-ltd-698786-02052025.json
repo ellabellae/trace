@@ -1,0 +1,38 @@
+{
+  "slug": "chengdu-innovation-pharmaceutical-co-ltd-698786-02052025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4491,
+    "output_tokens": 894
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "704(a)(4) Request for Records and Related CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming material identity testing",
+      "what_failed": "The firm said it does not perform identity testing on each shipment of each lot of incoming material before releasing it for use in API manufacturing.",
+      "firm_response": "In response to FDA's records request, the firm stated that it does not perform identity testing on each shipment of each lot of incoming material before release for use.",
+      "fda_criticism": "Without adequate testing, the firm has no scientific evidence that incoming materials meet specifications before use. As manufacturer it is responsible for sampling, testing and examining incoming materials.",
+      "fda_requested": "Describe how each incoming material lot will be tested for identity. If supplier COA results are accepted, explain how supplier reliability will be established, and commit to at least one specific identity test per lot. Also provide an independent review of the material system and supplier qualification, a summary of the program for qualifying and overseeing contract testing facilities, and a summary of incoming material test results evaluating COA reliability, with the COA validation SOP.",
+      "failure_quote": "Specifically in response to our request, you state that you do not perform identity testing on each shipment of each lot of incoming material before they are released for use in drug manufacturing.",
+      "criticism_quote": "Without adequate testing, you do not have scientific evidence that incoming materials conform to appropriate specifications prior to use in the manufacture of your drugs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "704(a)(4) Request for Records and Related CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "quality unit material release",
+      "what_failed": "The quality unit did not establish an appropriate system to approve or reject incoming materials, so it did not effectively oversee drug manufacturing quality.",
+      "firm_response": null,
+      "fda_criticism": "An adequate quality unit overseeing all CGMP elements is necessary to consistently ensure drug quality. The quality unit must fully exercise its authority and responsibilities.",
+      "fda_requested": "Provide a comprehensive assessment and remediation plan so the quality unit has authority and resources. It should cover procedure robustness, quality unit oversight of operations, complete batch review before disposition, and oversight of investigations and other duties.",
+      "failure_quote": "Specifically, your QU did not establish an appropriate system to approve or reject incoming materials.",
+      "criticism_quote": "An adequate QU overseeing all elements of CGMP is necessary to consistently ensure drug quality."
+    }
+  ]
+}

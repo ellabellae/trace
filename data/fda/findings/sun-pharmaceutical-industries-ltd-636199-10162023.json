@@ -1,0 +1,134 @@
+{
+  "slug": "sun-pharmaceutical-industries-ltd-636199-10162023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10815,
+    "output_tokens": 4040
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill simulation",
+      "what_failed": "Media fills did not represent commercial aseptic operations for medroxyprogesterone acetate injectable suspension. The simulated manual addition and dispensing of sterile API differed in quantity, duration, and handling from commercial manufacturing.",
+      "firm_response": "Discontinued medroxyprogesterone acetate syringe and vial manufacturing in the block as of November 30, 2021, based on the media fill failure investigation. Recalled all batches after the FDA inspection and intends to move manufacturing to a new block.",
+      "fda_criticism": "Response inadequate: a significant media fill failure in November 2021 revealed serious flaws, yet no timely risk assessment was done and the recall began over five months later. Without risk factors and close simulation, process control and sterility assurance cannot be assessed.",
+      "fda_requested": "Plan for aseptic practices and cleanroom behavior with supervisory and QU oversight; retrospective risk assessment of aseptic technique effects; comprehensive media fill program review with CAPA; list of third-party consultants.",
+      "failure_quote": "Your media fills failed to accurately simulate commercial operations.",
+      "criticism_quote": "If a media fill program fails to incorporate contamination risk factors and closely simulate actual drug product exposure, the state of process control and sterility assurance cannot be accurately assessed."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Media fill and smoke studies of manual aseptic operations showed operators using poor technique: inserting a gloved hand into a container, touching a stopper's product contact surface, moving too fast, and blocking airflow over open sterile containers.",
+      "firm_response": "Discontinued the product's manufacturing in the block as of November 30, 2021, and recalled all batches after the inspection.",
+      "fda_criticism": "Response inadequate: failure to proactively identify deficiencies and implement timely, sustainable CAPA puts patients at risk.",
+      "fda_requested": "Plan to ensure appropriate aseptic practices and cleanroom behavior with supervisory and QU oversight; retrospective review and risk assessment of how poor aseptic technique affected quality and sterility.",
+      "failure_quote": "Media fill and smoke studies of your manually intensive aseptic operations, such as dispensing of sterile API, and addition of sterile API to the compounding tank, revealed poor aseptic techniques by your operators.",
+      "criticism_quote": "The failure to proactively identify deficiencies and implement timely and sustainable corrective actions and preventive actions (CAPA) is unacceptable because it puts patients at risk."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleanroom Design",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "poor cleanroom design",
+      "what_failed": "The ISO 5 area lacked physical barriers to protect sterile components during manual dispensing and compounding. Operators' bodies and hands were close to the sterile API, and smoke studies showed non-unidirectional, recirculating airflow around the compounding funnel.",
+      "firm_response": "Said affected products are being recalled and the specific filling line is no longer in use; gave a high-level action plan to map the process from a contamination prevention perspective.",
+      "fda_criticism": "Basic design deficiencies and manually intensive interventions undermine asepsis. The response fails to explain how management will ensure appropriate cleanroom design, control, aseptic practices and behavior.",
+      "fda_requested": "Independent risk assessment of all contamination hazards for each aseptic operation (human interactions, equipment placement, air quality, layout, personnel and material flows) and a detailed remediation plan with timelines.",
+      "failure_quote": "your ISO 5 area in Room (b)(4) lacked physical barriers to prevent potential contamination of your sterile components, including the sterile API, during manually intensive dispensing and compounding operations.",
+      "criticism_quote": "Basic design deficiencies and manually intensive interventions in your operation undermine the ability to maintain asepsis."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "No viable environmental monitoring was done near aseptic dispensing or where sterile API was manually added to the compounding tank, and the protocol did not identify these as high-risk sampling points. Personnel monitoring data was not captured appropriately.",
+      "firm_response": "Acknowledged inadequacies in the environmental and personnel monitoring program, said impacted products are being recalled and the filling line is no longer in use, and gave a high-level action plan.",
+      "fda_criticism": "Highly manual aseptic operations warrant more extensive monitoring with well-timed sampling. The response fails to explain how management will ensure appropriate controls and behavior.",
+      "fda_requested": "Comprehensive, independent review of personnel and environmental monitoring programs with a remediation plan, non-viable particulate monitoring plan, updated timeline and CAPA summary.",
+      "failure_quote": "you did not perform viable (surface and air) environmental monitoring in close proximity to aseptic dispensing operations in Room (b)(4) .",
+      "criticism_quote": "Operations that include highly manually intensive aseptic activities warrant a more extensive environmental and personnel monitoring program"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "unsuitable filling equipment design",
+      "what_failed": "Vial filling equipment was inappropriately designed for a viscous product; friction introduced blackish metallic particles into testosterone cypionate vials. Damaged equipment remained listed as approved in the master batch record, and one damaged part was used to fill numerous batches.",
+      "firm_response": "Voluntarily recalled five lots after the inspection. Said damaged parts were isolated and not used but were inadvertently left in the batch record, and that an associated part was reconditioned and acceptable.",
+      "fda_criticism": "Response inadequate: it does not address change management flaws that allowed continued use of damaged equipment, contradicts the firm's statement during inspection that parts could not be reconditioned, and lacks a risk assessment of equipment design and lifecycle control.",
+      "fda_requested": "CAPA plan for oversight of facilities and equipment; equipment suitability risk assessment; retrospective batch record review; review of particulate and discoloration complaints; complaint system and change management assessments.",
+      "failure_quote": "Inappropriately designed vial filling equipment led to substantial extraneous matter contamination in testosterone cypionate injection 200 mg/mL, 1 ml vials.",
+      "criticism_quote": "Your response fails to address the flaws in your change management system that permitted continued use of damaged and inappropriately designed (b)(4) ."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate leak investigation",
+      "what_failed": "Investigations into water leaks above the ISO 5 filling area lacked appropriate CAPA, did not check for mold and water damage after repairs, and were not extended to other potentially affected batches of medroxyprogesterone acetate.",
+      "firm_response": "Said the leak was isolated to the day it was observed and acknowledged the investigation did not evaluate impact on other batches. Initiated a recall of marketed batches for unrelated events.",
+      "fda_criticism": "Response inadequate: the investigation did not sufficiently address facility damage or the potential for persistent microbial, particularly fungal, contamination from water leaks and moisture.",
+      "fda_requested": "Comprehensive independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "Your investigations into water leaks in your cleanroom were inadequate because they lacked appropriate CAPA and failed to extend to other potentially affected batches.",
+      "criticism_quote": "your investigation failed to sufficiently address facility damage and the potential for microbial (i.e., particularly fungal) contamination that could persist in the facility due to water leaks and moisture."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "equipment not cleaned",
+      "what_failed": "Investigators saw visible residue on equipment identified as clean, and colored particles and pellets in a crevice that testing showed contained API, even though a complete-removal cleaning was recorded.",
+      "firm_response": "Said the equipment was not disassembled during cleaning because engineering staff was unavailable, and that the residue was from the previously made same drug. Impact assessment ongoing and batches since the last campaign on hold.",
+      "fda_criticism": "Response inadequate: no information on how long damaged and inadequately cleaned equipment was used and no risk assessment for distributed products. It also fails to address confirmed complaints since January 2020 of stains, specks and spots in tablets.",
+      "fda_requested": "Independent retrospective cleaning effectiveness assessment; CAPA plan for cleaning program; review of foreign matter investigations and complaints; protocol to test products from non-dedicated equipment; QU authority and resources assessment.",
+      "failure_quote": "Our investigators observed visible residue on (b)(4) 1 after it was identified as clean.",
+      "criticism_quote": "you do not provide information on how long the damaged and inadequately cleaned equipment has been used. You also do not provide a risk assessment for drug products manufactured and distributed using such equipment."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "damaged equipment maintenance",
+      "what_failed": "Product contact surfaces of a bowl had numerous scratches and dents, and shiny metal fragments were seen on gaskets connecting equipment parts.",
+      "firm_response": "Confirmed the shiny fragments were metal and said shedding most likely occurred during assembly and disassembly; a protocol-based visual inspection found no similar issues.",
+      "fda_criticism": "Response inadequate: no information on how long damaged equipment was used and no risk assessment for products made and distributed with it.",
+      "fda_requested": "Independent retrospective cleaning assessment, CAPA plan for the cleaning program, review of foreign matter complaints, and testing protocol for products made on non-dedicated equipment.",
+      "failure_quote": "Our investigators observed numerous scratches and dents on product contact surfaces of the (b)(4) 1 bowl-II.",
+      "criticism_quote": "you do not provide information on how long the damaged and inadequately cleaned equipment has been used. You also do not provide a risk assessment for drug products manufactured and distributed using such equipment."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Ineffective Quality Systems",
+      "rules_cited": [],
+      "failure_type": "ineffective quality system",
+      "what_failed": "The firm lacked effective oversight of production operations for reliable facilities and equipment, the QU was insufficiently resourced and lacked authority, and communication systems did not escalate major quality risks to senior management.",
+      "firm_response": null,
+      "fda_criticism": "The significant findings show the firm does not operate an effective quality system in accordance with CGMP.",
+      "fda_requested": "Comprehensive assessment and remediation plan so the QU has authority and resources, covering procedures, QU oversight, batch review before disposition, and investigation oversight.",
+      "failure_quote": "we found your QU is insufficiently resourced or enabled with authority to carry out its responsibilities.",
+      "criticism_quote": "Significant findings in this letter demonstrate that your firm does not operate an effective quality system in accordance with CGMP."
+    }
+  ]
+}

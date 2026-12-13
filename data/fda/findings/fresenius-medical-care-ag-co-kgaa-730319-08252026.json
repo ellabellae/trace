@@ -1,0 +1,38 @@
+{
+  "slug": "fresenius-medical-care-ag-co-kgaa-730319-08252026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6954,
+    "output_tokens": 1179
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "The investigation into a trend of leaking Delflex peritoneal dialysis bags attributed leaks to printing holes but assigned the lowest severity (damage of property) instead of peritonitis risk, and no recall was done after the August 2025 investigation. The firm assumed users would detect leaks, exposing patients to potentially non-sterile product; the recall came only in April 2026 after inspection.",
+      "firm_response": "The firm acknowledged the risk assessment should have been based on peritonitis risk and users should not be assumed to detect leaks, reassessed the risk, recalled the impacted lots, and revised its procedure so known and potential harms are evaluated.",
+      "fda_criticism": "The response lacks a sufficient CAPA, including improved detection of leaking units during manufacturing to prevent release. This is concerning given numerous complaints, Field Alert Reports and recalls for leaking LVP bags in three years, two involving microbial contamination.",
+      "fda_requested": "A comprehensive independent root cause assessment of leaking bags (failure mode analysis, printing controls review, alternative printing technologies, CAPA); QU authority assessment; investigation system remediation; review of in-process defect criteria with retrospective evaluation; process capability assessment; statistical process control program; independent review of equipment qualification and leak detection methods; validation program summary.",
+      "failure_quote": "Despite your Risk Management Matrix indicating peritonitis as a potential harm and recommending the highest severity level, you instead assigned the lowest severity level with the potential harm being “damage of property.”",
+      "criticism_quote": "Your response is inadequate. It does not include a sufficient CAPA, including improving detection of leaking units during manufacturing to prevent their release and distribution."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "visual inspection qualification inadequate",
+      "what_failed": "The visual inspection program for sterile injectables was inadequate: inspectors were not appropriately qualified, the qualification kit lacked representative visible particulates (e.g., size), and qualification records lacked detail to determine staff qualifications.",
+      "firm_response": "The firm stated its qualification kit contained representative particulates, that it is developing a new kit with such particles, and that it will periodically review production and post-market data to verify the kit stays representative.",
+      "fda_criticism": "The response does not address the failure of the qualification program to show inspectors can detect visible particles at the appropriate standard; kit particles may not represent smaller particles in the products, and kits should typically include particles of about 100-150 microns.",
+      "fda_requested": "A remediation plan for management oversight and data-driven process control; an independent assessment and remediation plan for the visual inspection program, including improved methods, qualification protocols and records, USP <790> incorporation, and a range of particle sizes including about 100-150 microns.",
+      "failure_quote": "Your visual inspection qualification kit did not include adequately representative visible particulates (e.g., size), and your qualification records lacked sufficient detail to determine the qualifications of staff who perform visual inspection of (b)(4) bags.",
+      "criticism_quote": "Your response is inadequate. It does not address the failure of your visual inspection qualification program to demonstrate that visual inspection personnel can detect visible particles at a level that meets the appropriate standard."
+    }
+  ]
+}

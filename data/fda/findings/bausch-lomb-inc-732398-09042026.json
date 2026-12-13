@@ -1,0 +1,108 @@
+{
+  "slug": "bausch-lomb-inc-732398-09042026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7523,
+    "output_tokens": 2930
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring program",
+      "what_failed": "The environmental and personnel monitoring program did not adequately cover significant locations (e.g., phones in the aseptic area), used insufficient procedures, and used cracked media that could not support growth of recovered contamination.",
+      "firm_response": "The firm said its aseptic operation is in control based on EM data, sterility tests and complaint rates, and that it changed procedures for loading and added mandatory disinfection after fungi or gram-negative rods were recovered.",
+      "fda_criticism": "The response does not address how adequate aseptic operations will be ensured, how EM and PM data will be properly assessed in future, or how complaint samples will be interpreted.",
+      "fda_requested": "An independent, comprehensive review of the EM program covering limits, sampling methods, locations and frequencies, trend analysis, investigation of deviations and adverse trends, and a CAPA plan.",
+      "failure_quote": "Your program did not sufficiently monitor significant locations (e.g., phones used in the aseptic processing area).",
+      "criticism_quote": "Overall, your response fails to address how you will ensure adequate aseptic processing operations, proper future assessment of your EM and PM data to support your aseptic processes, and appropriate interpretation and assessment of consumer complaint samples."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "recurrent ISO 5 contamination without CAPA",
+      "what_failed": "From 2023 to 2025 the firm routinely recovered out-of-limit microorganisms in ISO 5 areas, including water-associated gram-negative rods, and kept producing without adequate CAPA for the persistent contamination.",
+      "firm_response": "The firm said it added mandatory disinfection requirements after recovering fungi or gram-negative rods from ISO 5 and ISO 7 areas.",
+      "fda_criticism": "The response lacks a commitment to significant design remediation, and excessive ISO 5 recoveries indicate significant inherent contamination risk. A sterility test cannot be solely relied upon to release batches.",
+      "fda_requested": "A risk assessment of distributing potentially contaminated product, investigations of all batches with potential objectionable contamination or OOL results, microbiological release specifications and test methods, and retain sample testing of all batches within expiry.",
+      "failure_quote": "You continued (b)(4) drug production without adequate corrective action and preventive action (CAPA) measures to address the persistent microbiological contamination in your ISO 5 environments that posed a risk to product sterility.",
+      "criticism_quote": "Basic design deficiencies and excessive recoveries of microorganisms from ISO 5 areas indicate that there is significant inherent contamination risk in your current operation."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Manufacturing Design and Unidirectional Airflow",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "RABS design and airflow deficiencies",
+      "what_failed": "A RABS line had design flaws causing ergonomic difficulties and insufficient barrier protection, and dynamic smoke studies did not sufficiently demonstrate unidirectional airflow across multiple lines.",
+      "firm_response": null,
+      "fda_criticism": "The firm lacks a commitment to implement significant design remediations, and design deficiencies create inherent contamination risk.",
+      "fda_requested": "A critical evaluation of airflow unidirectionality with a qualified consultant, with dynamic smoke studies using neutrally buoyant media after remediation, and an independent assessment of design and control of manufacturing operations.",
+      "failure_quote": "In addition, your dynamic smoke studies failed to sufficiently demonstrate unidirectional airflow protection across multiple lines (e.g., during equipment setup and assembly in the filling areas).",
+      "criticism_quote": "You also lack a commitment to implement significant design remediations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate microbial excursion investigations",
+      "what_failed": "The firm did not adequately investigate action-limit excursions and adverse trends in the water for injection system and EM/PM programs, did not evaluate persistent recovery over time, and did not adequately identify microorganisms, some of which matched species found in consumer complaint samples.",
+      "firm_response": null,
+      "fda_criticism": "The investigations did not look at persistent recovery over time and the microorganism identification was inadequate.",
+      "fda_requested": "Complete investigations into all batches with potential objectionable microbiological contamination or OOL results, detailing root causes, and a CAPA plan.",
+      "failure_quote": "Your investigations did not evaluate the persistent recovery of microorganisms over time, and you did not perform adequate microorganism identification.",
+      "criticism_quote": "Your investigations did not evaluate the persistent recovery of microorganisms over time, and you did not perform adequate microorganism identification."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators repeatedly showed poor aseptic practices during filling, including reaching over exposed bottles, failing to disinfect, blocking unidirectional air, touching sterile portions of tweezers and returning bottles to the line, exposing transfer bags to ISO 7, and using improper tools to push trash.",
+      "firm_response": "The firm committed to updating personnel training and using aseptic training.",
+      "fda_criticism": "The response does not address the failure of operations and quality unit to detect and require remediation of these hazards, nor how they will proactively oversee control of aseptic conditions, processes and product.",
+      "fda_requested": "An independent risk assessment of contamination hazards, a remediation plan with timelines, and a plan to assure adherence to aseptic practices and written procedures, including assessment of production and quality unit oversight.",
+      "failure_quote": "Your operators were observed repeatedly exhibiting poor aseptic practices during filling operations on (b)(4) line (b)(4) , including, but not limited to, the following:",
+      "criticism_quote": "Your response does not address the failure of the operations and quality unit to detect and require remediation of these significant aseptic processing hazards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic line setup hazards",
+      "what_failed": "Another aseptic line had setup hazards tied to personnel and line design that could compromise sterility of product contact equipment.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive independent risk assessment of aseptic process, equipment and facility hazards and a remediation plan including changes to aseptic line and cleanroom design.",
+      "failure_quote": "line (b)(4) included aseptic setup hazards related to personnel and line design that could compromise the sterility of product contact equipment.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill",
+      "what_failed": "Media fills used far fewer units than commercial batch sizes and did not represent contamination risks of the lines; a July 2025 media fill failure on line 16 had two contaminated units (fungal and spore-forming gram-positive).",
+      "firm_response": null,
+      "fda_criticism": "The media fill unit numbers were substantially smaller than commercial batch sizes and did not sufficiently represent the contamination risks of the aseptic lines.",
+      "fda_requested": "A remediation plan including qualification and validation of the remediated operations, and an independent risk assessment of aseptic process hazards.",
+      "failure_quote": "Data indicated that the total number of units in your media fills were substantially smaller than your aseptically produced commercial batch sizes and did not sufficiently represent the contamination risks associated with your aseptic processing lines.",
+      "criticism_quote": "Data indicated that the total number of units in your media fills were substantially smaller than your aseptically produced commercial batch sizes and did not sufficiently represent the contamination risks associated with your aseptic processing lines."
+    }
+  ]
+}

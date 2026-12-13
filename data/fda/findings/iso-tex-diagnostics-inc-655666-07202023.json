@@ -1,0 +1,98 @@
+{
+  "slug": "iso-tex-diagnostics-inc-655666-07202023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7334,
+    "output_tokens": 2699
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design and Control of Facility Conditions",
+      "rules_cited": [
+        "21 CFR 211.42(a)",
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "cleanroom design and construction",
+      "what_failed": "Aseptic cleanrooms were not constructed for easy cleaning and disinfection: a door was in disrepair and could not fully close, particulates hung from HEPA filters, light fixtures were poorly sealed, and light sockets and an emergency light were uncovered.",
+      "firm_response": "The firm responded on March 2, 2023, but the response did not address systemic issues to ensure the facility is suitable for aseptic processing.",
+      "fda_criticism": "The response fails to address systemic issues to ensure the facility is suitable for aseptic processing of sterile drugs, and gives no meaningful evidence the environment is in a state of control.",
+      "fda_requested": "Comprehensive contamination-hazard risk assessment, remediation plan with timelines, independent assessment of facility design and control, and a CAPA for facilities and equipment oversight.",
+      "failure_quote": "You failed to ensure that cleanrooms are properly designed and constructed of materials that allow for the ease of cleaning and disinfection.",
+      "criticism_quote": "Your response is inadequate because you fail to address systemic issues to ensure your facility is suitable for the aseptic processing for sterile drugs."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring and Control of Environmental Conditions",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "negative differential pressure excursions",
+      "what_failed": "Since at least December 1, 2022, negative differential pressure was frequently documented between the aseptic processing cleanroom and the adjacent gowning room, allowing lower quality air in, and no investigations were done.",
+      "firm_response": null,
+      "fda_criticism": "A substantial positive pressure differential is vital for higher cleanliness rooms, and all deviations from limits should be investigated to rapidly detect atypical changes. The response does not show the environment is under control.",
+      "fda_requested": "Independent assessment and CAPA for the pressure differential system, including monitoring, alarm documentation, deviation investigation, and procedures for handling pressure reversals.",
+      "failure_quote": "negative differential pressure was frequently documented between your sterile drug processing cleanroom containing aseptic processing hoods and the adjacent gowning room, that allows for lower quality of air to move into your aseptic processing cleanroom.",
+      "criticism_quote": "It is vital for rooms of higher air cleanliness to have a substantial positive pressure differential relative to adjacent rooms of lower air cleanliness."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring and Control of Environmental Conditions",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "humidity excursions uninvestigated",
+      "what_failed": "From at least August 10, 2022, relative humidity exceeded the procedural limit repeatedly and for extended periods (e.g., 60.1 to 94.8% over about three days in January 2023), with no investigations provided. A dehumidifier used in a gowning cleanroom had no procedures, use logs, or qualification documents.",
+      "firm_response": "When asked for more information on April 26, 2023, the firm provided no investigations into the excursions.",
+      "fda_criticism": "Using a dehumidifier in a cleanroom indicates a poorly designed HVAC system, and all deviations from established limits should be investigated.",
+      "fda_requested": "Independent assessment and CAPA for environmental temperature and humidity conditions, remediated monitoring systems, and investigation of the failed cleanroom certification air change data.",
+      "failure_quote": "From at least August 10, 2022, you failed to maintain the relative humidity below (b)(4) as established in your “Environmental Quality and Control Program” procedure.",
+      "criticism_quote": "Your use of a (b)(4) dehumidifier in a cleanroom indicates a poorly designed HVAC system."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic gowning",
+      "what_failed": "Production personnel entered the ISO 5 area with exposed facial skin and hair during aseptic filling of a Volumex I-131 lot, failed to disinfect gloves before returning to ISO 5, let a sterile gown touch the floor while donning, and gowned without suitable sterile gloves.",
+      "firm_response": "The firm's response did not commit to a retrospective review of product made under these conditions and included no supporting CAPA documentation.",
+      "fda_criticism": "The response is inadequate because it does not commit to a retrospective review for quality and safety impact and lacks supporting documentation of CAPA activities.",
+      "fda_requested": "Plan for aseptic practices and supervisory oversight, a retrospective review and risk assessment, a gowning qualification program, and details on gowning training and supervision.",
+      "failure_quote": "With exposed facial skin and hair entering your ISO 5 production environment while performing aseptic manual filling of Volumex I-131, Lot # V230102-1107.",
+      "criticism_quote": "Your response is inadequate because you do not commit to conducting a retrospective review of drug product manufactured under these conditions for potential quality and safety impact."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "unidirectional airflow obstructed",
+      "what_failed": "Production staff and equipment (active air monitor, analytical balance printer) blocked unidirectional airflow in the ISO 5 area during filling of a Volumex I-131 lot.",
+      "firm_response": "The firm's response did not commit to a retrospective review and included no supporting documentation of CAPA activities.",
+      "fda_criticism": "Unidirectional airflow protects sterile surfaces, containers-closures, and product and should not be obstructed; disruption poses a significant risk to sterility.",
+      "fda_requested": "Plan for aseptic practices and supervisory oversight, and a retrospective review and risk assessment of how poor technique may have affected sterility.",
+      "failure_quote": "your production staff and equipment (e.g., active air monitor, analytical balance printer) blocked the path of unidirectional airflow in your ISO 5 production environment during filling operations of Volumex I-131, Lot # V230102-1107.",
+      "criticism_quote": "Disruption of unidirectional air in the critical area poses a significant risk to product sterility."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "uncontrolled laboratory reagents",
+      "what_failed": "Laboratory reagents were inadequately controlled (inadequate labeling) and expired testing materials were in use, which may affect the validity of results used to release drug products.",
+      "firm_response": "The firm responded to the Form 483, but did not conduct or commit to an investigation of product impact or to extending corrective actions to related procedures.",
+      "fda_criticism": "The response does not investigate product impact nor commit to determining whether corrective actions need extension to other related procedures.",
+      "fda_requested": "A comprehensive independent assessment of laboratory practices, procedures, methods, equipment, documentation, and analyst competencies, plus a remediation plan and effectiveness evaluation.",
+      "failure_quote": "Our investigators observed inadequately controlled laboratory reagents (i.e., inadequate labeling), as well as expired testing materials.",
+      "criticism_quote": "Your response is inadequate because you do not conduct or commit to conducting an investigation to determine product impact nor do you commit to determining whether your corrective actions require extension to other related procedures."
+    }
+  ]
+}

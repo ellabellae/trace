@@ -1,0 +1,24 @@
+{
+  "slug": "naveh-pharma-ltdbigdam-inc-724669-05042026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5413,
+    "output_tokens": 358
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "no quality unit",
+      "what_failed": "The firm's own records stated it has no quality unit to oversee manufacture and release of finished drug products shipped to the United States.",
+      "firm_response": "The firm's submitted records and information stated that it does not have a quality unit.",
+      "fda_criticism": "Without an established quality unit, the facility lacks an effective quality system.",
+      "fda_requested": "A comprehensive assessment and remediation plan to establish a quality unit with authority and resources, including review of procedures, QU oversight of operations, complete batch review before disposition, and oversight and approval of investigations and other QU duties.",
+      "failure_quote": "The records and information you submitted stated that your firm does not have a quality unit (QU) to provide adequate quality oversight over the manufacture and release of finished drug products shipped to the United States.",
+      "criticism_quote": "Without an established quality unit, your facility lacks an effective quality system."
+    }
+  ]
+}

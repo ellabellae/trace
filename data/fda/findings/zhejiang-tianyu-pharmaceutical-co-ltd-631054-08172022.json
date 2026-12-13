@@ -1,0 +1,80 @@
+{
+  "slug": "zhejiang-tianyu-pharmaceutical-co-ltd-631054-08172022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6807,
+    "output_tokens": 2233
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "investigation not extended",
+      "what_failed": "The firm found at least four lots failing a redacted impurity specification but limited its investigation to eight of the lots made in 2018 with the non-optimized process, excluding earlier lots. It also kept releasing API lots for about three months, until a validated method existed, without mitigating controls.",
+      "firm_response": "The firm acknowledged not all API lots were tested for the impurity within their retest period. It later did retrospective testing of the remaining 2018 lots, which found four more lots over specification. It did not explain the testing delay.",
+      "fda_criticism": "The firm did not perform investigative testing in a timely way and left out lots made as early as 2017 with the non-optimized process. Its response did not explain the delay in testing batches still within retest period.",
+      "fda_requested": "A comprehensive assessment of the deviation investigation system with a remediation plan, an update on investigations and CAPA for all impurities, and assessment and testing results for the impurity in pre-2018 batches still within retest or expiry.",
+      "failure_quote": "Your investigation was limited to testing eight lots out of (b)(4) lots manufactured in 2018 using the non-optimized manufacturing process.",
+      "criticism_quote": "You did not perform your investigative testing in a timely manner and API lots manufactured as early as 2017 using the non-optimized process were not considered and included within the scope of your investigation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "impurity profile incomplete",
+      "what_failed": "The firm did not systematically evaluate its API manufacturing process and so did not anticipate a redacted impurity formed as a by-product. It went undetected in 39 lots intended for the U.S. market until a customer complaint and an EDQM deficiency letter.",
+      "firm_response": "The firm said the impurities were not identified at the time because they were found during continuous research, which also improved test method sensitivity.",
+      "fda_criticism": "The firm is responsible for developing and using suitable methods to detect impurities when designing and changing processes. If new or higher impurity levels are found, it must fully evaluate them and ensure the drug is safe.",
+      "fda_requested": "A retrospective review of batches released without proper impurity testing, a plan for OOS API in U.S. distribution including recalls, release specifications and test methods able to detect a wide array of impurities, and improved procedures for systematic impurity evaluation.",
+      "failure_quote": "Your lack of systematic evaluation prevented you from identifying (b)(4) in 39 lots intended for the U.S. market with levels between (b)(4) ppm and (b)(4) ppm.",
+      "criticism_quote": "You are responsible for developing and using suitable methods to detect impurities when designing, and making changes to, your manufacturing processes."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "starting material impurity risk",
+      "what_failed": "The firm failed to identify a redacted impurity in its starting material as a by-product. Its September 2020 risk assessment did not evaluate all source impurities that could carry over from starting materials.",
+      "firm_response": null,
+      "fda_criticism": "The initial risk assessment did not evaluate all source impurities that may carry over from starting materials, which could affect the efficacy or safety of the drug product.",
+      "fda_requested": "Test results for API, intermediates and starting material within retest or expiry for the named and other potentially mutagenic impurities, updated risk assessments with a lifecycle impurity-profile program, and corrective actions for quality oversight of impurity limits.",
+      "failure_quote": "did not evaluate all (b)(4) source impurities that may carryover from starting materials which could impact the efficacy or safety of the drug product.",
+      "criticism_quote": "did not evaluate all (b)(4) source impurities that may carryover from starting materials which could impact the efficacy or safety of the drug product."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Equipment used in synthesis had brownish rust-like spots and thick black residue on product contact surfaces, yet was ready for the next batch. A complaint investigation tied an out-of-specification impurity to worn equipment leaching metal into production.",
+      "firm_response": "The firm analyzed the discoloration and provided chromatograms showing the spots contained a redacted substance and starting material.",
+      "fda_criticism": "The response did not address whether the residue was assessed for the redacted impurity and other impurities that may also be present in it.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness and cross-contamination scope, updated SOPs for cleaning verification and validation, and a CAPA plan for oversight of facilities and equipment.",
+      "failure_quote": "These layers of black and brown residues were on product contact surfaces. The status of the equipment was ready to be used for the next batch.",
+      "criticism_quote": "Your response did not address whether you assessed the brown and black residue on your manufacturing equipment for (b)(4) as well as other (b)(4) impurities such as (b)(4) and (b)(4) which may also be present in the residue."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "Cleaning validation was not completed before batches of a starting material were released and distributed from 2020 to 2022. This is a repeat of a 2019 deviation, so there was no assurance against batch-to-batch carryover.",
+      "firm_response": "The firm acknowledged validation was not completed before distribution and said cleaning verification for a residual was done in the meantime.",
+      "fda_criticism": "The firm gave no documentation of cleaning verification results for November 2020 to April 2021, so it lacks assurance that equipment was clean and free of carryover.",
+      "fda_requested": "A risk assessment of batches released without cleaning validation or verification, and a description of the change management steps required before introducing new equipment or a new product.",
+      "failure_quote": "Your firm failed to complete cleaning validation studies prior to release and distribution of (b)(4) batches of (b)(4) starting material from 2020 to 2022.",
+      "criticism_quote": "You did not provide documentation of cleaning verification results for (b)(4) manufacturing process (b)(4) , from November 2020 to April 2021."
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "slug": "optikem-international-inc-680264-06202024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11859,
+    "output_tokens": 5882
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "cleanroom design inadequate",
+      "what_failed": "The cleanroom had materials that were not smooth or easily cleanable, including particle board at HEPA filters, rust, chipping paint, ceiling-mounted power cords, damaged chairs, and gaps in the ceiling.",
+      "firm_response": null,
+      "fda_criticism": "The response did not address the facility's fundamental design flaws, and the design was unsuitable for aseptic production.",
+      "fda_requested": "An independent risk assessment of all contamination hazards, a remediation plan with timelines covering facility, cleanroom and line design, and a CAPA plan for facility and equipment oversight.",
+      "failure_quote": "We observed particle board between the HEPA filter surfaces and housing, rust on HEPA filter frames, chipping paint and rust on the aseptic processing line, and power supply cords attached to the ceiling above your processing line.",
+      "criticism_quote": "Your response is inadequate because it does not address your facility’s fundamental design flaws, or inadequate measurements of data to evaluate (b)(4) sterility assurance."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "aseptic connections without unidirectional airflow",
+      "what_failed": "Aseptic connections were performed in areas lacking unidirectional HEPA-filtered airflow.",
+      "firm_response": null,
+      "fda_criticism": "The design was unsuitable for aseptic production, and the response did not address the fundamental design flaws.",
+      "fda_requested": "A risk assessment including reduction or elimination of aseptic manipulations and connections, and a remediation plan for the aseptic line design.",
+      "failure_quote": "Aseptic connections performed in areas without unidirectional HEPA-filtered airflow.",
+      "criticism_quote": "These and other basic design deficiencies, as well as the (b)(4) intensive nature of your operations, were unsuitable for aseptic production."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The environmental monitoring program had inadequate frequency, locations, incubation parameters and action levels. Adjacent rooms were not monitored, the ISO 5 action level was permissive, repeat fungal and bacterial recoveries occurred in critical areas, and incubation was insufficient to detect fungi.",
+      "firm_response": "The firm said no alert or action levels had ever required an investigation, and committed to changing its EM incubation parameters.",
+      "fda_criticism": "The response did not address the design flaws, and persistently deficient environmental controls leave no meaningful retrospective data to support sterility assurance.",
+      "fda_requested": "An independent assessment of the EM program covering limits, sampling frequencies, investigating deviations and trend analysis, plus a CAPA plan.",
+      "failure_quote": "Your firm did not perform EM in rooms adjacent to the cleanroom.",
+      "criticism_quote": "persistently deficient environmental controls (e.g., poor design of facility and processing lines, lack of data integrity, and inadequate and insufficient EM) provide a fundamental lack of meaningful retrospective data to support (b)(4) sterility assurance."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate personnel monitoring",
+      "what_failed": "Personnel monitoring of gloves and gowns was infrequent, glove monitoring was limited to sites selected by the operator, records did not document who was monitored, and an inappropriate limit was permitted for critical-area personnel.",
+      "firm_response": "The firm committed to microbiologically monitoring personnel at a redacted frequency.",
+      "fda_criticism": "Personnel must be monitored on each day of aseptic processing, and the inadequate monitoring is especially concerning given the nature of the operation.",
+      "fda_requested": "An independent assessment of the EM program, including appropriate limits, sampling frequencies and trend analysis, with a CAPA plan.",
+      "failure_quote": "Personnel monitoring records failed to document the employees monitored.",
+      "criticism_quote": "It is essential that personnel are monitored on each day of aseptic processing."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Unidirectional airflow",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "airflow qualification inadequate",
+      "what_failed": "Airflow in critical areas was not adequately qualified. No dynamic airflow studies were done, static studies showed nonuniform airflow, HEPA filters were not tested, and the August 2023 HEPA certification showed inadequate and inconsistent velocities.",
+      "firm_response": "The firm said it would not perform airflow (smoke) studies, giving a redacted reason.",
+      "fda_criticism": "The response did not address the fundamental design flaws or the inadequate data needed to evaluate sterility assurance.",
+      "fda_requested": "An independent risk assessment of air quality, air volume and air flow in the ISO 5 area and surrounding room, and a remediation plan.",
+      "failure_quote": "You have not performed adequate dynamic or static airflow studies to determine unidirectionality. Static airflow identified nonuniformity and there were no studies conducted under dynamic conditions.",
+      "criticism_quote": "Your response is inadequate because it does not address your facility’s fundamental design flaws, or inadequate measurements of data to evaluate (b)(4) sterility assurance."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Process Simulation",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill inadequate",
+      "what_failed": "Sterile-labeled product was distributed as recently as November 2023, but the last media fill was in October 2021. That media fill was too short and too small to simulate the actual long, labor-intensive production runs.",
+      "firm_response": "The firm committed to changing procedures for process simulations and gowning qualification.",
+      "fda_criticism": "The response did not address the inadequate process simulations, and the firm distributed sterile products before adequate media fills and dynamic smoke studies.",
+      "fda_requested": "A plan for appropriate aseptic practices and supervision, and the frequency and validation of sterilization of product-contact parts.",
+      "failure_quote": "Media fills were not performed at a sufficient frequency. You distributed drug products purporting to be sterile as recently as November 2023, but your most recent media fill was conducted in October 2021.",
+      "criticism_quote": "Your response is inadequate because you fail to address aseptic processing deficiencies, including but not limited to, inadequate process simulations, inadequate equipment, material flow, and personnel behaviors."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators had no gowning qualification, were seen with nonintegral gowning and exposed facial skin, and the evaluation of sterile filtration, including pre-filtration bioburden monitoring, was not documented.",
+      "firm_response": "The firm committed to changing procedures for gowning qualification and aseptic connections, and said it purchased goggles.",
+      "fda_criticism": "The response did not address personnel behaviors or the insufficient barrier protection separating the cleanroom from surrounding areas.",
+      "fda_requested": "A plan to ensure appropriate aseptic practices and cleanroom behavior, with supervisory and quality assurance oversight.",
+      "failure_quote": "Operators did not undergo gowning qualification, nor is this a procedural requirement.",
+      "criticism_quote": "Furthermore, you have also failed to address the insufficiency of barrier protection to provide adequate separation of the multi-functional cleanroom from surrounding areas, as well as other fundamental issues."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Sterilization of Equipment Surfaces that Contact Sterile Product",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "equipment sterilization not documented",
+      "what_failed": "Connection hosing was stored unsealed in a nonclassified room and was discolored. Sterilization of product-contact equipment and transfer hosing was not documented, and non-sterile redacted items not intended for pharmaceutical production were reused without testing.",
+      "firm_response": "The firm committed to changing aseptic connection procedures for in-process tubing.",
+      "fda_criticism": "Product-contact equipment must be sterile, with sterilization validated and held under ISO 5 conditions. The response did not address the equipment deficiencies.",
+      "fda_requested": "The frequency and validation of sterilization of each product-contact part, and CAPA plans for any practice that sterilizes equipment less often than required per batch.",
+      "failure_quote": "Your firm did not document the sterilization of numerous pieces of equipment, including, but not limited to, sterilizing (b)(4) and sterile product transfer hosing that directly contacts in-process material for your sterile products.",
+      "criticism_quote": "It is essential that product contact equipment is sterile to be suitable for its intended use."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The sterile ophthalmic manufacturing process was not validated, with no process performance qualification or qualification of facility, utilities and equipment, and the water system was not validated.",
+      "firm_response": "The firm acknowledged that validation of the water systems and manufacturing processes had not been performed and said it would obtain a new source of production water.",
+      "fda_criticism": "The response gave no supporting documentation or timeframes, no commitment to a state of control, no water source, and no data showing the water was suitable.",
+      "fda_requested": "An assessment of each drug product process to control variability, and a timeline for PPQ of each marketed product before distribution.",
+      "failure_quote": "you had not conducted process performance qualification (PPQ), ensured proper qualification of facility, utilities, and equipment, or implemented a program that vigilantly monitors process control to ensure stable operations and consistent drug quality.",
+      "criticism_quote": "Your response is inadequate as you provide no supporting documentation or timeframes for your corrective actions."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "sterility test method unverified",
+      "what_failed": "The firm had not verified the USP <71> sterility test method or qualified the laboratory equipment used for sterility testing.",
+      "firm_response": null,
+      "fda_criticism": "The response did not address the adequacy of the sterility testing methods.",
+      "fda_requested": "An independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies, with a remediation plan.",
+      "failure_quote": "You have not performed method verification for USP <71> Sterility Testing, nor qualification of equipment used by your laboratory to perform sterility testing (21 CFR 211.160(b)).",
+      "criticism_quote": "Your response is inadequate as you do not address the adequacy of methods used to perform sterility testing, nor did you commit to performing finished product assay testing."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)"
+      ],
+      "failure_type": "no active ingredient assay",
+      "what_failed": "No assay testing of the active ingredient was performed for HylaTears ophthalmic drug products.",
+      "firm_response": "The firm said a method to assay the ingredient could be developed.",
+      "fda_criticism": "The firm did not commit to performing finished product assay testing.",
+      "fda_requested": "An independent assessment of laboratory practices and methods, with a remediation plan.",
+      "failure_quote": "You have not performed assay testing for the active ingredient of HylaTears ophthalmic drug products (21 CFR 211.165(b)).",
+      "criticism_quote": "Your response is inadequate as you do not address the adequacy of methods used to perform sterility testing, nor did you commit to performing finished product assay testing."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no visual particulate testing",
+      "what_failed": "The firm did not examine its ophthalmic drug products for visual particulates.",
+      "firm_response": "The firm said particulate matter would be tested using a redacted method.",
+      "fda_criticism": "The firm provided no details or methods for the visual particulate testing.",
+      "fda_requested": "An independent assessment of laboratory practices, procedures, methods and equipment, with a remediation plan.",
+      "failure_quote": "You have not performed examination of visual particulates in your ophthalmic drug products (21 CFR 211.160(b)).",
+      "criticism_quote": "In addition, you did not provide details or methods for the visual particulate testing."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.194",
+        "21 CFR 211.100"
+      ],
+      "failure_type": "data integrity missing records",
+      "what_failed": "The quality unit failed to ensure data were attributable, original and accurate, and the inspection found original data missing in laboratory and production operations.",
+      "firm_response": null,
+      "fda_criticism": "The response lacked plans for document control, data integrity, batch record changes and data management, and unreliable data compromises the quality unit's function.",
+      "fda_requested": "A QU assessment and remediation plan, plus a comprehensive data integrity investigation, risk assessment and global CAPA plan.",
+      "failure_quote": "our inspection found missing original data in your laboratory and production operations (21 CFR 211.194 & 211.100).",
+      "criticism_quote": "Your response is inadequate as you do not address or provide sufficient detail for plans to ensure appropriate document control and data integrity."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(b)"
+      ],
+      "failure_type": "inadequate laboratory facilities",
+      "what_failed": "The quality unit did not ensure that adequate laboratory facilities were available and used.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not implement its basic functions, and management must comprehensively assess operations.",
+      "fda_requested": "A comprehensive assessment and remediation plan to give the QU authority and resources to function effectively.",
+      "failure_quote": "Ensure adequate laboratory facilities were available and used by your firm (21 CFR 211.22(b)).",
+      "criticism_quote": "You did not ensure your QU implemented its basic functions."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "records not reviewed",
+      "what_failed": "The quality unit did not ensure production and laboratory records were adequately reviewed for errors.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not implement its basic functions.",
+      "fda_requested": "A complete and final review of each batch and its related information before QU disposition decisions.",
+      "failure_quote": "Ensure that production and laboratory records were adequately reviewed for errors (21 CFR 211.22(a)).",
+      "criticism_quote": "You did not ensure your QU implemented its basic functions."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.166"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The quality unit did not ensure a stability program, including assessment of sterility over shelf life, supporting the claimed 3-year expiry.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not provide supporting documentation of the 2017 stability study.",
+      "fda_requested": "A QU assessment and remediation plan, and for data integrity, adding lots to stability programs as an interim measure.",
+      "failure_quote": "Ensure an adequate stability program (including assessment of product sterility over the shelf life) to support your claimed 3-year expiry for ophthalmic drug products (21 CFR 211.166).",
+      "criticism_quote": "In addition, you did not provide supporting documentation of the 2017 stability study."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.25(a)"
+      ],
+      "failure_type": "operator training inadequate",
+      "what_failed": "The quality unit did not ensure operators had adequate training and experience for producing sterile ophthalmic drug products.",
+      "firm_response": null,
+      "fda_criticism": "The response lacked procedures for qualification of aseptic processing operators and applicable training.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, including oversight throughout operations.",
+      "failure_quote": "Ensure that operators had adequate training and experience for the production of sterile ophthalmic drug products (21 CFR 211.25(a)).",
+      "criticism_quote": "Your response lacked changes to batch record documentation, data management, and procedures for qualification of aseptic processing operators, along with applicable training."
+    }
+  ]
+}

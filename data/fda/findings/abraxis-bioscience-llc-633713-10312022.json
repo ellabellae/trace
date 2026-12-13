@@ -1,0 +1,80 @@
+{
+  "slug": "abraxis-bioscience-llc-633713-10312022",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 7787,
+    "output_tokens": 3749
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "batch release after media fill failures",
+      "what_failed": "After repeated media fill failures between April and October 2021 showed the aseptic line was out of control, the firm released potentially affected batches in December 2021 after one successful media fill, without a sufficiently comprehensive evaluation and remediation.",
+      "firm_response": "The firm took steps including a Field Alert Report, batch rejections, and suspension of operations. It stated that its media fill investigations determined the root cause of each event and supported its CAPA and its product decisions.",
+      "fda_criticism": "The firm did not comprehensively evaluate and remediate the loss of control. Contaminated units kept appearing in later media fills, which shows an adverse trend. The firm gave no comprehensive assessment of contamination risk factors to support systemic remediation.",
+      "fda_requested": "A comprehensive independent contamination hazard risk assessment; a remediation plan with timelines; a CAPA plan for management oversight of facilities and equipment; an independent assessment of the investigation system; a description of QA involvement in investigations; a third-party retrospective evaluation of media fill and sterility failures since 2019; and an updated risk assessment of Abraxane batches in U.S. distribution, including possible customer notification and recalls.",
+      "failure_quote": "In December 2021, you released batches potentially impacted by these failures following (b)(4) successful media fill run (conducted in November 2021).",
+      "criticism_quote": "Your firm failed to perform a sufficiently comprehensive evaluation and remediation upon this loss of state of control in your aseptic operations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill failure investigation",
+      "what_failed": "An April 20, 2021 media fill had a very high number of contaminated units involving ten microbes. The investigation blamed a damaged, contaminated filling-manifold valve but did not explain how vegetative microbes survived the validated sterilization cycle, or whether the cycle reproducibly exposes all equipment parts.",
+      "firm_response": "The firm attributed the root cause to a damaged component in the filling manifold that was contaminated during an equipment cleaning step and harbored excessive bioburden that survived sterilization. More generally, it stated that its investigations determined root cause and supported CAPA.",
+      "fda_criticism": "The investigation did not adequately address how vegetative microbes survived the validated sterilization cycle. It also did not explain whether the cycle design gives robust, reproducible exposure of all parts in the sterilizer loads.",
+      "fda_requested": "An independent review of the equipment parts sterilization cycles, including load configurations, biological indicator placement, and correlation of heat and biological kill. Also an evaluation of whether the vegetative microbes from the April 2021 media fill could survive the cycle, or entered through other routes.",
+      "failure_quote": "On April 20, 2021, you conducted a media fill using the (b)(4) . On the (b)(4) of incubation, you observed a very high number ( (b)(4) ) of contaminated units.",
+      "criticism_quote": "The investigation failed to adequately address how not only sporeforming microbes, but also vegetative microbes with far (b)(4) , presumably survived your validated sterilization cycle."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill failure investigation",
+      "what_failed": "A July 12, 2021 repeat media fill had multiple contaminated units. The firm attributed them to gowning, poor inner RABS disinfection, and contaminated forceps, but its CAPA did not comprehensively evaluate the RABS and cleanroom disinfection and decontamination program.",
+      "firm_response": "The firm attributed the root cause to personnel gowning, poor disinfection of the inner RABS, and contaminated forceps used during stopper bowl interventions.",
+      "fda_criticism": "The CAPA was not expanded into holistic remediation. It did not include a comprehensive evaluation of the frequency, specificity, sufficiency, and robustness of the disinfection program.",
+      "fda_requested": "A comprehensive contamination hazard risk assessment and remediation plan. Also a plan to ensure appropriate aseptic practices and cleanroom behavior, and a retrospective review of how poor aseptic technique may have affected product.",
+      "failure_quote": "On July 12, 2021, you conducted a repeat media fill using the (b)(4) , which revealed multiple (b)(4) contaminated units.",
+      "criticism_quote": "However, the CAPA did not sufficiently expand to more holistic remediation of the root causes, including but not limited to, ensuring a comprehensive evaluation of the frequency, specificity, sufficiency, and robustness of your disinfection and decontamination program for the RABS and the surrounding cleanroom(s)."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "single-use system contamination",
+      "what_failed": "An October 5, 2021 media fill again had a high number of contaminated units, which the firm traced to a disposable syringe sampling apparatus. The investigation did not evaluate the ruggedness of the disposable systems, and the CAPA did not review other single-use equipment, its instructions, or exposure below ISO 5.",
+      "firm_response": "The firm attributed the root cause to bacterial contamination introduced through a sampling apparatus. Its investigation acknowledged vulnerability of the syringe sampling system and inadequate instructions for use.",
+      "fda_criticism": "The investigation was insufficient and lacked evaluation of the systems' ruggedness. The response did not explain how CAPA would stop the syringe from contaminating the sterile pathway. It also did not address whether the firm would revisit the area classification, the equipment choice, or the supplier.",
+      "fda_requested": "A thorough evaluation of the suitability, durability, and integrity of each redacted single-use apparatus. Also an assessment of sampling robustness and the feasibility of a lower-risk sampling location.",
+      "failure_quote": "Although you aborted the run due to “unloading equipment failure,” you again observed a high number ( (b)(4) ) of contaminated units.",
+      "criticism_quote": "your response fails to adequately explain how your CAPA will ensure the (b)(4) syringe in your (b)(4) will no longer cause contamination of the sterile product pathway."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill failure investigation",
+      "what_failed": "A November 15, 2021 qualification media fill had one turbid vial, attributed to inadequate disinfection below the work surface that contaminated the pump apparatus. The firm did not assess other equipment under the filling line that could pose a similar risk.",
+      "firm_response": "The firm attributed the contamination to inadequate disinfection of the area below the work surface. It said this contaminated the pump apparatus, which may in turn have contaminated RABS gloves used in unplanned interventions.",
+      "fda_criticism": "The firm did not address the extent of other equipment underneath the filling line work surface that could pose a contamination risk from insufficient disinfection.",
+      "fda_requested": "A comprehensive contamination hazard risk assessment, including equipment placement, and a remediation plan with timelines.",
+      "failure_quote": "You observed one turbid vial on the (b)(4) of incubation. You attributed the contamination to inadequate disinfection of the area below the work surface that contaminated the pump apparatus after equipment changeover",
+      "criticism_quote": "However, you did not address the extent of other equipment underneath the filling line worksurface that can pose a contamination risk due to insufficient disinfection."
+    }
+  ]
+}

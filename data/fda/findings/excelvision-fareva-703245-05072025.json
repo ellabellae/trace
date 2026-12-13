@@ -1,0 +1,96 @@
+{
+  "slug": "excelvision-fareva-703245-05072025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8244,
+    "output_tokens": 2664
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigations",
+      "what_failed": "Complaints about mold, black specks and discoloration in sterile products were attributed to customer handling without supporting evidence. Investigations were not thorough, did not expand in scope, lacked scientific root cause, and did not evaluate complaint samples from affected batches. CAPAs were not adequate.",
+      "firm_response": "The firm revised its procedure to add a customer questionnaire on microbial contamination, a new indicator requiring microbial determination and sterility testing of returned samples, and genetic identification of molds from returned samples for comparison with filling-area molds.",
+      "fda_criticism": "The response fails to provide a comprehensive investigation into the mold and black speck complaints, does not extend investigations to other batches, lacks an effective CAPA plan, and does not say whether mold excursions in aseptic filling lines were corrected.",
+      "fda_requested": "An independent assessment and remediation plan for the investigation system and CAPA program, interim measures to protect products on the market, and a risk assessment of the current container closure system and its effectiveness.",
+      "failure_quote": "Without supporting evidence, you attributed the root causes to the inadequate handling by customers who used your products (i.e., complainant leaving product residues in the container closure system) and determined that no further action was necessary.",
+      "criticism_quote": "Your response is inadequate. It fails to provide a comprehensive investigation into the customer complaints related to mold and black speck samples deviations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "mold excursions not investigated",
+      "what_failed": "Mold was recovered in environmental monitoring in 2024, including on an operator's glove in the ISO 5 area, and water leaks were found under the compounding room floor. Investigations did not consider mold found in the ISO 7 (Grade B) areas over a 3-year period, and CAPAs did not eliminate mold.",
+      "firm_response": "The firm replaced the floors on November 8, 2024 as a corrective action for mold detection.",
+      "fda_criticism": "Documented mold history in aseptic filling lines and water leaks suggest a persistent environmental control issue that compromises sterility, and CAPAs have been ineffective at eliminating mold.",
+      "fda_requested": "A comprehensive assessment of the facility, especially areas where mold was identified, with a remediation plan covering root causes and elimination of sources. Also interim measures and an independent assessment of the investigation and CAPA systems.",
+      "failure_quote": "However, as part of the investigations, you failed to consider the presence of mold in the ISO7 (Grade B) manufacturing areas over a 3-year period.",
+      "criticism_quote": "It also indicates that your CAPAs have been ineffective to eliminate the present of mold in your manufacturing areas."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "smoke studies show turbulent airflow",
+      "what_failed": "Smoke studies for the ISO 5 aseptic filling line did not demonstrate unidirectional airflow. Airflow swirled, stagnated, and moved sideways and upward when material was introduced.",
+      "firm_response": "The firm acknowledged the airflow visualization deficiencies and committed to perform new airflow visualizations in the filling lines.",
+      "fda_criticism": "The response does not specify how airflow visualization will be improved. Without adequate smoke studies, the firm cannot assess whether unidirectional airflow protects the sterile products.",
+      "fda_requested": "Dynamic smoke studies with video and evaluation of interventions and operator positioning, a comprehensive contamination hazard risk assessment, and a third-party-based remediation plan.",
+      "failure_quote": "did not demonstrate unidirectional airflow. For example, airflow was observed to swirl, stagnate, and move sideways and upward toward the air return vent in the ceiling of the room",
+      "criticism_quote": "Without adequate smoke studies, you cannot substantively assess whether your unidirectional airflow in the ISO 5 (Grade A) area protects the sterile drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Investigators observed poor aseptic technique during a manual intervention in the ISO 5 filling line. Operators leaned against or blocked first air and extended non-sanitized forearms near open product bottles.",
+      "firm_response": "The firm agreed on the risk of manual aseptic practices and will implement training, procedure updates, long gloves to sanitize forearms, and an operator to support interventions.",
+      "fda_criticism": "The response does not sufficiently address lack of oversight of operators' aseptic behavior, and the firm did not investigate poor aseptic practices to determine impact on sterile products.",
+      "fda_requested": "A comprehensive risk assessment of contamination hazards including all human interactions in the ISO 5 area, and a detailed third-party-based remediation plan for aseptic operations and cleanroom design.",
+      "failure_quote": "operators leaned against or blocked the first air inside the line and extended their non-sanitized forearms near the (b)(4) , where the product bottles are open.",
+      "criticism_quote": "Your response does not sufficiently address the lack of oversight of aseptic behavior of operators."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)",
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "filling equipment not sterilized",
+      "what_failed": "Critical filling line components, such as bowls, are not sterilized before installation and setup. The firm relies on swab samples of equipment surfaces to determine whether the line was properly cleaned and sanitized.",
+      "firm_response": "The firm said it uses cleaning and disinfecting agents and periodic sporicidal decontamination, will study efficacy against mold, and will implement bio-decontamination of ISO 5 filling machine surfaces with a sporicidal product.",
+      "fda_criticism": "The firm provided no risk assessment to determine whether sterility of US-market drug products was compromised.",
+      "fda_requested": "A CAPA plan based on a retrospective assessment of the cleaning and disinfection program, and a comprehensive facility assessment of areas where mold was identified.",
+      "failure_quote": "critical equipment components, such as bowls and (b)(4) are not sterilized prior to installation and setup of the filling line.",
+      "criticism_quote": "You did not provide a risk assessment to determine if the drug products manufactured by your facility for the U.S. market are not compromised for sterility."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)",
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "damaged equipment not repaired",
+      "what_failed": "Scratches and cracks on aseptic filling line parts were documented in preventive maintenance checklists in April and September 2024 and seen in a July 2023 inspection. CAPAs were not implemented until after the current inspection.",
+      "firm_response": "The firm stated that the aseptic filling doors were changed.",
+      "fda_criticism": "The preventive maintenance program did not correct the improper equipment conditions, which were documented but not repaired.",
+      "fda_requested": "A CAPA plan for operations management oversight of facilities and equipment, ensuring prompt detection of issues, effective repairs, and adherence to preventive maintenance schedules.",
+      "failure_quote": "However, CAPAs were not implemented until after the current inspection, when the deficiency was again noted.",
+      "criticism_quote": "we are concerned that your preventive maintenance program did not correct the improper equipment conditions"
+    }
+  ]
+}

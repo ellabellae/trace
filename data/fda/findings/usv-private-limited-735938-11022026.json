@@ -1,0 +1,110 @@
+{
+  "slug": "usv-private-limited-735938-11022026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10090,
+    "output_tokens": 3186
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "smoke study unidirectional airflow",
+      "what_failed": "Smoke studies for the ISO 5 vial filling line did not show unidirectional airflow; air swirled and moved upward. The studies also did not adequately evaluate airflow at ISO 5 to ISO 7 transition interfaces.",
+      "firm_response": "Acknowledged deficiencies in aseptic practices and airflow visualization studies and engaged an independent consultant. Its retrospective risk assessment concluded the process was in a state of control, citing no-growth monitoring, compliant environmental monitoring, compliant sterility and endotoxin results, and passing media fills.",
+      "fda_criticism": "Response inadequate. The aseptic operations have fundamental design flaws that cannot be validated and require redesign. The risk assessment relies on proxy indicators (sterility results, media fills, environmental monitoring) without addressing design and control deficiencies, and the firm lacks commitment to comprehensive remediation.",
+      "fda_requested": "A systematic plan to assure adherence to aseptic practices, cleanroom behavior and procedures, including an independent assessment with CAPA covering practices, production management oversight, QU oversight frequency and depth, and procedures and ergonomics. Also describe whether all personnel working in ISO 5 areas are held to ISO 5 personnel monitoring standards.",
+      "failure_quote": "Your airflow visualization studies (i.e., smoke studies) performed for the ISO 5 vial filling line did not exhibit unidirectional airflow throughout the ISO 5 area.",
+      "criticism_quote": "Such inherent flaws cannot be validated and necessitate redesign."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators showed poor aseptic technique during interventions on filling lines, breaching first air by extending forearms over sterile equipment. Control of material flow from ISO 7 to ISO 5 areas was inadequate.",
+      "firm_response": "Acknowledged deficiencies in aseptic practices and engaged an independent consultant. Its retrospective risk assessment concluded the process was in a state of control.",
+      "fda_criticism": "Response inadequate. The operations have deficient aseptic practices and poor ergonomics, and the risk assessment relies on proxy indicators rather than addressing design and control deficiencies.",
+      "fda_requested": "A systematic plan to assure adherence to aseptic practices, cleanroom behavior and written procedures, with independent assessment and CAPA, including how poor aseptic technique may have affected product quality and sterility.",
+      "failure_quote": "operators breached first air by extending their forearms over sterile equipment. Additionally, there was inadequate control of material flow from ISO 7 to ISO 5 areas.",
+      "criticism_quote": "The aseptic processing operations have fundamental flaws in design leading to unidirectional airflow deficiencies, poor ergonomics, and deficient aseptic practices."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "conveyor blocking unidirectional airflow",
+      "what_failed": "A conveyor system on a filling line physically blocked continuous ISO 5 unidirectional airflow from reaching open sterile bottles during transport to the filling station.",
+      "firm_response": "Suspended production on the line pending engineering assessment and remediation, but the remediations were minor and narrow in scope.",
+      "fda_criticism": "Response inadequate because it fails to address the need for comprehensive remediation across the aseptic processing operations.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards (human interventions, equipment suitability, air quality, layout, personnel and material flow), CAPA and a detailed remediation plan with timelines, an independent airflow unidirectionality evaluation with dynamic smoke studies, air return descriptions, and a CAPA plan for operations management oversight of facilities and equipment.",
+      "failure_quote": "conveyor system physically blocked continuous ISO 5 unidirectional airflow from reaching open sterile bottles during transport to the filling station.",
+      "criticism_quote": "Your response is inadequate because it fails to address the need for comprehensive remediation across your aseptic processing operations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "inadequate critical area design",
+      "what_failed": "Critical areas for aseptic connections, sterile component unwrapping and material transfers were insufficient to maintain ISO 5 conditions. Airflow videos for the vial filling line showed significant turbulence, yet the firm concluded airflow was adequate.",
+      "firm_response": "Suspended production on the line pending engineering assessment, but the remediations were minor and narrow in scope.",
+      "fda_criticism": "Response inadequate because it fails to address the need for comprehensive remediation across the aseptic processing operations.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards with CAPA and a detailed remediation plan with qualification and validation plans, an independent airflow unidirectionality evaluation with smoke studies after remediation, and descriptions of air return locations.",
+      "failure_quote": "Critical areas used for aseptic connections, sterile component unwrapping, and material transfers were insufficient to assure maintenance of ISO 5 conditions.",
+      "criticism_quote": "However, your remediations are minor and narrow in scope."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Lack of Alert and Action Limits",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no particulate alert action limits",
+      "what_failed": "The firm had no action limits for visible particulates and defined alert limits only for certain particulate types in selected presentations. It also failed to investigate atypical trends in an injection batch as its own procedure requires.",
+      "firm_response": "Committed to establish alert and action limits for all products.",
+      "fda_criticism": "Response inadequate. It does not address the failure to follow the firm's own procedures, and retrospective destructive testing and assessment of flawed visual inspection data cannot substitute for the characterization and control that was lacking at the time of production.",
+      "fda_requested": "Raw data and a tabulated summary of the retrospective destructive testing, and an independent comprehensive assessment and remediation plan for the visual inspection program, including limits, sampling, test methods and validation. Also a risk assessment of released batches within expiry.",
+      "failure_quote": "You lacked action limits for visible particulates. You also only defined alert limits for certain particulate types in selected presentations of your (b)(4) injection drug products.",
+      "criticism_quote": "Moreover, retrospective destructive testing and assessments of flawed visual inspection data cannot substitute for the required characterization and control you lacked at the time of production."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Lack of Extrinsic and Intrinsic Particulate Classification",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "particulate classification missing",
+      "what_failed": "The firm did not classify particulates as extrinsic or intrinsic, although its procedures deem extrinsic particulates indicating filth, sterility issues or CGMP violations unacceptable regardless of sampling criteria.",
+      "firm_response": "Committed to implement intrinsic and extrinsic particulate classification and a destructive testing program. Stated that retrospective destructive testing of batches within expiry found no particles.",
+      "fda_criticism": "Response inadequate. It does not address the failure to follow its own batch disposition procedures for extrinsic particles in distributed products, and retrospective testing cannot substitute for the controls lacking at production.",
+      "fda_requested": "Raw data and summary of retrospective destructive testing, and an independent assessment and remediation plan for the visual inspection program, including a risk assessment of previously released batches within expiry.",
+      "failure_quote": "You did not classify particulates as extrinsic or intrinsic.",
+      "criticism_quote": "It does not address your failure to follow your own procedures on batch disposition criteria for extrinsic particles for products already distributed."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "batches released without particulate assessment",
+      "what_failed": "Before March 28, 2026, the firm released all batches of a redacted product without adequate visible particulate assessment.",
+      "firm_response": "Stated that retrospective destructive testing of batches within expiry did not detect any particles.",
+      "fda_criticism": "Retrospective destructive testing and assessments of flawed visual inspection data cannot substitute for the characterization and control lacking at the time of production.",
+      "fda_requested": "A risk assessment of all previously released batches within expiry that were released without adequate evaluation of particulate contamination, plus raw data and a summary of the retrospective destructive testing.",
+      "failure_quote": "Prior to March 28, 2026, you also released all batches of (b)(4) without adequate visible particulate assessment.",
+      "criticism_quote": "Moreover, retrospective destructive testing and assessments of flawed visual inspection data cannot substitute for the required characterization and control you lacked at the time of production."
+    }
+  ]
+}

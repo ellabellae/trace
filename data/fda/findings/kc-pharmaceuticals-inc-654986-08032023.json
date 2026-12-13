@@ -1,0 +1,106 @@
+{
+  "slug": "kc-pharmaceuticals-inc-654986-08032023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6976,
+    "output_tokens": 2941
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Smoke Studies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Smoke studies on the aseptic filling lines did not simulate routine dynamic manufacturing conditions. The 2018 study was the only one for one line, and commercial manufacturing began in 2020 without adequate studies. A 2022 study was acknowledged as inadequate, and the repeat study had not been reviewed by the quality unit.",
+      "firm_response": "The firm acknowledged this was a repeat observation and said a CAPA was opened with a third-party consultant. It decided to repeat smoke studies on both aseptic filling lines and planned a product impact assessment.",
+      "fda_criticism": "The response lacked detail on how product impact would be determined for lines without adequate smoke studies. Without adequate studies, the firm cannot assess whether unidirectional ISO 5 airflow protects the product.",
+      "fda_requested": "A comprehensive independent assessment of the design and control of manufacturing operations covering all microbiological hazards. A retrospective review and risk assessment of how poor aseptic technique and cleanroom behavior may have affected sterility.",
+      "failure_quote": "Your smoke studies for your aseptic processing lines were not performed under conditions that adequately simulate actual manufacturing.",
+      "criticism_quote": "Without adequate smoke studies, you cannot substantively assess whether unidirectional ISO 5 airflow is protecting the drug product from contamination."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Media Fill Failure Investigations",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill investigations incomplete",
+      "what_failed": "The firm did not complete investigations of two 2020 media fill failures on one line. It also did not address the root cause of a 2021 failure on a line, instead invalidating the media fill without adequate scientific justification. The October 2020 failure occurred after many batches had already been made.",
+      "firm_response": "In its May 23, 2023 response the firm provided investigation NCR-20-081, opened May 15, 2023, and stated the investigations into the 2020 failures had not been closed.",
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a remediation action plan. A plan for aseptic practices and cleanroom behavior. An independent assessment of documentation systems with a CAPA plan.",
+      "failure_quote": "Your firm failed to complete the investigations of two failures in 2020 on line (b)(4) and did not adequately address the root cause of a failure that occurred in 2021 on line (b)(4) , instead invalidating the media fill without adequate scientific justification.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "no differential pressure monitoring",
+      "what_failed": "The aseptic facility had no building management system to monitor and record differential pressures. Operators read gauges whose limits could be accessed and adjusted, and recorded readings too infrequently to detect pressure reversals.",
+      "firm_response": "The firm committed to installing a cover over the photohelic gauges to prevent access. In its June 23, 2023 response it acknowledged it had not implemented continuous differential pressure monitoring.",
+      "fda_criticism": "Recording frequency was not adequate to detect pressure deviations that could affect aseptic conditions. The firm still had no continuous monitoring system to ensure deviations are detected, documented and investigated.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment. A comprehensive risk assessment of contamination hazards in aseptic processes, equipment and facilities. A detailed remediation plan with timelines.",
+      "failure_quote": "your firm lacked adequate building management systems (BMS) to monitor and record differential pressures in your aseptic processing facility.",
+      "criticism_quote": "This frequency is not adequate to detect pressure deviations (e.g., reversals) that could ultimately impact aseptic conditions on the filling line."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic line design",
+      "what_failed": "The ISO 5 aseptic line was described as a barrier enclosure but had open ports in its walls with no closures. Operators reached through the open ports for interventions instead of using installed glove ports. The design and operation did not meet minimum standards for that type of enclosure.",
+      "firm_response": null,
+      "fda_criticism": "Aseptic processes should minimize exposure of sterile articles to contamination hazards, and both the design and operation of the line fell short of the minimum standards for the enclosure type.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment. A comprehensive risk assessment of contamination hazards, including human interactions in the ISO 5 area, equipment placement, air quality, facility layout and personnel and material flows. A remediation plan with timelines.",
+      "failure_quote": "While your firm refers to this aseptic processing line as an (b)(4) , both its design and operation does not meet the minimum standards of a (b)(4) .",
+      "criticism_quote": "Aseptic processes should be designed to minimize exposure of sterile articles to potential contamination hazards, including, but not limited to, variation in environmental conditions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning validation incomplete",
+      "what_failed": "Cleaning validation for an aseptic processing line used for multiple ophthalmic formulations was not completed. The compounding tank and transfer line had no recovery studies or limits of detection.",
+      "firm_response": "The firm committed to a risk assessment and product impact assessment, and to a new study to determine the worst-case product.",
+      "fda_criticism": "The response lacked detail on what would be evaluated and how. It did not commit to additional verification of cleaning to ensure no cross-contamination from the compounding tank, transfer line or other equipment.",
+      "fda_requested": "Improvements to the cleaning validation program, including identifying and evaluating worst-case conditions, and a description of change management steps before new equipment or products. A summary of updated SOPs for cleaning verification and validation.",
+      "failure_quote": "did not have recovery studies or limits of detection.",
+      "criticism_quote": "In your response, you commit to performing a risk assessment and product impact assessment, but lack details regarding what you will evaluate and how you will do so."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "worst-case selection unjustified",
+      "what_failed": "The worst-case product for cleaning validation was chosen on viscosity alone, omitting other factors that make formulations harder to clean. There was no documented scientific evidence that viscosity was an adequate basis.",
+      "firm_response": "The firm committed to a new study to determine the worst-case product(s), without details on the properties to be evaluated.",
+      "fda_criticism": "The response provided no details on what properties would be evaluated and how.",
+      "fda_requested": "Improvements to the cleaning validation program, including evaluation of toxicity, potency, solubility, difficulty to clean, swab locations and maximum hold times. A summary of updated SOPs.",
+      "failure_quote": "you relied only on the viscosity of your multiple ophthalmic drug products to make the determination, omitting other factors that can make certain formulations harder to clean.",
+      "criticism_quote": "Your response also commits to performing a new study to determine (b)(4) product(s), without providing details as to what properties would be evaluated and how."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Ineffective Quality Unit",
+      "rules_cited": [],
+      "failure_type": "ineffective quality unit",
+      "what_failed": "The quality unit was not enabled to exercise proper authority and/or had not adequately carried out its responsibilities, alongside a lack of effective production operations oversight of facilities and equipment.",
+      "firm_response": null,
+      "fda_criticism": "The findings show the firm does not operate an effective quality system in accord with CGMP.",
+      "fda_requested": "Immediately and comprehensively assess global manufacturing operations to ensure systems, processes and products conform to FDA requirements.",
+      "failure_quote": "we found your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities.",
+      "criticism_quote": "Significant findings in this letter demonstrate that your firm does not operate an effective quality system in accord with CGMP."
+    }
+  ]
+}

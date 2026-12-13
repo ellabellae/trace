@@ -1,0 +1,108 @@
+{
+  "slug": "safecor-health-llc-657886-09052023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6586,
+    "output_tokens": 2663
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.130(e)"
+      ],
+      "failure_type": "inadequate line clearance",
+      "what_failed": "Investigators saw various capsules and tablets not belonging to the current run on and under the blister packing machine during packaging of aspirin tablets, even though batch records said line clearance was done.",
+      "firm_response": "Said operators were re-trained on line clearance and an additional verification step was added to repackaging operations.",
+      "fda_criticism": "Batch records lack sufficient detail for performing line clearance, so the response is inadequate; inadequate line clearance raises the risk of dangerous mix-ups.",
+      "fda_requested": "A comprehensive evaluation of packaging and labeling operations, covering failure modes, capability, design sufficiency, and all human interactions with equipment to identify points of potential human error.",
+      "failure_quote": "The tablets observed on and around the blister packaging machine did not belong to the current run, despite your batch records indicating that line clearance was performed.",
+      "criticism_quote": "However, your batch records lack sufficient detail for performing line clearance."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.130(e)"
+      ],
+      "failure_type": "history of product mix-ups",
+      "what_failed": "The firm has a history of mix-up complaints and internal recalls: repackaged tacrolimus contained a vitamin, and enoxaparin 80 mg was labeled as 30 mg.",
+      "firm_response": "Recalled the tacrolimus product; the customer returned the mislabeled enoxaparin syringe.",
+      "fda_criticism": "Inadequate line clearance increases the risk of potentially dangerous drug product mix-ups.",
+      "fda_requested": "A comprehensive evaluation of packaging and labeling operations, covering failure modes, capability, design sufficiency, and human interactions with equipment.",
+      "failure_quote": "For example, a drug product, tacrolimus, you repackaged intended to prevent organ transplant rejection contained a vitamin.",
+      "criticism_quote": "Inadequate line clearance increases the risk for potentially dangerous drug product mix-ups."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "equipment cleaning residue",
+      "what_failed": "Unidentified white powder residue was seen on non-dedicated product contact surfaces of redacted equipment used for packaging tablets that was held in clean status.",
+      "firm_response": "Plans to store the cleaned equipment in an enclosed cabinet to prevent dust-like material accumulating, and is revising the cleaning SOP to add a mandatory cleaning step before use.",
+      "fda_criticism": "Response inadequate because the firm did not identify the white powder residue and did not address the adequacy of its cleaning procedures.",
+      "fda_requested": "Improvements to the cleaning validation program addressing worst-case conditions, a description of change management steps before new equipment or products, and a summary of updated SOPs for cleaning verification and validation.",
+      "failure_quote": "our investigators observed unidentified white powder residue on non-dedicated product contact surfaces of (b)(4) used for packaging tablets that were held to be in “clean status.”",
+      "criticism_quote": "Your response is inadequate because you did not determine the identity of the white powder residue observed on the “clean” (b)(4) ."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning requalification rationale",
+      "what_failed": "The 2019 cleaning requalification summary report used a random selection of drug products without adequate scientific rationale.",
+      "firm_response": null,
+      "fda_criticism": "Inadequate removal of residues during cleaning can cause cross-contamination of products later repackaged on the same equipment; the response did not address the adequacy of cleaning procedures.",
+      "fda_requested": "Improvements to the cleaning validation program incorporating worst-case conditions (toxicity, potency, solubility, difficult-to-clean characteristics, swab locations, hold times) and updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Furthermore, your 2019 cleaning requalification summary report utilized a “random selection” of drug products without adequate scientific rationale.",
+      "criticism_quote": "You also did not address the adequacy of your cleaning procedures."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not test incoming water components used in prescription drugs for identity, purity, strength and quality; for water used in Lugol's Solution only a visual inspection was done.",
+      "firm_response": "Plans to use a contract laboratory to test component water.",
+      "fda_criticism": "Response fails to address the full scope and impact of the deficiencies and risks, including batches already distributed, and lacks information on evaluating the contract laboratory's suitability. Without testing there is no assurance the water meets microbiological and chemical standards.",
+      "fda_requested": "Microbiological results for all Lugol's Solution lots shipped in the past 2 years, water supplier qualification results, component specifications, and a description of how each component lot will be tested, including supplier COA reliability validation and an identity test for each lot.",
+      "failure_quote": "you informed investigators that you purchase (b)(4) water USP for use in the manufacture of Lugol’s Solution and only perform a visual inspection of the water, no other tests are performed.",
+      "criticism_quote": "Your response is inadequate because you fail to address the full scope and impact of the CGMP deficiencies as well as the associated risks to drug product quality, including batches already in distribution."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "poor document control",
+      "what_failed": "The quality unit failed to control paper records: partially completed, torn-up manufacturing records and stacks of loose printed forms were left near the repackaging area, and records could be printed by employees with site access.",
+      "firm_response": "Provided employee training on good documentation practices.",
+      "fda_criticism": "The firm did not conduct a comprehensive review to determine the extent of data integrity issues; documentation practices raise concerns about data integrity and product quality.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, a complete assessment of documentation systems with a CAPA plan, and an assessment and CAPA for computer system security and integrity.",
+      "failure_quote": "For example, our investigators observed partially completed and torn-up manufacturing records for a lot of children’s acetaminophen and stacks of loose printed forms on a desk next to the repackaging area.",
+      "criticism_quote": "Your response is inadequate because while you indicate that training was provided to employees on good documentation practices, you did not conduct a comprehensive review to determine the extent of data integrity issues at your facility."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "correction fluid on records",
+      "what_failed": "Correction fluid was used to make corrections on the daily cleaning log for solid oral dose packaging equipment.",
+      "firm_response": "Provided employee training on good documentation practices.",
+      "fda_criticism": "Documentation practices raise concerns about the integrity, authenticity and reliability of all data; the firm did not review the extent of data integrity issues.",
+      "fda_requested": "A complete assessment of documentation systems with a detailed CAPA plan to ensure attributable, legible, complete, original, accurate, and contemporaneous records.",
+      "failure_quote": "The use of correction fluid was also observed to make corrections on the daily cleaning log for solid oral dose packaging equipment.",
+      "criticism_quote": "Your documentation practices raise concerns about the integrity, authenticity, and reliability of all your data, and quality of your drug products."
+    }
+  ]
+}

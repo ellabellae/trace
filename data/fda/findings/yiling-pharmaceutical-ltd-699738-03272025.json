@@ -1,0 +1,38 @@
+{
+  "slug": "yiling-pharmaceutical-ltd-699738-03272025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6212,
+    "output_tokens": 1070
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "equipment design cross-contamination",
+      "what_failed": "Non-dedicated equipment was not designed and maintained to prevent backflow of bulk drug powder into a redacted duct; residues of multiple drug substances were found in the duct and swabs, and duct junctions had degraded seals covered with tape.",
+      "firm_response": "Firm said it would replace the redacted components and ducting for easier cleaning, was identifying U.S. batches within expiry, and had begun testing reserve samples for possible cross-contamination.",
+      "fda_criticism": "Response inadequate: reserve testing covered only the preceding drug substance rather than all substances run on the equipment, did not address maintaining seal integrity, and retrospective testing of small samples cannot characterize non-uniform contamination across a batch.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment; comprehensive retrospective cross-contamination risk assessment; risk assessment from adverse event analysis; CAPA plan to segregate highly potent substances from shared equipment.",
+      "failure_quote": "For example, (b)(4) were not designed and maintained to ensure that the (b)(4) consistently closes tightly, to prevent backflow of bulk drug powder into the (b)(4) duct.",
+      "criticism_quote": "Your assessment is limited to testing reserve samples of each finished drug product only for the presence of the preceding drug substance processed on the same non-dedicated equipment, instead of testing each reserve sample for all drug substances processed on the equipment."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate cleaning procedure oversight",
+      "what_failed": "The quality unit allowed an approved cleaning procedure that lacked directions for disassembly and visual inspection of redacted ducts, so visible residue went unidentified and possibly cross-contaminated product could be released.",
+      "firm_response": "Firm acknowledged the equipment was not designed for appropriate cleaning, resulting in residual drug substances in the duct, and said it is updating cleaning procedures to require disassembly and post-cleaning inspection.",
+      "fda_criticism": "Response inadequate: no written approved procedure ensuring adequate disassembly and cleaning was provided, and no evidence of CAPA ensuring quality unit oversight of cross-contamination risks from highly potent substances on shared equipment.",
+      "fda_requested": "Independent assessment and remediation plan for the quality unit; retrospective assessment of cleaning effectiveness; CAPA plan for cleaning program; assessment of the investigation system; assessment of investigations involving unknown impurities or peaks.",
+      "failure_quote": "You failed to have an adequate procedure to clean (b)(4) . Your approved procedure did not include sufficient directions to clean the (b)(4) ducts, including directions on disassembly and visual inspection for cleanliness.",
+      "criticism_quote": "You do not provide a written approved procedure that would ensure adequate disassembly and cleaning of the (b)(4) duct."
+    }
+  ]
+}

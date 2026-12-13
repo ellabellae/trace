@@ -1,0 +1,122 @@
+{
+  "slug": "sterling-pharmaceutical-services-llc-629019-09272022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9870,
+    "output_tokens": 3174
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate RABS line design",
+      "what_failed": "The aseptic lines were called RABS but lacked rigid wall enclosures and glove ports, so they could not qualify as RABS and allowed ingress of contamination from the cleanroom.",
+      "firm_response": null,
+      "fda_criticism": "The lines lacked basic design features of a RABS, which reduce the hazard of contamination from the surrounding cleanroom.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, and a remediation plan with changes to the design of aseptic lines and cleanrooms.",
+      "failure_quote": "Your processing lines lacked basic design features to enable them to be categorized as a RABS.",
+      "criticism_quote": "These glove ports and infrequent door openings provide the foundation for the overall design and control concept of a RABS that reduces the hazard of ingress of contamination from the surrounding aseptic processing cleanroom environment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "environmental monitoring excursions uninvestigated",
+      "what_failed": "Repeated microbial recoveries from ISO 5 areas (air, surface, personnel, gloves) and an adverse EM trend were not adequately investigated, and production continued without preventive measures. Investigations blamed poor aseptic behavior and called the risk very low without addressing the persistent trend, including spore-formers and fungi.",
+      "firm_response": null,
+      "fda_criticism": "Investigations did not thoroughly address the persistent adverse trend of microorganisms in ISO 5 areas, which posed a risk to product sterility.",
+      "fda_requested": "An independent assessment of the EM program, including investigation of deviations from microbiological limits, with a plan to implement its recommendations.",
+      "failure_quote": "You continued ophthalmic drug production without adequate investigation and preventive measures to address the persistent microbiological contamination in your ISO 5 environments that posed a risk to product sterility.",
+      "criticism_quote": "Your investigations were inadequate because they did not thoroughly address the persistent adverse trend of microorganisms recovered from ISO 5 areas, including spore-forming bacteria and fungi."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "sterility failure investigation inadequate",
+      "what_failed": "A lot of an ophthalmic product failed sterility testing with a gram-negative bacterium (Herbaspirillum aquaticum). The investigation did not consider that this, together with adverse EM trends, might point to line design contamination risks affecting other batches.",
+      "firm_response": "The firm rejected the lot.",
+      "fda_criticism": "The investigation failed to consider that the sterility failure plus adverse EM trends could indicate design-related contamination risks that could affect other batches.",
+      "fda_requested": "Testing of retain samples of all in-date batches including compendial sterility, a summary of contract laboratory oversight, and an assessment of the rapid sterility method.",
+      "failure_quote": "your investigation failed to consider that this sterility failure, in conjunction with your adverse EM trends, may be indicative of contamination risks from the basic design of your processing lines and could impact other batches.",
+      "criticism_quote": "Any finished product positive sterility test results represent a serious CGMP issue requiring prompt and comprehensive investigation."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate retrospective EM review",
+      "what_failed": "The firm's retrospective review of EM results concluded no impact on released lots, relying on third-party sterility testing, smoke studies, training and processes. It did not consider facility or equipment design flaws, and makeshift line modifications used materials that can harbor bioburden.",
+      "firm_response": "The firm did a retrospective evaluation of microbiological monitoring results from January 2021 to March 2022 and concluded there was no impact to released lots.",
+      "fda_criticism": "The review failed to consider that persistently deficient environmental controls are likely rooted in fundamental facility or equipment design flaws.",
+      "fda_requested": "An independent risk assessment, a remediation plan, an operations management oversight CAPA, and retain sample testing of all in-date batches.",
+      "failure_quote": "Your response is inadequate as your retrospective review relied on third-party sterility testing, smoke studies, personnel training, and processes, but failed to consider that persistently deficient environmental controls are likely rooted in fundamental facility or equipment design flaws.",
+      "criticism_quote": "Your response is inadequate as your retrospective review relied on third-party sterility testing, smoke studies, personnel training, and processes, but failed to consider that persistently deficient environmental controls are likely rooted in fundamental facility or equipment design flaws."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "non-viable particulate monitoring gaps",
+      "what_failed": "During production of two lots of sterile eye drops, the firm did not ensure adequate monitoring of non-viable particulates, and the data was said to be unrecoverable.",
+      "firm_response": "The firm responded with a root cause but did not provide the recovered NVP data or explain how it was recovered.",
+      "fda_criticism": "The response did not provide the recovered NVP data, did not describe how it was recovered, and did not determine how many batches the root cause may have affected.",
+      "fda_requested": "A risk assessment based on a retrospective review of personnel and EM data, including all batches likely affected by NVP data gaps, and a plan to remediate the EM program.",
+      "failure_quote": "We observed instances during production of two lots of sterile eye drops in which your firm failed to ensure adequate monitoring of non-viable particulates (NVP).",
+      "criticism_quote": "Your response is inadequate because you did not provide the recovered NVP data and describe how you recovered the data (which you stated during the inspection was unrecoverable)."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "inadequate personnel monitoring",
+      "what_failed": "Personnel monitoring was limited to gloved hands after aseptic interventions, leaving significant gaps in the EM program.",
+      "firm_response": "The firm added occasional monitoring of arms and hoods of gowns based on a risk assessment.",
+      "fda_criticism": "The response ignored potential basic design issues of the aseptic line and gave no justification for omitting goggles, chest and line sites from EM.",
+      "fda_requested": "A comprehensive independent review of the personnel and EM program, a remediation plan with timeline, and a retrospective risk assessment of personnel and EM data.",
+      "failure_quote": "Monitoring was limited to operators’ gloved hands following aseptic interventions.",
+      "criticism_quote": "However, your response is inadequate because it fails to consider potential basic design issues with your aseptic processing line as supported by the nature and frequency of personnel aseptic interventions"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic behavior",
+      "what_failed": "Operators repeatedly showed poor aseptic behavior during filling, reaching through a barrier at the open filling area, contacting it with goggles and gown chest while leaning into ISO 5, and not sanitizing it as required.",
+      "firm_response": "The firm changed batch record documentation and aseptic operator qualification procedures, with training.",
+      "fda_criticism": "The response did not acknowledge design issues such as ergonomic flaws, excessive manual manipulation, and insufficient barrier protection.",
+      "fda_requested": "A plan for aseptic practices and supervisory and QA oversight, and a risk assessment of how poor aseptic technique may have affected sterility.",
+      "failure_quote": "Investigators observed operators repeatedly exhibiting poor aseptic behaviors during filling operations of (b)(4) , Lot (b)(4) .",
+      "criticism_quote": "However, your response fails to acknowledge potential design issues (e.g., equipment ergonomic flaws that influence operator behaviors), excessive need for manual manipulations, and insufficiency of barrier protection to provide adequate separation from surrounding areas."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "interventions not documented",
+      "what_failed": "Routine and non-routine interventions by aseptic operators were not recorded during production.",
+      "firm_response": "The firm changed batch record documentation and procedures.",
+      "fda_criticism": "Excluding this data inhibits quality evaluations and investigations and compromises the ability to ensure media fills simulate actual interventions.",
+      "fda_requested": "A plan for routine supervisory and quality assurance oversight of aseptic operations.",
+      "failure_quote": "Our investigators also observed that non-routine interventions performed by aseptic operators were not recorded.",
+      "criticism_quote": "The exclusion of this data inhibits adequate quality evaluations and investigations into deficiencies and compromises your ability to ensure media fills accurately simulate the number and type of interventions that occur during commercial manufacturing."
+    }
+  ]
+}

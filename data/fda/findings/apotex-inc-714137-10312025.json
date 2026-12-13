@@ -1,0 +1,156 @@
+{
+  "slug": "apotex-inc-714137-10312025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8793,
+    "output_tokens": 4027
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "leak test failures uninvestigated",
+      "what_failed": "Between September 2023 and April 2025, at least eight failures during leak testing of a redacted system were not investigated; personnel retested until passing and continued aseptic filling without resolving integrity uncertainty. More than 30 areas were later found leaking.",
+      "firm_response": "Firm said it implemented CAPA and SOP revisions, would have an independent consultant assess post-market data and retrospectively review deviations and escalation, and would document leak test results in batch records with quality unit review.",
+      "fda_criticism": "Response inadequate because it does not address the failure to identify and correct issues in a timely manner; the reactive post-inspection approach does not explain how the quality system will ensure comprehensive investigations and timely action.",
+      "fda_requested": "Independent assessment of the investigation system (deviations, complaints, OOS, failures) with a remediation action plan, and an independent assessment and remediation plan for the CAPA program.",
+      "failure_quote": "Production personnel repeatedly performed leak testing until they obtained passing results instead of investigating the root cause of identified failures.",
+      "criticism_quote": "The reactive approach after our inspection does not sufficiently explain how you will improve your quality system to ensure comprehensive investigations of discrepancies that could impact product quality and implementation of timely, appropriate actions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "container-closure failure impact unassessed",
+      "what_failed": "After residue was found under the closure of a stability sample on June 17, 2024, the root cause was found to be formulation incompatibility with the cap liner and inadequate sealing, causing corrosion and leakage. Despite a high risk rating, no market action was taken for U.S. distributed product.",
+      "firm_response": "Firm said it implemented CAPA and SOP revisions and committed to consultant review of post-market data; it later recalled some products, including a batch of lacosamide oral solution for leakage.",
+      "fda_criticism": "Response inadequate because it does not address the failure to identify and correct issues in a timely manner; the reactive approach does not show how investigations will be comprehensive and actions timely.",
+      "fda_requested": "Independent assessment of the investigation system with remediation plan, and independent assessment and remediation plan for the CAPA program.",
+      "failure_quote": "Although you determined the risk to be “Undesirable / High risk,” no market action was taken at the time for products in U.S. distribution.",
+      "criticism_quote": "We acknowledge you have subsequently recalled some of these products, but your response is inadequate because you do not adequately address your failure to identify and correct these issues in a timely manner."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "recurring stability loss uninvestigated",
+      "what_failed": "The firm did not sufficiently investigate recurring incidents where individual units of multiple products showed excessive loss of a redacted attribute during stability testing.",
+      "firm_response": "Firm said it implemented CAPA and SOP revisions and committed to retrospective review of deviations and its escalation process.",
+      "fda_criticism": "Response inadequate because it does not address the failure to identify and correct issues in a timely manner; the reactive approach does not show how investigations will be comprehensive and actions timely.",
+      "fda_requested": "Independent assessment of the investigation system with remediation plan, and independent assessment and remediation plan for the CAPA program.",
+      "failure_quote": "In addition, your firm did not sufficiently investigate recurring incidents in which individual units of multiple products experienced excessive (b)(4) loss when tested as part of your stability program.",
+      "criticism_quote": "The reactive approach after our inspection does not sufficiently explain how you will improve your quality system to ensure comprehensive investigations of discrepancies that could impact product quality and implementation of timely, appropriate actions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "equipment deterioration not addressed",
+      "what_failed": "Aseptic manufacturing equipment showed deterioration and damage not addressed by cleaning, decontamination and maintenance, including discolored gloves, excess sealant, discolored interior surfaces, a discolored plastic utensil, and deteriorated gasket seals.",
+      "firm_response": "Firm's CAPA was to update its procedure to minimize creases in gloves.",
+      "fda_criticism": "Response inadequate because CAPA was not timely; meaningful actions were proposed only after an inspection identified long-running violations.",
+      "fda_requested": "Independent assessment of the change management system, a comprehensive contamination hazard risk assessment of aseptic processes, and a CAPA plan for routine operations management oversight of facilities and equipment.",
+      "failure_quote": "our investigator observed multiple instances of deterioration and damage to the (b)(4) used for manufacturing sterile (b)(4) drug products.",
+      "criticism_quote": "Your response is inadequate because your CAPA was not timely. You do not propose meaningful corrective actions until a regulatory inspection identified violations that had occurred over an extended period."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "decontamination procedure not followed",
+      "what_failed": "Personnel did not follow decontamination procedures; numerous creases were seen in glove parts during decontamination cycles despite a requirement that they be free of creases, compromising exposure of interior surfaces.",
+      "firm_response": "Firm committed to update its written procedure to \"minimize creases\" in gloves.",
+      "fda_criticism": "It is unclear that simply updating the procedure to minimize creases will ensure all glove surfaces are exposed to the decontaminating agent.",
+      "fda_requested": "Independent assessment of the change management system and a comprehensive contamination risk assessment of aseptic processes.",
+      "failure_quote": "Numerous creases were observed in (b)(4) glove (b)(4) during decontamination cycles, despite your procedure requiring (b)(4) to be “free of creases.”",
+      "criticism_quote": "Furthermore, it is unclear if your CAPA commitment to simply update your written procedure to “minimize creases” in your (b)(4) gloves will ensure surface exposure of all gloves to the (b)(4) decontaminating agent."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "insanitary tape on equipment",
+      "what_failed": "Tape was applied to multiple false covers used to maintain a sealed environment during decontamination cycles, and the firm could not explain its presence.",
+      "firm_response": null,
+      "fda_criticism": "Use of tape is insanitary, and maintenance and change management procedures should prevent such practices.",
+      "fda_requested": "Independent assessment of the change management system, including quality unit review and approval of changes.",
+      "failure_quote": "The use of tape is an insanitary practice and your firm could not explain the presence of this tape.",
+      "criticism_quote": "Maintenance and change management procedures should prevent such practices that may compromise equipment or introduce contamination risks."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "reactive preventive maintenance",
+      "what_failed": "Preventive maintenance schedules lacked timeframes for critical equipment such as glove gaskets, so critical items were changed only after a leak occurred.",
+      "firm_response": null,
+      "fda_criticism": "A solely reactive maintenance approach fails to safeguard against a critical failure mode; equipment integrity needs daily attention with preventive maintenance and proactive replacement.",
+      "fda_requested": "CAPA plan for routine, vigilant operations management oversight of facilities and equipment, including adherence to preventive maintenance schedules and timely upgrades.",
+      "failure_quote": "Your preventive maintenance schedules lack timeframes for critical equipment, such as, gaskets on (b)(4) gloves.",
+      "criticism_quote": "This solely reactive approach to maintenance fails to safeguard against a critical failure mode in (b)(4) technology."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Cleaning, Decontamination, and Maintenance",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "glove breaches during production",
+      "what_failed": "Glove breach events occurred during manufacture of three batches of sterile products; one six-millimeter hole was closed with a cable tie and processing continued. The products were released and later recalled after the inspection.",
+      "firm_response": "Firm recalled the three batches on May 28, 2025 after the inspection.",
+      "fda_criticism": "Closing a breach with a cable tie does not sufficiently mitigate the loss of glove integrity.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards in aseptic processes, equipment and facilities.",
+      "failure_quote": "One of the breach events included a six-millimeter hole that was closed with a “cable tie” after which processing continued.",
+      "criticism_quote": "This practice is unacceptable as it does not sufficiently mitigate the breach in (b)(4) associated with a loss of glove integrity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "Critical areas lacked continuous non-viable particle monitoring; the firm relied on a single probe oriented away from the critical open-processing areas.",
+      "firm_response": null,
+      "fda_criticism": "Limited monitoring deprives the firm of meaningful data to determine risk to product during batch operations.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards in aseptic processes, equipment and facilities.",
+      "failure_quote": "For example, critical areas within the (b)(4) lack continuous non-viable particle monitoring.",
+      "criticism_quote": "Your inadequate and limited monitoring deprive you of sufficient meaningful data for determining risk to product during batch operations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "equipment maintenance particle buildup",
+      "what_failed": "White particle buildup from a deteriorating redacted component was seen on equipment surfaces and conveyor used for spray products; the firm kept using it despite having bought an upgrade nearly a year earlier.",
+      "firm_response": "Firm's response was reactive and CAPA was proposed only after the inspection.",
+      "fda_criticism": "Response reactive and inadequate because CAPA was not timely; meaningful actions came only after an inspection identified long-running violations. Maintenance failed to implement timely upgrades.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness to evaluate cross-contamination hazards, including residue identity and possible release of cross-contaminated products.",
+      "failure_quote": "However, you continued manufacturing using the deteriorating (b)(4) that was actively generating particles.",
+      "criticism_quote": "Your response is reactive and inadequate because your CAPA was not timely. You did not propose meaningful corrective actions until a regulatory inspection identified violations that had occurred over an extended period."
+    }
+  ]
+}

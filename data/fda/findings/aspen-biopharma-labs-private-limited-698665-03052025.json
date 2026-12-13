@@ -1,0 +1,94 @@
+{
+  "slug": "aspen-biopharma-labs-private-limited-698665-03052025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7076,
+    "output_tokens": 2328
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate facility design",
+      "what_failed": "The facility was in disrepair with manufacturing areas open to the outdoors and materials inadequately protected. Drugs were made in a common area without proper segregation, including higher-toxicity drugs, while batches were being produced.",
+      "firm_response": "The firm said the facility is undergoing renovations.",
+      "fda_criticism": "The response lacked sufficient detail on how the facility design will prevent contamination from the open environment and cross-contamination of non-toxic substances from highly toxic components.",
+      "fda_requested": "A CAPA plan to implement routine, vigilant operations management oversight of facilities and equipment, including prompt detection of performance issues, effective repairs, preventive maintenance adherence, timely upgrades, and improved management review.",
+      "failure_quote": "For example, your firm stated that “all the operations are conducted under one roof in (b)(4) Block Annex without proper segregation”",
+      "criticism_quote": "Your response is inadequate because you did not provide sufficient details of how your facility design will prevent contamination of drug substances from the open environment"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation incomplete",
+      "what_failed": "Process validation was not completed for commercial-size lots. The firm relied on development-lot studies for API intermediates made on different equipment than commercial production.",
+      "firm_response": "The firm said it compared commercial lots to the smaller development validation lots, found no significant variations, and will perform commercial-size process validations.",
+      "fda_criticism": "The response did not provide sufficient detail or evidence of corrective actions to bring operations into CGMP compliance.",
+      "fda_requested": "A summary of the validation program and procedures, a PPQ timeline with protocols and equipment/facility qualification procedures, and an assessment of each API process to identify and control sources of variability.",
+      "failure_quote": "you rely on studies conducted on development lot sizes for (b)(4) API intermediates manufactured utilizing different equipment than that used for commercial production.",
+      "criticism_quote": "Your response is inadequate because it did not provide sufficient detail or evidence of corrective actions to bring your operations into compliance with CGMP."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "The firm lacked cleaning validation studies even though its own internal deviation report had identified the need for one.",
+      "firm_response": "The firm said it plans to perform cleaning validation and hold time studies.",
+      "fda_criticism": "The response gave no supporting documentation or interim plans for drug production while corrective actions are completed.",
+      "fda_requested": "Improvements to the cleaning validation program covering worst-case conditions, updated cleaning procedures, an independent retrospective assessment of cleaning effectiveness and cross-contamination, and a CAPA plan based on it.",
+      "failure_quote": "you previously identified the need to implement a cleaning validation based on your internal deviation report, yet our investigator observed that you lack cleaning validation.",
+      "criticism_quote": "Your response is inadequate because you did not provide supportive documentation or your interim plans for drug production while you complete corrective and preventive actions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleanliness",
+      "what_failed": "Equipment labeled \"Cleaned\" contained liquid with a floating substance or residue on product-contact surfaces.",
+      "firm_response": "The firm said it plans to perform cleaning validation and hold time studies.",
+      "fda_criticism": "The response gave no supporting documentation or interim plans. Inadequately cleaned equipment can cause cross-contamination that compromises API quality and safety.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness identifying residues and other possibly improperly cleaned equipment, plus a CAPA plan to remediate cleaning processes.",
+      "failure_quote": "our investigators observed manufacturing equipment labeled “Cleaned” that contained liquid with a (b)(4) floating substance or residue on product-contact surfaces.",
+      "criticism_quote": "Inadequately cleaned and maintained manufacturing equipment can lead to potential cross-contamination that could compromise your API’s quality and safety."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "data integrity records",
+      "what_failed": "Document control over paper and electronic records was inadequate. The firm admitted in writing to backdating a QC lab document and signed a declaration that commercial drugs shipped to the US lacked appropriate original data.",
+      "firm_response": "The firm acknowledged the lack of original data and said it will improve its document management system.",
+      "fda_criticism": "The response lacked sufficient detail or evidence of corrective actions, and the quality system does not ensure data accuracy and integrity.",
+      "fda_requested": "A management strategy with a global CAPA plan describing how the reliability and completeness of all data will be ensured; use of a qualified consultant was strongly recommended.",
+      "failure_quote": "you provided a written statement on firm letterhead admitting to backdating a QC lab document and you signed a declaration confirming commercial drugs shipped to the US were not supported by appropriate original data.",
+      "criticism_quote": "Your response is inadequate because it did not provide sufficient detail or evidence of corrective actions to bring your operations into compliance with CGMP."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The stability program was inadequate; there was insufficient data to support the retest date for drugs shipped to the United States.",
+      "firm_response": "The firm acknowledged the deficiencies and proposed corrective actions including adding stability-indicating analysis.",
+      "fda_criticism": "The response lacked sufficient detail or evidence of corrective actions. Without an adequate program, APIs cannot be ensured to meet specifications throughout shelf-life.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure system, an ongoing annual lot program, defined test attributes per timepoint, and related procedures.",
+      "failure_quote": "your firm does not have adequate data to support the retest date for drugs shipped to the United States.",
+      "criticism_quote": "Without an adequate stability program, you cannot ensure that your APIs meet established specifications and all pre-determined quality criteria throughout the APIs’ assigned shelf-life."
+    }
+  ]
+}

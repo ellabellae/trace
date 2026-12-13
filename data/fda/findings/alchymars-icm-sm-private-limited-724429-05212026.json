@@ -1,0 +1,94 @@
+{
+  "slug": "alchymars-icm-sm-private-limited-724429-05212026",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 5435,
+    "output_tokens": 3656
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment disrepair",
+      "what_failed": "Redacted equipment used to make API for the U.S. market was in poor repair. The investigator saw cracked, taped and deteriorating gaskets, rust-like residues on product-contact surfaces, and a cracked redacted part inside one unit.",
+      "firm_response": "The firm acknowledged the deteriorated equipment and blamed weaknesses in its cleaning program and the lack of an equipment lifecycle management program. It began physically repairing all equipment and overhauling its cleaning, maintenance, inspection and gasket management procedures.",
+      "fda_criticism": "The investigation did not include testing the residues found in the equipment or testing retain samples to assess impact on product quality. The response also did not explain why the quality system, despite its many checklists and procedures, failed to detect these obvious maintenance problems.",
+      "fda_requested": "FDA asked for: a plan to train equipment maintenance personnel; a CAPA plan addressing gaps in the equipment maintenance program, including quality unit oversight, preventive maintenance trending and detailed procedures; and an independent review of CAPA effectiveness covering cleaning and maintenance procedures and the maintenance and repair history of all redacted equipment.",
+      "failure_quote": "Our investigator documented (b)(4) in the (b)(4) manufacturing workshop in various levels of disrepair, including cracked, taped, and deteriorating (b)(4) gaskets, rust-like residues on product-contact surfaces such as (b)(4) , and cracked (b)(4) inside one of the (b)(4) .",
+      "criticism_quote": "Your response is inadequate because your investigation does not extend to testing residues found in your equipment or retain samples to assess the potential impact on product quality."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inaccurate maintenance records",
+      "what_failed": "Cleaning and preventive maintenance records described the condition of all the damaged equipment as \"ok,\" which contradicted what the investigator actually saw.",
+      "firm_response": "The firm acknowledged that the inaccurate recordkeeping came from \"insufficient inspection rigor.\" It committed to overhauling its inspection and maintenance procedures.",
+      "fda_criticism": "The response did not explain why the quality system, despite its many checklists and procedures, failed to identify and address these obvious equipment maintenance issues.",
+      "fda_requested": "FDA asked for: a plan to train maintenance personnel; a CAPA plan addressing quality unit oversight, preventive maintenance trending and procedures; and an independent review of CAPA effectiveness.",
+      "failure_quote": "These findings directly contradict your firm’s own cleaning and preventive maintenance records, which had documented the condition of all these (b)(4) as “ok.”",
+      "criticism_quote": "Furthermore, your response fails to explain the inability of your quality system, despite having numerous checklists and procedures already in place, to identify and proactively address these obvious equipment maintenance issues."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "wet paint during production",
+      "what_failed": "The investigator saw wet paint on a piece of redacted equipment while production was ongoing.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "FDA asked for a CAPA plan addressing gaps in the equipment maintenance program and an independent review of CAPA effectiveness.",
+      "failure_quote": "Additionally, our investigator observed wet paint on one of your (b)(4) while production activities were ongoing.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "facility condensation dripping",
+      "what_failed": "Condensation from redacted equipment -216 on an upper floor fell onto the catwalk and dripped into the working space for redacted equipment -207, leaving standing water around it.",
+      "firm_response": "The firm blamed degraded redacted material and a preventive maintenance failure to monitor its integrity. It put batches made during the inspection on hold and tested them microbiologically. It committed to repairs, engineering changes, permanent drip barriers and updated preventive maintenance.",
+      "fda_criticism": "The firm lacked data to support its conclusion of no product impact. It did not test retain samples or assess how long the disrepair had lasted. It also did not account for damaged gaskets and corroded equipment that could compromise its closed systems.",
+      "fda_requested": "FDA asked for: a CAPA plan for operations management oversight of facilities and equipment; a plan and timelines for chemical and microbiological testing of retain samples for all U.S. batches within expiry; a summary of those results, with corrective actions such as customer notification and recalls if needed; and documented evidence of repairs.",
+      "failure_quote": "Water condensation from (b)(4) -216 on the (b)(4) floor was actively falling onto the catwalk and subsequently dripping onto the working space for (b)(4) -207, resulting in standing water around that (b)(4) .",
+      "criticism_quote": "Your response is inadequate because you lack sufficient data to substantiate your conclusion of “no confirmed impact to product quality.” Your investigation does not include retain sample testing or assessing the duration of your facility’s state of disrepair to determine the scope of potentially affected batches."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "facility water leakage",
+      "what_failed": "Water from the bottom of redacted equipment -203, -204 and -209 dripped onto the production floor and onto the outer surfaces of equipment -204.",
+      "firm_response": "The firm blamed degraded redacted material and a preventive maintenance failure. It put batches on hold, tested them microbiologically, and committed to repairs and permanent drip barriers.",
+      "fda_criticism": "The firm lacked data to support its conclusion of no product impact. It did not test retain samples or assess how long the disrepair had lasted to scope the affected batches.",
+      "fda_requested": "FDA asked for: a CAPA plan for facility and equipment oversight; retain sample testing of all U.S. batches within expiry, with a summary of results; and documented evidence of repairs.",
+      "failure_quote": "Water from the bottom of (b)(4) -203, (b)(4) -204, and (b)(4) -209 on the (b)(4) floor was dripping onto the production floor and the outer surfaces of (b)(4) -204.",
+      "criticism_quote": "Your response is inadequate because you lack sufficient data to substantiate your conclusion of “no confirmed impact to product quality.” Your investigation does not include retain sample testing or assessing the duration of your facility’s state of disrepair to determine the scope of potentially affected batches."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "makeshift drip shielding",
+      "what_failed": "Instead of fixing the leaks, the firm placed redacted drums under the drips and redacted sheeting on the catwalk to shield equipment from overhead water.",
+      "firm_response": "The firm committed to engineering changes to minimize overhead drips and to installing permanent drip barriers.",
+      "fda_criticism": null,
+      "fda_requested": "FDA asked for a CAPA plan for facility oversight and repairs, and documented evidence (for example, photos) of repairs.",
+      "failure_quote": "You placed (b)(4) drums below the water drips and (b)(4) sheeting on the catwalk to shield the (b)(4) from overhead dripping water.",
+      "criticism_quote": null
+    }
+  ]
+}

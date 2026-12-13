@@ -1,0 +1,313 @@
+{
+  "slug": "global-pharma-healthcare-private-limited-657325-10202023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 17418,
+    "output_tokens": 7111
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "filling machine not qualified",
+      "what_failed": "No adequate evidence that the aseptic filling machine for Artificial Tears was suitable; the qualification report lacked batch data, and all U.S. batches were filled with parameters outside the equipment's design specifications.",
+      "firm_response": null,
+      "fda_criticism": "Qualification lacked scientific evidence and the machine was run outside design specifications.",
+      "fda_requested": "Evaluate suitability of equipment for its intended use and a CAPA plan for oversight of facilities and equipment.",
+      "failure_quote": "You lacked adequate scientific evidence that the aseptic filling machine used for manufacture of Artificial Tears was suitable for its intended use.",
+      "criticism_quote": "Your qualification report was inadequate, including a lack of data on any batches filled as part of the qualification study."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterilization process not validated",
+      "what_failed": "No study showed that the redacted sterilization method used on Artificial Tears reliably achieves sterility.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "You failed to validate methods that were intended to render your ophthalmic drug products sterile.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill program",
+      "what_failed": "Media fills did not simulate commercial operations: interventions were poorly simulated, too little of the batch size was filled, lines lacked three successful media fills, integral units were removed without justification and not fully incubated, and visual inspectors were unqualified.",
+      "firm_response": "Response lacked detail on media fill procedural revisions.",
+      "fda_criticism": "The media fill program gave no assurance that aseptic operations prevent contamination, particularly on a manually intensive line with minimal barrier protection.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards in aseptic processes and a remediation plan.",
+      "failure_quote": "Your media fill program lacked assurance that aseptic processing operations are appropriately performed to prevent microbial contamination.",
+      "criticism_quote": "There is a lack of detail relating to future dynamic airflow pattern studies; heating, ventilation, and air conditioning (HVAC) system qualification; or media fill procedural revisions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "airflow pattern studies inadequate",
+      "what_failed": "Airflow pattern studies for aseptic lines were not done under dynamic conditions and did not simulate interventions or routine activities.",
+      "firm_response": "Response lacked detail on future dynamic airflow studies and HVAC qualification.",
+      "fda_criticism": "Response lacks detail relating to future dynamic airflow pattern studies and HVAC qualification.",
+      "fda_requested": "Comprehensive risk assessment covering air quality in the ISO 5 area, facility layout and flows.",
+      "failure_quote": "You lacked meaningful airflow pattern studies for your aseptic processing lines.",
+      "criticism_quote": "There is a lack of detail relating to future dynamic airflow pattern studies; heating, ventilation, and air conditioning (HVAC) system qualification; or media fill procedural revisions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "contract sterilization not validated",
+      "what_failed": "The firm shipped Artificial Eye Ointment sterilized by a contractor using a redacted process it did not ensure was validated.",
+      "firm_response": "Response did not commit to validating the sterilization process and sterility test methods for the ointment.",
+      "fda_criticism": "No commitment to validate the sterilization process and sterility test methods for the ointment.",
+      "fda_requested": null,
+      "failure_quote": "You failed to ensure the (b)(4) process employed by your contractor to sterilize your Artificial Eye Ointment was validated.",
+      "criticism_quote": "You also fail to include a commitment to validate the (b)(4) sterilization process and sterility test methods for the Artificial Eye Ointment products."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Equipment and Processes",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate contamination investigation",
+      "what_failed": "The firm's internal investigation into product contamination lacked descriptions of activities, root cause analysis, and details of sampling and laboratory methods.",
+      "firm_response": "The firm submitted an internal investigation in its response.",
+      "fda_criticism": "The investigation is not comprehensive and lacks activity descriptions, root cause analysis and method details.",
+      "fda_requested": "Complete investigations into all batches with confirmed and potential microbial contamination, including root causes.",
+      "failure_quote": "You lack details of your internal investigation into the product contamination.",
+      "criticism_quote": "Your investigation is not comprehensive, including but not limited to, a lack of descriptions of the activities performed and root cause analysis."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Lack of Container Closure Integrity",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "container closure integrity lacking",
+      "what_failed": "No evidence of reliable container closure integrity for multi-use ophthalmic products; leakers were seen and complaints received, and FDA testing of ointment batch H29 showed microbial ingress in 1 of 20 units.",
+      "firm_response": "Planned dye ingress CCI testing for Artificial Tears and a comprehensive sterility assessment.",
+      "fda_criticism": "The protocol excludes Artificial Eye Ointment, the dye ingress sensitivity is unclear relative to organisms like Pseudomonas aeruginosa, and the sterility assessment lacks details.",
+      "fda_requested": "A plan ensuring inspection and QC methods for container-closure systems can robustly detect integrity breaches.",
+      "failure_quote": "You lacked evidence of reliable container closure integrity for your multi-use ophthalmic products that purport to be sterile.",
+      "criticism_quote": "Your response is inadequate because your container-closure integrity testing protocol does not extend to Artificial Eye Ointment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Formulation for Artificial Tears and Artificial Eye Ointment",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "no preservative or AET",
+      "what_failed": "Multi-dose OTC ophthalmic products lacked antimicrobial preservation and were marketed without antimicrobial effectiveness studies.",
+      "firm_response": "Said AET would be initiated for Artificial Tears to decide whether a preservative is needed.",
+      "fda_criticism": "Response does not explain the failure to do AET before launch, makes no commitment for the ointment, and the acceptance criteria are less stringent than USP <51>.",
+      "fda_requested": null,
+      "failure_quote": "These products lacked antimicrobial properties to preserve the formulation.",
+      "criticism_quote": "Your response is inadequate because you do not explain why you failed to perform AET studies prior to launch of your drug product, and how you will correct such fundamental flaws in your product development program."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Gowning Practices & Operator Qualification",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate gowning and qualification",
+      "what_failed": "Operators did not wear sterile goggles, garments were stained, worn, improperly stored and reused without tracking, and there were no procedures or training on aseptic behavior and gowning, media fill qualification evidence, or suitable gowning limits.",
+      "firm_response": "Said gowning qualification would be done through media fills and an in-house study would set the number of garment sterilization cycles.",
+      "fda_criticism": "Response lacks a comprehensive review of gowning, qualification, aseptic technique and behavior, and lacks substantive actions on goggles and gowning qualification criteria.",
+      "fda_requested": "Independent assessment of staff qualifications and competencies, and a risk assessment of human interactions in the ISO 5 area.",
+      "failure_quote": "A gowning demonstration revealed that cleanroom operators do not don sterile goggles and therefore have exposed skin around their eyes during aseptic operations.",
+      "criticism_quote": "You lack a comprehensive review of all aspects of personnel gowning, the qualification program, aseptic technique, cleanroom behavior, and an examination of the role of people as a contamination hazard in your processes."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "API released on COA only",
+      "what_failed": "API was released based on the supplier's COA without validating its reliability or doing identity testing, including two lots of carboxy methyl cellulose sodium used in U.S. Artificial Tears batches.",
+      "firm_response": null,
+      "fda_criticism": "Identity testing is required for each component lot, and COAs may be relied on for other attributes only if validated at appropriate intervals. The response did not commit to qualifying all suppliers and lacked procedural and retrospective testing details.",
+      "fda_requested": "Independent review of the material system, QC specifications, COA validation results and SOP, and a commitment to identity testing of each incoming lot.",
+      "failure_quote": "Your firm released API for use in drug manufacturing based on a component supplier’s certificate of analysis (COA), although you neither established the reliability of the analysis through appropriate validation nor performed identity testing.",
+      "criticism_quote": "Identity testing for each component lot used in drug product manufacturing is required, and you may only rely on COA for other component attributes if you validate the supplier’s test results to ensure their reliability at appropriate intervals."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "packaging components untested",
+      "what_failed": "Caps and plugs supplied as sterile were received in multiple shipments between 2019 and 2022 and released based on the supplier's COA without adequate testing.",
+      "firm_response": null,
+      "fda_criticism": "Aseptically produced drugs can be contaminated by defective components, containers, or closures. The response lacked supplier qualification commitments and retrospective testing details.",
+      "fda_requested": "Chemical and microbiological specifications for each incoming component lot and a summary of COA reliability testing.",
+      "failure_quote": "You also failed to adequately test primary packaging materials, including caps and plugs, used in the Artificial Tears container-closure system.",
+      "criticism_quote": "A drug product produced by aseptic processing can become contaminated not only by unacceptable practices in the manufacturing operation, but also due to the use of one or more defective components, containers, or closures."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "DEG/EG high-risk components",
+      "what_failed": "The firm listed U.S.-bound drugs containing high-risk components such as glycerin and propylene glycol, with risk of DEG/EG contamination.",
+      "firm_response": null,
+      "fda_criticism": "Use of DEG- or EG-contaminated ingredients has caused lethal poisonings worldwide.",
+      "fda_requested": "DEG/EG test results from retains within 30 days, a full risk assessment of in-date products, and a commitment to USP identity testing parts A, B, and C for glycerin and propylene glycol.",
+      "failure_quote": "that contain components with a high risk of diethylene glycol (DEG) or ethylene glycol (EG) contamination, such as glycerin and propylene glycol.",
+      "criticism_quote": "The use of ingredients contaminated with DEG or EG has resulted in various lethal poisoning incidents in humans worldwide."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Sterilization and Cleaning",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "equipment sterilization not documented",
+      "what_failed": "No records showed sterilization of product-contact equipment on the redacted line; only garments and tools were documented, and no written procedures covered equipment sterilization.",
+      "firm_response": "Investigators were initially told bowls were not cleaned or sterilized; this was later retracted without sufficient supporting information.",
+      "fda_criticism": "The firm gave conflicting information and could not support claims that the bowls were cleaned and sterilized.",
+      "fda_requested": "Independent assessment of manufacturing design and control with review of microbiological hazards.",
+      "failure_quote": "You failed to ensure that all equipment with direct product contact was sterilized.",
+      "criticism_quote": "You fail to provide explanations for the conflicting information provided to FDA investigators during the inspection."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Sterilization and Cleaning",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Visible grease-like residue remained on product-contact surfaces of the filling machine after cleaning, and there were no written cleaning procedures or documentation.",
+      "firm_response": null,
+      "fda_criticism": "Response did not provide cleaning procedures or validation protocols nor commit to evaluating the suitability of the filling machine; inadequately cleaned equipment can cause cross-contamination.",
+      "fda_requested": "Retrospective assessment of cleaning effectiveness, CAPA plan, improved cleaning validation program, and updated SOPs.",
+      "failure_quote": "our investigators observed visible grease-like residue on product contact surfaces of your filling machine after they had been cleaned.",
+      "criticism_quote": "You fail to provide cleaning procedures or cleaning validation protocols."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Sterilization and Cleaning",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "No cleaning validation studies existed for shared manufacturing equipment on the redacted line.",
+      "firm_response": null,
+      "fda_criticism": "Response provided no cleaning validation protocols or details of proposed retain testing.",
+      "fda_requested": "Improved cleaning validation program addressing worst-case conditions and updated SOPs.",
+      "failure_quote": "You lacked cleaning validation studies for the shared manufacturing equipment on the “ (b)(4) Line.”",
+      "criticism_quote": "You fail to provide cleaning procedures or cleaning validation protocols."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Monitoring Environmental Conditions",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The EM and personnel monitoring program was inadequate: no non-viable air sampling in Grade A and B areas during filling, no study of disinfectant interference with swabs, and no identification of EM and PM isolates.",
+      "firm_response": "Cited limited January 2023 environmental samples tested at a third-party lab, with no Pseudomonas aeruginosa found, and passing retain sterility tests.",
+      "fda_criticism": "Sampling occurred months after the last batches (April 2022) and tested for only one species, and retains can pass sterility tests despite non-uniform contamination, while FDA found many batches non-sterile.",
+      "fda_requested": "Independent review of personnel and environmental monitoring programs with a remediation plan and timeline.",
+      "failure_quote": "non-viable air samples were not collected inside the Grade A filling zone or the Grade B surrounding areas during active filling",
+      "criticism_quote": "Environmental sampling that occurs several months after batch manufacture is of little temporal significance."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)",
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "sterility method not validated",
+      "what_failed": "The firm did not show its sterility test method was suitable to detect microorganisms in its ophthalmic products.",
+      "firm_response": "Committed to review sterility testing and method validations, start sterility method verification, and revise media preparation procedures.",
+      "fda_criticism": "Response did not provide revised procedures or address inadequate sterility testing of distributed finished products.",
+      "fda_requested": "Independent assessment of laboratory systems, a risk assessment of distributing contaminated products, investigations of contaminated batches, and all test methods.",
+      "failure_quote": "You failed to show that your sterility test method was suitable to detect microorganisms in your ophthalmic drug products.",
+      "criticism_quote": "Your response is inadequate because you fail to provide revised procedures and you do not address your failure to perform adequate sterility testing on your distributed finished drug products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)",
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "no media growth promotion",
+      "what_failed": "No growth promotion tests were performed on media used for media fills and personnel monitoring.",
+      "firm_response": "Committed to revise media preparation procedures.",
+      "fda_criticism": "Validity of microbiological testing cannot be ensured without testing media; response gave no revised procedures.",
+      "fda_requested": "Independent assessment of laboratory practices, procedures, methods and analyst competencies.",
+      "failure_quote": "You lacked growth promotion tests of the media used for media fills and personnel monitoring.",
+      "criticism_quote": "The validity of your microbiological testing cannot be ensured without appropriate testing of media."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate batch release",
+      "what_failed": "The firm did not perform adequate batch release to ensure acceptability of all Artificial Tears batches before U.S. release.",
+      "firm_response": "Said it would perform an impact assessment for all change controls; indicated it recovered missing batch release documents.",
+      "fda_criticism": "Response did not provide copies of recovered batch release documents or address QU oversight.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, including complete batch review before disposition.",
+      "failure_quote": "You failed to perform adequate batch release to ensure the acceptability of all batches of Artificial Tears, prior to release for the U.S. market.",
+      "criticism_quote": "You also do not provide copies of the missing batch release documents you indicated that you have now recovered."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "data integrity, pre-filled records",
+      "what_failed": "The quality system did not ensure data accuracy and integrity; the firm permitted pre-filled batch release documents.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not assess all records affected by data integrity lapses or how poor documentation affected distributed product or QU oversight.",
+      "fda_requested": "Documentation systems assessment, CAPA plan, and a data integrity investigation, risk assessment, and global CAPA strategy.",
+      "failure_quote": "your firm permitted the unacceptable practice of using pre-filled batch release documents.",
+      "criticism_quote": "You do not assess all records potentially affected by lapses in data integrity."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "change control not followed",
+      "what_failed": "The firm did not follow its change management procedure and did not evaluate the impact of changing the inner cap (plug) specification to one with a prehole.",
+      "firm_response": "Said it will perform an impact assessment for all change controls initiated.",
+      "fda_criticism": "The firm does not review or assess changes made outside its change management system and not previously evaluated.",
+      "fda_requested": "Independent assessment of the change management system, including justification, review, approval and effectiveness checks.",
+      "failure_quote": "The impact of the change to the specification for the inner cap (plug) used as part of your Artificial Tears container-closure system to a plug “with prehole” was not evaluated.",
+      "criticism_quote": "You do not perform a review and impact assessment for changes made outside of your change management system and not previously evaluated."
+    }
+  ]
+}

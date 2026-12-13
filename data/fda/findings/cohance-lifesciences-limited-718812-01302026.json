@@ -1,0 +1,52 @@
+{
+  "slug": "cohance-lifesciences-limited-718812-01302026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6642,
+    "output_tokens": 1344
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "Complaints about crumbling, pitted tablets from two batches were investigated without identifying a root cause and closed as 'Not Substantiated'. Additional complaints on three other batches for the same issue were noted without adequate CAPA.",
+      "firm_response": "The firm re-opened the investigation and revised the attributable root cause to a redacted raw material.",
+      "fda_criticism": "The response lacks chemical testing of reserve samples or a commitment to test them, offers no remediation for the identified root cause, does not evaluate raw material quality or formulation changes, and does not consider other products containing the same material.",
+      "fda_requested": "Summary of analytical testing including dissolution of reserve samples with an action plan; an independent assessment of the investigation system with remediation plan; and an independent assessment and remediation plan for the CAPA program.",
+      "failure_quote": "Your complaint investigation could not identify a root cause and concluded that the complaint was “Not Substantiated.”",
+      "criticism_quote": "Your response lacks remediation for the root cause identified in your re-opened investigation and does not evaluate the quality of your raw materials or consider changes to your formulation to prevent the issue."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Nondedicated equipment documented as clean had visible stains in a duct and visible residues on a capsule filling machine. Testing confirmed multiple APIs above the allowable limit.",
+      "firm_response": "The firm investigated, retrospectively reviewed analytical and stability data for products made on the equipment, attributed the cause to procedural gaps in cleaning instructions, and planned to revise cleaning procedures and checklists.",
+      "fda_criticism": "The data and procedure review does not scientifically show products are free of contaminants from the dirty equipment, and lacks reserve sample testing of marketed, in-expiry products for cross-contamination potential.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness and cross-contamination scope; CAPA plan with cleaning program improvements; specific CAPA for the incidents with independent consultant review.",
+      "failure_quote": "Your analytical testing of these stains and residues confirmed the presence of multiple active pharmaceutical ingredients (APIs) with values exceeding your allowable limit.",
+      "criticism_quote": "Your response is inadequate because your review of analytical data and cleaning procedures fails to scientifically demonstrate that your drug products are free of contaminants from the visibly dirty equipment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning validation inadequate",
+      "what_failed": "The 2018 cleaning validation did not use the identified worst-case product, the program was not re-evaluated when new products were added to shared equipment, and routine cleaning verification was lacking.",
+      "firm_response": "The firm said 2019-2024 cleaning verification results show effective cleaning and that it engaged an independent consultant to review its cleaning validation program and practices.",
+      "fda_criticism": "The cleaning validation and verification program does not adequately evaluate cleaning effectiveness, and verification cannot detect cross-contamination from carryover.",
+      "fda_requested": "Improvements to the cleaning validation program incorporating worst-case conditions, change management steps before new equipment or products, and a summary of updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Your 2018 cleaning validation study failed to use the identified worst-case drug product, making it inadequate to ensure cleaning effectiveness.",
+      "criticism_quote": "Your response is inadequate because your cleaning validation and verification program does not adequately evaluate the effectiveness of your cleaning procedures."
+    }
+  ]
+}

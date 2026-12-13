@@ -1,0 +1,192 @@
+{
+  "slug": "aspen-pharmacare-holdings-limited-701671-02242025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9233,
+    "output_tokens": 5107
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no impurity testing at release",
+      "what_failed": "The firm did not perform impurity testing before release and during stability for a redacted sterile OTC drug product.",
+      "firm_response": "Said impurity limits were set from its customer's requirements and no release limits were included. It supplied the customer's health hazard evaluation concluding the impurity at stability levels posed no safety risk.",
+      "fda_criticism": "FDA disagreed with the health hazard evaluation and found the response inadequate. The firm lacks a scientific rationale for its impurity specifications. A similar deficiency from the 2016 inspection remained unaddressed, and the risk assessment omitted reserve samples of batches distributed to the US.",
+      "fda_requested": "Independent assessment of laboratory systems with a remediation plan; degradation study protocols and reports; current and revised release and stability specifications; plan and results of full chemical testing of reserve samples of US-distributed batches, with corrective actions if substandard.",
+      "failure_quote": "You did not perform impurity testing prior to release and during stability for (b)(4) .",
+      "criticism_quote": "Your response is inadequate. You lack adequate scientific rationale for the current impurity specifications of your drug products."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "unjustified stability impurity specifications",
+      "what_failed": "The firm did not set scientifically justified impurity specifications for stability testing of drug products containing Naphazoline Hydrochloride or Tetrahydrozoline Hydrochloride.",
+      "firm_response": "Said impurity limits were set from its customer's requirements and provided the customer's health hazard evaluation, which concluded the impurity posed no safety risk.",
+      "fda_criticism": "FDA disagreed with the health hazard evaluation, concluding the impurity levels may pose a patient safety risk. It found the response inadequate for lacking scientific rationale for the specifications.",
+      "fda_requested": "Degradation study protocols and reports with scientific justification for acceptance criteria; a list of current and revised release and stability specifications and methods; reserve sample testing plan and results.",
+      "failure_quote": "You did not establish scientifically justified specifications to monitor impurities during stability testing of drug products containing Naphazoline Hydrochloride or Tetrahydrozoline Hydrochloride active pharmaceutical ingredient (API).",
+      "criticism_quote": "The Agency disagrees with the HHE assessment and concludes that the presence of impurity levels at (b)(4) % may pose a risk to patient safety at the recommended dosage."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Practices",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Operators in ISO 5 areas blocked first air with gloved hands over open bottles, used gloved hands rather than sterile tools to clear jams, moved carelessly, and wore goggles with holes exposing skin.",
+      "firm_response": "Temporarily suspended manufacturing on one filling line and engaged a third-party consultant to improve aseptic practices.",
+      "fda_criticism": "Response inadequate: it does not address lack of oversight of operator aseptic behavior and does not adequately investigate poor practices to determine impact on sterile products and areas.",
+      "fda_requested": "Plan for appropriate aseptic practices with supervisory and QU oversight; retrospective review and risk assessment of the effect of poor technique on product sterility.",
+      "failure_quote": "Operators blocked first air by placing their gloved hands directly over open sterilized bottles without clearing them from the aseptic filling line.",
+      "criticism_quote": "Your response is inadequate because it does not sufficiently address the lack of oversight of aseptic behavior of operators."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Practices",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill contamination trend",
+      "what_failed": "In 2022 two media fill batches on separate filling lines were contaminated, with root cause given as poor aseptic behavior. The firm did not comprehensively evaluate operator aseptic behavior as part of this recurring trend.",
+      "firm_response": "Engaged a third-party consultant to assist in improving aseptic practices.",
+      "fda_criticism": "The contamination events plus observed poor practices indicate aseptic operations may lack adequate control, and the evaluation of operator behavior was not comprehensive enough.",
+      "fda_requested": "Retrospective review and risk assessment of how poor aseptic technique may have affected sterility; plan for aseptic practices and oversight.",
+      "failure_quote": "In 2022, your firm identified contamination in two media fill batches one on the “ (b)(4) ” aseptic filling line and another on the “ (b)(4) ” aseptic filling line.",
+      "criticism_quote": "Your firm did not perform a sufficiently comprehensive evaluation of aseptic behavior of operators as part of this recurrent trend."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Practices",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "open door intervention risks",
+      "what_failed": "Open-door interventions left a large door open for extended periods during operation, exposing it to ISO 7 air, with empty sterile containers near it. Operators did not adequately disinfect the door and sprayed disinfectant without considering open sterilized bottles.",
+      "firm_response": null,
+      "fda_criticism": "The open door risked lower-quality room air sweeping into the ISO 5 area, and disinfecting exposed open bottles to contamination.",
+      "fda_requested": "Comprehensive contamination hazard risk assessment of human interactions and equipment, with a remediation plan.",
+      "failure_quote": "On numerous occasions, the door remained opened for extended periods of time while the line was still in-operation.",
+      "criticism_quote": "When opened, the door was exposed to the ISO 7 area, and when being closed, there was a significant risk of the lower quality room air sweeping into the ISO 5 aseptic processing area."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Smoke Studies and Cleanroom Design",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Smoke studies did not demonstrate unidirectional airflow in ISO 5 areas of two filling lines; they lacked simulation of line set-up, dynamic operations and interventions, and smoke generation was insufficient.",
+      "firm_response": "Committed to new smoke studies under static and dynamic conditions and to evaluate associated risks.",
+      "fda_criticism": "Response inadequate because it does not clearly specify how smoke studies will be improved, including which interventions are included and how deficiencies will be addressed.",
+      "fda_requested": "Dynamic smoke studies with full evaluation of interventions and operator positioning, repeated after remediation, with video.",
+      "failure_quote": "Your smoke studies lacked simulation of aseptic line set-up, dynamic operations, and interventions that occur during aseptic manufacturing operations.",
+      "criticism_quote": "You also do not clearly specify how you will improve your smoke studies, including what interventions will be included, and how you will address potential deficiencies."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Smoke Studies and Cleanroom Design",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "flawed aseptic line design",
+      "what_failed": "There was no physical barrier between the operator and open sterilized bottles on the conveyor, operators sat or stood in ISO 5 next to the line, and extensive manual interventions occurred because a redacted feature was not installed.",
+      "firm_response": "Acknowledged the filling line design is not optimal; planned an independent design review and remediation plans for both lines.",
+      "fda_criticism": "The flawed line design and execution of aseptic operations promote influx of contamination into critical filling areas.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards, including independent assessment, and a detailed remediation plan with timelines for design and control improvements.",
+      "failure_quote": "There was no physical barrier between the operator and the open (b)(4) -sterilized bottles on the conveyor.",
+      "criticism_quote": "The flawed design of the filling line and execution of the aseptic operations promote influx of contamination into the critical filling areas."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "failing filter tests unreported",
+      "what_failed": "On August 8, 2024, operators ran four post-use sterilizing filter integrity tests with three failures and reported only the final passing result.",
+      "firm_response": "Acknowledged the deficiency, committed to a full audit trail review of production equipment, and said it is completing investigations into anomalous filter integrity tests.",
+      "fda_criticism": "Response inadequate: no investigation outcomes or CAPA effectiveness details, and no scope or time period for the retrospective review.",
+      "fda_requested": "Comprehensive investigation into the extent of data inaccuracies, risk assessment, global CAPA plan, and QU remediation including review of critical electronic data such as filter integrity testing.",
+      "failure_quote": "On August 8, 2024, two operators performed four post-use sterilizing filter integrity tests for (b)(4) batch (b)(4) .",
+      "criticism_quote": "Your response is inadequate as you do not provide details of the investigation outcome or explain whether effective corrective actions and preventive actions (CAPAs) have been implemented."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "failing filter tests unreported",
+      "what_failed": "On July 25, 2024, operators performed nine filter integrity tests for a bulk batch, including five failures and three aborted tests, and reported only the final passing result.",
+      "firm_response": "Acknowledged the deficiency, committed to a full audit trail review, and said it is completing investigations into anomalous filter integrity tests.",
+      "fda_criticism": "Response inadequate: no investigation outcomes or CAPA effectiveness details, and no scope or time period for the retrospective review.",
+      "fda_requested": "Comprehensive investigation into the extent of data inaccuracies, risk assessment, global CAPA plan, and QU remediation including review of critical electronic data.",
+      "failure_quote": "The nine tests included five failing results, three aborted tests, and the final passing result.",
+      "criticism_quote": "Further, you do not provide the scope and time period of the retrospective review to ensure all batches potentially affected are part of the assessment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "no electronic data review",
+      "what_failed": "Production and the quality unit did not review electronic raw data and audit trails to ensure data integrity before batch release.",
+      "firm_response": "Acknowledged the deficiency and committed to a full audit trail review of production equipment.",
+      "fda_criticism": "Response inadequate: no investigation outcome, CAPA status, or retrospective review scope.",
+      "fda_requested": "QU remediation plan with oversight, complete batch review before disposition, and procedures for reviewing critical electronic data.",
+      "failure_quote": "Your Production and QU did not review electronic raw data and audit trails to ensure data integrity prior to batch release.",
+      "criticism_quote": "Further, you do not provide the scope and time period of the retrospective review to ensure all batches potentially affected are part of the assessment."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "no viable monitoring in ISO 5",
+      "what_failed": "The firm did not conduct viable air and surface monitoring in ISO 5 areas where an operator was continuously present removing fallen bottles.",
+      "firm_response": "Committed to upgrade the filling line and perform a Quality Risk Assessment for non-viable particle monitoring.",
+      "fda_criticism": "Response inadequate: no status update on the risk assessment. Manually intensive aseptic operations warrant a more extensive monitoring program.",
+      "fda_requested": "Independent assessment and CAPA for the environmental monitoring program; CAPA for operations oversight of facilities and equipment; retrospective evaluation of ISO 5 NVPM deviations.",
+      "failure_quote": "You did not conduct viable monitoring of the air and surfaces in ISO 5 areas where an operator was continuously present removing fallen bottles.",
+      "criticism_quote": "Your response is inadequate. While you commit to conducting a Quality Risk Assessment for NVPM to identify, assess, and mitigate all gaps, you have not provided any updates on the status of risk assessment."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "misplaced particle monitoring probes",
+      "what_failed": "Non-viable particle probes were not placed in representative ISO 5 areas where product and components were exposed, sitting at heights away from the exposed product.",
+      "firm_response": "Committed to upgrade the filling line and perform a Quality Risk Assessment for NVPM.",
+      "fda_criticism": "No update was provided on the risk assessment; monitoring should give meaningful information on the state of control.",
+      "fda_requested": "Independent assessment and CAPA for the environmental monitoring program; retrospective evaluation of ISO 5 NVPM deviations.",
+      "failure_quote": "You did not place the non-viable particle monitoring (NVPM) probes in representative ISO 5 areas where the product and primary components were exposed.",
+      "criticism_quote": "Vigilant and responsive environmental monitoring programs should be designed to provide meaningful information on the state of control of your aseptic processing environment."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "mobile monitors misplaced",
+      "what_failed": "Operators routinely placed mobile NVPM devices in locations different from those specified in procedures, so data may not represent critical areas in operation.",
+      "firm_response": "Committed to upgrade the filling line and perform a Quality Risk Assessment for NVPM.",
+      "fda_criticism": "No update was provided on the risk assessment commitment.",
+      "fda_requested": "Independent assessment and CAPA for the environmental monitoring program; retrospective evaluation of ISO 5 NVPM deviations.",
+      "failure_quote": "Your operators routinely placed mobile NVPM devices in locations different from those specified in your procedures to monitor the ISO 5 areas.",
+      "criticism_quote": "Your response is inadequate. While you commit to conducting a Quality Risk Assessment for NVPM to identify, assess, and mitigate all gaps, you have not provided any updates on the status of risk assessment."
+    }
+  ]
+}

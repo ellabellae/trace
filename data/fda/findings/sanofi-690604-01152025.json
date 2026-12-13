@@ -1,0 +1,150 @@
+{
+  "slug": "sanofi-690604-01152025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8320,
+    "output_tokens": 4025
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate OOS appearance investigations",
+      "what_failed": "Two lots of one redacted product and three lots of another were out-of-specification for appearance due to particles and were not adequately investigated. Investigations missed contributing causes, ignored a contradicting engineering study, and omitted documentation of some activities.",
+      "firm_response": "Cited CAPAs including additional quality oversight of significant deviations, an investigation job aid, and a revised appearance testing procedure requiring particle characterization.",
+      "fda_criticism": "The response did not provide the completed investigations, identify root causes, justify each CAPA, or explain how CAPA effectiveness will be determined. It also did not address the impact of particles on the ability of a redacted process to remove microbiological contamination.",
+      "fda_requested": "An update on the investigation into reducing particle load, a comprehensive assessment of the deviation investigation system with an action plan, and a retrospective independent review of investigations.",
+      "failure_quote": "Two lots of (b)(4) and three lots of (b)(4) were out-of-specification (OOS) for appearance due to the presence of (b)(4) particles and were not adequately investigated.",
+      "criticism_quote": "Your response is inadequate. You did not provide the completed investigations alluded to in your response, identify the root cause(s), justify each CAPA, or explain how the effectiveness of the CAPA will be determined."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate high-pressure event investigations",
+      "what_failed": "Three in-process high-pressure events with product leakage during bulk transfer into shipping bags were not adequately investigated.",
+      "firm_response": "Cited CAPAs initiated to address inadequate investigations into the in-process high-pressure events, including additional quality oversight and an investigation job aid.",
+      "fda_criticism": "The response did not provide completed investigations, root causes, justification for each CAPA, or how effectiveness will be determined.",
+      "fda_requested": "A comprehensive assessment of the investigation system with an action plan, and a retrospective independent review of all investigations.",
+      "failure_quote": "Three in-process high-pressure events associated with product leakage during the transfer of bulk (b)(4) through a (b)(4) to (b)(4) L shipping bags were not adequately investigated.",
+      "criticism_quote": "Your response is inadequate. You did not provide the completed investigations alluded to in your response, identify the root cause(s), justify each CAPA, or explain how the effectiveness of the CAPA will be determined."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "deviation from validated process",
+      "what_failed": "A step was performed during bioreactor runs that differed from the validated process, which an investigation of a March 2024 contamination event identified as increasing contamination risk.",
+      "firm_response": "Committed to a protocol to identify additional CAPA to increase control of upstream processing and reduce contamination events.",
+      "fda_criticism": "No investigation was initiated into the deviation, and there was no retrospective review of batch records for other undocumented process deviations or risk assessments. The QU's role was not addressed.",
+      "fda_requested": "An assessment of each production process for sources of variability, a summary of the validation program, process performance qualification timelines and protocols, and a program for monitoring intra- and inter-batch variation.",
+      "failure_quote": "You performed (b)(4) of the (b)(4) during (b)(4) of the (b)(4) bioreactor runs while the manufacturing process was validated with (b)(4) .",
+      "criticism_quote": "There is no indication you initiated an investigation into your deviating from the validated manufacturing process by replacing the (b)(4) filling bags on multiple occasions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unvalidated change via work instruction",
+      "what_failed": "Personnel used a non-GMP Pre-Job Briefing instruction to replace a redacted item with a shipping bag, deviating from the validated procedure to control high-pressure and leaking events.",
+      "firm_response": "Committed to prohibit the practice, stated the Pre-Job Briefing was used incorrectly, and committed to identify and correct other instructions relying on such documents.",
+      "fda_criticism": "FDA found no rationale for ending the practice, no alternative control strategy for the high-pressure events, and no CAPA addressing the QU's role in the deviations.",
+      "fda_requested": "An assessment of each production process for variability, a validation program summary, and process performance qualification protocols and procedures.",
+      "failure_quote": "Your manufacturing personnel were observed to use a written work instruction (Pre-Job Briefing) describing itself as “… not a GMP document/process…” to deviate from your validated manufacturing procedure",
+      "criticism_quote": "You did not provide your rationale for ending the practice of replacing the (b)(4) for (b)(4) L shipping bag during the manufacture of (b)(4) ."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unsuitable mobile cart design",
+      "what_failed": "Mobile carts required operators to get to the floor to operate brakes, despite proximity to the floor having been identified as a root cause of microbiological contamination events.",
+      "firm_response": "Committed to removing brakes from the carts, assessing design improvements, and supplemental contamination control training. It stated the carts are fit for purpose when used per the SOP.",
+      "fda_criticism": "The firm disregarded its prior root cause conclusion and did not commit to reassess equipment design to minimize microbial contamination risk.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, covering suitability, detection of performance issues, repairs, preventive maintenance, upgrades, and management review.",
+      "failure_quote": "Mobile carts used in the setup of (b)(4) units required operators to get down to the floor and manually lock and unlock the cart brakes",
+      "criticism_quote": "You disregarded your previous conclusion that equipment and personnel proximity to the floor is a contributing root cause in microbiological contamination events"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment design flaw unaddressed",
+      "what_failed": "Redacted devices used to establish temporary sterile boundaries for tubing continued in use despite a June 2023 contamination investigation identifying a design flaw that may allow microbial ingress.",
+      "firm_response": "Said the documented design flaw description was incorrect and is a design limitation needing specific instruction, and committed to second-operator verification of usage.",
+      "fda_criticism": "The firm did not describe the design limitation, explain why it was not previously mitigated, or discuss how revised instructions and verification would mitigate the risk.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, including suitability for use and timely upgrades.",
+      "failure_quote": "(b)(4) used to establish temporary sterile boundaries for tubing continue to be used despite being identified in a June 2023 microbial contamination event investigation as possessing a “design flaw” that may allow microbial ingress.",
+      "criticism_quote": "You do not describe the (b)(4) “design limitation” or explain why this “design limitation” was not previously mitigated."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "overdue deviation investigations",
+      "what_failed": "About 84 deviation investigations were open and past due as of June 21, 2024, some up to 187 days overdue, and many lacked the required extensions to due dates.",
+      "firm_response": "Identified root causes (attrition of investigators, knowledge gaps, prioritization of lots pending release, inconsistent metric communication) and committed to adding resources, reassigning personnel, and bringing in subject matter experts.",
+      "fda_criticism": "The response lacked sufficient detail on CAPA implementation and did not explain the impact on other operations, training of reassigned personnel, or how their performance would be monitored.",
+      "fda_requested": "A comprehensive assessment and remediation plan ensuring the QU has authority, resources and training, including procedure review, QU oversight, batch review before disposition, and investigation approval.",
+      "failure_quote": "Our inspection documented approximately 84 open and past due deviation investigations existed as of June 21, 2024.",
+      "criticism_quote": "Although you identified CAPA, for each contributing root cause, you did not provide sufficient detail for their implementation."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unreported production deviations",
+      "what_failed": "A line used for aseptic processing touched the floor during setup despite a batch record instruction against it, and this went unaddressed until investigators raised it.",
+      "firm_response": "Committed to additional training for all facility personnel, revised contamination control training, procedural changes for equipment management, and more operational coaching and oversight.",
+      "fda_criticism": "The firm did not provide investigations into the behaviors or assess its training program or oversight of setup and manufacturing operations.",
+      "fda_requested": "Investigations into the objectionable behaviors, revised training and procedures on aseptic practices, and an assessment of training program effectiveness.",
+      "failure_quote": "An (b)(4) line used for aseptic processing was observed to be touching the floor during (b)(4) setup activities.",
+      "criticism_quote": "You do not provide your investigation(s) into the objectionable behaviors, assess your training program, or assess your oversight of setup and manufacturing operations."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "poor aseptic gowning practice",
+      "what_failed": "An operator touched their gown and hairnet and then handled sterile manufacturing equipment without sanitizing their hands.",
+      "firm_response": "Committed to additional training, revised contamination control training on when to sanitize and change gowns, and more oversight.",
+      "fda_criticism": "The firm did not provide investigations into the behaviors or assess its training program or oversight.",
+      "fda_requested": "Investigations into the behaviors, revised aseptic practice procedures including glove sanitization, and training effectiveness assessment.",
+      "failure_quote": "An operator was observed to touch their gown and hairnet with their hands and then handle sterile manufacturing equipment without sanitizing their hands.",
+      "criticism_quote": "You do not provide your investigation(s) into the objectionable behaviors, assess your training program, or assess your oversight of setup and manufacturing operations."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "batch record instruction not followed",
+      "what_failed": "A redacted component between a bag and a shipping bag was oriented contrary to the batch record instruction during processing of a lot.",
+      "firm_response": "Committed to additional training, procedural changes for equipment management, and more operational coaching and oversight.",
+      "fda_criticism": "The firm did not provide investigations into the behaviors or assess its training program or oversight of operations.",
+      "fda_requested": "Investigations into the objectionable behaviors and an assessment of training program effectiveness with CAPA details.",
+      "failure_quote": "The batch record specifically instructs personnel to orient the (b)(4) .",
+      "criticism_quote": "You do not provide your investigation(s) into the objectionable behaviors, assess your training program, or assess your oversight of setup and manufacturing operations."
+    }
+  ]
+}

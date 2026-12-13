@@ -1,0 +1,94 @@
+{
+  "slug": "remedyrepack-inc-649198-05112023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8404,
+    "output_tokens": 2649
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Cleaning processes for blister card and liquid repacking equipment were inadequate. QC checks missed contaminated surfaces, visibly contaminated tablets and capsules recurred, and there was no chemical testing to confirm residues and cleaning agents were removed.",
+      "firm_response": "The firm committed to updating its cleaning validation procedures, performing new cleaning validations, and re-cleaning machines stored longer than a redacted period before use.",
+      "fda_criticism": "The response gave no scientific evidence that the interim cleaning procedure removes contaminants. It did not provide a cleaning validation protocol with risk sources, acceptance criteria and dirty hold time. It did not assess the impact on product on the market and within expiry.",
+      "fda_requested": "A retrospective assessment of cleaning effectiveness, a CAPA plan, improvements to the cleaning validation program covering worst-case conditions, updated SOPs, and a risk assessment of shared-equipment products with actions such as notifications and recalls.",
+      "failure_quote": "your quality control checks failed to identify contaminated surfaces of your (b)(4) blister card packaging equipment. You also noted multiple occurrences of visibly contaminated tablets and capsules.",
+      "criticism_quote": "You fail to provide scientific evidence demonstrating your interim cleaning procedure will sufficiently remove potential contaminants, such as product residues, cleaning and sanitizing agents, and objectionable organisms."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "clean hold time unsupported",
+      "what_failed": "The firm lacked adequate studies to support its clean hold times for equipment.",
+      "firm_response": "The firm said it will re-clean machines stored more than a redacted period before use.",
+      "fda_criticism": "The firm did not provide a cleaning validation protocol stating the acceptable time for storing dirty equipment, and did not scientifically support its interim cleaning procedure.",
+      "fda_requested": "Improved cleaning validation addressing maximum hold times before cleaning each piece of equipment, and a retrospective assessment of cleaning effectiveness.",
+      "failure_quote": "In addition, we note you lacked adequate studies to support your clean hold times.",
+      "criticism_quote": "You also did not provide your cleaning validation protocol indicating the relevant sources of risk, predetermined acceptance criteria, acceptable amount of time for storing dirty equipment, and other considerations relevant to your equipment cleaning program."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate deviation investigations",
+      "what_failed": "Multiple deviations for broken tablets from packaging equipment between October and November 2021 were treated as isolated events. Investigations concluded no action was needed without explanation, with no root cause determination or CAPA.",
+      "firm_response": "The firm said relevant employees will be retrained in assessments and investigations and new employees will receive thorough training.",
+      "fda_criticism": "The response did not provide a comprehensive investigation of the broken tablet deviations, did not extend to other batches, and had no CAPA. It also did not specify which employees would be trained.",
+      "fda_requested": "An independent assessment of the overall system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "you identified multiple deviations for numerous broken tablets caused by your packaging equipment between October 20, 2021, and November 8, 2021. You treated these similar deviations as individual occurrences and did not address this adverse pattern.",
+      "criticism_quote": "It fails to provide a comprehensive investigation into the broken tablet deviations, and you do not extend your investigations to other batches to determine the full scope and product impact of the deviations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "packaging process not validated",
+      "what_failed": "Drug products were packaged and distributed without product-specific packaging validation protocols with pre-approved acceptance criteria. Many tablet-breakage deviations occurred, and the firm knew small tablets run poorly on its packaging machine.",
+      "firm_response": "The firm said it is enhancing its validation and qualification programs to include protocols, acceptance criteria, additional testing and a final summary.",
+      "fda_criticism": "The response did not address a risk assessment for marketed products made with unvalidated packaging processes, or the quality impact on distributed products.",
+      "fda_requested": "A timeline for process performance qualification of each marketed product, PPQ protocols and equipment qualification procedures, a lifecycle program for monitoring processes, and an assessment of each process to control variability.",
+      "failure_quote": "you packaged and distributed various drug products which lacked product-specific packaging validation protocols with pre-approved acceptance criteria.",
+      "criticism_quote": "You fail to include or otherwise address your risk assessment for any marketed drug products manufactured and distributed with unvalidated packaging processes."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "packaging equipment not qualified",
+      "what_failed": "Packaging equipment was not adequately qualified. Despite a general procedure titled \"Validation Protocol,\" there were no equipment-specific protocols to reveal the limits of equipment capability.",
+      "firm_response": "The firm said it is enhancing its validation and qualification programs to include protocols, acceptance criteria, additional testing and a final summary.",
+      "fda_criticism": "The firm did not assess the product quality impact on distributed drug products packaged on equipment lacking adequate qualification studies.",
+      "fda_requested": "Written procedures for qualification of equipment and facilities, PPQ timeline and protocols, and an assessment of equipment suitability for intended use.",
+      "failure_quote": "You also failed to adequately qualify your drug packaging equipment.",
+      "criticism_quote": "You also do not provide an assessment of the product quality impact on distributed drug products you packaged on equipment that lacks adequate qualification studies."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "beta-lactam cross-contamination controls",
+      "what_failed": "Non-penicillin beta-lactam drugs were repackaged in the same facility as non-beta-lactam drugs, not in a separate dedicated facility or sealed-off area. The firm did no environmental sampling for beta-lactam contamination.",
+      "firm_response": "In March 2023 the firm said it had never had a beta-lactam containment breach. It explained it did no environmental sampling because the products are mostly capsules in small quantities, repackaged in an isolated HEPA-filtered environment. It provided floor plans and photos.",
+      "fda_criticism": "The firm lacked data to support its no-breach claim, had not begun environmental monitoring or assessed the impact of potential breaches on distributed product, and had not ensured complete physical separation. Its floor plans showed no separate building or sealed-off facility.",
+      "fda_requested": "A plan to dedicate the facility to beta-lactams or cease beta-lactam production, an independent third-party assessment, environmental sampling with sensitive validated methods, decontaminant validation data, ongoing monitoring, and floor plans.",
+      "failure_quote": "You repackage non-penicillin beta-lactam drugs in the same facility as non-beta-lactam drugs, rather than in separate dedicated facilities.",
+      "criticism_quote": "You state you have not had a breach in beta-lactam containment, but you lack data to support this conclusion."
+    }
+  ]
+}

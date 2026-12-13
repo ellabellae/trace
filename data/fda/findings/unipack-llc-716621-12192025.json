@@ -1,0 +1,122 @@
+{
+  "slug": "unipack-llc-716621-12192025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8659,
+    "output_tokens": 3269
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS stability result invalidated",
+      "what_failed": "A suppository batch's three-month stability assay was OOS. The investigation ran multiple retests with widely varying results, invalidated the original OOS with no identified lab error or root cause, released the product, and implemented no corrective action. The intermediate-condition sample also failed assay.",
+      "firm_response": "The firm attributed the OOS stability result to improper processing of the injection. Its response reiterated the original investigation's conclusion without additional evidence or analysis.",
+      "fda_criticism": "The response gave no additional investigation details, root cause determination or CAPAs beyond what was reviewed during the inspection.",
+      "fda_requested": "Independent assessment of the investigation system, CAPA program assessment, assessment of test methods used for OOS testing and retesting, retrospective review of invalidated OOS results, and remediation of the OOS investigation system.",
+      "failure_quote": "You invalidated the original OOS result with no identified laboratory error and no explanation for the significant differences in assay results.",
+      "criticism_quote": "You fail to provide additional details of your investigation into OOS results of your (b)(4) suppositories and (b)(4) suppositories, including determination of root causes and CAPAs."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS content uniformity invalidated",
+      "what_failed": "A suppository batch had an OOS content uniformity result. Reanalysis of the original sample was also OOS, yet the investigation lacked scientific justification to invalidate the result, and the batch was released.",
+      "firm_response": "The firm's response reiterated the original investigation's conclusion and offered no additional evidence or analysis.",
+      "fda_criticism": "The response gave no additional investigation details, root cause determination or CAPAs for the OOS results.",
+      "fda_requested": "Independent assessment of the investigation system, retrospective review of invalidated OOS results, and remediation of the OOS investigation system.",
+      "failure_quote": "However, your investigation lacked scientific justification to invalidate the OOS result and ultimately release the batch.",
+      "criticism_quote": "You fail to provide additional details of your investigation into OOS results of your (b)(4) suppositories and (b)(4) suppositories, including determination of root causes and CAPAs."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "unknown peaks not investigated",
+      "what_failed": "Unknown peaks in HPLC chromatograms of multiple products were not integrated or properly investigated. The firm also restricted the peak retention time window and integration parameters without scientific justification in the validated method.",
+      "firm_response": "The firm said the unknown peaks were attributable to excipients and that it had discontinued HPLC testing across the facility. It did not address inhibiting peak integration or restricting integration parameters.",
+      "fda_criticism": "The firm did not explain the root cause of the quality unit's failure to investigate unknown peaks before release. Discontinuing HPLC testing does not show how future deviations will be investigated with robust procedures.",
+      "fda_requested": "Independent assessment of the deviation and investigation system with an action plan, CAPA program assessment, and remediation of the OOS investigation system.",
+      "failure_quote": "Unknown peaks were not integrated or properly investigated in HPLC chromatograms of multiple drug products, including, but not limited to, (b)(4) suppository batch # (b)(4) .",
+      "criticism_quote": "Additionally, you do not explain the root cause of your QU’s failure to thoroughly investigate unknown peaks before releasing the product."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "non-contemporaneous laboratory records",
+      "what_failed": "Laboratory entries were not made contemporaneously. Sample flasks had no preparation date, the last notebook entry predated the stated preparation date, sample weights were on an adhesive note, and no standard weight was recorded.",
+      "firm_response": "The firm stated all internal HPLC testing is permanently discontinued and moved to qualified third-party laboratories.",
+      "fda_criticism": "Eliminating internal HPLC testing does not address the fundamental data integrity breaches, and the firm lacks a comprehensive assessment of their extent and impact.",
+      "fda_requested": "Complete assessment of documentation systems with a CAPA plan, plus the data integrity remediation items.",
+      "failure_quote": "Our investigator observed entries were not entered contemporaneously in your laboratory notebook.",
+      "criticism_quote": "Your elimination of internal HPLC testing does not address your fundamental breaches of data integrity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "unprocessed HPLC injections",
+      "what_failed": "Many HPLC injections were not processed or reported, with no evidence of laboratory manager or QU review of the raw data. Audit trails showed an unreported 2023 stability injection and a 24-month stability sample injected, left unreported, then re-injected the same day with passing results reported.",
+      "firm_response": "The firm stated all internal HPLC testing is permanently discontinued and moved to qualified third-party laboratories.",
+      "fda_criticism": "Eliminating internal HPLC testing does not address the fundamental data integrity breaches, and the firm lacks a comprehensive assessment of their extent and impact.",
+      "fda_requested": "Complete assessment of documentation systems with a CAPA plan, plus the data integrity remediation items.",
+      "failure_quote": "Our investigators also noted multiple high-performance liquid chromatography (HPLC) injections were not adequately processed in the chromatographic system.",
+      "criticism_quote": "Your elimination of internal HPLC testing does not address your fundamental breaches of data integrity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "inadequate electronic data controls",
+      "what_failed": "Analysts had administrative rights on chromatographic systems that allowed them to alter and delete data, files and folders, including the assay calculation spreadsheet. Audit trails showed multiple 'deleted system' and 'deleted project' errors with no required assessment report. Similar deficiencies were identified in previous inspections.",
+      "firm_response": "The firm stated all internal HPLC testing is permanently discontinued and moved to qualified third-party laboratories.",
+      "fda_criticism": "Eliminating internal HPLC testing does not address the fundamental data integrity breaches, and the firm lacks a comprehensive assessment of their extent and impact.",
+      "fda_requested": "Complete assessment of documentation systems with a CAPA plan, plus the data integrity remediation items.",
+      "failure_quote": "Your firm did not have proper controls in place to prevent the deletion or manipulation of your laboratory's electronic data.",
+      "criticism_quote": "Your elimination of internal HPLC testing does not address your fundamental breaches of data integrity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "unjustified manual integration",
+      "what_failed": "Analysts manually integrated HPLC assay peaks without scientific justification or procedural controls. Chromatograms for a stability batch showed inconsistent integration of the main peak, which is unsuitable for quantitative analysis.",
+      "firm_response": "The firm stated all internal HPLC testing is permanently discontinued and moved to qualified third-party laboratories.",
+      "fda_criticism": "The firm lacks a comprehensive assessment of the extent and impact of its data integrity deficiencies, including a retrospective review of manual integration practices.",
+      "fda_requested": "Complete assessment of documentation systems with a CAPA plan, plus the data integrity remediation items.",
+      "failure_quote": "Your analysts conducted manual integration of HPLC assay peaks without scientific justification or procedural controls.",
+      "criticism_quote": "In addition, you lack a comprehensive assessment to determine the full extent and impacts of your data integrity deficiencies, including a retrospective review of your manual integration practices."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "finished product specifications incomplete",
+      "what_failed": "Finished product release specifications for suppositories omitted USP monograph identification and another required test. Approximately a redacted number of batches were manufactured and distributed since March 2022 without USP testing, and a second suppository product lacked the required identification testing.",
+      "firm_response": "The firm compared its specifications against USP and CGMP requirements, revised them, shared them with third-party laboratories, and said it is implementing a risk-based confirmatory testing plan.",
+      "fda_criticism": "The firm gave no adequate timeline for transferring testing to contract laboratories, proposed continuing in-house retroactive testing despite acknowledged deficiencies, and kept manufacturing and releasing product without remediating laboratory deficiencies.",
+      "fda_requested": "Independent assessment of laboratory practices with a remediation plan, a list of chemical and microbial specifications and test methods, and a retain sample testing plan and results.",
+      "failure_quote": "Your firm manufactured and distributed approximately (b)(4) batches of (b)(4) suppositories since March 2022 without adhering to USP testing standards.",
+      "criticism_quote": "Your response is inadequate. You fail to provide an adequate timeline for transferring testing to contract laboratories."
+    }
+  ]
+}

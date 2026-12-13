@@ -1,0 +1,94 @@
+{
+  "slug": "health-plus-inc-616877-12292021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7957,
+    "output_tokens": 2364
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.204"
+      ],
+      "failure_type": "returned drug handling inadequate",
+      "what_failed": "The firm could not document inspection or investigation of the storage and shipping conditions of returned product, and relied only on organoleptic examination instead of testing before redistribution.",
+      "firm_response": null,
+      "fda_criticism": "Organoleptic examination alone cannot ensure a product kept its safety, identity, strength, purity and quality after possible exposure to improper storage conditions.",
+      "fda_requested": "An independent assessment and remediation plan for returned product handling, including documentation of holding/storage/shipping conditions, and a plan to address quality risks of redistributed batches, including customer notifications and recalls.",
+      "failure_quote": "Furthermore, you failed to perform adequate testing to ensure the safety, identity, strength, quality, and purity of the returned product.",
+      "criticism_quote": "Organoleptic examination alone is not sufficient to ensure that a product maintains its safety, identity, strength, purity, and quality after it has been in a situation where it may have been exposed to improper storage conditions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.204"
+      ],
+      "failure_type": "comingled returned lots relabeled",
+      "what_failed": "Returned capsules from various lots were combined into new batches with new lot numbers and given a new three-year shelf life without stability data, in some cases exceeding the original expiry by up to 18 months, and without testing the comingled batches.",
+      "firm_response": null,
+      "fda_criticism": "FDA called the practices of comingling returned product of various lots and expiry dates and assigning a new shelf life disregarding the original expiration dates unacceptable.",
+      "fda_requested": "A plan to address product quality risks associated with redistributed batches in the US, including customer notifications and recalls, plus an assessment and remediation plan for returned product processing.",
+      "failure_quote": "The new expiration dates are not supported by stability data and, in some instances, exceeded the expiration date of the returned product by up to 18 months.",
+      "criticism_quote": "making comingled batches by combining returned drug product with various lot numbers and expiration dates, and assigning a new product shelf life disregarding the expiration dates of the returned product are unacceptable."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation inadequate",
+      "what_failed": "After a December 2017 reformulation of Super Colon Cleanse, the validation protocol and report were not issued until a year later, and relied on 2014 data from the previous formulation. At least a redacted number of batches were distributed with inadequate validation.",
+      "firm_response": "The firm said it would create a new process validation SOP, document and review validation results, and start the first process validation batch in August 2021.",
+      "fda_criticism": "Failure to conduct process validation can lead to product quality attribute failures, and the firm did not justify continuing manufacture without demonstrating reproducible, controlled processes.",
+      "fda_requested": "A summary of the validation program, a timeline for process performance qualification, a program for monitoring intra- and inter-batch variation, a process assessment, equipment and facility qualification, and an independent assessment of the change management system.",
+      "failure_quote": "You did not issue a process validation protocol and associated analytical testing report until November and December 2018, respectively, a year after your reformulation.",
+      "criticism_quote": "Your response is inadequate because failure to conduct process validation studies can result in product quality attribute failures."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)"
+      ],
+      "failure_type": "assay method not validated",
+      "what_failed": "The assay method for Super Colon Cleanse release was validated at a wavelength different from the one in the specification, and the validation report lacked system suitability and did not show the modified method was fit for purpose.",
+      "firm_response": "The firm said the assay method validation was conducted at the correct wavelength.",
+      "fda_criticism": "The response lacked supporting documentation for the claim and gave no risk assessment or justification for continued marketing of product released with the inadequately validated method.",
+      "fda_requested": "An independent assessment of laboratory practices and all test methods, a retrospective reserve sample assessment using a validated method, a review of data recorded on uncontrolled documents, and a review of compendial methods.",
+      "failure_quote": "You did not adequately validate the method for assay used for your Super Colon Cleanse laxative drug product release specification.",
+      "criticism_quote": "It lacked supporting documentation to support your claim that the method validation for assay was conducted at the correct wavelength."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program inadequate",
+      "what_failed": "Only a redacted portion of Super Colon Cleanse was placed on stability, no stability testing had been done since at least September 2017, and there was no stability data for the new formulation, so the expiration dating was unsupported.",
+      "firm_response": "The firm blamed restrained QU resources for the delay and said it would start long-term and accelerated stability testing to determine expiration dating.",
+      "fda_criticism": "The firm had known of the stability program inadequacy since 2013, similar observations recurred in 2015, 2018 and 2021, and the response did not say what was done between 2013 and the current inspection.",
+      "fda_requested": "A comprehensive assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed container-closure systems, an ongoing annual program, defined attributes per timepoint, and all related procedures.",
+      "failure_quote": "Furthermore, you did not have any stability data for drug product manufactured using the new formulation.",
+      "criticism_quote": "Your response is inadequate because your firm has been aware of the inadequacy of your stability program since the 2013 inspection."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(c)"
+      ],
+      "failure_type": "quality unit procedures lacking",
+      "what_failed": "The quality unit did not establish, review and approve critical procedures, such as SOPs for operating manufacturing equipment.",
+      "firm_response": "The firm said it would create and revise the corresponding SOPs.",
+      "fda_criticism": "The response gave no supporting documentation such as draft SOPs or training, and similar responses to repeat observations in 2012, 2013 and 2018 left no assurance that corrective actions would be implemented.",
+      "fda_requested": "An assessment and remediation plan giving the QU authority and resources, a documentation systems assessment with a CAPA plan, and an action plan for product quality or patient safety risks, including customer notification and recall.",
+      "failure_quote": "Specifically, your QU failed to implement SOPs that are critical to ensure the quality of the drug product, such as the SOPs for operating the equipment used to manufacture the drug product.",
+      "criticism_quote": "Your response is inadequate because you failed to provide supporting documentation (e.g., draft SOPs, training)."
+    }
+  ]
+}

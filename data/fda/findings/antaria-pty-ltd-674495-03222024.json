@@ -1,0 +1,66 @@
+{
+  "slug": "antaria-pty-ltd-674495-03222024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5771,
+    "output_tokens": 1803
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate OOS investigations",
+      "what_failed": "The firm lacked adequate investigations and corrective actions for numerous OOS results in assay and loss on ignition testing. Root causes were not defined or documented, and the quality unit released lots with OOS results.",
+      "firm_response": "The firm said staff turnover and insufficient training caused a lack of competency in good laboratory practices. It said it would revise OOS procedures, review historical LOI OOS results for a root cause, and retrain laboratory staff.",
+      "fda_criticism": "The response did not describe a holistic review of all investigations' root cause analyses and corrective actions. The firm also did not notify customers who received lots with OOS assay results or assess retain samples retrospectively.",
+      "fda_requested": "A retrospective, independent review of all invalidated OOS results with a summary report, and an independent assessment of the overall system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "Specifically, your firm lacked adequate investigations and corrective actions for numerous OOS results obtained during laboratory testing of your API, including assay and loss on ignition (LOI) testing.",
+      "criticism_quote": "Your response is inadequate because you failed to describe a holistic review of all investigations’ root cause analyses and corrective actions for adequacy."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test methods deviate from USP",
+      "what_failed": "The firm did not perform assay and LOI testing of its API according to the current USP monograph. It also had no data showing its method was equivalent to or better than the USP method.",
+      "firm_response": "The firm said it would revise its assay and LOI test methods to better align with the USP.",
+      "fda_criticism": "Without adequate testing, there is no scientific evidence that the APIs conform to specifications before release.",
+      "fda_requested": "A list of chemical and microbial test methods and specifications used for each lot before disposition, with written procedures. Also an independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies, with a remediation plan.",
+      "failure_quote": "you failed to appropriately perform analytical testing (assay and LOI) of your (b)(4) USP in accordance to the current version of United States Pharmacopeia (USP) monograph",
+      "criticism_quote": "Without adequate testing, there is no scientific evidence to assure that your APIs conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete laboratory records",
+      "what_failed": "Laboratory records lacked complete data. There was no documentation of preparation of stock solutions, sample solutions, diluents, mobile phases and reagents, and the instruments and equipment used in testing were not recorded.",
+      "firm_response": "The firm acknowledged that its laboratory records lack complete testing information and said it updates worksheets to record pertinent information.",
+      "fda_criticism": "The response did not address the overall lack of traceability of previous analytical data. It also had no comprehensive strategy to confirm the validity of previous data used to release the API.",
+      "fda_requested": "A complete assessment of documentation systems across manufacturing and laboratory operations, and a detailed CAPA plan to ensure attributable, legible, complete, original, accurate, contemporaneous records.",
+      "failure_quote": "For example, you lacked documentation of the preparation of stock solutions, sample solutions, diluents, mobile phases, and reagents used during testing of your API.",
+      "criticism_quote": "Your response is inadequate because it does not address the overall lack of traceability of previous analytical data, nor does it include a comprehensive strategy to confirm the validity of the previous analytical data used to release your (b)(4) USP."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The firm did not place at least one lot of API manufactured in 2019, 2020 or 2021 on stability annually, so its ongoing stability program was inadequate.",
+      "firm_response": "The firm acknowledged its stability procedure lacks specificity on appropriate testing. It said its stability study only covers lots made in 2015 and that it only established its annual ongoing stability program in 2022.",
+      "fda_criticism": "The response did not discuss a retrospective review of API lots in distribution that were made without appropriate stability testing. Without an adequate program, the firm cannot ensure APIs meet specifications throughout shelf-life.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program covering stability-indicating methods, stability studies in the marketed container-closure system, an annual ongoing program, and defined attributes per timepoint, plus all related procedures.",
+      "failure_quote": "Your firm failed to place at least one lot of your API manufactured in 2019, 2020, or 2021 on stability annually.",
+      "criticism_quote": "Your response is inadequate because you did not discuss a retrospective review of API lots in distribution that were manufactured without appropriate stability testing."
+    }
+  ]
+}

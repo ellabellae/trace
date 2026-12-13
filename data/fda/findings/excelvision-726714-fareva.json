@@ -1,0 +1,136 @@
+{
+  "slug": "excelvision-726714-fareva",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11811,
+    "output_tokens": 3893
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigations",
+      "what_failed": "Customer complaints about contamination (mold, black specks, discoloration) in sterile drug products were not thoroughly investigated. Investigations did not expand in scope, lacked scientifically supported root causes, and CAPAs were not adequate or timely. Nine non-sterility events occurred in three years, and most root causes were blamed on customer handling.",
+      "firm_response": "Firm said it will revise the complaint procedure to compare complaint-sample microorganisms with EM data and to define steps after a sterility failure. It acknowledged the absence of a preservative should be factored into risk analysis, and said two aseptic lines will not make more product for the U.S. and will be replaced. It sent the product owner a letter listing batches to evaluate for recall.",
+      "fda_criticism": "Response provides no evidence for the conclusion of inadequate customer handling and no explanation of how sterile-released product became contaminated. FDA is concerned about container-closure suitability. The letter to the product owner contained no recall decision.",
+      "fda_requested": "Independent assessment of the investigation system with action plan; retrospective review of investigations of all batches with potential microbial contamination or OOS microbiological results; microbial hazard and patient risk assessment with in-use challenge studies; independent container-closure suitability evaluation; table of all contamination-related complaints from the past three years.",
+      "failure_quote": "You failed to adequately investigate customer complaints for the various sterile (b)(4) drug products (prescription and over-the-counter) you manufacture.",
+      "criticism_quote": "Your response is inadequate. It provides no evidence to support the investigation conclusions of inadequate handling by customers."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "container-closure integrity not investigated",
+      "what_failed": "The firm did not adequately investigate potential container-closure integrity defects that could allow microbial ingress into products meant to preclude it.",
+      "firm_response": null,
+      "fda_criticism": "FDA is very concerned about the suitability of the container-closure system and whether every released unit will function as intended throughout its labeled use period.",
+      "fda_requested": "Independent evaluation of container-closure systems covering design, failure modes, supplier lot defect data, process capability, functionality tests, and human factors studies.",
+      "failure_quote": "Specifically, you failed to adequately investigate potential container-closure integrity defects that would allow ingress of microbial contamination, which your product is intended to strictly preclude.",
+      "criticism_quote": "We are also very concerned about the suitability of your container-closure system and whether you can effectively assure that every unit released will function as intended throughout its labeled usage period."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "environmental data not evaluated",
+      "what_failed": "Investigations did not evaluate environmental and personnel monitoring data. A complaint sample failing sterility grew Alternaria alternata, the same organism found in EM/PM samples before and after the batch, including in the filling room, but the report omitted this.",
+      "firm_response": "Firm said it will revise the complaint procedure to compare microorganisms from complaint samples with those found in environmental monitoring.",
+      "fda_criticism": "Response is inadequate and gives no explanation for how microorganisms contaminated products that were sterile when released.",
+      "fda_requested": "Retrospective review of investigations of batches with potential microbial contamination; complaint table detailing how often the same genus was recovered in EM/PM within a year before and after manufacture.",
+      "failure_quote": "This was the same microorganism recovered in EM/PM samples collected both before and after this batch was manufactured, including in the room where this batch was filled.",
+      "criticism_quote": "It also provides no explanation for how microorganisms contaminated these drug products if they were sterile when released."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaints attributed to customers",
+      "what_failed": "For numerous contamination complaints on other products, the firm attributed most root causes to inadequate customer handling and concluded no further action was needed, rather than doing a scientific root cause analysis.",
+      "firm_response": null,
+      "fda_criticism": "No evidence supports the conclusion of inadequate customer handling.",
+      "fda_requested": "Independent assessment of the investigation system; table of all contamination complaints with root causes for the past three years.",
+      "failure_quote": "Instead of conducting a thorough, scientifically supported, and evidence-based root cause analysis, your firm attributed most of the root causes to inadequate handling by customers who used your products and concluded that no further action was necessary.",
+      "criticism_quote": "It provides no evidence to support the investigation conclusions of inadequate handling by customers."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Personnel blocked unidirectional airflow with their gloves during setup of a filling line. An operator leaned head and torso into the ISO 5 filling area during line clearance without disinfecting.",
+      "firm_response": "Firm said it will revise aseptic behavior procedures, retrain personnel, and have third-party consultants observe and give feedback before commercial production resumes. It will evaluate effectiveness through media fill observation and EM/PM trending.",
+      "fda_criticism": "Response lacks a program to routinely monitor personnel aseptic technique during commercial production, especially as earlier attempts to correct poor behavior failed.",
+      "fda_requested": "Remediation plan for management oversight; independent contamination risk assessment of aseptic processes; remediation plan with timelines; plan assuring adherence to aseptic practices with CAPA.",
+      "failure_quote": "An operator conducting line clearance after setup leaned their head and torso through (b)(4) into the ISO 5 filling area and failed to disinfect the (b)(4) before (b)(4) .",
+      "criticism_quote": "It does not include establishing a program to routinely monitor personnel for proper aseptic technique during commercial production, which is especially important considering your previous attempts to correct poor aseptic behavior were unsuccessful."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic equipment design",
+      "what_failed": "Redacted equipment on a filling line was poorly designed and partially or fully blocked unidirectional airflow over a bowl and other critical areas.",
+      "firm_response": "Firm said the equipment has been modified to prevent blocking of unidirectional airflow.",
+      "fda_criticism": "Response does not mention evaluating other aseptic line equipment for similar airflow-blocking design deficiencies.",
+      "fda_requested": "Independent risk assessment of equipment suitability, ergonomics and placement, and a remediation plan with design changes to aseptic lines and cleanrooms.",
+      "failure_quote": "The (b)(4) partially blocked unidirectional airflow over the (b)(4) bowl and fully blocked unidirectional airflow over the (b)(4) .",
+      "criticism_quote": "In addition, it does not mention evaluating other aseptic processing line equipment for design deficiencies that are similarly vulnerable to impeded unidirectional airflow."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(i)"
+      ],
+      "failure_type": "unsuitable facility surfaces",
+      "what_failed": "Ceilings and partitions in classified areas are made of a material the firm said is not waterproof and cannot be decontaminated. There were numerous water incursions and mold recoveries, plus cracks, gaps and rust in classified areas.",
+      "firm_response": "Firm said it will replace the material with smooth, non-porous, waterproof materials in August 2026, temporarily sealed or repaired damaged areas, and created a procedure for routine facility checks.",
+      "fda_criticism": "Response does not commit to ceasing U.S. manufacture until remediation is complete and does not address why production personnel did not recognize damaged surfaces.",
+      "fda_requested": "CAPA plan for routine operations management oversight of facilities and equipment, including prompt detection of issues, repairs, preventive maintenance, and upgrades.",
+      "failure_quote": "The floors, walls, and ceilings in your aseptic processing area are not constructed of smooth, hard surfaces that can be easily cleaned, or were not adequately maintained.",
+      "criticism_quote": "Your response is inadequate because it does not state that you will cease manufacturing all (b)(4) drug products (including (b)(4) ) for the U.S. market until all comprehensive remediations in the design and maintenance of your facility and equipment have been implemented."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "equipment maintenance deficiencies",
+      "what_failed": "In the ISO 5 area of a filling line, a handle above the cap bowl was coated with apparently flaking black paint, and equipment next to sterile items and open bottles appeared corroded.",
+      "firm_response": "Firm said the surfaces were repaired and cleaned, other Grade A and B equipment was inspected, and procedures now require routine documented inspections with immediate escalation.",
+      "fda_criticism": "Response does not sufficiently define routine inspections or ensure they cover all aseptic operations. It does not address why operations and QU personnel failed to recognize and resolve these conditions.",
+      "fda_requested": "CAPA plan for routine operations management oversight of facilities and equipment, including prompt detection of performance issues and adherence to preventive maintenance schedules.",
+      "failure_quote": "A handle above the cap bowl that holds sterile caps during filling was coated with what appeared to be flaking black paint.",
+      "criticism_quote": "It does not sufficiently define routine inspections to determine state of repair of your aseptic processing facility, including but not limited to ensuring these inspections encompass all aseptic processing operations."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "critical equipment not sterilized",
+      "what_failed": "Critical equipment parts that handle container/closure components, such as bowls, were not sterilized between batches. The ISO 5 filling lines were only disinfected with sporicide and a redacted agent.",
+      "firm_response": "Firm said some parts cannot be sterilized due to machine design and that it plans to use sporicide between each batch, increase microbiological sampling, and swab container/closure contact equipment.",
+      "fda_criticism": "Response lacks an impact assessment on product on the U.S. market and a CAPA commitment to use sterilizable equipment. Sporicide, more sampling and swabbing are not acceptable substitutes for sterilizing product contact equipment.",
+      "fda_requested": "CAPA plan based on retrospective assessment of the cleaning and disinfection program, with summary of lifecycle vulnerabilities, improvements, and ongoing verification.",
+      "failure_quote": "For example, you do not sterilize critical equipment components, such as bowls, (b)(4) that handle container/closure parts, between batches.",
+      "criticism_quote": "The use of sporicide, increased sampling, and equipment swabbing are not acceptable substitutes for sterilizing your product contact equipment."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "pharmaplast-sae-648883-04132023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5247,
+    "output_tokens": 1002
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not perform adequate identity testing on each component lot, including ethanol API. Ethanol was not tested for methanol, and glycerin was not tested for DEG or EG. Components were not tested for identity before manufacturing one gel batch.",
+      "firm_response": "The firm submitted a CAPA stating warehouse raw material samples would be tested for conformance to the supplier's COA and that glycerin would be tested for DEG and EG.",
+      "fda_criticism": "The response lacks a detailed plan for how raw materials will be tested (test method, compendial review) and a strategy to implement corrective actions. It also gives no plan to ensure previously distributed products used components meeting identity and impurity requirements.",
+      "fda_requested": "A comprehensive review of the material system and supplier qualification. A description of how each component lot will be tested for identity, strength, quality and purity, including supplier COA validation. DEG/EG results on glycerin retains. A risk assessment for glycerin-containing products in the U.S. market. Methanol limit test results for all released ethanol batches.",
+      "failure_quote": "You failed to perform adequate identity testing for each component lot used in the production of your (b)(4) drug products, including ethanol, your active pharmaceutical ingredient (API).",
+      "criticism_quote": "Your response is inadequate because it fails to include a detailed plan for how raw materials will be tested such as test method and review of compendial requirements."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning validation incomplete",
+      "what_failed": "Cleaning validation protocols and procedures omitted the transfer carriage vessels used to move drug and chemical device components, creating a cross-contamination risk.",
+      "firm_response": "The firm provided a CAPA and cleaning validation for the transfer carriage vessel, with a list of products evaluated for its use.",
+      "fda_criticism": "The product list included products without \"orders,\" so the evaluation of all possible uses of the vessel was incomplete. The response did not explain whether those products use the vessel or how they affected worst-case product selection.",
+      "fda_requested": "A summary of vulnerabilities in equipment cleaning lifecycle management. Improvements to the cleaning validation program addressing worst-case conditions. Updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Your cleaning validation protocols and procedures did not include the transfer carriage vessels that are used for moving drug and chemical device component during manufacturing, creating a risk of cross contamination.",
+      "criticism_quote": "Your response is inadequate because the list of products provided in the CAPA contained products without “orders” and therefore lacks a complete evaluation of all possible uses of the transfer carriage vessel."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "specialty-process-labs-llc-624281-05032022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7679,
+    "output_tokens": 3644
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete process validation",
+      "what_failed": "Several processing steps before the final blend were left out of process validation, and the blender performance qualification failed its acceptance criteria yet still supported validation and commercially released lots.",
+      "firm_response": "Committed to a retrospective review of all batches made on the blender, a risk assessment of those batches, and a master process validation plan.",
+      "fda_criticism": "Response lacked a detailed process performance protocol, actions to identify sources of variability, and a timeline for prospective PPQ studies. Retrospective validation is not acceptable, and the impact on marketed API was not addressed.",
+      "fda_requested": "A detailed validation program summary with procedures, a PPQ timeline for each API, process performance protocols, equipment and facility qualification procedures, and a program for monitoring intra-batch and inter-batch variation.",
+      "failure_quote": "You failed to adequately validate your thyroid, USP API manufacturing processes. Specifically, there were several processing steps prior to the final blend, such as (b)(4) , and (b)(4) , that you did not include in your process validation.",
+      "criticism_quote": "The use of a retrospective validation approach is not acceptable."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no retest before blending",
+      "what_failed": "API lots held for long periods were blended into the final API without retesting, and the firm had no retest procedures. The final API's re-evaluation date was based on blending date rather than the oldest lot's manufacturing date.",
+      "firm_response": "Committed to a retrospective review of all lots, a risk assessment of lots exceeding the 2-year limit, and a procedure to prevent recurrence.",
+      "fda_criticism": "The response was inadequate because it gave no timelines.",
+      "fda_requested": "Timelines for CAPAs, the risk assessment report and revised procedure, an independent review of the material system including expiry/retest dates for pre-blend lots, and an independent assessment and CAPA plan for the stability program.",
+      "failure_quote": "You failed to perform laboratory testing to ensure that the thyroid, USP API lots held for extended periods of time met all quality attributes prior to blending into your final API blend.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate software access controls",
+      "what_failed": "The only user role for a redacted software was System/Administrator, with no restrictions on deleting or modifying data. The software was used for assay and identity testing of finished API.",
+      "firm_response": "Committed to a retrospective review of raw data, a risk assessment of all laboratory activities, and a master validation plan for all electronic software.",
+      "fda_criticism": "The response gave no timelines or interim measures, and the retrospective review covered 18 months despite a 24-month retest date on labels.",
+      "fda_requested": "Timelines and interim measures, the risk assessment report and software master validation plan, a data review system assessment, and a retrospective review and risk assessment of test data and batch records from systems lacking controls.",
+      "failure_quote": "Our investigator found “System/Administrator” as the only user role for your (b)(4) software. There were no restrictions on deleting or modifying data for this user role.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines and interim measures until your proposed actions are completed."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "undocumented HPLC data alterations",
+      "what_failed": "Original peak area results for HPLC assays of validation lots were altered with no documentation. Personnel attributed this to an unapproved update to HPLC equipment that was never qualified.",
+      "firm_response": "Committed to a retrospective review of raw data, a risk assessment of laboratory activities, and a master validation plan.",
+      "fda_criticism": "The response gave no timelines or interim measures, and the retrospective review covered 18 months despite a 24-month retest date.",
+      "fda_requested": "Timelines and interim measures, a risk assessment report, a software master validation plan, and an independent assessment of the investigations system.",
+      "failure_quote": "Our investigator observed numerous deviations to original peak area results for HPLC assays of finished thyroid, USP API validation lots. There was no documentation of these alterations",
+      "criticism_quote": "Additionally, your plan to perform a retrospective review included batches over the past 18 months despite a 24 month retest date on your labels."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unvalidated Excel spreadsheet",
+      "what_failed": "A non-validated Excel spreadsheet calculated assay results for all validation lots. Its formulas and outputs were printed but not saved, and no electronic copy or master could be provided.",
+      "firm_response": "Committed to a retrospective review of raw data and a master validation plan for electronic software.",
+      "fda_criticism": "The response gave no timelines or interim measures.",
+      "fda_requested": "An assessment of all Excel spreadsheets used for CGMP operations to find inaccuracies such as incorrect formulas, with a CAPA plan.",
+      "failure_quote": "A non-validated Excel spreadsheet was utilized to calculate finished thyroid, USP API assay results for all validation lot assay calculations.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines and interim measures until your proposed actions are completed."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "uncontrolled master batch records",
+      "what_failed": "Electronic master batch records on a shared drive had no access restrictions, so anyone with login credentials could reach new and obsolete versions. Multiple versions of batch records were used for API lot production.",
+      "firm_response": "Committed to a retrospective review, a risk assessment, and a master validation plan for electronic software.",
+      "fda_criticism": "The response gave no timelines or interim measures.",
+      "fda_requested": "A CAPA plan including revised master batch records, training, and systemic actions to assure integrity of all CGMP records.",
+      "failure_quote": "Manufacturing master batch records held in electronic form on your company’s shared drive do not have restrictions on user access.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines and interim measures until your proposed actions are completed."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no media growth promotion",
+      "what_failed": "Growth promotion studies were not documented or conducted for purchased or in-house media used in microbiological testing of the API before release.",
+      "firm_response": "Committed to a retrospective review of microbiological results, a risk assessment, and qualifying microbiological test methods.",
+      "fda_criticism": "The response gave no timelines or interim measures, the review covered only 18 months against a 24-month retest date, and it did not commit to growth promotion testing for all subsequent media batches.",
+      "fda_requested": "Timelines and interim measures, microbiological release specifications, all microbial test methods, and retain sample testing results for batches within expiry.",
+      "failure_quote": "Growth promotion studies were not documented or conducted for either purchased or inhouse media.",
+      "criticism_quote": "your response did not include a commitment to conduct and document growth promotion testing for all subsequent media batches used during API testing."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "microbial method not validated",
+      "what_failed": "Method suitability and validation of the microbiological test methods were not established or documented.",
+      "firm_response": "Committed to qualifying its microbiological testing methods, with a retrospective review and risk assessment.",
+      "fda_criticism": "The response gave no timelines or interim measures, and the retrospective review covered only 18 months despite a 24-month retest date.",
+      "fda_requested": "Timelines and interim measures, all microbial test methods, appropriate microbiological release specifications, and retain sample testing summaries.",
+      "failure_quote": "Method suitability and validation was not established or documented.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines and interim measures until your proposed actions are completed."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "contract labs not qualified",
+      "what_failed": "The quality unit did not establish evaluation procedures for third-party labs used for finished drug testing and had not qualified or evaluated any of the contract laboratories.",
+      "firm_response": "Committed to a plan for third-party vendors, a retrospective risk assessment of the past 24 months, and a system to evaluate and approve vendors.",
+      "fda_criticism": "The response gave no timelines for commitments.",
+      "fda_requested": "Timelines for CAPAs and a comprehensive assessment and remediation plan so the quality unit has authority and resources to function.",
+      "failure_quote": "Establish and maintain adequate evaluation procedures for third-party laboratories that are utilized for finished drug testing, such as fat analysis, inorganic iodides and residual solvents.",
+      "criticism_quote": "Your response is inadequate as you failed to provide timelines for your commitments."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no CGMP training",
+      "what_failed": "The quality unit failed to ensure CGMP training was provided to personnel at the facility.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the quality unit has authority and resources to function effectively.",
+      "failure_quote": "Ensure that CGMP training is provided to personnel at your facility.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "annual product reviews missing",
+      "what_failed": "The quality unit did not perform annual product reviews for API manufactured from 2017 to 2020.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the quality unit has authority and resources to function effectively.",
+      "failure_quote": "Perform annual product reviews for API manufactured from 2017 to 2020.",
+      "criticism_quote": null
+    }
+  ]
+}

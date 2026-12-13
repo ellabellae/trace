@@ -1,0 +1,64 @@
+{
+  "slug": "zhejiang-huahai-pharmaceutical-co-ltd-707145-06062025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7409,
+    "output_tokens": 1889
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Residue was visible on surfaces of several non-dedicated equipment items, including ducts and valves, that records showed had been cleaned after product changeover. Testing during the inspection found the residues contained multiple active ingredients, and residues were also on surfaces previously indicated as clean.",
+      "firm_response": "The firm said cross-contamination risk was minimal, citing testing of reserve product samples and cross-contamination simulation experiments. It also said it revised cleaning procedures and now inspects equipment for cleanliness and records this.",
+      "fda_criticism": "The risk assessment did not scientifically show products were free of contaminants from visibly dirty equipment, and it did not assess microbial contamination. Contamination is nonuniformly distributed, so testing small retain samples cannot characterize contamination across a batch.",
+      "fda_requested": "A comprehensive independent retrospective assessment of cleaning effectiveness, a CAPA plan for the cleaning program and lifecycle management of equipment cleaning, and a plan and timelines for microbiological testing of retain samples of unexpired US-distributed batches made on the affected equipment.",
+      "failure_quote": "Our investigators observed residue on surfaces of several non-dedicated (b)(4) , including (b)(4) ducts and associated valves, which had been documented in the cleaning records as having undergone product changeover cleaning.",
+      "criticism_quote": "Your risk assessment, which included testing of reserve product samples and cross-contamination simulation experiments failed to scientifically demonstrate your products are free of contaminants from your visibly dirty equipment."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "aseptic area contamination control",
+      "what_failed": "A piece of non-sterile tape was found in an ISO 5 (Grade A) area below the HEPA filters, used since April 2024 to facilitate cleaning. The adjacent components were not securely fastened, and one hung lower and appeared to be missing a screw. The quality unit was never informed and the tape went unnoticed until FDA observed it.",
+      "firm_response": "The firm said there was no product impact after assessing airflow patterns, cleaning practices, environmental monitoring results, and a retrospective review of batches and media fills.",
+      "fda_criticism": "The response lacked a comprehensive evaluation of the quality unit's role in assuring facility and equipment suitability when modifications are made. It was unclear whether modifications to classified areas need QU approval or whether the QU performs regular visual inspections. It also did not address the components that were not securely fastened.",
+      "fda_requested": "A comprehensive risk assessment of all contamination hazards in aseptic processes, equipment and facilities, a detailed remediation plan with timelines, and a CAPA plan for routine management oversight of facilities and equipment.",
+      "failure_quote": "Our investigator observed a 2 cm x 126 cm piece of a non-sterile tape between (b)(4) below the HEPA filters and above the (b)(4) in an ISO 5 (Grade A) area.",
+      "criticism_quote": "Your response lacks a comprehensive evaluation of your QU’s role in assuring the suitability of the facility and equipment when modifications are made during filling operations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "unvalidated tablet compression limits",
+      "what_failed": "Tablet compression reject limits and rates were set from prior manufacturing experience, with no validation data for US-marketed products showing they yield product that consistently meets specifications. A complaint on a batch failing dissolution was attributed to high main compression force.",
+      "firm_response": "The firm committed to updating batch records to include main compression force limits supported by reject-limit studies, and submitted a reject-limit study protocol comparing main compression force to tablet weight.",
+      "fda_criticism": "The study is limited in scope, and no rationale was given for why other parameters, such as hardness, were not measured or considered.",
+      "fda_requested": "A summary of the validation program for a lifecycle state of control, including PPQ and ongoing monitoring of intra-batch and inter-batch variation, a PPQ timeline for each marketed product, process performance protocols and equipment and facility qualification procedures, and a detailed program for designing, validating and monitoring each process.",
+      "failure_quote": "your firm lacks validation data for your U.S. marketed drug products to ensure the rates are suitable for producing drug products which consistently meet specifications.",
+      "criticism_quote": "This study is limited in scope, and there is no rationale provided for why other parameters, including hardness, were not measured or considered."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Data Integrity",
+      "rules_cited": [],
+      "failure_type": "backdated environmental monitoring records",
+      "what_failed": "An investigator saw a laboratory employee approving environmental monitoring records non-contemporaneously (backdating). The employee first confirmed the behavior, then later recanted.",
+      "firm_response": null,
+      "fda_criticism": "The observed behavior raises significant concerns about the reliability and authenticity of the data, which should be contemporaneously recorded.",
+      "fda_requested": null,
+      "failure_quote": "our investigator observed a laboratory employee who appeared to be approving environmental monitoring records non-contemporaneously (or “backdating”).",
+      "criticism_quote": "which raises significant concerns regarding the reliability and authenticity of your data."
+    }
+  ]
+}

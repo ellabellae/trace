@@ -1,0 +1,80 @@
+{
+  "slug": "chemspec-chemicals-private-limited-718403-12232025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5860,
+    "output_tokens": 2177
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Failure of your quality unit to exercise its responsibility to ensure the API and intermediates manufactured at your facility are in compliance with CGMP.",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "missing batch production records",
+      "what_failed": "The firm manufactured and released API lots without creating or maintaining batch manufacturing records, and the quality unit did not identify this until investigators cited it.",
+      "firm_response": "The firm said it recovered about half of the original batch records, and will add a batch record closure checklist and mandatory reconciliation. It also said it lacked enough quality assurance staff to review records and release batches.",
+      "fda_criticism": "The response does not reconcile all missing batch records, and gives no retrospective evaluation, testing data, or release documentation. It also lacks a plan to improve document lifecycle controls and quality unit release processes.",
+      "fda_requested": "A comprehensive assessment and remediation plan for quality unit authority and resources, including full batch review before disposition, and a complete assessment of documentation systems with a CAPA plan.",
+      "failure_quote": "You manufactured and released lots of APIs without creating or maintaining batch manufacturing records.",
+      "criticism_quote": "Your response is inadequate. You do not sufficiently address and reconcile all missing batch records."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Failure of your quality unit to exercise its responsibility to ensure the API and intermediates manufactured at your facility are in compliance with CGMP.",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no quality unit batch release",
+      "what_failed": "Multiple lots of an API were distributed without documented review and release by the quality unit.",
+      "firm_response": "The firm said it failed to document release of lots because it does not have enough quality assurance personnel to review batch records and release batches.",
+      "fda_criticism": "The response gives no retrospective evaluation, testing data or release documentation, and no plan to improve quality unit release processes.",
+      "fda_requested": "A remediation plan giving the quality unit authority and resources, including complete final review of each batch before disposition.",
+      "failure_quote": "You distributed multiple lots of the API (b)(4) without documenting review and release by the quality unit.",
+      "criticism_quote": "You do not provide results of any comprehensive retrospective evaluation, nor do you provide any testing data and release documentation."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Failure of your quality unit to exercise its responsibility to ensure the API and intermediates manufactured at your facility are in compliance with CGMP.",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "batch record issuance control",
+      "what_failed": "Two logbooks for lot number issuance showed two batch records issued for the same lot numbers. Two batch records were in use in production with no control number and no documentation of quality unit issuance.",
+      "firm_response": "The firm acknowledged inconsistencies in batch manufacturing record issuance and said it would update procedures with a closure checklist and reconciliation.",
+      "fda_criticism": "The firm provided no plan or procedures to improve document lifecycle controls and issuance traceability.",
+      "fda_requested": "A complete assessment of documentation systems with a detailed CAPA plan to ensure records are attributable, legible, contemporaneous, original, accurate and complete.",
+      "failure_quote": "Your quality unit kept two separate logbooks for the issuance of lot numbers which showed that two batch manufacturing records were issued for the same lot numbers.",
+      "criticism_quote": "You do not provide a plan or procedures to holistically improve your document lifecycle controls, issuance traceability, and quality unit release processes."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Failure of your quality unit to exercise its responsibility to ensure the API and intermediates manufactured at your facility are in compliance with CGMP.",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "controlled documents replaced, destroyed",
+      "what_failed": "The quality unit replaced original executed batch records and a lab testing record, discarding or destroying original pages without investigation. Blank forms replacing controlled records were found in production with no sign of quality unit issuance.",
+      "firm_response": "The firm said it misclassified replacements as administrative corrections and had no procedures requiring investigation. It said procedures will be updated to require original retention and deviation investigations.",
+      "fda_criticism": "The firm did not perform a comprehensive retrospective review of replaced pages, did not indicate the relevance of the lost originals, and did not provide adequate revised procedures for contemporaneous, indelible recording.",
+      "fda_requested": "A comprehensive investigation into the extent of data inaccuracies, a risk assessment, and a global CAPA plan for data reliability.",
+      "failure_quote": "Your quality unit replaced original CGMP documents consisting of numerous pages of executed batch production records and a laboratory-testing record in which original pages were discarded or destroyed without a documented investigation.",
+      "criticism_quote": "You do not perform a comprehensive retrospective review of the replaced CGMP document pages."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Failure of your quality unit to exercise its responsibility to ensure the API and intermediates manufactured at your facility are in compliance with CGMP.",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "non-contemporaneous batch documentation",
+      "what_failed": "Production operators retroactively completed CGMP information such as weights, measures and temperatures in batch records for steps performed by the previous shift, though they had not performed or witnessed them. The quality unit began no investigation until FDA pointed it out.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not provide results from comprehensively investigating past incidents of non-contemporaneous documentation, and did not reconcile existing batch records for completeness and quality unit release.",
+      "fda_requested": "A comprehensive investigation into the extent of data inaccuracies, a risk assessment of the effect on drug quality, and a global CAPA plan ensuring reliability and completeness of all data.",
+      "failure_quote": "Your quality unit allowed your production operators to retroactively complete CGMP information in batch production records for production steps performed by the previous (b)(4) .",
+      "criticism_quote": "You do not provide results from comprehensively investigating past incidents of non-contemporaneous documentation"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "tianjin-kilo-pharmaceutical-sci-tech-co-ltd-731761-08062026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6343,
+    "output_tokens": 1866
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm manufactured and distributed redacted APIs to the U.S. (503A compounding pharmacies) without adequate process validation, saying the APIs were still in development and not commercial products.",
+      "firm_response": "The firm said the APIs were still in development and not commercial products, so formal documents such as SOPs had not been finalized.",
+      "fda_criticism": "Without adequate process validation, the firm lacks basic assurance that it can reproducibly deliver products meeting specifications; FDA data showed the APIs were distributed to compounding pharmacies.",
+      "fda_requested": "Summary of validation program and procedures, PPQ program and ongoing monitoring, PPQ timeline for each marketed product, PPQ protocols and equipment/facility qualification procedures, and a risk assessment with follow-up actions for APIs distributed without process validation.",
+      "failure_quote": "you manufactured and distributed (b)(4) APIs to the United States (U.S.) without adequate process validation, which is critical to ensure the quality and purity of the API.",
+      "criticism_quote": "Without adequate process validation, your firm lacks the basic assurance that you can reproducibly deliver products that meet specifications."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete master batch record",
+      "what_failed": "The batch record for a redacted API lacked critical processing information, such as the major equipment used in manufacturing.",
+      "firm_response": null,
+      "fda_criticism": "Without suitable batch records, the firm cannot adequately monitor intra-batch and inter-batch variation to ensure processes remain in a state of control.",
+      "fda_requested": "An independent global review of the design, control, monitoring and documentation of production processes for all APIs, and detailed master batch records capturing all significant manufacturing steps for each API.",
+      "failure_quote": "Your batch record for (b)(4) lacked some of the critical processing information necessary to ensure consistent manufacturing and product quality.",
+      "criticism_quote": "Without suitable batch records, you cannot adequately monitor and analyze both intra-batch and inter-batch variations to ensure that manufacturing processes remain in a state of control."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "batch record not provided",
+      "what_failed": "The firm did not provide a batch record for a redacted product despite multiple requests.",
+      "firm_response": null,
+      "fda_criticism": "Without suitable batch records, the firm cannot adequately monitor intra-batch and inter-batch variation to ensure processes remain in a state of control.",
+      "fda_requested": "An independent global review of the design, control, monitoring and documentation of production processes for all APIs, and detailed master batch records capturing all significant manufacturing steps for each API.",
+      "failure_quote": "You did not provide a batch record for (b)(4) , despite being asked to provide this documentation multiple times.",
+      "criticism_quote": "Without suitable batch records, you cannot adequately monitor and analyze both intra-batch and inter-batch variations to ensure that manufacturing processes remain in a state of control."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analytical method validation missing",
+      "what_failed": "The firm did not perform validation, or verification for compendial methods, of each test method used for drugs distributed to the U.S.",
+      "firm_response": null,
+      "fda_criticism": "Without evaluating method validity, the firm lacks basic assurance that data provided to customers accurately reflect product quality and safety.",
+      "fda_requested": "An independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies with a remediation plan, and a list of chemical and microbial test methods and specifications with procedures.",
+      "failure_quote": "your firm failed to perform test method validation (or verification if compendial testing is used) for each test method used for drugs distributed to the United States.",
+      "criticism_quote": "Without evaluating the validity of methods, you lack the basic assurance that the data provided to customers were an accurate reflection of pharmaceutical product quality and safety."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "stability program missing",
+      "what_failed": "The firm did not perform routine stability testing to show its APIs remain acceptable through labeled expiry, and provided no stability data for a redacted API.",
+      "firm_response": null,
+      "fda_criticism": "Without an appropriate stability program, the firm lacks scientific evidence that its APIs meet specifications and retain quality through expiry.",
+      "fda_requested": "A retrospective risk assessment on marketed APIs meeting stability specifications, and an independent assessment and CAPA plan for the stability program including stability-indicating methods, studies in marketed container/closure, an ongoing program, defined test attributes at each time point, and procedures.",
+      "failure_quote": "your firm failed to perform routine stability testing to demonstrate that the quality attributes of your APIs remain acceptable throughout the labeled expiry period.",
+      "criticism_quote": "Without an appropriate stability program, you lack adequate scientific evidence to support that your APIs meet established specifications and retain their quality attributes through their labeled expiry period."
+    }
+  ]
+}

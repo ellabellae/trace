@@ -1,0 +1,66 @@
+{
+  "slug": "tyche-industries-ltd-693081-02062025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5948,
+    "output_tokens": 1643
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "falsified temperature data",
+      "what_failed": "Operators admitted falsifying temperature data for a drying oven that was not turned on during manufacture of a batch that later failed its residual solvents specification.",
+      "firm_response": "Planned to hire a consultant to identify data integrity gaps and implement an action plan by June 30, 2025, and removed some involved employees from CGMP activities.",
+      "fda_criticism": "The timeline is about ten months after the inspection, the response does not explain what was done to prevent other involved employees from further deviations, and it does not fully evaluate the scope of data integrity lapses (interviews, comprehensive record review).",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, plus an assessment of documentation systems with a detailed CAPA plan; data integrity remediation including investigation of extent, risk assessment, and global CAPA strategy.",
+      "failure_quote": "a member of your management stated that two of your operators admitted to falsifying temperature data for a drying oven that was not turned on during the manufacture of a (b)(4) batch, which later failed to meet the residual solvents specification.",
+      "criticism_quote": "Finally, you do not fully evaluate the scope of data integrity lapses at your firm, including by interviewing current and former employees and comprehensively reviewing data records."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "backdated calculation sheet",
+      "what_failed": "Quality and production managers admitted to participating in preparing a backdated calculation sheet that was given to the FDA investigator.",
+      "firm_response": "Planned to hire a consultant to identify data integrity gaps and implement an action plan by June 30, 2025, and removed some involved employees from CGMP activities.",
+      "fda_criticism": "The response does not explain what was done to prevent other involved employees from further data integrity deviations and does not fully evaluate the scope of lapses.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, plus an assessment of documentation systems with a detailed CAPA plan; data integrity remediation including investigation of extent, risk assessment, and global CAPA strategy.",
+      "failure_quote": "an Assistant Manager in Production, an Assistant Manager in Quality Assurance, and a Quality Control Manager admitted to participating in the preparation of a “backdated calculation sheet” that was given to our investigator.",
+      "criticism_quote": "you do not explain what was done to prevent the other employees involved in these activities from further data integrity deviations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Rust-like residues were found inside redacted non-dedicated equipment, and bare footprints inside another piece of equipment, each labeled as cleaned and ready for use.",
+      "firm_response": "Reviewed quality of products made in the impacted equipment since February 2024 and said personnel entering equipment should wear cloth shoe covers after removing shoes.",
+      "fda_criticism": "The review method and the limited timeframe were not explained, there was no adequate explanation of preventing recurrence after personnel enter equipment, and inappropriate footwear poses an unacceptable product risk.",
+      "fda_requested": "A CAPA plan for operations management oversight of facilities and equipment, an independent retrospective assessment of cleaning effectiveness, and a CAPA plan for the cleaning program.",
+      "failure_quote": "FDA documented rust-like residues inside (b)(4) non-dedicated (b)(4) used in the production of (b)(4) .",
+      "criticism_quote": "you do not describe how you conducted this review, nor the reason you limited your review to this timeframe."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming material identity testing",
+      "what_failed": "A redacted raw material used in API production for the U.S. market was not tested for identity.",
+      "firm_response": "Stated it initiated the activity to test the material for identity.",
+      "fda_criticism": "The response does not address whether all other raw materials are tested for identity or how recurrence with new raw materials will be prevented.",
+      "fda_requested": "An independent review of the material system and supplier qualification, specifications, a description of testing each batch including identity tests, COA validation summary and SOP, and a summary of the contract test facility qualification program.",
+      "failure_quote": "you did not test the (b)(4) used as a raw material in the production of (b)(4) for identity.",
+      "criticism_quote": "you do not address whether all other raw materials are tested for identity or how you will prevent this deviation from recurring with new raw materials."
+    }
+  ]
+}

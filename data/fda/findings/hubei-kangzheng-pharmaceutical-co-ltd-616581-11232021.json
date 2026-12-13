@@ -1,0 +1,164 @@
+{
+  "slug": "hubei-kangzheng-pharmaceutical-co-ltd-616581-11232021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8890,
+    "output_tokens": 3798
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "non-sterile manufacture of ophthalmic",
+      "what_failed": "The ophthalmic drops were made as a non-sterile product in a Grade D clean area without adequate controls against microbial contamination.",
+      "firm_response": "Firm said it made and released the product as non-sterile nasal drops, so sterile-product requirements do not apply.",
+      "fda_criticism": "The product is labeled as an ophthalmic with instructions to apply into the eyes, so the claim that it need not be sterile is incorrect.",
+      "fda_requested": "Risk assessment of contamination hazards, remediation plan, validation program summary, process performance qualification timeline and protocols, and media fill program summary.",
+      "failure_quote": "You manufactured pi yen chin as a non-sterile drug product in a Grade D clean area without appropriate controls to prevent microbial contamination.",
+      "criticism_quote": "Your drug product is labeled as an ophthalmic and includes the instruction to apply into eyes. Therefore, your interpretation that this drug product is not required to be sterile is incorrect."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterile process not validated",
+      "what_failed": "The firm did not establish and validate a process suitable for making a sterile drug product.",
+      "firm_response": "Firm said sterile-product requirements do not apply because the product was manufactured and released as non-sterile nasal drops.",
+      "fda_criticism": "The product is labeled as an ophthalmic to be applied into the eyes, so the firm's reading that sterility is not required is incorrect.",
+      "fda_requested": "Summary of the validation program, process performance qualification protocols and timeline, and media fill program summary.",
+      "failure_quote": "You failed to establish and validate a process that is suitable for the manufacture of a sterile drug product.",
+      "criticism_quote": "Your drug product is labeled as an ophthalmic and includes the instruction to apply into eyes. Therefore, your interpretation that this drug product is not required to be sterile is incorrect."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "equipment sterilization procedures missing",
+      "what_failed": "The firm lacked and did not follow adequate written procedures for sterilizing equipment used to make the ophthalmic product.",
+      "firm_response": "Firm said sterile-product requirements do not apply because the product was released as non-sterile nasal drops.",
+      "fda_criticism": "The product is labeled for the eyes, so the firm's interpretation that sterility is not required is incorrect.",
+      "fda_requested": "Written procedures for qualification and sterilization of equipment.",
+      "failure_quote": "You failed to establish and follow appropriate written procedures for sterilizing equipment used for manufacturing your ophthalmic drug product.",
+      "criticism_quote": "Your drug product is labeled as an ophthalmic and includes the instruction to apply into eyes. Therefore, your interpretation that this drug product is not required to be sterile is incorrect."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The firm had no adequate system for monitoring environmental conditions in the areas used to make the ophthalmic product.",
+      "firm_response": "Firm said environmental monitoring in the manufacturing area should be conducted at a redacted frequency.",
+      "fda_criticism": "The firm's response was inadequate because the product is labeled for the eyes and must be made as a sterile product.",
+      "fda_requested": "Updated environmental monitoring procedures covering sampling frequency, locations, limits, out-of-limit investigations and microbial identification.",
+      "failure_quote": "You failed to establish an adequate system for monitoring environmental conditions to ensure the suitability of the areas used to manufacture your ophthalmic drug product.",
+      "criticism_quote": "Your response is inadequate. Your drug product is labeled as an ophthalmic and includes the instruction to apply into eyes."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "no sterility release testing",
+      "what_failed": "Batches were distributed to the U.S. without sterility testing or testing for particulate and foreign matter before release.",
+      "firm_response": "Firm said sterility testing and visual inspection for particulate and foreign matter are not needed. It also initiated a voluntary recall of all in-expiry batches distributed in the U.S.",
+      "fda_criticism": "The product is labeled for the eyes, so the claim that it need not be sterile is incorrect.",
+      "fda_requested": "Appropriate microbiological batch release specifications and all chemical, physical and microbial test methods for the ophthalmic product.",
+      "failure_quote": "You distributed batches of pi yen chin to the U.S. market without conducting sterility testing or testing for particulate and foreign matter prior to release.",
+      "criticism_quote": "Your drug product is labeled as an ophthalmic and includes the instruction to apply into eyes. Therefore, your interpretation that this drug product is not required to be sterile is incorrect."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "no stability program",
+      "what_failed": "The firm had no written stability program and no data showing the product stays acceptable, including sterility, through its three-year expiry.",
+      "firm_response": "Firm said it established a stability protocol to support a three-year expiration date for future batches.",
+      "fda_criticism": "The firm did not provide the stability protocol or details such as quality attributes, acceptance criteria and stability-indicating methods.",
+      "fda_requested": "Independent assessment and CAPA plan for the stability program, plus all procedures describing the remediated program.",
+      "failure_quote": "you acknowledged that you do not have a written stability program for your pi yen chin drug product, and were unable to provide data to demonstrate that its chemical, physical, and microbiological properties",
+      "criticism_quote": "Your response is inadequate. You did not provide the stability protocol and details, including all relevant quality attributes, acceptance criteria, and stability indicating methods."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "API IR discrepancy not investigated",
+      "what_failed": "No investigation was opened when the IR spectrum of a naphazoline HCl API lot differed from the standard, and the lot was used for batches distributed to the U.S.",
+      "firm_response": "Firm said a new external laboratory IR result conformed to the standard, and it later initiated a deviation.",
+      "fda_criticism": "The firm gave no scientific justification to invalidate the original OOS result.",
+      "fda_requested": "Retrospective independent review of all invalidated OOS results for U.S. product, with a report on the findings.",
+      "failure_quote": "You did not initiate an investigation when the infrared (IR) spectrum of naphazoline HCl active pharmaceutical ingredient (API) lot (b)(4) was found to be different from the standard.",
+      "criticism_quote": "However, you have not provided any scientific justification to invalidate the original OOS result."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "unknown peaks not investigated",
+      "what_failed": "No investigation was done when unknown peaks appeared during release assay testing of finished product batches.",
+      "firm_response": "Firm said it contacted a qualified laboratory to characterize the unknown peaks.",
+      "fda_criticism": "The firm did not investigate to find a root cause for the unknown peaks or implement a CAPA to prevent recurrence.",
+      "fda_requested": "Retrospective independent review of OOS results, including review of production for inconclusive or no laboratory root cause.",
+      "failure_quote": "You did not perform an investigation when unknown peaks were detected during release assay testing for batches (b)(4) .",
+      "criticism_quote": "you did not initiate an investigation to determine a root cause for the unknown peaks that were detected in your finished drug product batches and implement a CAPA to prevent reoccurrence."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "cleaning validation gap",
+      "what_failed": "Cleaning validation did not include a study of a redacted agent for the equipment train used for the ophthalmic product.",
+      "firm_response": "Firm said that because it made the product as nasal drops, the study is not required.",
+      "fda_criticism": "The firm gave no comprehensive CAPA plan, and the product is intended for ophthalmic use and must be made accordingly.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness and cross-contamination hazards, and a CAPA plan for oversight of facilities and equipment.",
+      "failure_quote": "Your cleaning validation lacked the study of a (b)(4) agent for the equipment train used in the manufacturing of your ophthalmic drug product.",
+      "criticism_quote": "You failed to provide a comprehensive CAPA plan to address the deficiencies and prevent recurrence."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "non-sterile cleaning wipes",
+      "what_failed": "Reusable, non-sterile wipes were used to clean equipment for the ophthalmic product.",
+      "firm_response": "Firm said there is no need to use sterile wipes for equipment cleaning.",
+      "fda_criticism": "The product is intended for ophthalmic use and must be manufactured accordingly, and no CAPA plan was provided.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness and cross-contamination hazards.",
+      "failure_quote": "You used reusable, non-sterile wipes for cleaning equipment used for manufacturing your ophthalmic drug product.",
+      "criticism_quote": "As previously noted, your pi ye chin drug product is intended for ophthalmic use and must be manufactured accordingly."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "rust and frayed equipment",
+      "what_failed": "Apparent rust was seen on a product-contact connection to the filling line, and a filling-line conveyor belt was frayed.",
+      "firm_response": "Firm said it removed the rust and repaired the frayed conveyor belt parts.",
+      "fda_criticism": "The firm did not provide a comprehensive CAPA plan to address the deficiencies and prevent recurrence.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment, including preventive maintenance and prompt repairs.",
+      "failure_quote": "Apparent rust was observed in the (b)(4) that attaches from the (b)(4) tank (F-219-01-001) to the filling line ( (b)(4) ), which comes into direct contact with your ophthalmic drug product.",
+      "criticism_quote": "You failed to provide a comprehensive CAPA plan to address the deficiencies and prevent recurrence."
+    }
+  ]
+}

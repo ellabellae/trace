@@ -1,0 +1,178 @@
+{
+  "slug": "monarch-pcm-llc-620779-06102022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 13858,
+    "output_tokens": 4326
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "microbial OOS invalidated",
+      "what_failed": "Microbial OOS results for BCC in several aqueous-based drug products were invalidated on the basis of limited investigations. Additional samples were tested and batches released on passing retests, and the root cause stayed uncertain with inadequate CAPA.",
+      "firm_response": "After the inspection, the firm performed BCC testing only on retain samples from the specific batches cited by FDA that were within expiry.",
+      "fda_criticism": "A passing retest cannot invalidate an initial OOS without sound scientific justification and evidence of laboratory error. Preservative effectiveness is not a substitute for GMP, and contamination may not be uniformly distributed. The response was limited in scope and had no systemic CAPA.",
+      "fda_requested": "Risk assessments of marketed products with microbial contamination, including a retrospective review and BCC testing of retain samples. A retrospective independent review of all OOS results, and a remediation plan for the OOS investigation system.",
+      "failure_quote": "You invalidated microbial OOS results based on limited and inadequate investigations.",
+      "criticism_quote": "Therefore, a passing re-test is not sufficient to invalidate the initial OOS result without a sound scientific justification and supporting evidence that clearly establishes causative laboratory error."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "water system investigation inadequate",
+      "what_failed": "The firm did not thoroughly investigate multiple out-of-limit microbial results in its old and new water systems. It did not address root causes of an adverse BCC pattern from November 2019 to May 2021, while aqueous products were made and released.",
+      "firm_response": "The firm did not address water microbial contamination failures or implement systemic CAPA.",
+      "fda_criticism": "The response lacked a comprehensive plan for timely, thorough investigations of root causes extended to other batches and products.",
+      "fda_requested": "A retrospective independent review of water system failures and related batch failures over three years, plus a remediation plan for the investigation system.",
+      "failure_quote": "Failure to thoroughly investigate multiple out-of-limit microbial results in both your old and new (b)(4) water systems.",
+      "criticism_quote": "Your response failed to provide a comprehensive plan for ensuring investigations are conducted in a timely manner, comprehensively investigate potential root causes, and extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "investigation not extended",
+      "what_failed": "BCC was found on the tube filler on several dates in 2021, but the investigation did not evaluate drug products made immediately before and after detection.",
+      "firm_response": null,
+      "fda_criticism": "The response did not provide a plan to extend investigations to other batches and products that may have been associated with the failure.",
+      "fda_requested": "A retrospective review of batch failures and deviations possibly related to microbial contamination, and a remediation plan with adequate investigation scoping.",
+      "failure_quote": "Failure to extend microbial contamination investigations to other, potentially impacted drug products.",
+      "criticism_quote": "Your response failed to provide a comprehensive plan for ensuring investigations are conducted in a timely manner, comprehensively investigate potential root causes, and extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "stability OOS not investigated",
+      "what_failed": "No investigations were started for an OOS assay result for a cleanser batch at 18 months and OOS viscosity results for a urea cream batch at several stability intervals. The firm did not promptly address the stability failures.",
+      "firm_response": "The firm did not address stability sample chemical testing failures.",
+      "fda_criticism": "The response failed to address the stability chemical failures or implement systemic CAPA.",
+      "fda_requested": "A retrospective independent review of all OOS results including stability, and a remediation plan for the OOS investigation system.",
+      "failure_quote": "Failure to initiate an investigation when OOS results were obtained during stability testing.",
+      "criticism_quote": "You also failed to address stability sample chemical testing failures and water microbial contamination failures, and implement systemic corrective actions and preventive actions (CAPA)."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "water system contamination",
+      "what_failed": "Water from multiple points of use gave TNTC counts. The old water system had BCC in about 101 samples, and the new system had BCC and other organisms. The water was used to make drug products without assurance the system worked as intended.",
+      "firm_response": "The firm acknowledged that the new water system performance qualification protocol was insufficient and planned a new protocol.",
+      "fda_criticism": "The response had no risk assessment to remediate water system design, control and maintenance. FDA remains concerned given persistent objectionable organisms.",
+      "fda_requested": "An independent assessment of water system design, control and maintenance, and a remediation plan with ongoing monitoring and dead-leg assessment.",
+      "failure_quote": "(b)(4) monitoring and testing of your previous (b)(4) water system between November 2019 and January 2021, detected BCC in approximately 101 samples.",
+      "criticism_quote": "Your response did not include a risk assessment to thoroughly remediate the design, control and maintenance of your (b)(4) water systems."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "equipment contamination after cleaning",
+      "what_failed": "Cleaned equipment swabs showed contamination: BCC on the tube filler pump and parts, S. aureus on a hopper, mold on room hoses, and BCC on packaging filler nozzles, hoses and filler between March and July 2021.",
+      "firm_response": "The firm said it would revise production procedures to address microbial contamination on equipment and conduct cleaning validation.",
+      "fda_criticism": "The firm gave no timeline for cleaning validation and no risk assessment. FDA remains concerned about equipment cleaning and maintenance given persistent objectionable organisms.",
+      "fda_requested": "A review of cleaning procedure adequacy, improvements to the cleaning validation program, and an independent assessment of manufacturing operations design and control with microbiological hazard review.",
+      "failure_quote": "BCC was found in swab samples collected from cleaned (b)(4) Tube Filler pump (b)(4) and/or parts on March 3, March 11, March 23, and April 27, 2021.",
+      "criticism_quote": "You did not provide a timeline for completing equipment cleaning validation."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "out-of-spec products released",
+      "what_failed": "The quality unit released multiple drug products that did not meet specifications.",
+      "firm_response": "The firm recalled in-expiry batches identified during the inspection that did not meet specifications and tested retention samples for BCC.",
+      "fda_criticism": "The response did not identify root causes, evaluate scope and impact, or give a comprehensive CAPA plan.",
+      "fda_requested": "An independent assessment and remediation plan to give the quality unit authority and resources, and a description of management support for quality.",
+      "failure_quote": "Multiple drug products that did not meet their specifications were released.",
+      "criticism_quote": "Your response is inadequate as you failed to identify root causes and evaluate the full scope and impact of the CGMP deficiencies as well as the associated risks to product quality (including batches in distribution)."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "required BCC testing not performed",
+      "what_failed": "BCC testing required by specifications was not performed for numerous non-sterile aqueous-based drug products.",
+      "firm_response": "The firm tested retention samples for BCC in batches cited by investigators.",
+      "fda_criticism": "The response did not identify root causes or evaluate full scope and impact, and gave no comprehensive CAPA.",
+      "fda_requested": "Full microbiological testing of retain samples of in-expiry water-based batches, and a QU assessment and remediation plan.",
+      "failure_quote": "Testing for BCC was not performed as required per established specifications for numerous non-sterile, aqueous-based drug products.",
+      "criticism_quote": "Your response is inadequate as you failed to identify root causes and evaluate the full scope and impact of the CGMP deficiencies as well as the associated risks to product quality (including batches in distribution)."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "reprocessing records not established",
+      "what_failed": "Batch production records were not established and followed for reprocessing.",
+      "firm_response": "The firm provided an updated quality manual, procedures and product specifications.",
+      "fda_criticism": "The response did not identify root causes or scope, and had no comprehensive CAPA.",
+      "fda_requested": "An independent review of investigations and CGMP records showing when reprocessing occurred, the batches affected, release and expiry status, and a risk assessment.",
+      "failure_quote": "Batch production records were not established and followed for reprocessing.",
+      "criticism_quote": "In addition, your QU did not provide a comprehensive CAPA plan with a systematic approach to correct these deficiencies."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "missing CGMP records",
+      "what_failed": "CGMP records such as microbiology notebooks, logbooks and BCC-related laboratory investigation reports were missing, and no investigation was started.",
+      "firm_response": "The firm committed to investigating the missing reports and assessing risk for released product associated with them.",
+      "fda_criticism": "The response did not identify root causes or full scope, and gave no systematic CAPA plan.",
+      "fda_requested": "A data integrity investigation of the extent of inaccuracies, a risk assessment, and a global CAPA plan for data reliability.",
+      "failure_quote": "CGMP records, such as microbiological notebooks, logbooks, and BCC-related microbiological laboratory investigation reports (MLIRs) were missing, and no investigation was initiated.",
+      "criticism_quote": "Your response is inadequate as you failed to identify root causes and evaluate the full scope and impact of the CGMP deficiencies as well as the associated risks to product quality (including batches in distribution)."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "expiry not supported by stability",
+      "what_failed": "The 18-month expiry for a sulfacetamide/sulfur cleanser was unsupported because the first stability batch failed assay at 18 months. Viscosity failures also occurred for a urea cream and a selenium sulfide shampoo within labeled expiry.",
+      "firm_response": "The firm planned to review and revise expiration dating based on data.",
+      "fda_criticism": "The review scope was limited to batches cited by investigators and excluded all other products manufactured and distributed.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, with procedures, and a plan to assess stability of all in-expiry batches on the market.",
+      "failure_quote": "Your labeled expiration dates are not supported by stability data provided during the inspection.",
+      "criticism_quote": "the scope of your planned review to ensure expiration dates are supported by data was limited to only batches cited by our investigators and did not include all products manufactured and distributed by your firm."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "reprocessed batches not on stability",
+      "what_failed": "Reprocessed drug products were not placed in the stability program, so there is no assurance they met specifications throughout their life cycle.",
+      "firm_response": "The firm planned to update its procedure so reprocessed batches are placed on stability.",
+      "fda_criticism": "The response was inadequate because its planned review was limited to batches cited by investigators and did not cover all products.",
+      "fda_requested": "A plan to assess the stability of all in-expiry batches including reprocessed batches, and a remediated stability program.",
+      "failure_quote": "Reprocessed drug products were not placed into your stability program and there is no assurance that they conformed to established specifications throughout their life cycle.",
+      "criticism_quote": "Your response is inadequate. For example, the scope of your planned review to ensure expiration dates are supported by data was limited to only batches cited by our investigators"
+    }
+  ]
+}

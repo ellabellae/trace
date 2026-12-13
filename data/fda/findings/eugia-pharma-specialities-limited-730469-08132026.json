@@ -1,0 +1,66 @@
+{
+  "slug": "eugia-pharma-specialities-limited-730469-08132026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7567,
+    "output_tokens": 1869
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic line design",
+      "what_failed": "Aseptic lines lacked adequate RABS design elements and separation from the surrounding environment. Operators physically entered the lifting area frequently, and equipment positioning disrupted unidirectional airflow over open vials. Product contact equipment was exposed to contamination hazards and ISO 5 conditions were not reliably maintained.",
+      "firm_response": "The firm concluded there was no finished product impact based on EM, personnel monitoring and media fill requalifications. It committed to fewer elevated interventions, post-intervention disinfection, and removal of fallen vials with sterile forceps. It also temporarily paused production of certain injectable products.",
+      "fda_criticism": "The response lacked a retrospective product impact assessment and did not sufficiently address RABS design flaws such as placement, line setup and material flow hazards. It did not say whether a more extensive redesign or replacement of the aseptic lines was planned. Sterility testing alone cannot justify batch release.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards in aseptic processes, equipment and facilities, with CAPA recommendations. Also a detailed remediation plan with timelines, including redesign of aseptic lines and cleanrooms and plans for qualification and validation.",
+      "failure_quote": "segments of the line lacked sufficient restricted access barrier system (RABS) design elements (e.g., proper ergonomics, proper (b)(4) placement, and appropriate physical separation from the surrounding environment).",
+      "criticism_quote": "Your response is inadequate because you fail to include an adequate retrospective product impact assessment to address previous EM practices."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The firm did not hold the extended ISO 5 areas of one processing line, where critical aseptic connections occurred, to ISO 5 limits and did not adequately monitor classified aseptic areas.",
+      "firm_response": "The firm relied on EM, personnel monitoring and media fill requalification data to conclude there was no finished product impact.",
+      "fda_criticism": "The response lacked an adequate retrospective product impact assessment addressing previous EM practices.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, including air quality in ISO 5 areas and all aseptic connections, with CAPA and a remediation plan.",
+      "failure_quote": "You failed to ensure adequate environmental monitoring (EM) of classified areas used for aseptic production.",
+      "criticism_quote": "Your response is inadequate because you fail to include an adequate retrospective product impact assessment to address previous EM practices."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators used poor aseptic practices during line setup and routine production. They touched sterile RABS portions, brushed gown sleeves against open components, reached over an open transfer hose during an aseptic connection, and left RABS doors open, exposing the conveyor to ISO 7 conditions.",
+      "firm_response": "The firm changed line disinfection procedures after setup and interventions, adopted sterile-to-sterile connectors for connections under extended ISO 5 areas, and trained aseptic operators. It also cited updated process simulations, historical data, and no product impact due to line clearance.",
+      "fda_criticism": "The response did not sufficiently acknowledge equipment design flaws or commit to extensive operational redesign.",
+      "fda_requested": "A systematic plan to assure aseptic practices, cleanroom behavior and written procedures, with an independent assessment and CAPA. Also an assessment of the RABS disinfection program frequency and application.",
+      "failure_quote": "We observed your operators using poor aseptic practices during line setup and routine production on processing lines (b)(4) and (b)(4) .",
+      "criticism_quote": "However, your response does not sufficiently acknowledge equipment design flaws, nor commit to extensive operational redesign."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Process Simulation",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill coverage",
+      "what_failed": "Process simulation requalification for one line omitted critical interventions, such as an aseptic connection used in bulk operations. The firm manufactured multiple batches after the last requalification of that intervention.",
+      "firm_response": "The firm provided updated process simulations and historical data, and used sterile-to-sterile connectors for aseptic connections under the extended ISO 5 areas.",
+      "fda_criticism": "The response did not sufficiently acknowledge equipment design flaws or commit to extensive operational redesign.",
+      "fda_requested": "A comprehensive independent review of the process simulation (media fill) program to ensure accurate simulation of commercial operations, including worst-case conditions.",
+      "failure_quote": "Your process simulations failed to adequately evaluate critical interventions performed during aseptic manufacturing.",
+      "criticism_quote": "However, your response does not sufficiently acknowledge equipment design flaws, nor commit to extensive operational redesign."
+    }
+  ]
+}

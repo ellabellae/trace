@@ -1,0 +1,110 @@
+{
+  "slug": "fresenius-kabi-usa-llc-733107-09222026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11641,
+    "output_tokens": 3227
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Endotoxin Test Failures",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate endotoxin investigation",
+      "what_failed": "Famotidine injection had repeated bioburden action limit failures, but the critical deviation was not adequately investigated and batches were released on passing finished product tests. Later retain testing found an endotoxin failure after adverse event reports, leading to a recall of three batches.",
+      "firm_response": "Acknowledged gram-negative confluent growth in bioburden samples and said it had not considered this an elevated endotoxin risk at disposition. Committed to revise procedures for enhanced endotoxin sampling and testing when action-level gram-negative bacteria are found.",
+      "fda_criticism": "The response did not commit to a comprehensive review and CAPA of the complaint system or to extensive CAPA effectiveness checks. Atypical bioburden is a signal needing prompt attention, and endotoxins are not retained by the redacted control.",
+      "fda_requested": "Independent assessment of the investigation system, CAPA program assessment and remediation plan, and a comprehensive evaluation of the endotoxin contamination prevention program.",
+      "failure_quote": "However, your firm failed to sufficiently investigate this critical deviation and permitted batch release following passing finished drug product test results (i.e., sterility, endotoxin).",
+      "criticism_quote": "Your response is inadequate. You do not commit to comprehensive review and CAPA of your complaint system to increase vigilance, or to extensive CAPA effectiveness checks."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Media Fill Failures",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill failure investigation",
+      "what_failed": "Media fills failed on limited-barrier and RABS aseptic lines in 2024 and 2025. Investigations blamed deficient operator aseptic technique but did not examine why poor practices went undetected by the aseptic observer program.",
+      "firm_response": "Described ongoing efforts to improve aseptic practices and committed to an aseptic operations program assessment, procedure updates, and operator training.",
+      "fda_criticism": "No clear timelines to fix fundamental design flaws of the limited-barrier lines. Batches were held for some lines but not for liquid products made on other limited-barrier lines that shared operators.",
+      "fda_requested": "Independent review of the media fill program, and a contamination hazard risk assessment with a remediation plan and timelines for the aseptic lines.",
+      "failure_quote": "Your investigations did not consider how the poor aseptic practices went undetected by your firm’s aseptic observer program during commercial operations.",
+      "criticism_quote": "Your response is inadequate because it does not provide clear timelines for addressing the fundamental design flaws of your aseptic processing lines with limited barrier protection which are inherently vulnerable to excessive contamination risk."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Extrinsic Biological Contamination (e.g., hair)",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "hair contamination not investigated",
+      "what_failed": "At least nine incidents of free-floating hair in contact with product were documented from May 2022 during visible particulate inspection. Timely investigations were not initiated and affected batches were released.",
+      "firm_response": "Acknowledged the significance and a procedural gap in classifying critical defects. Committed to improve investigations, revise the particulate management system, audit suppliers, and stop tailgate samples for incoming stopper lots.",
+      "fda_criticism": "The response did not explain why the quality unit and corporate committees did not reject the batches. It gave no details of heightened incoming stopper control and did not say retains of distributed product were examined for hair.",
+      "fda_requested": "Review of root cause investigations for biological particulate, assessment of vials rejected for hair, and updated stopper supplier quality investigation status.",
+      "failure_quote": "Beginning in May 2022, you documented at least nine incidences of extrinsic contamination (e.g., hair) during your visible particulate inspection.",
+      "criticism_quote": "You did not address why your quality unit (QU), your Corporate Expert Circle, and your Corporate Emergency Committee did not reject commercial batches associated with the extrinsic biological contamination and instead released them for distribution to your customers."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Aseptic Process Simulations (Media Fills)",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill simulation",
+      "what_failed": "Media fills did not represent maximum aseptic intervention counts, inherent interventions were not documented in batch records, and media fill unit numbers were insufficient. Documentation of interventions was also cited in 2022.",
+      "firm_response": "Acknowledged some interventions did not simulate maximum risk. Committed to an intervention docking and tracking system, enhanced data oversight, and a worst-case approach.",
+      "fda_criticism": "The response did not address sufficient media fill batch sizes and lacked detail on documenting and tracking interventions. Media fills cannot justify unsuitable lines.",
+      "fda_requested": "Independent review of the process simulation program, including worst-case conditions.",
+      "failure_quote": "A review showed that your media fill simulations did not adequately represent your maximum aseptic intervention counts",
+      "criticism_quote": "However, you do not address the need for sufficient media fill batch sizes and your response lacks sufficient detail on how you will document and track interventions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Aseptic Technique and Poor Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators made sharp door movements, repeatedly contacted the barrier with head and upper torso, and handled clamps over the sterile end of tubing during setup, with inadequate oversight.",
+      "firm_response": "Discussed efforts to improve aseptic operations, committed to a third-party consultant assessment, a standardized human error interview template, and better classified area material handling.",
+      "fda_criticism": "The response did not sufficiently acknowledge design flaws such as line layout, ergonomics, excessive manipulations, and insufficient barrier protection.",
+      "fda_requested": "Contamination hazard risk assessment with remediation plan, a plan to ensure adherence to aseptic practices, and a plan to transfer manufacturing to other lines without shortages.",
+      "failure_quote": "Operators repeatedly contacted the (b)(4) barrier (b)(4) with their head and upper torso, including during (b)(4) installation and (b)(4) set up.",
+      "criticism_quote": "Your response fails to sufficiently acknowledge design flaws including, but not limited to, inadequate processing line layout, ergonomic deficiencies, excessive need for (b)(4) manipulations"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Visual Inspection Program",
+      "rules_cited": [
+        "21 CFR 211.110(a)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate visual inspection program",
+      "what_failed": "Non-glass particulate such as hair was categorized as major rather than critical. Inspection systems had low detectability and high variability, probability of detection was inadequate, and defect limits for non-glass particulate types were lacking.",
+      "firm_response": "Recognized insufficient qualification data across particle sizes and that comparison reports were incomplete. Said all extrinsic particulates are now critical defects and committed to a third-party consultant evaluation.",
+      "fda_criticism": "The response lacks sufficient assessment of products currently on the market.",
+      "fda_requested": "Independent assessment and remediation plan for the visual inspection program, with remediations and a summary of the consultant review.",
+      "failure_quote": "You categorized all non-glass particulate, regardless of material type (i.e., hair) as major, which means more severe particulates of biological origin are not considered critical.",
+      "criticism_quote": "Although you commit to evaluating the visual inspection program with the assistance of an independent third-party consultant, your response lacks a sufficient assessment of products currently on the market."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.110(a)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic line design",
+      "what_failed": "Aseptic processing lines needed frequent manipulations and did not adequately separate and protect the ISO 5 areas. They used tubing, clamps and hand tools for critical connections, barriers of varying lengths, and had frequent high-risk corrective interventions.",
+      "firm_response": "Said it focused on transitioning production to newer lines rather than updating sterility assurance controls on the original lines. Committed to re-evaluate and improve lines with a third party.",
+      "fda_criticism": "The response lacks detail and corrective actions for sterility assurance improvements while the lines with inherent design flaws remain in use.",
+      "fda_requested": "Independent risk assessment of contamination hazards with a detailed remediation plan and timelines, and a plan to transfer manufacturing to other lines.",
+      "failure_quote": "These processing lines required frequent (b)(4) activities during equipment setup and throughout routine production and did not provide appropriate separation and protection of the ISO 5 areas.",
+      "criticism_quote": "Your response lacks sufficient detail and corrective actions for sterility assurance improvements while you continue to use your (b)(4) processing lines with their inherent design flaws."
+    }
+  ]
+}

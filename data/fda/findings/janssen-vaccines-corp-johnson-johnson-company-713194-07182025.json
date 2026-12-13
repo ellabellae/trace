@@ -1,0 +1,38 @@
+{
+  "slug": "janssen-vaccines-corp-johnson-johnson-company-713194-07182025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6097,
+    "output_tokens": 1134
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigations",
+      "what_failed": "Recurring complaints of stopper problems with an injection product (Nov 2023 to Nov 2024) were not adequately investigated. The investigations did not comprehensively assess human use, manufacturing, and stability factors, and did not always pursue collection of relevant vial samples from complainants.",
+      "firm_response": "The firm submitted a revision of a redacted document with instructions to users, performed an assessment of human use factors, and indicated plans for further risk assessment activities. Its investigations concluded no relevant issue was recorded and the process was in a validated state of control.",
+      "fda_criticism": "The response is inadequate: other human use factors were not investigated, and the potential effects of manufacturing factors such as stopper processing and container-closure assembly were not examined. Revised instructions cannot substitute for ensuring products meet quality attributes through labeled expiry.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the deviation, discrepancy, and complaint investigation system; a detailed plan to assess the repeated stopper reports over labeled expiry, including comparative stopper sterilization and assembly analyses and human use risk analysis; a 3-year retrospective review of all stopper complaints; and an independent review of the complaint handling program.",
+      "failure_quote": "However, the investigations did not include a comprehensive assessment of human use, manufacturing, and stability factors that could increase the risk of stopper (b)(4) during use.",
+      "criticism_quote": "You did not adequately investigate other human use factors, such as the effect of (b)(4) . You also lacked investigation of the potential effects of manufacturing factors including your stopper processing methods"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit procedure noncompliance",
+      "what_failed": "The quality unit did not follow its procedures for escalating and submitting regulatory notifications of product quality defects. Two or more stopper complaints were received for each of several batches, yet responsible officials did not ensure escalation and sufficient action, and no BPDR was filed on time.",
+      "firm_response": "The firm submitted a BPDR dated December 10, 2024, with subsequent updates, and committed to update BPDR procedures. It attributed the failure to the recurring complaints not being considered reportable because 'confirmed' was defined only for cases failing manufacturing standards or specifications. It proposed CAPA and assessment of other products for similar complaints.",
+      "fda_criticism": "The response is inadequate because the firm did not propose a retrospective review of complaints on marketed product quality to find other instances where a BPDR should have been submitted.",
+      "fda_requested": "A 3-year retrospective review of product quality complaints for all products to identify missed FARs or BPDRs, and a comprehensive assessment and remediation plan to ensure the quality unit has authority and resources to function effectively.",
+      "failure_quote": "You received two or more stopper (b)(4) complaints for each of (b)(4) batches of (b)(4) , between November 13, 2023, and November 8, 2024.",
+      "criticism_quote": "you did not propose a retrospective review of complaints implicating marketed product quality to identify additional instances in which a BPDR should have been submitted."
+    }
+  ]
+}

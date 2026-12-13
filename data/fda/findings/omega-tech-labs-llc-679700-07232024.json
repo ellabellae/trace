@@ -1,0 +1,123 @@
+{
+  "slug": "omega-tech-labs-llc-679700-07232024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8859,
+    "output_tokens": 3102
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(a)"
+      ],
+      "failure_type": "microbial limits retested with preservative",
+      "what_failed": "Multiple batches exceeded total aerobic plate count limits and were released and distributed. The firm held failing batches and kept testing until the preservative lowered counts below the limits.",
+      "firm_response": "No response received from the firm. During the inspection, the Head of Quality said the preservatives reduce the microbial count.",
+      "fda_criticism": "Using preservatives to reduce microbial counts conflicts with USP <51>, which says antimicrobial preservatives should not substitute for good manufacturing practices.",
+      "fda_requested": "Independent assessment of microbiological hazards, risk assessment with possible customer notification or recall, investigations of all batches with OOS or objectionable contamination, microbiological release specifications, test methods, and reserve sample testing of in-expiry batches.",
+      "failure_quote": "Your firm delayed the shipment of the failing batches and kept testing until the added preservative decreased the microbial count below the limits.",
+      "criticism_quote": "This is in direct contrast to the United States Pharmacopeia (USP) Chapter <51> Antimicrobial Effectiveness Testing, which states, “Antimicrobial preservatives should not be used as a substitute for good manufacturing practices, solely to reduce the viable microbial population of a nonsterile product.”"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(a)"
+      ],
+      "failure_type": "water quality not demonstrated",
+      "what_failed": "The firm did not show that its component water meets the required USP water monograph. Water samples repeatedly exceeded total aerobic plate count limits, were not tested for objectionable organisms, and the contamination source was never identified.",
+      "firm_response": "No response received from the firm. The Head of Quality said the source of contamination of the water system had not been identified.",
+      "fda_criticism": "The firm did not demonstrate the water is suitable for aqueous-based dosage forms.",
+      "fda_requested": "Risk assessment of the effects of the water system failures on in-expiry batches, and investigations into the root causes of contamination.",
+      "failure_quote": "Your (b)(4) water (b)(4) samples repeatedly exceeded total aerobic plate count limits and were not tested for the absence of objectionable organisms.",
+      "criticism_quote": "your firm has not demonstrated that the water you use as a component for manufacturing (b)(4) is suitable for aqueous-based dosage forms and, at a minimum, meets the (b)(4) Water USP monograph."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm gave no data showing the manufacturing process was validated and the equipment qualified. It also did not evaluate whether 2010 cleaning procedures remained suitable after a new combination product was introduced.",
+      "firm_response": null,
+      "fda_criticism": "Process qualification studies must establish an initial state of control and are necessary before commercial distribution, with ongoing oversight afterward.",
+      "fda_requested": "A program for process design, validation and monitoring, equipment and facility qualification, a PPQ timeline and protocol, improved cleaning validation with worst-case conditions, change management steps, and updated cleaning SOPs.",
+      "failure_quote": "Your firm failed to provide data to demonstrate you have validated the manufacturing process for (b)(4) and qualified the manufacturing equipment used to produce this combination product.",
+      "criticism_quote": "Successful process qualification studies are necessary before commercial distribution."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "water system not qualified",
+      "what_failed": "The firm gave no data that its water system is qualified. Documentation of major modifications, maintenance and sanitization was missing. This water is used in manufacturing and equipment cleaning.",
+      "firm_response": "The Head of Quality said major modifications were made to the water system, but no documentation supported this.",
+      "fda_criticism": "No documentation supported the claimed modifications, and data on maintenance and sanitization were lacking.",
+      "fda_requested": "Independent assessment of water system design, control and maintenance, a remediation plan for a suitable system, and a water monitoring procedure with routine microbial testing.",
+      "failure_quote": "You also lacked data and documentation to support the maintenance and sanitization of the (b)(4) system.",
+      "criticism_quote": "However, documentation was not available to support this assertion."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not adequately test incoming raw materials, including active ingredients and high-risk components. It released glycerin based on the supplier's analysis report without validating the report's reliability.",
+      "firm_response": null,
+      "fda_criticism": "Ingredients contaminated with DEG or EG have caused lethal poisonings, so high-risk components need proper testing.",
+      "fda_requested": "Review of the material system and supplier qualification, component specifications, a testing plan including COA validation and identity testing, DEG/EG testing of reserve samples within 30 days, a risk assessment and recalls as needed, and CAPA.",
+      "failure_quote": "Your firm released glycerin for use in manufacturing based on a component supplier’s analysis report, although you had not established the reliability of the analysis through appropriate validation.",
+      "criticism_quote": "The use of ingredients contaminated with diethylene glycol (DEG) or ethylene glycol (EG) has resulted in various lethal poisoning incidents in humans worldwide."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability data missing",
+      "what_failed": "The firm gave no stability data showing the product stayed acceptable through its labeled expiry. The stability procedure lacked a detailed test plan covering batches, specifications, frequency, storage conditions and stability-indicating methods.",
+      "firm_response": "The Head of Quality said the sponsor gathers the stability data, but none was provided on request.",
+      "fda_criticism": "Without stability data the firm cannot ensure products meet specifications throughout shelf life.",
+      "fda_requested": "Independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure, an ongoing program, defined attributes per timepoint, and all procedures.",
+      "failure_quote": "Your firm did not provide adequate stability data to demonstrate that the chemical and microbiological characteristics of (b)(4) remained acceptable throughout its labeled expiry period of (b)(4) .",
+      "criticism_quote": "Without appropriate stability data, you cannot ensure your drug products meet established specifications and all predetermined quality criteria throughout the assigned shelf-life of your products."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "out-of-limit results not investigated",
+      "what_failed": "The quality unit did not record deviations or investigate out-of-limit microbiological results for finished product and samples.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit lacked adequate procedures, documentation and practices, and was not enabled to exercise proper authority or had insufficiently implemented its responsibilities.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, review of procedures, QU oversight, complete batch review before disposition, and oversight of investigations.",
+      "failure_quote": "deviations were not recorded, and investigations were not conducted when microbiological test results were found out-of-limit for (b)(4) finished product and (b)(4) samples.",
+      "criticism_quote": "Your quality unit (QU) failed to have adequate procedures, documentation, and practices to properly exercise its functions."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate microbial specifications",
+      "what_failed": "Limits, specifications and test procedures were not properly established to evaluate impurities or to ensure absence of objectionable organisms such as Pseudomonas aeruginosa and Burkholderia cepacia complex in finished product.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit lacked adequate procedures, documentation and practices, and was not enabled to exercise proper authority or had insufficiently implemented its responsibilities.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, review of procedures, QU oversight, complete batch review before disposition, and oversight of investigations.",
+      "failure_quote": "limits, specifications, and testing procedures were not appropriately established to evaluate impurities and to ensure the absence of objectionable organisms such as Pseudomonas aeruginosa and Burkholderia cepacia complex",
+      "criticism_quote": "Your quality unit (QU) failed to have adequate procedures, documentation, and practices to properly exercise its functions."
+    }
+  ]
+}

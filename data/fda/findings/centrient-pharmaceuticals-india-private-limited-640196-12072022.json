@@ -1,0 +1,80 @@
+{
+  "slug": "centrient-pharmaceuticals-india-private-limited-640196-12072022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6815,
+    "output_tokens": 2015
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate document control",
+      "what_failed": "The quality unit did not control paper records: uncontrolled logbooks, forms and partly completed sample request forms sat in a temporary storage room, and an emergency-use shredder held shredded documents with environmental and data records that staff could not identify.",
+      "firm_response": "The firm plans to revise multiple SOPs and centralize document control by forming a new document control center and team.",
+      "fda_criticism": "The response gave no detailed plan to ensure future paper and electronic record practices comply with CGMP, and it lacked a comprehensive retrospective risk assessment of the impact and scope of the document control failures.",
+      "fda_requested": "A complete assessment of documentation systems across manufacturing and laboratory operations, with a detailed CAPA plan to ensure records are attributable, legible, complete, original, accurate and contemporaneous; also a QU assessment and remediation plan.",
+      "failure_quote": "Your quality unit (QU) failed to ensure adequate document control over paper and electronic records.",
+      "criticism_quote": "However, your response does not provide a detailed plan to ensure your future paper and electronic record and documentation practices comply with CGMP."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "computer system access controls",
+      "what_failed": "Multiple usernames and passwords for laboratory software, used to control equipment such as incubators, were handwritten in an uncontrolled notebook, so actions could not be attributed to a specific individual.",
+      "firm_response": "The firm said its senior executive microbiologist had an administrator role in the ICDAS software and was reassigned to an operator role.",
+      "fda_criticism": "The response does not fully address tiered user access and controls so that access fits each user's role and administrative roles are controlled, and it lacks a comprehensive retrospective risk assessment.",
+      "fda_requested": "A comprehensive assessment and CAPA plan for computer system security and integrity, including a report identifying design and control vulnerabilities and remediations for each laboratory computer system.",
+      "failure_quote": "multiple usernames and passwords for software login of several users’ information were handwritten in an uncontrolled notebook of your senior executive microbiologist.",
+      "criticism_quote": "it does not fully address tiered user access and controls to ensure access is appropriate to each users’ role and administrative roles are adequately controlled."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unvalidated beta-lactam swab method",
+      "what_failed": "Recovery studies were inadequate to show the beta-lactam environmental monitoring method can recover residue by swab sampling.",
+      "firm_response": "The firm said there is no impact to product quality.",
+      "fda_criticism": "The no-impact justification rested on testing by a method that was not appropriately validated and not followed. The method is also not sensitive enough to detect very low levels of contamination.",
+      "fda_requested": "A comprehensive assessment of laboratory practices, procedures, methods, documentation and analyst competencies with a remediation plan; an assessment of beta-lactam containment controls; a commitment to validate and implement FDA's method or one with an LOD of 0.2 ppb or better.",
+      "failure_quote": "your recovery studies were not adequate to demonstrate that the method for beta-lactam environmental monitoring can recover beta-lactam residue by swab sampling.",
+      "criticism_quote": "your response is inadequate because your justification is based on testing performed by a method used to detect beta-lactams in the buildings where non-beta-lactam drugs are manufactured that was not appropriately validated and was not followed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "swab procedure not followed",
+      "what_failed": "The established procedure for swab collection for beta-lactam environmental monitoring was not followed.",
+      "firm_response": "The firm said there is no impact to product quality.",
+      "fda_criticism": "The no-impact justification relied on testing by a method that was not appropriately validated and was not followed.",
+      "fda_requested": "A comprehensive assessment of laboratory practices, procedures, methods, documentation and analyst competencies with a remediation plan.",
+      "failure_quote": "Additionally, your established procedure for swab collection was not followed.",
+      "criticism_quote": "your response is inadequate because your justification is based on testing performed by a method used to detect beta-lactams in the buildings where non-beta-lactam drugs are manufactured that was not appropriately validated and was not followed."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate particle investigation",
+      "what_failed": "The firm did not adequately investigate or find the root cause of black particles in two batches of a redacted API. The report called the particles non-metallic charred residue that dissolved in solution, but the firm could not provide supporting data at inspection.",
+      "firm_response": "The firm said it installed a redacted item to limit metal particles in the API.",
+      "fda_criticism": "The investigation remains inadequate because no data supported the proposed root cause and the CAPA was inadequate. It does not address non-metallic sources such as charred residue or inadequate cleaning, or fully address metallic sources such as reactive, additive or absorptive contact surfaces.",
+      "fda_requested": "A comprehensive assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "You failed to adequately investigate and determine the root cause of black particles in two batches of (b)(4) API.",
+      "criticism_quote": "your investigation remains inadequate because you did not provide the data to support your proposed root cause or identify an adequate CAPA."
+    }
+  ]
+}

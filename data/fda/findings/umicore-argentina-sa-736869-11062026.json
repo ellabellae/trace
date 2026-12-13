@@ -1,0 +1,80 @@
+{
+  "slug": "umicore-argentina-sa-736869-11062026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8398,
+    "output_tokens": 2195
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "OOS results improperly invalidated",
+      "what_failed": "Over 300 OOS results since 2021 were not adequately investigated, and more than 200 were invalidated. Phase II investigations were skipped or blamed analyst error, results were invalidated on passing retests, and retraining was applied as the corrective action.",
+      "firm_response": "The firm acknowledged deficiencies, committed to reopening closed OOS and complaint investigations, and committed to a three-year retrospective OOS review.",
+      "fda_criticism": "The response lacked detail on the reopened investigations and had no interim controls for batches potentially affected by improperly invalidated results. The risk assessment for distributed batches lacked supporting data, and there was no evidence that remediation ensures lab errors are justified and manufacturing causes are investigated.",
+      "fda_requested": "Independent retrospective review of critical investigations for three years; CAPA program assessment and remediation plan; retrospective review of all invalidated OOS results; remediation plan for OOS investigation systems.",
+      "failure_quote": "Phase II investigations were either not conducted or improperly attributed the failing results to analyst or procedural error. The initial OOS results were then invalidated based solely on passing results after reanalysis.",
+      "criticism_quote": "It lacks sufficient details regarding the preliminary assessment of reopened investigations and fails to implement appropriate interim controls for API batches potentially affected by improperly invalidated results."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "microbial OOS without identification",
+      "what_failed": "Investigations of API samples exceeding total aerobic count limits did not include microbial identification. The firm lacked a process to investigate elevated counts, including too numerous to count water results. This was previously cited in 2018.",
+      "firm_response": "The firm acknowledged it lacks a process to investigate elevated microbial counts and committed to establishing a microbial identification program and to determining whether its water test method needs revision.",
+      "fda_criticism": "The commitment to a microbial identification program lacks criteria for when identification is required and has no interim controls during program development.",
+      "fda_requested": "Remediation plan for OOS investigation systems and retrospective review of OOS results.",
+      "failure_quote": "your investigations into API samples that exceeded the specification for total aerobic count did not include microbial identification.",
+      "criticism_quote": "Your commitment to establishing a microbial identification program does not include criteria for when identification is required or interim controls during program development."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "complaint investigation inadequate",
+      "what_failed": "Recurring complaints of foreign particulate matter in batches were not adequately investigated. The suspected root cause was not confirmed by analytical characterization, and not all observed particle types were evaluated.",
+      "firm_response": "The firm committed to reevaluating previously closed complaint investigations.",
+      "fda_criticism": "The response lacked evidence of remediation, and the risk assessment for distributed batches lacked supporting data. Inadequate investigations can leave root causes unidentified and cause recurring problems.",
+      "fda_requested": "Independent retrospective review of critical investigations, including complaint history; CAPA program assessment and remediation plan.",
+      "failure_quote": "your firm failed to adequately investigate recurring complaints of foreign particulate matter in your (b)(4) batches.",
+      "criticism_quote": "Additionally, your risk assessment for distributed batches lacks evidence or data to support your conclusions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleanliness and maintenance",
+      "what_failed": "Investigators saw peeling material on a product contact surface, residues on tanks documented as clean, stagnant water in a transfer line, a flying insect in a tank, a cracked ceiling with debris above an open tank, and live insects in manufacturing and packaging areas.",
+      "firm_response": "The firm called the peeling material excess construction material and attributed residues to carryover and adhesive and the stagnant water to inadequate slope. It took tanks and the line out of service and recleaned them, repaired the ceiling, and committed to revising cleaning and pest control procedures.",
+      "fda_criticism": "The response lacks analytical data, controls and retrospective impact assessments. The peeling material was not analytically identified and the ceiling debris was not identified. The firm did not explain how the line was repeatedly released as clean, did not address cleaning validation, and gave no scientific risk assessment for batches made during uncontrolled pest activity.",
+      "fda_requested": "CAPA plan for facilities and equipment oversight with an independent consultant; independent retrospective assessment of cleaning effectiveness and cross-contamination.",
+      "failure_quote": "Peeling material on the product contact side of the (b)(4) on (b)(4) tank (b)(4) .",
+      "criticism_quote": "Your response is inadequate. It lacks supporting analytical data, appropriate controls, and retrospective impact assessments for previously manufactured batches."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "water system contamination control",
+      "what_failed": "Parts used in API steps were stored in bins with standing water and particles and are not routinely sanitized. Water samples were collected in a manner not representative of actual use conditions.",
+      "firm_response": "The firm revised its procedure to require periodic sanitization.",
+      "fda_criticism": "The firm gave no microbiological characterization of product contact surfaces of the water system and did not assess biofilm risk for prior batches. The revised procedure requires periodic sanitization without defining frequency, intervals or acceptance criteria.",
+      "fda_requested": "Water system monitoring procedure with routine microbial testing; current action and alert limits for the water system; procedure for ongoing control, maintenance and monitoring of the remediated system.",
+      "failure_quote": "water samples collected directly from (b)(4) without (b)(4) or (b)(4) , which is not representative of actual use conditions.",
+      "criticism_quote": "Your revised standard operating procedure requires “periodic sanitization” without defining frequency, intervals, or acceptance criteria necessary for a controlled and validated program."
+    }
+  ]
+}

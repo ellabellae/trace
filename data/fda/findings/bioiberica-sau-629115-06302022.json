@@ -1,0 +1,38 @@
+{
+  "slug": "bioiberica-sau-629115-06302022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5199,
+    "output_tokens": 920
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "uncontrolled rework process",
+      "what_failed": "About 23 batches of an API were reworked in 2020-2021 in an industrial piece of equipment that was not part of the validated process, sometimes repeatedly. No studies showed the rework was effective, and the equipment lacked real-time monitoring.",
+      "firm_response": "The firm agreed there was inadequate control and monitoring of the processes and committed to validating its microbiological contamination reduction process.",
+      "fda_criticism": "The response was inadequate: it called the extra step reprocessing, though using equipment outside the validated process is rework. It gave no interim measures to reduce microbial contamination and solvent content until validation, and no corrective action for the lack of process controls on the equipment.",
+      "fda_requested": "Assess the API manufacturing process including rework, covering equipment suitability, monitoring detectability, input materials, step reliability and revalidation need. Provide timelines for process performance qualification studies. Provide a comprehensive independent assessment of manufacturing design and control, including all microbiological hazards.",
+      "failure_quote": "You failed to establish appropriate monitoring and controls for reworking batches of (b)(4) USP, API.",
+      "criticism_quote": "Your response is inadequate. Your response repeatedly described the additional (b)(4) that was performed as reprocessing. However, the use of equipment that is not part of the validated manufacturing process is considered rework."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "reworked batches not on stability",
+      "what_failed": "About 23 reworked API batches from 2020-2021 were not evaluated or placed on stability to show they were equivalent in quality to material from the validated process.",
+      "firm_response": "The firm committed to develop impurity profile parameters and stability-indicating analytical methods.",
+      "fda_criticism": "The firm gave no interim measures until its proposed actions are complete, and the stability of reworked batches already on the market has not been evaluated.",
+      "fda_requested": "Provide interim measures, an independent assessment and CAPA plan for the stability program (including stability studies of reworked API, an ongoing annual program, and defined test attributes), all related procedures, and a rework procedure for evaluating equivalence to the validated process.",
+      "failure_quote": "None of the reworked batches were placed on stability to ensure they were of quality equivalent to that produced by the validated process.",
+      "criticism_quote": "However, you failed to provide interim measures until your proposed actions are complete. Additionally, the stability of reworked batches currently on the market have not been evaluated."
+    }
+  ]
+}

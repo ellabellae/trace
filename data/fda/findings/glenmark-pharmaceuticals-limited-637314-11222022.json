@@ -1,0 +1,80 @@
+{
+  "slug": "glenmark-pharmaceuticals-limited-637314-11222022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6709,
+    "output_tokens": 2313
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "investigation scope not extended",
+      "what_failed": "After 14 desmopressin acetate batches were rejected for OOS results, the investigation did not extend to other batches or products using the same process and compression equipment, even though the content uniformity failure was attributed to undefined compression parameters.",
+      "firm_response": "Acknowledged the rejected batches and that corrective actions for compression parameters were not applied to the 0.2mg strength. A retrospective review found a failing stratified sample assay for 0.2mg batch 20220121, which the firm voluntarily recalled on June 10, 2022.",
+      "fda_criticism": "The response did not adequately address the failure to investigate the assay failure and its market impact when it occurred, and it lacked an overall management strategy for improving all phases of investigations.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system with a remediation plan, and an independent assessment and remediation plan for the CAPA program.",
+      "failure_quote": "Although you attributed the content uniformity failure to the lack of defined compression parameters for desmopressin acetate 0.1mg batch 20210776, you failed to test other batches or drug products that used the same (b)(4) process and compression equipment.",
+      "criticism_quote": "However, your response did not adequately address your firm’s failure to investigate the assay failure and market impact at the time of its occurrence and it did not include an overall management strategy for improving all phases of your investigations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate process validation",
+      "what_failed": "Process validation for a redacted gel product did not evaluate inter-batch and intra-batch variability. The first study tested a single tube for viscosity per batch, and the second study used only one batch. Five batches were rejected for viscosity failures in 2020-2021.",
+      "firm_response": null,
+      "fda_criticism": "The sampling plan does not give statistical confidence in process performance, and a one-batch study cannot assess inter-batch variability.",
+      "fda_requested": "A detailed program for designing, validating, controlling and monitoring manufacturing processes, including intra- and inter-batch variation monitoring and equipment and facility qualification, plus a summary of the validation program and process performance qualification.",
+      "failure_quote": "Your initial process performance qualification for this drug product only tested (b)(4) random tube for viscosity taken from tubes collected at the (b)(4) of filling for each of the three validation batches.",
+      "criticism_quote": "This sampling plan for viscosity does not result in statistical confidence in your process performance."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "manual chromatographic integration",
+      "what_failed": "An analyst manually entered timed integration events for an impurity peak and reported passing results without procedural controls or justification. The integration procedure does not say when manual events are allowed or require supervisory approval or review of the original chromatogram. The results would have failed specification under consistent automatic integration.",
+      "firm_response": "Ran a retrospective review of a subset of U.S. batches and found another OOS unspecified impurity result after reprocessing. The firm attributed it to a noisy baseline.",
+      "fda_criticism": "The investigation lacked supporting data: no full-scale chromatograms, integration parameters, or system suitability discussion, and the minimum area was applied incorrectly. It also did not explain the same peak in repeat testing or provide forced degradation studies. The firm did not commit to reviewing all chromatographic data.",
+      "fda_requested": "An independent assessment of laboratory practices and a remediation plan, a global CAPA strategy ensuring data reliability, the method validation report and whether it included manual integration with rationale, and forced degradation studies.",
+      "failure_quote": "Our investigators identified an example of your firm manually entering timed integration events into the processing methods and reporting passing results without adequate procedural controls or justification.",
+      "criticism_quote": "Your response is inadequate because you did not commit to performing a retrospective review of all chromatographic data associated with the raw materials, active pharmaceutical ingredients, and drug product subject to chromatographic testing."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "minimum area calculation unrecorded",
+      "what_failed": "Calculations for the minimum peak area for related substances are neither recorded nor reviewed by quality. An analyst calculated the minimum area incorrectly during the inspection, so reviewers could not detect errors and there is no assurance that required peaks were integrated.",
+      "firm_response": "Retrospectively reviewed a subset of U.S. finished product and found many samples where the minimum area used exceeded the calculated one, though no results were OOS.",
+      "fda_criticism": "The response is inadequate because the firm did not commit to a retrospective review of all chromatographic data on setting minimum area, including for active pharmaceutical ingredients.",
+      "fda_requested": "An independent assessment of laboratory practices, procedures, methods and analyst competencies with a remediation plan, and a global CAPA ensuring data reliability and completeness.",
+      "failure_quote": "Your calculations for setting the minimum area for peak integration of related substances are not recorded or reviewed by quality.",
+      "criticism_quote": "Your response is inadequate because you did not commit to performing a retrospective review of all chromatographic data associated with setting the minimum area for related substances to include materials such as active pharmaceutical ingredients."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.188"
+      ],
+      "failure_type": "incomplete batch records",
+      "what_failed": "Batch records lacked batch-specific compression machine reject limits. Operators used default preset rejection values instead of calculating limits as the procedure requires. Two investigations of tablets failing hardness did not determine whether the reject limits were set appropriately.",
+      "firm_response": "Initiated a study protocol to establish compression machine parameters for all tablets made at the site.",
+      "fda_criticism": "The response is inadequate because the firm did not review PLC recipe data to confirm reject limits were properly calculated and entered for all U.S. batches within expiration.",
+      "fda_requested": "A remediation plan for ongoing management oversight across the manufacturing lifecycle, with a data-driven program to identify process variability and ensure production and packaging meet quality standards.",
+      "failure_quote": "Production operators acknowledged using default pre-set tablet rejection values in the recipes for tablet compression instead of calculating the batch specific rejection limits as required by your procedure.",
+      "criticism_quote": "You did not review the programmable logic control (PLC) recipe data to ensure the reject limits were properly calculated and entered for all U.S. distributed batches within expiration."
+    }
+  ]
+}

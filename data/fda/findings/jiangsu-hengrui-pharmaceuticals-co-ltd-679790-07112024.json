@@ -1,0 +1,94 @@
+{
+  "slug": "jiangsu-hengrui-pharmaceuticals-co-ltd-679790-07112024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6998,
+    "output_tokens": 2438
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "discarded CGMP records, QA oversight",
+      "what_failed": "Original CGMP records were found discarded in a bag under a vehicle and in a trash can, and the production manager had unrestricted access to blank batch records and other CGMP documents without QA issuance.",
+      "firm_response": "Firm said it would perform a risk re-assessment of its document management software, created new procedures for document destruction, revised existing procedures, and trained employees.",
+      "fda_criticism": "The response lacks a comprehensive assessment of employees creating new records to correct errors and does not identify the root cause or scope of the errors affecting CGMP documents and data.",
+      "fda_requested": "A comprehensive assessment and remediation plan giving QA authority and resources, a documentation systems assessment with CAPA plan, and plans to prevent manipulation and enhance control of all CGMP records, with independent gap analysis.",
+      "failure_quote": "discarded original CGMP records found stacked in a bag underneath a vehicle and in a nearby trash can, as well as your production manager’s unrestricted access to blank production batch records and other CGMP documents without QA issuance",
+      "criticism_quote": "Your response does not include a comprehensive assessment into employees creating new records to correct errors, and you do not identify the root cause or scope of the “errors” made with potential impact to CGMP documents and data."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "uncontrolled record reprinting, discarding",
+      "what_failed": "The production manager repeatedly printed uncontrolled blank copies of production, media fill, visual inspection, process validation and cleaning validation records. When employees reported an error, he had them transcribe data onto a new record and discarded the old one.",
+      "firm_response": "Firm said it would perform a risk re-assessment of its document management software, created new procedures for document destruction, revised existing procedures, and trained employees.",
+      "fda_criticism": "The response does not assess employees creating new records to correct errors or identify the root cause and scope. FDA says there is no assurance that archived data is original or accurate.",
+      "fda_requested": "A complete documentation systems assessment with CAPA to retain original, accurate records, plus plans to prevent manipulation of loose CGMP records, backed by an independent gap analysis.",
+      "failure_quote": "When production employees reported an “error” in a record, your production manager printed a blank copy and had the employee transcribe the information on the new record and discarded the old record.",
+      "criticism_quote": "Your response does not include a comprehensive assessment into employees creating new records to correct errors, and you do not identify the root cause or scope of the “errors” made with potential impact to CGMP documents and data."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Design of Facility",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate Grade A/B separation",
+      "what_failed": "Grade A transitional areas beside the filling machine were separated from surrounding Grade B areas only by a redacted barrier, which does not adequately protect sterile drug product and equipment.",
+      "firm_response": "Firm committed to a redacted measure between the Grade A transitional area and adjacent Grade B area and to smoke studies of the airflows.",
+      "fda_criticism": "No risk assessment of contamination hazards and sterility assurance was provided, and the smoke study provided was not dynamic and did not show airflow during production.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards in aseptic processes, equipment and facilities, and a detailed remediation plan with timelines.",
+      "failure_quote": "The transitional Grade A areas and surrounding Grade B areas are separated only by an (b)(4) . This design does not provide adequate protection and can compromise the sterility of the (b)(4) drug products and the sterile equipment.",
+      "criticism_quote": "you do not provide a risk assessment on the contamination hazards and lack of sterility assurance of having inadequate protection between the room Grade A area and Grade B area."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Design of Facility",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "sterile equipment transfer exposure",
+      "what_failed": "Product contact equipment and utensils were sterilized and transferred through the open-air Grade A/Grade B transition area, which may compromise sterility.",
+      "firm_response": "Firm committed to a redacted measure for sterilized equipment and to validating new loading patterns.",
+      "fda_criticism": "The response and change control document did not propose redacted protection for all sterilized equipment transferred into the Grade A and B transition areas.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, including material flows and equipment placement, and a remediation plan with timelines.",
+      "failure_quote": "your drug product contact equipment and utensils are sterilized and transferred (b)(4) through this Grade A and Grade B open air transition area which may compromise sterility.",
+      "criticism_quote": "Furthermore, in your response and change control document you do not propose placing sterilization (b)(4) protection on all sterilized equipment transferred into the Grade A and Grade B transition areas."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Design of Facility",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "missing smoke studies",
+      "what_failed": "The firm lacked smoke studies showing airflow in the transition between Grade A and Grade B areas outside the filling machine.",
+      "firm_response": "Firm acknowledged the airflows were not characterized and committed to smoke studies; the smoke study provided showed air visualization.",
+      "fda_criticism": "The smoke study provided was not dynamic and did not show an operational view of airflow during production.",
+      "fda_requested": "A comprehensive independent risk assessment including air quality and facility layout, and a detailed remediation plan.",
+      "failure_quote": "you lacked smoke studies to demonstrate the airflow in the transition between the Grade A and Grade B areas outside of the filling machine.",
+      "criticism_quote": "the smoke study provided demonstrating the air visualization between the Grade A and Grade B areas is not dynamic and does not provide an operational view of the airflow during production."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Design of Facility",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "open transfer cart, monitoring gaps",
+      "what_failed": "The cart transferring drug product vials is open front and rear, air turbulence was visible when it moved through Grade B, and non-viable particles were not monitored in the cart, only a settling plate.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, including equipment, air quality and material flows, and a detailed remediation plan.",
+      "failure_quote": "the cart used to transfer (b)(4) drug product vials to the (b)(4) , is open on both the front and rear sides. Air turbulence was visible in the smoke study video when the transfer cart moved through the Grade B area.",
+      "criticism_quote": null
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "catalent-indiana-llc-718189-11202025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 2813
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "mammalian hair contamination investigations",
+      "what_failed": "Over 20 deviations for extrinsic mammalian hair in vials/stopper regions were not investigated promptly, trends were not identified, and CAPAs with stopper suppliers were ineffective. The quality unit released commercial batches after culling contaminated units, and customers continued to find hair and rejected batches.",
+      "firm_response": "Firm acknowledged continued use of pre-shipment (tailgate) stopper samples, proposed revised supplier qualification procedures, and described a specialized stopper inspection protocol for one supplier to be extended to other suppliers.",
+      "fda_criticism": "Response inadequate: the revised supplier qualification program, inspection protocol and supporting data were not provided, and heightened testing for a limited time or number of lots gives only minimal short-term assurance until data show suppliers remediated hair contamination routes.",
+      "fda_requested": "Comprehensive review of root cause investigations for mammalian hair deviations including incoming inspection and CAPA, with supporting data and effectiveness evaluations; independent review of rejected vials for extrinsic particles; update on stopper supplier quality investigations; independent assessment of the investigation system and CAPA program.",
+      "failure_quote": "Beginning in August 2023, you observed more than 20 deviations related to extrinsic “mammalian hair” contamination in or around the stopper region of vials or (b)(4) , including in direct contact with the drug product",
+      "criticism_quote": "You do not provide the revised supplier qualification program or the specialized incoming stopper inspection protocol and supporting data as evidence to ensure effective CAPAs were promptly initiated."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill terminations not investigated",
+      "what_failed": "More than five media fill batches were terminated since November 2023, and for two of them (stoppering issue and extrinsic particle) no deviation or investigation was opened at the time as SOPs required.",
+      "firm_response": "Firm said there was no impact to SISPQ of the terminated media batches or customer batches, and that the media fills were re-executed successfully with passing results.",
+      "fda_criticism": "Response inadequate: no investigations with a root cause justifying aborting and re-executing the media fills, no corrective actions per terminated fill, and no deviation record was opened for the missing investigations, undercounting SOP-noncompliance deviations.",
+      "fda_requested": "Comprehensive, independent review of root cause investigations for media fill terminations since November 2023 and subsequent CAPA, with supporting documents; identification of the extrinsic particle in the terminated media fill and whether it is linked to mammalian hair events.",
+      "failure_quote": "Following two of the terminations for stoppering issues and an extrinsic particle, you failed to open a deviation or an investigation at the time of each failure, as required by your SOPs.",
+      "criticism_quote": "You do not provide the investigations with a root cause that justifies aborting and re-executing the media fills, nor do you provide the corrective actions taken for each terminated media fill to ensure effective CAPAs were promptly initiated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "visual inspection defect monitoring",
+      "what_failed": "The firm did not set provisions or trend for individual defect types in visual inspection, relying only on limits for three general criticality categories (critical, major, minor).",
+      "firm_response": "Firm said it will establish quality monitoring limits for individual defect types using existing defect data such as hair, glass and atypical particulate.",
+      "fda_criticism": "Response inadequate: it does not explain how the firm will adopt more vigilant oversight of batch data, including timely and appropriate response whenever extrinsic matter is found in sterile products.",
+      "fda_requested": "Procedures and/or policy addressing oversight of batch data whenever extrinsic matter is identified in sterile drug products; remediation plan for management oversight across the manufacturing lifecycle.",
+      "failure_quote": "Your firm has not established adequate provisions to address individual defect types, nor do you trend defects at the individual level from (b)(4) visual inspection.",
+      "criticism_quote": "Your response is inadequate. You do not adequately explain how you will adopt a more vigilant oversight of batch data, including a timely and appropriate response whenever extrinsic matter is identified in your sterile drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "occluded surface contamination hazards",
+      "what_failed": "Environmental monitoring failure root causes pointed to equipment surfaces occluded during decontamination and atypical interventions disturbing them, despite the firm's own risk assessments advising against such interventions. Post-filling sampling used a single contact-plate sweep that cannot attribute contamination to specific parts and is less effective than swabs.",
+      "firm_response": "Firm plans to expand swab sampling to all processing lines to replace contact plates on irregular surfaces.",
+      "fda_criticism": "Response inadequate: the firm does not commit to a thorough re-evaluation to identify and reduce exposure to occluded surfaces and high-risk interventions posing contamination hazards.",
+      "fda_requested": "Review of decontamination exposure and permitted interventions, identification of occluded surfaces, plan to reduce them, elimination of high-risk interventions, redesign of risky interventions; swab sampling protocol and results; comprehensive contamination hazards risk assessment and remediation plan with timelines.",
+      "failure_quote": "Your own risk assessments advise against interventions that can disturb potentially occluded surfaces.",
+      "criticism_quote": "However, your firm does not commit to performing a thorough re-evaluation of your (b)(4) to more comprehensively identify and reduce any exposure to occluded surfaces and high-risk interventions that may pose a contamination hazard."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "deficient stopper evaluation",
+      "what_failed": "The firm relied on pre-shipment stopper samples and, although it recognized stoppers as a possible source of hair contamination in July 2024, enhanced sampling for one supplier was not implemented until May 2025 and was not extended to other suppliers.",
+      "firm_response": "Firm said it initiated an expanded incoming quality control inspection protocol for stoppers, increased sampling from other suppliers after the inspection, and would re-inspect with tightened acceptable quality limits.",
+      "fda_criticism": "Response inadequate: the protocol was not provided, inclusion of other suppliers was not specified, no assessment to increase sample size or tighten ANSI inspection levels was included, and the reinspection procedure was not provided.",
+      "fda_requested": "Protocol and results for expanded incoming stopper inspection from all suppliers; re-inspection protocol for finished drug products with heightened acceptable quality limit; update on supplier quality investigations for stoppers.",
+      "failure_quote": "Your firm was inappropriately relying on pre-shipment samples of (b)(4) stoppers.",
+      "criticism_quote": "However, you did not provide the protocol, nor did you specify how your other suppliers will be included in the expanded protocol."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Use of Pre-shipment Samples",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "tailgate sampling of components",
+      "what_failed": "The firm made quality decisions on stoppers using pre-shipment (tailgate) samples sent directly from the supplier, rather than samples taken at its facility from received containers to ensure they are representative.",
+      "firm_response": null,
+      "fda_criticism": "Samples for testing quality attributes must be taken at the firm's facility from containers after receipt to ensure they are representative of the components.",
+      "fda_requested": null,
+      "failure_quote": "These samples upon which you used to make quality decisions were shipped directly from your stopper supplier to you for analysis.",
+      "criticism_quote": "Samples for the testing of quality attributes are to be taken at your facility from containers after receipt to ensure they are representative of the components in question."
+    }
+  ]
+}

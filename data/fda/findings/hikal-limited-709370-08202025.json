@@ -1,0 +1,52 @@
+{
+  "slug": "hikal-limited-709370-08202025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6524,
+    "output_tokens": 1441
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate root cause determination",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "complaint root cause inadequate",
+      "what_failed": "The firm did not determine the root cause of about 22 metal contamination complaints since 2020. Its investigation of black particles ended with no exact root cause. The metal detector was not qualified for the relevant particle type, and the firm wrongly treated the particles as technically unavoidable.",
+      "firm_response": "The firm obtained a qualification tool, concluded the metal detector works satisfactorily, and stated there was no impact on its performance.",
+      "fda_criticism": "Current detector performance gives no assurance about earlier lots and contradicts the customer complaints. The investigation did not assess whether equipment design and materials are suitable, and the evaluation of cleaning procedures and in-process controls was lacking.",
+      "fda_requested": "Evaluate retain samples for particulate contamination and summarize results. Provide an independent assessment of the investigation system and a remediation plan. Evaluate equipment suitability, including metal detectors. Assess the impact on previously distributed lots.",
+      "failure_quote": "Your firm failed to adequately determine the root cause of approximately 22 complaints since 2020 related to metal contamination in your APIs.",
+      "criticism_quote": "The current performance of the metal detector does not provide adequate assurance that previous API lots met established safety and quality standards."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Ineffective corrective actions and preventive actions (CAPAs)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "ineffective CAPA for complaints",
+      "what_failed": "The firm's CAPAs did not stop foreign material contamination. After an investigation into a complaint involving eight lots, about 28 more foreign material complaints arrived. The complaint risk assessment also ranked the issue as unlikely despite repeated similar complaints.",
+      "firm_response": "The firm hired a third-party consultant to evaluate contamination, investigations, risk assessments, and CAPAs for foreign material contamination.",
+      "fda_criticism": "The firm did not provide sufficient evidence of a comprehensive evaluation of contamination sources and process controls. The risk assessment was not scientifically sound.",
+      "fda_requested": "Assess the complaint risk categorization methodology, with escalation triggers for repeated complaints. Review and reclassify all contamination-related complaints. Provide an independent assessment of the investigation system and CAPA effectiveness. Provide a retain sample evaluation.",
+      "failure_quote": "Your firm failed to implement effective CAPAs after receiving numerous complaints of foreign material contamination of your APIs.",
+      "criticism_quote": "Your response is inadequate. You do not provide sufficient evidence of a comprehensive evaluation of potential contamination sources and process controls."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification system lacking",
+      "what_failed": "The supplier qualification procedure had no mechanism to re-evaluate approved suppliers when quality deficiencies or complaints arose. The firm kept using drums and lids from a supplier it believed caused particle complaints, without timely corrective action.",
+      "firm_response": "The firm provided an updated supplier qualification procedure, suspended the drum supplier, and began qualifying additional suppliers.",
+      "fda_criticism": "The firm gave no quality data for the new supplier, which supplied a redacted percentage of drums before the inspection. It also lacked a comprehensive root cause analysis of why the supplier qualification system failed.",
+      "fda_requested": "Provide an independent assessment of the investigation system. Provide a review of the materials system and supplier qualification, with a systemic CAPA. Provide quality metrics for the new drum and lid supplier.",
+      "failure_quote": "This deficiency in your supplier qualification procedure allowed you to continue using materials from qualified suppliers after you determined their materials were found defective.",
+      "criticism_quote": "Furthermore, you lack a comprehensive root cause analysis of your supplier qualification system’s failure to identify and respond to ongoing quality issues."
+    }
+  ]
+}

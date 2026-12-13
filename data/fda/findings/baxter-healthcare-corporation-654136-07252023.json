@@ -1,0 +1,96 @@
+{
+  "slug": "baxter-healthcare-corporation-654136-07252023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8429,
+    "output_tokens": 2791
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "endotoxin test invalidation investigations",
+      "what_failed": "Multiple finished-product endotoxin tests were invalidated because of particulate matter in assay wells. The firm did not characterize the particulates, identify their source, define the scope of impact, or implement timely CAPA, and blamed environmental and laboratory conditions.",
+      "firm_response": "Retained a third-party consultant for a retrospective assessment, reported significant CAPA activities after the October 2022 regulatory meeting, and in its February 17, 2023 response committed to further revisions of its investigation procedures.",
+      "fda_criticism": "The response did not address the failure to investigate recurring, persistent issues in a timely way or the excessive number of samples contaminated with endotoxins or particles. The consultant review also omitted an investigation cited in May 2022 and about 20 invalidated tests from 2021-2022.",
+      "fda_requested": "Commitment to have all finished product lots tested for endotoxins by a qualified laboratory until every invalidation since January 1, 2018 is investigated and CAPA implemented. Also an independent assessment and remediation plan for the CAPA program, and a third-party protocol and final report for a retrospective review of particulate matter investigations.",
+      "failure_quote": "Your firm invalidated multiple endotoxin tests for finished products upon discovery of particulate matter in one or more wells used to perform the kinetic-turbidimetric assay (KTA) method.",
+      "criticism_quote": "However, you do not adequately address your failure to conduct timely investigations into recurring and persistent issues."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "automated inspection failures uninvestigated",
+      "what_failed": "The firm did not adequately investigate failures of a redacted automatic inspection machine to detect known defects, including particulates in injectables. It kept using the machine for commercial batches and relied on it without 100% manual inspection for all defects. Defect-kit challenges showed failing rejection rates and no adequate investigations were started.",
+      "firm_response": "Its February 17, 2023 response committed to further revisions of investigation procedures.",
+      "fda_criticism": "The response did not address using insufficiently qualified equipment for 100% visual inspection of injectables for about five years, until October 2022. The firm lacked assurance that the inspected batches were free of visible particulates.",
+      "fda_requested": "A comprehensive independent assessment and remediation plan for the visual inspection systems for sterile injectables, including acceptance criteria, training, equipment qualification, maintenance and process validation.",
+      "failure_quote": "Your firm did not adequately investigate failures of the (b)(4) automatic inspection machine to detect known defects, including particulate matter in injectable drug products.",
+      "criticism_quote": "Your response did not adequately address the use of insufficiently qualified (b)(4) equipment for 100% visual inspection of injectable drug products for approximately five years (until October 2022)"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "White spots were found at the bottom of a bulk solution holding tank documented as clean. Analysis showed they were residue of the previously processed product at levels above the firm's post-cleaning limit.",
+      "firm_response": "Revised the cleaning procedure to require dry vessels before visual inspection, added sight-glass verification of the vessel interior, and said a different product was the worst-case product in the vessel.",
+      "fda_criticism": "The firm gave no scientific justification for visual inspection to verify removal of residues to very low ppm levels. It did not provide a comprehensive investigation of the impact on products made on this and other non-dedicated equipment, and proposed no systemic assessment of the cleaning program.",
+      "fda_requested": "A comprehensive independent retrospective assessment of cleaning effectiveness and cross-contamination hazards across all multi-product equipment, and a CAPA plan with remediation and timelines for the cleaning program.",
+      "failure_quote": "An FDA investigator observed white spots at the bottom of a (b)(4) L bulk solution holding tank used to supply a non-dedicated filling machine despite the vessel being documented as clean.",
+      "criticism_quote": "you did not provide scientific justification for your use of visual inspection to verify the removal of residues to levels as low as (b)(4) ppm."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "manual inspection time not followed",
+      "what_failed": "Personnel performed 100% manual visual inspection of sterile injectable units for less than the minimum time required by written procedures.",
+      "firm_response": "Committed to a pacing device during manual inspections and supervisor verification of inspection times.",
+      "fda_criticism": "The firm gave no description of the pacing device, no commitment to requalify operators after its introduction, and no commitment to evaluate operator performance over a full shift.",
+      "fda_requested": "A comprehensive independent assessment of each lot of sterile injectables distributed to the US that remains within expiry, to confirm it is essentially free of visible particles, considering gaps found in the visual inspection systems assessment.",
+      "failure_quote": "Personnel performed 100% manual visual inspection of sterile injectable units for less than the minimum amount of time required by your written procedures.",
+      "criticism_quote": "You did not provide a description of the pacing device or commit to requalify operators following implementation of the pacing device."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "defect kit particles removed",
+      "what_failed": "The firm removed vials containing a redacted particle type from the defect kits used to qualify visual inspection without scientific justification, even though that type was harder to detect reproducibly than the stopper particles it kept.",
+      "firm_response": "Stated that a successful qualification program does not evaluate an inspector's ability to differentiate and identify various types and morphologies of particles.",
+      "fda_criticism": "It is critical to reproducibly detect particulate defects of different types, morphologies, and sizes.",
+      "fda_requested": "A comprehensive independent assessment of each lot of sterile injectables distributed to the US that remains within expiry, including gaps identified in the visual inspection systems assessment.",
+      "failure_quote": "You lacked scientific justification for removing vials containing (b)(4) particles from the defect kits used to qualify visual inspection processes.",
+      "criticism_quote": "However, it is critical to be able to reproducibly detect particulate defects of different types, morphologies, and sizes."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "equipment design and maintenance",
+      "what_failed": "Equipment for terminally sterilized drugs was poorly designed or maintained, with damaged metal and plastic parts, open vials exposed to worn bolt threading, and process flow requiring employees to duck under the conveyor to intervene near open vials.",
+      "firm_response": "Committed to replace the threaded bolt on a filling line with a part that does not expose threading over open vials, and planned a new conveyor at the capping machine outfeed and merging of filling and capping areas for two lines.",
+      "fda_criticism": "The firm did not commit to evaluate production rooms and equipment for wear, damage or poor design that could generate particulates near open vials, nor a comprehensive assessment of all production lines' design and controls.",
+      "fda_requested": "A comprehensive independent assessment of the design of each sterile production line with a remediation plan, and an independent assessment of equipment condition, change parts, and maintenance procedures with a remediation plan.",
+      "failure_quote": "Our inspection revealed instances of damaged metal and plastic parts, open vials exposed to worn bolt threading, and process flow that required employees to duck underneath the sterile processing line conveyer",
+      "criticism_quote": "you did not commit to evaluate production rooms and production equipment for wear, damage, or poor design that may lead to the generation of particulate matter in the vicinity of open vials."
+    }
+  ]
+}

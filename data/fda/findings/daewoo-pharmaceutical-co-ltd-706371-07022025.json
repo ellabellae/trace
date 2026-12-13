@@ -1,0 +1,182 @@
+{
+  "slug": "daewoo-pharmaceutical-co-ltd-706371-07022025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9635,
+    "output_tokens": 4384
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Smoke Studies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Smoke studies showed turbulent, non-unidirectional airflow in critical areas of the ISO 5 filling line, and the videos did not capture line set-up or representative interventions.",
+      "firm_response": "Committed to repeat smoke studies with defined set-up and interventions.",
+      "fda_criticism": "Response lacked details on how line deficiencies would be addressed, when studies would be done, and which interventions would be included.",
+      "fda_requested": "Smoke studies under dynamic conditions with full evaluation of interventions and operator positioning, repeated after remediation, with video.",
+      "failure_quote": "Smoke studies showed a lack of unidirectional airflow in your ISO 5 aseptic processing operation.",
+      "criticism_quote": "Your response is inadequate as you do not provide details, such as how you will address line deficiencies, when you will perform the smoke studies, and what interventions will be included."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Media Fill Program",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "unrepresentative media fills",
+      "what_failed": "Media fills did not represent commercial operations: many routine interventions, often unplanned, were not simulated or were reduced, interventions were not documented in batch records, and operators were not required to take part in a media fill before aseptic work.",
+      "firm_response": "Committed to documenting routine interventions during manufacturing.",
+      "fda_criticism": "Firm did not evaluate the interventions used in media fills or how poorly they represent routine production; media fills must closely simulate actual manufacturing to assess process control and sterility assurance.",
+      "fda_requested": "A comprehensive summary of a remediated media fill program that simulates worst-case commercial conditions.",
+      "failure_quote": "Your media fills failed to accurately simulate commercial operations.",
+      "criticism_quote": "If a media fill program fails to incorporate contamination risk factors and closely simulate actual drug product exposure, the state of process control and assurance of sterility cannot be accurately assessed."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Poor Practices in the Aseptic Processing Areas",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Poor practices were seen in ISO 5 areas: exposed skin such as the forehead, non-sterile tape on the filling line, and storage of machine tools and spare parts in the ISO 5 area.",
+      "firm_response": null,
+      "fda_criticism": "Response did not address lack of oversight of operators' aseptic practices or training insufficiencies, and the poor practices were not evaluated for impact on aseptic operations.",
+      "fda_requested": "A plan for appropriate aseptic practices and supervisory and QU oversight, plus a retrospective review of how poor technique may have affected sterility.",
+      "failure_quote": "we observed poor practices in ISO 5 areas during the aseptic processing of sterile drug products.",
+      "criticism_quote": "Your response is inadequate because it does not address the lack of oversight of the operators’ aseptic practices and evaluate the insufficiencies in their training."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Insufficient Personnel Monitoring",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate personnel monitoring",
+      "what_failed": "Personnel monitoring in the ISO 5 area was insufficient: sampling locations and the use of different plates for each hand were not scientifically justified, and no written gowning qualification procedure existed.",
+      "firm_response": null,
+      "fda_criticism": "Firm failed to conduct a retrospective review of its aseptic personnel monitoring practices.",
+      "fda_requested": "A retrospective review and risk assessment of how poor aseptic technique and cleanroom behavior may have affected sterility.",
+      "failure_quote": "The personnel monitoring for operators working in the ISO 5 area was not sufficient to assure sterility.",
+      "criticism_quote": "Your response is inadequate, as you fail to conduct a retrospective review of your aseptic personnel monitoring practices."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Equipment as a Route of Contamination",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic line design",
+      "what_failed": "The traditional filling line had manually intensive interventions and HEPA filter gaps of about 10 cm that appear to affect unidirectional airflow. Direct product contact equipment holding containers and closures was disinfected rather than sterilized.",
+      "firm_response": "Committed to converting the line to a restricted access barrier filling line.",
+      "fda_criticism": "Firm gave no detailed redesign plans and no risk assessment for products already released to the U.S. market.",
+      "fda_requested": "A comprehensive contamination hazard risk assessment, a remediation plan with timelines, and a CAPA plan for operations oversight of facilities and equipment.",
+      "failure_quote": "the HEPA filter layout leaves approximately 10-centimeter gaps due to overhead lights in between the filters that appear to affect unidirectional airflow.",
+      "criticism_quote": "However, you did not provide detailed plans for how you will redesign your filling line and conduct a risk assessment for products currently released to the U.S. Market."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Environmental Monitoring (EM)",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "EM locations in ISO 5 and ISO 7 areas lacked scientific justification and were not placed where aseptic operations occur; consistent contamination in ISO 7 plus manual interventions posed high risk.",
+      "firm_response": "Committed to repeating the EM risk assessment and trending EM data.",
+      "fda_criticism": "Response lacked plans for assessing the line after redesign; vigilant EM is essential to detect contamination hazards.",
+      "fda_requested": "An independent assessment of the EM program covering limits, sampling locations and frequencies, deviation investigations and trend analysis, with a comprehensive CAPA plan.",
+      "failure_quote": "The locations identified for EM in ISO 5 and ISO 7 areas lacked scientific justification and were not sufficiently located where the aseptic operations are taking place.",
+      "criticism_quote": "You commit to repeating the EM risk assessment and trending EM data but fail to include plans for how you will assess your line after redesign."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Visual Inspection",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate visual inspection",
+      "what_failed": "Post-fill visual inspection was insufficient: limited background, no individual defect limits, no AQL sample, no inspector training procedure, and a challenge kit that did not require identifying the correct defect.",
+      "firm_response": "Committed to evaluating the visual inspection program and replacing a redacted process with another.",
+      "fda_criticism": "Program should combine appropriate techniques to detect the wide range of defects, and firm gave no details on qualification, defect library, challenge kits, inspection protocols and training.",
+      "fda_requested": "A formalized 100% visual inspection program, a retrospective review of batches released without proper inspection, and visual inspection of retain samples for all distributed batches.",
+      "failure_quote": "Your post-fill visual inspection of aseptically filled drug products was insufficient to identify defects which may be present.",
+      "criticism_quote": "In addition, you fail to provide details regarding the qualification and creation of a defect library, challenge kits, appropriate inspection protocols"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.100"
+      ],
+      "failure_type": "missing written procedures",
+      "what_failed": "Critical processes had no written procedure (filling line set-up, interventions, personnel monitoring, decontamination of aseptic rooms), and cleaning procedures lacked detail.",
+      "firm_response": "Committed to writing procedures for the critical items.",
+      "fda_criticism": "Firm did not comprehensively review its quality system procedures or assess product impact of the missing procedures.",
+      "fda_requested": "A QU remediation assessment including whether procedures are robust and appropriate, and QU oversight throughout operations.",
+      "failure_quote": "Numerous written procedures were either missing or lacked sufficient detail to ensure consistent repeatability between operators.",
+      "criticism_quote": "you fail to perform a comprehensive review to ensure appropriate procedures are established and followed as part of your quality system."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate microbial investigation",
+      "what_failed": "A January 2024 viable air plate from the ISO 7 area showed significant Cladosporium mold, found in multiple facility areas, but no meaningful investigation of the trend was done.",
+      "firm_response": null,
+      "fda_criticism": "Firm did not commit to opening an investigation into this and other potentially adverse trends.",
+      "fda_requested": "An independent assessment of the investigation system for deviations, complaints, OOS results and failures, with a remediation action plan.",
+      "failure_quote": "a viable air monitoring plate dated January 22, 2024, had a significant microbial recovery for the ISO 7 area of Line (b)(4) , identified as Cladosporium , a mold.",
+      "criticism_quote": "Your response is inadequate as you did not commit to opening an investigation to examine this and other potentially adverse trends."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.198(a)"
+      ],
+      "failure_type": "inadequate complaint handling",
+      "what_failed": "Retain samples were not evaluated for sterility unless a distributor requested it, even for contamination-related complaints; sterility testing began only after the fourth complaint of burning or redness.",
+      "firm_response": "Committed to reviewing past complaints and updating the procedure.",
+      "fda_criticism": "Firm gave no details on how sterility and other testing would be built into complaint handling.",
+      "fda_requested": "An independent assessment of the system for investigating complaints and other discrepancies, with a detailed remediation plan.",
+      "failure_quote": "Retain samples are not always evaluated for sterility unless requested by your distributor, even when the complaint indicates potential contamination.",
+      "criticism_quote": "You commit to reviewing past complaints and updating your current procedure but fail to provide details for how you will incorporate testing"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The incoming raw material sampling and testing plan for a redacted high-risk component, susceptible to contamination with a redacted contaminant, was inadequate.",
+      "firm_response": "Committed to testing each container of every lot going forward.",
+      "fda_criticism": "Firm did not commit to testing finished products that previously used these raw materials to verify the contaminants are below specified levels.",
+      "fda_requested": "Test results from retains of high-risk component lots or finished batches, a risk assessment of in-date products, component testing descriptions, supplier qualification, and a material system review.",
+      "failure_quote": "Your incoming raw material sampling and testing plan for (b)(4) , which is a component at high-risk of contamination with (b)(4) , is inadequate.",
+      "criticism_quote": "While you commit to testing each container of every lot moving forward, you did not commit to testing of finished products that previously used these raw materials"
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate cleaning procedures",
+      "what_failed": "Cleaning procedures lacked detail, with operator variability in wiping technique, cloth reuse across areas, and uncleaned overhead light casings; disinfectant efficacy studies did not cover all filling line materials, and room decontamination validation was deficient.",
+      "firm_response": "Committed to a comprehensive review and assessment of cleaning and disinfection practices.",
+      "fda_criticism": "Firm did not investigate impact on U.S. market products, and a retrospective review limited to extraneous chromatographic peaks is insufficient.",
+      "fda_requested": "A CAPA plan based on a retrospective assessment of the cleaning and disinfection program, with timelines and a summary of lifecycle vulnerabilities.",
+      "failure_quote": "Your cleaning procedures lack sufficient detail to ensure repeatability between operators.",
+      "criticism_quote": "In addition, a retrospective review for only extraneous chromatographic peaks is not sufficient to determine if deficient cleaning practices contribute to finished product that does not meet established specifications."
+    }
+  ]
+}

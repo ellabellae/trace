@@ -1,0 +1,122 @@
+{
+  "slug": "advanced-pharmaceutical-technology-692576-03142025",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 8455,
+    "output_tokens": 4074
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "pre-sterilization bioburden not monitored",
+      "what_failed": "The firm relied on a redacted sterilization process for products purporting to be sterile without monitoring bioburden before sterilization. This is a repeat violation from the 2019 and 2021 inspections.",
+      "firm_response": "The firm said it plans to test for bioburden before release and will reject lots that fail endotoxin specifications.",
+      "fda_criticism": "The response gave no details of pre-sterilization bioburden testing, including the limits set and the steps to take if limits are exceeded. FDA also noted that sterility testing alone cannot justify batch release.",
+      "fda_requested": null,
+      "failure_quote": "For example, you relied on the (b)(4) sterilization process without monitoring pre-sterilization bioburden.",
+      "criticism_quote": "Your response is inadequate because you failed to include relevant details for pre-sterilization bioburden testing, including limits you have established, and the steps you will take in the event these limits are exceeded."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "environmental monitoring missing",
+      "what_failed": "The firm did not set up the environmental monitoring system its own SOP required, including monitoring frequency, to show its manufacturing areas were suitable for sterile drug production.",
+      "firm_response": "The firm said environmental monitoring is not required because its products are terminally sterilized by a redacted method. It said product made more than a redacted period earlier was tested for microbial content and showed no positive cultures.",
+      "fda_criticism": "Appropriate environmental conditions, including air quality, must be provided to protect products from microbiological contamination even when they are sterilized afterward. This minimizes sterilization challenges and the byproducts of excessive bioburden.",
+      "fda_requested": null,
+      "failure_quote": "In addition, you failed to establish an adequate system, as was required by your standard operating procedure (SOP), for monitoring environmental conditions (including the frequency performed) to ensure your manufacturing areas were suitable for sterile drug production.",
+      "criticism_quote": "appropriate environmental conditions for the manufacture of your drugs, including appropriate air quality, must be provided to protect products from microbiological contamination, even when (b)(4) sterilized, in order to minimize sterilization challenges and the byproducts of excessive bioburden."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.167(c)"
+      ],
+      "failure_type": "release rate testing inadequate",
+      "what_failed": "The firm had no adequate release or stability dissolution data to support its controlled-release and duration-of-effect claims. Drug products were released without appropriate determination of conformance to specifications.",
+      "firm_response": "The firm said it had estimated the therapeutic duration and will remove the redacted claims until adequate studies are performed.",
+      "fda_criticism": "The firm gave no retrospective assessment of U.S.-marketed products within expiry to identify and act on product quality or patient safety risks.",
+      "fda_requested": null,
+      "failure_quote": "Your release and stability data for dissolution does not provide data that drug (b)(4) . Drug products should not be released without appropriate determination of conformance to final specifications and intended use.",
+      "criticism_quote": "Your response is inadequate because you did not provide a retrospective assessment of your drug products on the U.S. market within expiry to identify and take appropriate action on any product quality or patient safety risks."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm increased the commercial batch size and released drug product without validating the process. This is a repeat violation from the 2019 and 2021 inspections.",
+      "firm_response": "The firm plans to revalidate its manufacturing processes and add more detailed production steps.",
+      "fda_criticism": "The firm gave no detailed plan or supporting documentation for adequately validating its production process.",
+      "fda_requested": null,
+      "failure_quote": "For example, you increased the commercial production batch size and released drug product without appropriate validation.",
+      "criticism_quote": "Your response is inadequate because you failed to provide a detailed plan or supportive documentation for adequately validating your drug production process."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "batch records lack process parameters",
+      "what_failed": "The firm's batch records did not include critical process parameters.",
+      "firm_response": "The firm plans to revalidate its manufacturing processes and add more detailed production steps.",
+      "fda_criticism": "The firm gave no detailed plan or supporting documentation for adequately validating its production process.",
+      "fda_requested": null,
+      "failure_quote": "You also failed to include critical process parameters in your batch records.",
+      "criticism_quote": "Your response is inadequate because you failed to provide a detailed plan or supportive documentation for adequately validating your drug production process."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Contract Testing Laboratories",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "contract lab method validation oversight",
+      "what_failed": "The quality unit did not make sure the contract laboratory completed the method validation protocol. The validation report did not identify the potential impurities named in the protocol, so the method's suitability to monitor all impurities was not assured.",
+      "firm_response": "The firm provided an impurity method, but it did not adequately identify and characterize the potential impurities of its drug products.",
+      "fda_criticism": "The method validation protocol should include all potential impurities, with scientific justification for which ones are included in the test method. The firm also did not commit to a retrospective assessment of marketed lots within expiry once new method validations are completed.",
+      "fda_requested": null,
+      "failure_quote": "For example, you failed to ensure your contract testing laboratory completed the method validation protocol for (b)(4) . The Method Validation Report did not identify potential impurities of (b)(4) referenced in the method validation protocol.",
+      "criticism_quote": "Your response is inadequate because the method validation protocol should include all potential impurities with the scientific justification for which ones would be included in the test method."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Contract Testing Laboratories",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "single-point dissolution unjustified",
+      "what_failed": "The contract lab ran dissolution at a single time point, with no scientific justification that one time point shows consistent drug absorption over an extended period.",
+      "firm_response": "The firm said the redacted label claims were removed.",
+      "fda_criticism": "The firm gave no sufficient scientific justification for the inadequate testing of its finished drug product.",
+      "fda_requested": null,
+      "failure_quote": "your contract testing laboratory was conducting a single dissolution test point for your drug products without scientific justification that a single time point demonstrates a consistent drug absorption over an extended period of time.",
+      "criticism_quote": "Your response is inadequate because you did not provide sufficient scientific justification to support inadequately testing your finished drug product."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Contract Manufacturing Organizations",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "contract manufacturer oversight inadequate",
+      "what_failed": "The firm received a batch of a sterile product from a contract manufacturer without performing a redacted evaluation. It had no adequate procedures to ensure the product met appropriate quality attributes. The CMO later failed to respond to FDA records requests and was placed on Import Alert 66-79.",
+      "firm_response": "The firm provided documentation identifying the CMO and documentation of an audit performed at that facility.",
+      "fda_criticism": "The quality unit did not ensure the drug product was manufactured in accordance with CGMP. FDA regards contractors as extensions of the manufacturer, and the firm remains responsible for the quality of its drugs.",
+      "fda_requested": null,
+      "failure_quote": "You received this drug product without performing an evaluation of (b)(4) . You do not have adequate procedures to ensure that the sterile (b)(4) produced for your firm met appropriate quality attributes.",
+      "criticism_quote": "Your response is inadequate because your QU did not ensure the drug product was manufactured in accordance with CGMP requirements."
+    }
+  ]
+}

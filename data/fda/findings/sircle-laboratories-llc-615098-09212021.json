@@ -1,0 +1,80 @@
+{
+  "slug": "sircle-laboratories-llc-615098-09212021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6467,
+    "output_tokens": 1883
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate CMO oversight",
+      "what_failed": "The quality unit lacked adequate oversight and controls over its contract manufacturers, leading to use of sub-standard CMOs that had received FDA actions for CGMP violations since 2017.",
+      "firm_response": "Stated it is developing procedures for the approval process for its CMOs.",
+      "fda_criticism": "Response inadequate because no retrospective review was done of the lack of QU oversight of CMOs and product distribution, which may affect identity, strength, quality and purity.",
+      "fda_requested": "A comprehensive assessment plan ensuring suppliers are qualified and oversight maintained, including supplier qualification, selection and management procedures and suitability of suppliers and requalification program (e.g., audit).",
+      "failure_quote": "Your QU lacked adequate oversight and controls for your CMOs, which led to your use of sub-standard CMOs.",
+      "criticism_quote": "Your response is inadequate because you did not conduct a retrospective review of the lack of QU oversight of your CMOs and product distribution which may impact the identity, strength, quality, and purity of your drug products."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "no batch release procedures",
+      "what_failed": "The firm had no adequate written responsibilities or procedures for reviewing batches made by its CMO and did not review production records for batch disposition as required by its quality agreement.",
+      "firm_response": "Confirmed it has no written procedure for release of drug products from CMOs and said it is developing procedures.",
+      "fda_criticism": "Response inadequate because it gave no details on what the procedures entail or how they will be applied.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the QU, including a complete final review of each batch before QU disposition and a retrospective review of all batches on the U.S. market and within expiry, with a summary report.",
+      "failure_quote": "Your firm failed to establish adequate written responsibilities and procedures for reviewing batches made by your CMO.",
+      "criticism_quote": "Your response is inadequate because you did not provide details on what these procedures entail or how they will be applied."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "change control not followed",
+      "what_failed": "Since March 2019 the firm changed its consumer complaint and recall procedures and approved labeling changes without following its change control procedure or justifying and documenting the changes.",
+      "firm_response": "Acknowledged it had not followed its change control procedure and provided change forms.",
+      "fda_criticism": "Response inadequate because the forms provided did not include an assessment of the impact of the changes, including changes to labeling materials.",
+      "fda_requested": "A comprehensive, independent assessment of the change management system, covering procedures ensuring changes are justified, reviewed and approved by the QU, and provisions for determining change effectiveness.",
+      "failure_quote": "Your QU failed to ensure your firm follows your change control procedure.",
+      "criticism_quote": "Your response is inadequate in that the forms provided did not include an assessment of the impact of the changes, including changes to your labeling materials."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.198(a)"
+      ],
+      "failure_type": "complaint procedure not followed",
+      "what_failed": "The complaint handling procedure assigned responsibilities to job titles (Drug Safety Specialist, Chief Scientific Officer) that did not exist at the firm, so it was not established and followed adequately.",
+      "firm_response": "Revised the procedure, replacing the non-existent titles with \"Chief Operating Officer.\"",
+      "fda_criticism": "Response inadequate because no evidence showed this individual follows the procedure and reviews complaints to determine whether they represent a serious and unexpected adverse drug event.",
+      "fda_requested": "A retrospective assessment of complaints that were or should have been shared with CMOs, a list of complaints from all sources including those received by CMOs, and procedures for sharing quality-related complaints with CMOs.",
+      "failure_quote": "During the inspection, these titles and staff positions did not exist at your firm.",
+      "criticism_quote": "Your response is inadequate because you did not provide evidence demonstrating that this individual follows the complaint handling procedure and performs reviews to determine whether a complaint represents a serious and unexpected adverse drug event."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.130"
+      ],
+      "failure_type": "inadequate label review procedure",
+      "what_failed": "The procedure for reviewing and approving labels did not require verification of all label elements such as storage conditions and dispensing volumes, nor comparison against an approved master or reference label.",
+      "firm_response": "Said it uses master labels and is revising its label review procedure by July 1, 2021.",
+      "fda_criticism": "Response inadequate: no evidence master or reference labels are used, no updated procedure provided, and no retrospective review ensuring appropriate labeling on products in distribution.",
+      "fda_requested": "A CAPA plan to improve labeling operations including label review and approval procedures and management oversight, plus an assessment of documentation systems and a CAPA plan to remediate documentation practices.",
+      "failure_quote": "For example, your procedure does not require the verification of all elements on the labels, such as storage conditions and dispensing volumes.",
+      "criticism_quote": "You did not provide evidence that your firm uses master or reference labels when reviewing and approving your drug product labels."
+    }
+  ]
+}

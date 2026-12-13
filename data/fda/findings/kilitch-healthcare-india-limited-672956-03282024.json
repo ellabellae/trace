@@ -1,0 +1,220 @@
+{
+  "slug": "kilitch-healthcare-india-limited-672956-03282024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 12059,
+    "output_tokens": 5213
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "insanitary facility conditions",
+      "what_failed": "The facility was in disrepair and poorly cleaned: residue near HEPA filters in the ISO 5 area, barefoot ungowned employees handling materials in an ISO 8 area, and visibly dirty RABS components used for filling line interventions.",
+      "firm_response": "Committed to replace the components surrounding the HEPA filtration system, retrain personnel on gowning, and implement a procedure for sterilizing RABS components.",
+      "fda_criticism": "The response did not evaluate or identify the residue or its source, did not assess the microbiological impact of improper gowning and unclean RABS components on classified areas, and did not address the potential impact on sterile products.",
+      "fda_requested": null,
+      "failure_quote": "Multiple barefoot employees in an ISO 8 area, without required gowning, including gloves, while handling materials being transferred into the ISO 7 manufacturing area.",
+      "criticism_quote": "you do not evaluate the microbiological impact that lack of proper gowning and unclean RABS (b)(4) has on your classified areas, such as ISO 5, ISO 7, and ISO 8."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Poor Practices in the Aseptic Processing Areas",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Operators in ISO 5 areas wiped filling line parts with cloth, leaned over open and filled bottles blocking unidirectional airflow, worked without goggles with exposed skin, and moved undisinfected component bags into ISO 5.",
+      "firm_response": null,
+      "fda_criticism": "The response did not address the lack of oversight of aseptic behaviors or whether initial training was sufficient, and the poor practices were not investigated for impact on sterile products and aseptic areas.",
+      "fda_requested": "A plan to ensure appropriate aseptic practices with supervisory and quality unit oversight, a retrospective risk assessment of the effect on product sterility, and an independent assessment of manufacturing design and microbiological hazards.",
+      "failure_quote": "Operators leaning over the filling line, including open and filled eye drop bottles, blocking unidirectional airflow.",
+      "criticism_quote": "Your response is inadequate because it does not address the lack of oversight for the operators’ aseptic behaviors and if the initial training received was sufficient."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Media Fill Program",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate media fill program",
+      "what_failed": "Media fills did not represent commercial operations; interventions were not documented in batch records, so intervention quantity and duration were unknown, and many routine interventions were not simulated or were under-represented.",
+      "firm_response": "Committed to document routine interventions during manufacturing.",
+      "fda_criticism": "The firm did not evaluate whether the interventions in its media fills represent routine production; without simulating contamination risk factors, process control and sterility assurance cannot be assessed.",
+      "fda_requested": "A retrospective review and risk assessment of how poor aseptic technique may have affected sterility, and an independent assessment of manufacturing design and microbiological hazards.",
+      "failure_quote": "It is your routine practice not to document interventions of the filling line in the manufacturing batch record during production.",
+      "criticism_quote": "you fail to evaluate the interventions used in your media fill program and whether they represent routine production."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Smoke Studies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Smoke studies did not demonstrate unidirectional airflow; turbulent airflow was seen in critical areas of the filling line, and videos omitted line set-up and interventions.",
+      "firm_response": "Committed to repeat smoke studies with defined set-up and interventions.",
+      "fda_criticism": "The commitment lacks detail on who performs and evaluates the studies, how interventions will be chosen, and how deficiencies will be addressed.",
+      "fda_requested": "An independent assessment of air quality, airflow, equipment placement and human interactions in the ISO 5 area, with remediation plans.",
+      "failure_quote": "Smoke studies performed by your firm are not adequate to show unidirectional airflow in the aseptic processing areas.",
+      "criticism_quote": "This is not adequate as you do not provide details such as who is performing and evaluating the smoke studies, how you will determine what interventions are included, and how you will address potential deficiencies."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "fabricated monitoring results",
+      "what_failed": "Required environmental and personnel monitoring samples were not taken, and staff routinely fabricated results for samples never taken or altered failing results.",
+      "firm_response": "Stated a new checklist and oversight procedure would be implemented, including a lab QU checklist.",
+      "fda_criticism": "The response did not address the data integrity issues, lacked a holistic review of data recording practices, and a checklist is inadequate to ensure contemporaneous records.",
+      "fda_requested": "An independent assessment of laboratory practices and systems with a remediation plan, and a comprehensive data integrity investigation, risk assessment and global CAPA.",
+      "failure_quote": "Interviews with microbiology laboratory staff and management confirmed that it is your routine practice to fabricate results for samples that were never taken or to alter results for samples that would otherwise fail to meet established specifications.",
+      "criticism_quote": "This response is not adequate as it does not address the data integrity issues that were identified by FDA."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "non-contemporaneous batch records",
+      "what_failed": "Environmental monitoring batch record data for a March 2023 batch was blank in October 2023 and later provided filled in with March 2023 dates, times and signatures.",
+      "firm_response": "Stated a new checklist and oversight procedure would be implemented.",
+      "fda_criticism": "A lab QU checklist is not adequate to ensure contemporaneous completion of laboratory records, and no holistic review of data recording was done.",
+      "fda_requested": "A comprehensive investigation into data record inaccuracies, including non-contemporaneous completion, with interviews and a retrospective evaluation.",
+      "failure_quote": "When the record was later provided on October 19, 2023, the record was filled out with times, signatures, and dates in March 2023.",
+      "criticism_quote": "Further, your corrective action and preventive action (CAPA) of adding a laboratory quality unit (QU) checklist for microbiologist tasks is not adequate to ensure contemporaneous completion of laboratory records."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "falsified action limit excursions",
+      "what_failed": "The firm claimed no action limit excursion had been documented before the inspection, yet investigators observed 15 ISO 5, 13 personnel, and 5 ISO 7 action level excursions; laboratory technicians falsified this data.",
+      "firm_response": "Stated a new checklist and oversight procedure would be implemented.",
+      "fda_criticism": "The response does not address the identified data integrity issues or include a holistic review of data recording practices.",
+      "fda_requested": "A comprehensive data integrity investigation, risk assessment of patient impact, and global CAPA plan.",
+      "failure_quote": "Laboratory technicians falsified this data which is critical to maintaining an ongoing state of control in your aseptic processing facility.",
+      "criticism_quote": "In addition, your response does not include a holistic review of data recording practices at your facility."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Environmental Monitoring Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "unjustified EM sampling locations",
+      "what_failed": "EM locations in critical areas lacked scientific justification, and the swab SOP described vague locations without ensuring consistent sampling; no justification was provided when requested.",
+      "firm_response": null,
+      "fda_criticism": "The response did not include a risk-based scientific study to determine sampling locations.",
+      "fda_requested": "An independent assessment of the EM program, including limits, frequencies, deviation investigation and trending, with a CAPA plan.",
+      "failure_quote": "Locations selected for EM in critical areas such as the ISO 5 aseptic processing line, do not have scientific justification to support the chosen locations.",
+      "criticism_quote": "Your response is inadequate as you do not include a risk based, scientific study to determine sampling locations for your environmental monitoring."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Environmental Monitoring Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate monitoring materials",
+      "what_failed": "Monitoring media lacked a neutralizing agent, operators sprayed a redacted agent near open plates, and plates had desiccated, cracked media.",
+      "firm_response": null,
+      "fda_criticism": "The firm failed to evaluate how growth media and plate deficiencies affect products and the state of control for microbial contamination.",
+      "fda_requested": "An independent assessment of the EM program and a comprehensive CAPA plan.",
+      "failure_quote": "The media used does not contain a neutralizing agent and operators were observed spraying (b)(4) near open plates.",
+      "criticism_quote": "In addition, you failed to evaluate how the growth media and plate deficiencies potentially impact your drug products and facility’s state of control for microbial contamination."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Facility Maintenance Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "facility disrepair",
+      "what_failed": "Components around ISO 5 HEPA filters were detached, allowing ISO 7 air into ISO 5; a hose sat in a bucket of stagnant water at a leaking purified water point; and a room's ceiling had peeling paint, stains and residue.",
+      "firm_response": null,
+      "fda_criticism": "The firm failed to consider that persistently deficient environmental controls leave no meaningful retrospective data to support sterility assurance.",
+      "fda_requested": "A CAPA plan for operations management oversight of facilities and equipment, including repairs, preventive maintenance and upgrades.",
+      "failure_quote": "Hose connected to a leaking purified water use point was submerged in a bucket of stagnant water.",
+      "criticism_quote": "Your response is inadequate as you failed to consider that persistently deficient environmental controls (e.g., poor design of processing lines, lack of data integrity, and insufficient environmental monitoring) provide a fundamental lack of meaningful retrospective data to support sterility assurance."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "change control not followed",
+      "what_failed": "The firm made eye drops with a non-pharmaceutical grade redacted preservative, then repeated process validation with pharmaceutical grade material without opening a change control or assessing risk for product already on the US market.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not review all formulations to ensure USP grade materials are used when required and change controls opened when required.",
+      "fda_requested": "A QU assessment and remediation plan, and an independent assessment of the change management system.",
+      "failure_quote": "you proceeded to repeat process validation without opening a change control per SOP KHIL/RB/QA/016/-R07, “Change Control.”",
+      "criticism_quote": "You failed to review all formulations to ensure that when required, United States Pharmacopeia (USP) grade materials are used to manufacture drug products for the U.S. market and that change controls are opened when required by your procedure."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "release before process validation",
+      "what_failed": "The QU released batches of an eye drop product before process validation was completed, contrary to its SOP, because of a customer request.",
+      "firm_response": "Updated procedures.",
+      "fda_criticism": "Procedural updates do not address the QU disregarding the earlier SOP to release product without completed process validation.",
+      "fda_requested": "A QU assessment and remediation plan with batch review before disposition.",
+      "failure_quote": "Your QU stated that due to a customer request they released the product for distribution before the studies were completed (21 CFR 100(a)).",
+      "criticism_quote": "Procedural updates are not sufficient to address the QU disregarding what was written in the previous version of the SOP to release product without completed process validation."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.166(b)"
+      ],
+      "failure_type": "inadequate stability data",
+      "what_failed": "An eye drop product was released with an expiration date supported by only three months of accelerated stability data.",
+      "firm_response": null,
+      "fda_criticism": "The response did not include a review of expiration dates and supporting stability data.",
+      "fda_requested": null,
+      "failure_quote": "was released with a (b)(4) expiration date based on only three months of accelerated stability data.",
+      "criticism_quote": "A review of expiration dates and the stability data that support them was not included as part of your response."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.84"
+      ],
+      "failure_type": "unrepresentative DEG/EG sampling",
+      "what_failed": "For repeated receipts of the same vendor lot of polyethylene glycol, only the first shipment was sampled and tested for DEG and EG.",
+      "firm_response": null,
+      "fda_criticism": "The corrective action plan lacked a plan to test all raw material and finished product lots for acceptable DEG and EG levels.",
+      "fda_requested": "DEG and EG results from retains of all high-risk components within 30 days, a risk assessment of in-expiry products, and a description of component testing and supplier qualification.",
+      "failure_quote": "Subsequent shipments with the same vendor lot are not sampled and tested for DEG and EG (21 CFR 211.84).",
+      "criticism_quote": "A plan for testing to verify that DEG and EG was at acceptable levels in all lots of raw materials and finished drug products was not included as part of your corrective action plan."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delay in Drug Product Recall",
+      "rules_cited": [],
+      "failure_type": "delayed product recall",
+      "what_failed": "After FDA recommended recalling all in-expiry drug products on October 25, 2023, the firm did not initiate a recall until November 15, 2023, about three weeks later, despite repeated FDA attempts to obtain its decision.",
+      "firm_response": null,
+      "fda_criticism": "FDA had recommended recall due to insanitary conditions and egregious violations and had to issue its own public announcement.",
+      "fda_requested": null,
+      "failure_quote": "Despite numerous attempts by the Agency to obtain your recall decision, your firm did not initiate a recall until November 15, 2023",
+      "criticism_quote": "we recommended that you recall all drug products within expiry due to the insanitary conditions at your facility and other egregious violations, as described in this letter."
+    }
+  ]
+}

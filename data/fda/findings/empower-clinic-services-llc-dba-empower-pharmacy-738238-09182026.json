@@ -1,0 +1,108 @@
+{
+  "slug": "empower-clinic-services-llc-dba-empower-pharmacy-738238-09182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8630,
+    "output_tokens": 1943
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "The firm did not perform adequate smoke studies under dynamic conditions to show unidirectional airflow in the ISO 5 area where sterile products are made.",
+      "firm_response": "The firm said a smoke study under Rev. 005 was executed March 30 - April 3, 2026, but it remains in post-execution review.",
+      "fda_criticism": "FDA could not evaluate the corrective action because the April 2026 study was not finalized and no final summary report was provided.",
+      "fda_requested": "Provide the finalized smoke study report and supporting documentation, and an explanation of steps taken to address the violation.",
+      "failure_quote": "Your firm failed to perform adequate smoke studies under dynamic conditions to demonstrate unidirectional airflow within the ISO 5 area.",
+      "criticism_quote": "It is unclear whether your firm has completed the post-execution review, as no final formal summary report has been provided."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "media fill inadequate",
+      "what_failed": "Media fills were not performed under the most challenging or stressful conditions, so there is no assurance that the firm can aseptically produce drugs.",
+      "firm_response": "The firm submitted a January 2026 media fill summary stating no contamination was seen in any vials after 14-day incubation, confirming sterility assurance.",
+      "fda_criticism": "The summary report did not match the vial counts in the media fill records, some vials had no records, entries were labeled 'N/A' without explanation, and results were transcribed onto a different form without an audit trail, so the no-contamination claim cannot be supported.",
+      "fda_requested": "Provide an explanation of each step taken to prevent recurrence, with copies of related documentation.",
+      "failure_quote": "Your media fills were not performed under the most challenging or stressful conditions.",
+      "criticism_quote": "The summary report claims all vials were inspected and none showed contamination; however, based on the information provided the claim cannot be supported if records do not clearly demonstrate that all vials were accounted for and inspected."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "CGMP violations (ineligible drug products)",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "aseptic equipment maintenance",
+      "what_failed": "The firm lacked an adequate system for maintaining equipment used to control aseptic conditions.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish an adequate system for maintaining equipment used to control the aseptic conditions (21 CFR 211.42(c)(10)(vi)).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "CGMP violations (ineligible drug products)",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic procedures lacking validation",
+      "what_failed": "The firm did not establish and follow written procedures to prevent microbial contamination of sterile products, including validation of aseptic and sterilization processes.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish and follow appropriate written procedures that are designed to prevent microbiological contamination of drug products purporting to be sterile, and that include validation of all aseptic and sterilization processes (21 CFR 211.113(b)).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "CGMP violations (ineligible drug products)",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit failure",
+      "what_failed": "The quality control unit failed to ensure that drug products complied with CGMP and met specifications for identity, strength, quality, and purity.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm’s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "CGMP violations (ineligible drug products)",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "environmental monitoring inadequate",
+      "what_failed": "The firm lacked an adequate system for monitoring environmental conditions in aseptic processing areas.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish an adequate system for monitoring environmental conditions in aseptic processing areas (21 CFR 211.42(c)(10)(iv)).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 5,
+      "section_heading": "CGMP violations (ineligible drug products)",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "production procedures inadequate",
+      "what_failed": "The firm lacked adequate written production and process control procedures to assure identity, strength, quality, and purity of its drug products.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish adequate written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "criticism_quote": null
+    }
+  ]
+}

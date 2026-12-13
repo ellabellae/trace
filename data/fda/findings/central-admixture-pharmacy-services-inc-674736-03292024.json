@@ -1,0 +1,52 @@
+{
+  "slug": "central-admixture-pharmacy-services-inc-674736-03292024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5594,
+    "output_tokens": 1189
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate contamination investigation",
+      "what_failed": "Microbial contamination was recovered in the ISO 5 aseptic processing area, but the firm did not adequately evaluate the product or take appropriate corrective action.",
+      "firm_response": "Firm responded on April 20, 2023 with updates and voluntarily recalled all sterile drug products within expiry on April 28, 2023 due to lack of sterility assurance.",
+      "fda_criticism": "The written procedure does not appear to ensure a thorough investigation with corrective and preventive actions each time action level contamination is recovered in a classified area, and no current environmental and personnel monitoring results were provided.",
+      "fda_requested": null,
+      "failure_quote": "the investigator observed that you did not perform adequate product evaluation and take appropriate corrective action after microbial contamination was recovered within the ISO 5 aseptic processing area.",
+      "criticism_quote": "This procedure does not appear to adequately ensure a thorough investigation, that includes implementation of appropriate corrective and preventive actions, will be performed each time action level microbial contamination is recovered within a classified area."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate failure investigations",
+      "what_failed": "The firm failed to thoroughly investigate unexplained discrepancies or failures of a batch or its components to meet specifications, whether or not the batch was distributed.",
+      "firm_response": "Firm responded on April 20, 2023 and later; its procedure SOP-CAPS-4000582 documents action level results on forms, with investigations documented 'as appropriate'.",
+      "fda_criticism": "The procedure does not appear to ensure a thorough investigation with corrective and preventive actions every time action level contamination is recovered, and no current monitoring results were provided.",
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "criticism_quote": "This procedure does not appear to adequately ensure a thorough investigation, that includes implementation of appropriate corrective and preventive actions, will be performed each time action level microbial contamination is recovered within a classified area."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "inadequate laboratory controls",
+      "what_failed": "The firm failed to establish scientifically sound laboratory controls, including specifications, sampling plans and test procedures, to assure products conform to appropriate standards. The letter points to the rapid sterility test method as an example.",
+      "firm_response": null,
+      "fda_criticism": "The firm has not further evaluated or provided data showing its rapid sterility test method is suitable for its intended purpose, so there is no assurance it gives valid results before release of each lot.",
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform",
+      "criticism_quote": "Therefore, there is no assurance that your rapid sterility test method is able to provide valid results prior to release of each drug product lot."
+    }
+  ]
+}

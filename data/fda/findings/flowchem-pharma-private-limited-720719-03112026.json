@@ -1,0 +1,94 @@
+{
+  "slug": "flowchem-pharma-private-limited-720719-03112026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7183,
+    "output_tokens": 2381
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Non-dedicated process equipment had unidentified residue, apparent rust and unidentified liquids on product contact surfaces yet was marked cleaned and ready for use. Containers were also discolored and scratched.",
+      "firm_response": "Firm said it cleaned equipment, updated cleaning and maintenance procedures, and committed to using a redacted type of storage.",
+      "fda_criticism": "Response did not comprehensively address cleaning and maintenance deficiencies or a proactive system, and no assessment was done of residues and liquids in equipment identified as clean.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment; independent retrospective assessment of cleaning effectiveness including residue identity and possible release of cross-contaminated product; CAPA plan with remediation and timelines for the cleaning program.",
+      "failure_quote": "FDA documented an unidentified (b)(4) residue, apparent rust, and unidentified liquids inside or on product contact surfaces of various non-dedicated process equipment used in the production of (b)(4) .",
+      "criticism_quote": "Your response is inadequate in that it fails to comprehensively address cleaning and maintenance deficiencies or how you will attempt to develop any system to proactively address these issues."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "improper material storage",
+      "what_failed": "Bags of raw material containing API were stored outside, open and exposed, next to apparent construction activity.",
+      "firm_response": "Firm said it moved the storage location of a redacted material and developed a new procedure for preparing solutions in a redacted vessel rather than open barrels.",
+      "fda_criticism": "Response did not describe current storage conditions, evaluate storage practices, say whether materials remain stored outside, identify the contamination source, or show materials were not adversely affected.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment; plans to provide sufficient space for orderly storage and protection from environmental elements.",
+      "failure_quote": "For example, you stored bags of raw materials outside your facility without adequate protection. Our investigators observed multiple bags of material, containing API, that were open and exposed to the environment.",
+      "criticism_quote": "Your response is inadequate in that your response fails to identify or provide a comprehensive description of the current storage conditions of materials."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "contaminated solution preparation",
+      "what_failed": "A freshly prepared solution of a redacted material was visibly contaminated with unidentified brown particulate matter on the surface; it was prepared in open barrels.",
+      "firm_response": "Firm said it developed a new procedure for preparing the solutions in a redacted vessel rather than open barrels.",
+      "fda_criticism": "Response failed to identify the source of the contamination observed or provide evidence that materials were not adversely affected.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment; plans for adequate storage and protection of materials.",
+      "failure_quote": "Moreover, when your firm prepared a fresh solution of (b)(4) , our investigators observed that it was visibly contaminated with unidentified brown particulate matter on the surface.",
+      "criticism_quote": "Additionally, your response fails to identify the source of the contamination observed or provide any evidence that improperly stored materials were not adversely affected by their storage conditions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unvalidated impurity method",
+      "what_failed": "The firm did not validate its organic impurities test method for an API and had no specification for those impurities. Chromatograms showed unknown, unintegrated, unquantified peaks not considered in release decisions.",
+      "firm_response": "Firm said it manufactured to the USP monograph and so did not test impurities, that it synthesized potential impurities, and that it would develop and validate an organic impurities method.",
+      "fda_criticism": "Establishing an impurity profile is expected under CGMP, and the response did not show released batches meet the related substances specification given unknown impurities in the retrospective analysis.",
+      "fda_requested": "Independent laboratory assessment and remediation plan; retrospective review of lots released without impurity testing; plan for risks of out-of-specification lots including recalls; release specifications and methods; improved impurity evaluation procedures; risk assessments; corrective actions for impurity limits.",
+      "failure_quote": "For example, you did not validate your method for testing for organic impurities in (b)(4) API, nor did you have a specification for these impurities.",
+      "criticism_quote": "This is unacceptable, as establishing an impurity profile for your API is expected under CGMP."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "reference standard not qualified",
+      "what_failed": "The firm did not determine the suitability of secondary reference standards against a primary standard and kept using a 2021 standard never qualified against an official reference standard.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies, with a remediation plan.",
+      "failure_quote": "For example, you continued to use your 2021 standard for (b)(4) that was never qualified against an official reference standard.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not run identity tests on each raw material lot and relied on supplier COAs without qualifying the suppliers. It accepted one raw material with no identity testing or vendor qualification and had no procedure for raw material specifications.",
+      "firm_response": "Firm said it would qualify a new vendor for a redacted material and develop a new procedure for setting raw material specifications.",
+      "fda_criticism": "Response did not include a retrospective analysis of materials accepted on COAs alone or address the practice of accepting materials solely on COAs; without testing there is no scientific evidence materials meet specifications.",
+      "fda_requested": "Independent review of the material system and supplier qualification; CAPA to remediate vendor qualification; specifications and justification; description of lot testing and COA reliability validation; summary of COA reliability test results and SOP.",
+      "failure_quote": "You failed to conduct an identity test on each lot of raw material used in the manufacture of your API. You instead relied on the certificates of analysis (COAs) from your supplier without adequately qualifying them.",
+      "criticism_quote": "Your response is inadequate in that it fails to perform a retrospective analysis of materials that you accepted solely based on COAs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "kellin-chemicals-co-ltd-716228-zhangjiagang",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 3093,
+    "output_tokens": 10
+  },
+  "findings": []
+}

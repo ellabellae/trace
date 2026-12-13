@@ -1,0 +1,84 @@
+{
+  "slug": "brigham-and-womens-hospital-inc-623476-04112022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7741,
+    "output_tokens": 2224
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Facility Suitability",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "facility water infiltration contamination",
+      "what_failed": "Repeated water infiltrations in and around the uncontrolled Technical Corridor above and behind aseptic equipment, plus an actively leaking overhead pipe, led to fungal recoveries in ISO 5 areas and a loss of environmental control.",
+      "firm_response": "Stated that engineering conducted emergency remediations for each infiltration and the facility returned to a state of control in November 2020, but halted further remediation in favor of a comprehensive repair project due February 2022 while continuing PET manufacturing.",
+      "fda_criticism": "Response did not include a sufficient plan to ensure the facility is robustly designed and maintained, did not explain added steps to prevent contamination during ongoing manufacturing and remediation, and did not discuss proactively assessing the Technical Corridor.",
+      "fda_requested": "Comprehensive independent risk assessment of contamination hazards, detailed remediation plan with timelines, evaluation of state of control during remediation, EM results outside limits since November 2020, CAPA for facilities oversight, facility walkthrough procedures, and facility qualifications, media fills and smoke studies.",
+      "failure_quote": "From about July 1, 2020 through October 1, 2020, your facility experienced a series of water infiltrations in and around your Technical Corridor.",
+      "criticism_quote": "Your response is inadequate because you did not include a sufficient plan for ensuring that your facility is robustly designed and maintained."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Equipment",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "ISO 5 microbial recoveries, disinfection",
+      "what_failed": "From June to November 2020 EM repeatedly recovered microorganisms, including fungi, in ISO 5 and adjacent ISO 7 areas while batches were made. The firm used inadequate sporicidal contact time, and an operator inserted head and torso into the biological safety cabinet during disinfection.",
+      "firm_response": "Acknowledged it failed to apply the appropriate minimum contact time for the sporicidal disinfectant in ISO 5 areas.",
+      "fda_criticism": "Response did not sufficiently address the ISO 5 decontamination program, such as increasing disinfection frequency or more comprehensive application of disinfectants to all surfaces.",
+      "fda_requested": "Evaluation of whether cleaning and disinfecting methods in all classified areas are effective, risk assessment of human interactions in ISO 5, and investigations into all batches with potential microbial contamination.",
+      "failure_quote": "From June 29, 2020 to November 25, 2020, your EM program repeatedly recovered microorganisms, including several fungal organisms, from your facility’s ISO 5 areas.",
+      "criticism_quote": "Your response also failed to sufficiently address your ISO 5 decontamination program to improve its robustness such as assessing the potential for increasing disinfection frequency,"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Equipment",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "media fill requalification lapse",
+      "what_failed": "Operators were not all qualified through media fills within established requalification periods, a repeat issue from the 2019 inspection.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Facility qualifications and media fills, and a plan to ensure staff adhere to established procedures.",
+      "failure_quote": "you failed to ensure all operators completed their media fill qualifications within your established requalification periods, which is a repeat issue from your 2019 inspection.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Equipment",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "EM excursions not investigated",
+      "what_failed": "The firm did not follow its procedures to investigate each ISO 5 EM result exceeding action level for product impact, root cause, and effective CAPA.",
+      "firm_response": "Acknowledged the need to investigate each quality event and revised its Quality Management Systems SOP to reinforce investigation and reporting of quality events.",
+      "fda_criticism": "Response is inadequate because it did not describe why established procedures were not followed or how consistent future adherence would be assured.",
+      "fda_requested": "Complete investigations into all batches with potential microbial contamination with root causes, a list of EM results outside limits, and a plan to ensure staff adhere to procedures.",
+      "failure_quote": "Finally, you failed to adequately follow your procedures to investigate each ISO 5 EM result exceeding action level to determine product impact, identify root causes, and to implement effective corrective actions and preventive actions (CAPA).",
+      "criticism_quote": "Your response is inadequate because you did not describe why you failed to follow your established procedures nor indicate how you intend to assure that your written procedures will be consistently followed in the future."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.20(d)"
+      ],
+      "failure_type": "endotoxin OOS inadequately investigated",
+      "what_failed": "A [13N]-Ammonia batch with an OOS endotoxin result of 30.7 EU/mL was invalidated and released on passing retests without adequate investigation. The firm did not test the initial reagent bottle, did not clearly identify laboratory error, identified no CAPA, and did not extend the investigation to manufacturing causes.",
+      "firm_response": "Revised its Quality Management System SOP to include OOS guidance concepts and standardized reporting format.",
+      "fda_criticism": "No retrospective evaluation of OOS endotoxin results was provided, and it is unclear whether the Pyrogen Testing SOP was revised; it still allows retesting until passing results without limiting retests.",
+      "fda_requested": "Retrospective review of all invalidated OOS results with report, and comprehensive review and remediation plan for OOS investigation systems, including quality unit oversight and investigation of manufacturing causes.",
+      "failure_quote": "You invalidated the OOS result without conducting an adequate investigation for potential sources of contamination, and concluded that “concerns with (b)(4) were confirmed using a new bottle of (b)(4) ”.",
+      "criticism_quote": "However, your response is inadequate because you did not provide a retrospective evaluation of OOS endotoxin testing results."
+    }
+  ]
+}

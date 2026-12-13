@@ -1,0 +1,94 @@
+{
+  "slug": "curia-new-york-inc-728790-09182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7900,
+    "output_tokens": 2856
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unexplained trial injections",
+      "what_failed": "On HPLC 49 on January 14, 2026, four unexplained trial injections were made under the Developer role. They could not be traced to any product, sample or analysis, and the lab notebook did not mention them or give a rationale.",
+      "firm_response": "The firm attributed the injections to testing of redacted swab samples. It said they were part of troubleshooting with no impact. Its retrospective review found nine injections lacking justification that need further investigation. The firm stopped trial injections, removed the Developer role in Empower, and committed to a further retrospective assessment.",
+      "fda_criticism": "The response did not investigate all unexplained injections to determine CGMP risk. It also did not explain why analysts used the Developer role for these injections.",
+      "fda_requested": "A comprehensive, independent investigation report for all trial injections showing they were not sample injections, with impact on distributed API if any were sample injections. Also an independent data-integrity assessment of all computerized systems at all facilities.",
+      "failure_quote": "Our investigators found chromatograms for testing that was performed on January 14, 2026, on chromatography equipment HPLC 49, which showed four unexplained trial injections that were injected under the “Developer” role.",
+      "criticism_quote": "Your response is inadequate because it does not include an investigation of all unexplained injections performed to determine the associated CGMP risk, and because it does not provide an explanation of why these trial injections were performed by analysts using the “Developer” role."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unexplained trial injections",
+      "what_failed": "Two unexplained injections were made on UPLC 57 on February 1, 2026 under the Developer role. The lab notebook cited for the swab testing did not document them.",
+      "firm_response": "The firm said the injections were a troubleshooting exercise assisted by the QC supervisor and had no impact. Its retrospective review found nine injections lacking justification. It stopped trial injections and removed the Developer role.",
+      "fda_criticism": "The response did not investigate all unexplained injections to determine CGMP risk. It also did not explain why analysts used the Developer role.",
+      "fda_requested": "A comprehensive, independent investigation report for all trial injections showing they were not sample injections, with impact on distributed API if any were sample injections. Also an independent data-integrity assessment of all computerized systems at all facilities.",
+      "failure_quote": "Your analyst conducted testing that showed two unexplained injections on February 1, 2026, on chromatography equipment UPLC 57, using the “Developer” role.",
+      "criticism_quote": "Your response is inadequate because it does not include an investigation of all unexplained injections performed to determine the associated CGMP risk, and because it does not provide an explanation of why these trial injections were performed by analysts using the “Developer” role."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "original records in shred bins",
+      "what_failed": "Original laboratory records, including a pH meter printout, a balance printout slip and signed data review checklists, were found in laboratory shred bins. The firm could not identify who generated or discarded them or tie them to batches.",
+      "firm_response": "The firm said the impact was negligible. It updated SOP-RLS-000346 to require instrument logbooks, and moved the shred bins under quality unit control.",
+      "fda_criticism": "The response lacked evidence for the negligible-impact conclusion, since the records could not be attributed to defined tests. The quality unit did not investigate why records were discarded, and the full scope of the traceability gap was not addressed.",
+      "fda_requested": "Determine how long shred bin disposal of GMP documents has occurred. Assess the effect of missing instrument-use logbooks, the scope of records destroyed before the inspection, and the contents of all shred bins. Also provide a broader data-integrity assessment, risk assessment and global CAPA plan.",
+      "failure_quote": "On January 29, 2026, our FDA investigator observed original laboratory records inside the shred bins maintained in your laboratory.",
+      "criticism_quote": "Without attribution of the discarded records to defined test analyses, the conclusion of negligible impact lacks an adequate evidentiary basis."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "review of photocopied records",
+      "what_failed": "Many photocopies of laboratory notebook pages documenting CGMP activities were found in the shred bin. Reviewers checked photocopies rather than original records and signed off on the original notebooks without verifying changes to the underlying data.",
+      "firm_response": "The firm acknowledged that photocopy review directly violated SOP-RLS-000456.",
+      "fda_criticism": "The quality unit did not ensure records were retained under RLS-SOP-PW-0047 or implement controls to ensure data integrity.",
+      "fda_requested": "A broader data-integrity assessment including a retrospective review of QC laboratory operations. Also an investigation of data inaccuracies, a risk assessment and a global CAPA plan.",
+      "failure_quote": "Your laboratory personnel reviewed photocopies of the original data rather than the original records, and subsequently they signed off on the original analyst notebooks without verifying any changes to the underlying data.",
+      "criticism_quote": "Your quality unit failed to ensure that all production control records were retained in accordance with this established procedure and failed to implement adequate controls to ensure the integrity of data generated at your facility."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete shred bin review",
+      "what_failed": "The firm's review of shred bin contents did not cover all bins found at inspection. One bin was left out of the summary report without explanation. Bin contents are collected by a third-party for off-site destruction, so the scope of previously destroyed material is unknown.",
+      "firm_response": "The firm removed shred bins from the locations and moved them under quality unit control. Its protocol Review of Shred Bin Contents produced a summary report.",
+      "fda_criticism": "The response is inadequate because the shred bin review does not appear to analyze all bins, one was omitted without explanation, and the firm cannot determine the scope of prior destruction.",
+      "fda_requested": "A retrospective assessment of records that may have been improperly destroyed, since bins were collected with no QA review. Also the final investigation reports on documents in all shred bins, with classification, product effect and deviations.",
+      "failure_quote": "Your protocol “Review of Shred Bin Contents” identified a bin that was not included in your summary report and did not provide an explanation for this omission.",
+      "criticism_quote": "Your review of shred bin data appears not to include an analysis of the contents of all the shred bins identified during the inspection."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "shared login credentials",
+      "what_failed": "A laboratory analyst used another analyst's login credentials on a computerized system with unique usernames and passwords to perform calibrations and sample testing. The quality system did not detect or prevent repeated occurrences.",
+      "firm_response": "The firm acknowledged that SOP-RLS-000438 prohibited credential sharing. Its retrospective review under Protocol RQA-P-0560 covered 12 stand-alone instruments from February 10, 2025 through February 4, 2026.",
+      "fda_criticism": "The review did not cover all computerized equipment requiring credentials and did not evaluate discrepancies outside the review period.",
+      "fda_requested": "A retrospective review of all computerized equipment at all facilities and the products tested on it, limited to distributed products in expiry on the U.S. market. Also an independent three-year assessment of GMP-integrated systems, a global CAPA plan for ALCOA records, and an independent assessment of laboratory practices.",
+      "failure_quote": "Despite this control, your laboratory analyst used another analyst's login credentials to conduct (b)(4) calibrations and to perform (b)(4) -sample testing.",
+      "criticism_quote": "This review does not encompass all computerized equipment requiring username and password access, nor does it evaluate discrepancies beyond the stated review period."
+    }
+  ]
+}

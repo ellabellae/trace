@@ -1,0 +1,66 @@
+{
+  "slug": "sichuan-deebio-pharmaceutical-co-ltd-669808-02052024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5438,
+    "output_tokens": 1586
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "non-contemporaneous microbiology data recording",
+      "what_failed": "Microbiological plates supporting API production were not read and recorded at the time of testing. Plates were found in a waste bin, and QC staff admitted relying on memory instead of writing results down.",
+      "firm_response": "The firm acknowledged that an employee autoclaved and disposed of the test plates before recording results. It committed to process improvements, retraining, and independent verification of compliance before distribution to the US.",
+      "fda_criticism": "The response is inadequate because it gives no details of a retrospective review of all documentation practices and data records supporting the API distributed to the U.S. market.",
+      "fda_requested": "A complete assessment of documentation systems with a CAPA plan. A comprehensive investigation into the extent of data inaccuracies, including a review of data for drugs sent to the US. A current risk assessment of the effects on drug quality. A management strategy with a global CAPA plan.",
+      "failure_quote": "numerous microbiological plates supporting (b)(4) , USP API production operations were not read and recorded contemporaneously.",
+      "criticism_quote": "Your response is inadequate as you fail to provide details of a retrospective review of all your documentation practices and data records supporting (b)(4) , USP API distributed to the U.S. market."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "deviations in testing not investigated",
+      "what_failed": "The quality unit did not confirm that deviations in testing methods were investigated and resolved.",
+      "firm_response": "The firm acknowledged deficiencies in its investigations and document control. It committed to process improvements, retraining, and third-party oversight.",
+      "fda_criticism": "The response is inadequate because the firm did not perform a sufficient retrospective review of investigations and data retention deficiencies.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has the authority and resources to function. It should cover whether procedures are robust, QU oversight, complete batch review before disposition, and oversight and approval of investigations.",
+      "failure_quote": "Confirm deviations in testing methods were investigated and resolved.",
+      "criticism_quote": "Your response is inadequate as you fail to perform a sufficient retrospective review of investigations and data retention deficiencies."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "document control and record retention",
+      "what_failed": "The quality unit did not ensure adequate document control and retention of printouts and electronic records for all testing of the API.",
+      "firm_response": "The firm acknowledged deficiencies in its investigations and document control. It committed to process improvements, retraining, and third-party oversight.",
+      "fda_criticism": "The response is inadequate because the firm did not perform a sufficient retrospective review of investigations and data retention deficiencies.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has the authority and resources to function. It should cover whether procedures are robust, QU oversight, complete batch review before disposition, and oversight and approval of investigations.",
+      "failure_quote": "Ensure adequate document control and retention of printouts and electronic records for all (b)(4) , USP API testing.",
+      "criticism_quote": "Your response is inadequate as you fail to perform a sufficient retrospective review of investigations and data retention deficiencies."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "complaint investigations not extended",
+      "what_failed": "The quality unit did not extend product quality complaint investigations to other batches or APIs potentially associated with the root cause, failure, or deviation.",
+      "firm_response": "The firm acknowledged deficiencies in its investigations and document control. It committed to process improvements, retraining, and third-party oversight.",
+      "fda_criticism": "The response is inadequate because the firm did not perform a sufficient retrospective review of investigations and data retention deficiencies.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has the authority and resources to function. It should cover whether procedures are robust, QU oversight, complete batch review before disposition, and oversight and approval of investigations.",
+      "failure_quote": "Extend product quality complaint investigations to other batches or APIs potentially associated with the root cause, failure, or deviation.",
+      "criticism_quote": "Your response is inadequate as you fail to perform a sufficient retrospective review of investigations and data retention deficiencies."
+    }
+  ]
+}

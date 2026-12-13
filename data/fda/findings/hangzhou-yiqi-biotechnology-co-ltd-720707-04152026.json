@@ -1,0 +1,66 @@
+{
+  "slug": "hangzhou-yiqi-biotechnology-co-ltd-720707-04152026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5379,
+    "output_tokens": 1536
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm did not perform process validation for the redacted APIs it manufactures, which are intended for further processing into sterile drug products and for pharmaceutical compounding.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate process validation, the firm has no basic assurance that it can reproducibly deliver products that meet specifications.",
+      "fda_requested": "A summary of the validation program and its procedures, a timeline for process performance qualification of each marketed API, a risk assessment for distributed APIs made without validation, process performance protocols and equipment/facility qualification procedures, and a program for monitoring intra-batch and inter-batch variation.",
+      "failure_quote": "your firm failed to conduct process validation for the (b)(4) APIs manufactured at your facility.",
+      "criticism_quote": "Without adequate process validation, your firm lacks basic assurance that you can reproducibly deliver products that meet specifications."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test method validation missing",
+      "what_failed": "The firm did not validate or verify any of the test methods used for drugs distributed to the United States.",
+      "firm_response": null,
+      "fda_criticism": "Without evaluating method validity, the firm lacks basic assurance that the data provided to customers accurately reflect product quality and safety.",
+      "fda_requested": "An independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies with a remediation plan, plus a list of chemical and microbial test methods and specifications used for lot disposition with their procedures.",
+      "failure_quote": "your firm failed to perform test method validation or verification for each test method used for drugs distributed to the United States.",
+      "criticism_quote": "Without evaluating the validity of methods, you lack the basic assurance that the data provided to customers were an accurate reflection of pharmaceutical product quality and safety."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "stability program inadequate",
+      "what_failed": "The firm did not perform routine stability testing to show its APIs stay acceptable through the labeled expiry, and did not provide sufficient stability data for a redacted API or other APIs.",
+      "firm_response": null,
+      "fda_criticism": "Without an appropriate stability program, the firm lacks adequate scientific evidence that its APIs meet specifications and retain quality through expiry.",
+      "fda_requested": "A retrospective risk assessment of marketed APIs against stability specifications, and an independent assessment and CAPA plan for the stability program covering stability-indicating methods, studies in marketed container/closure, an ongoing program, defined test attributes at each time point, and procedures.",
+      "failure_quote": "your firm failed to perform routine stability testing to demonstrate that the quality attributes of your APIs remain acceptable throughout the labeled expiry period.",
+      "criticism_quote": "Without an appropriate stability program, you lack adequate scientific evidence to support that your APIs meet established specifications and retain their quality attributes throughout their labeled expiry."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "water system monitoring inadequate",
+      "what_failed": "The firm did not demonstrate that its redacted water system is adequately monitored to consistently produce water suitable for APIs intended for further processing into sterile drug products.",
+      "firm_response": null,
+      "fda_criticism": "The water system must be adequately designed and maintained to control contamination, suitable for its intended use, and routinely tested at adequate frequency for chemical and microbiological attributes.",
+      "fda_requested": "A water monitoring procedure specifying routine microbial testing, current action/alert levels for total counts and objectionable organisms, a procedure for ongoing control, maintenance and monitoring, and test methods, testing frequency, system diagrams and sampling point locations.",
+      "failure_quote": "you failed to demonstrate that your (b)(4) water system is adequately monitored to ensure that it consistently produces water suitable for use in the manufacture of APIs intended for further processing into sterile drug products.",
+      "criticism_quote": "It must be suitable for its intended use and routinely tested at an adequate frequency to ensure ongoing conformance with appropriate chemical and microbiological attributes."
+    }
+  ]
+}

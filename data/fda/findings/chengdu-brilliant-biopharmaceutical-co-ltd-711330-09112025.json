@@ -1,0 +1,38 @@
+{
+  "slug": "chengdu-brilliant-biopharmaceutical-co-ltd-711330-09112025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4532,
+    "output_tokens": 809
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm has not conducted process validation for the semaglutide API manufactured at its site, so it cannot show the process reproducibly yields API meeting predetermined quality attributes.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate process validation, the firm lacks basic assurance that it can reproducibly deliver products that meet specifications.",
+      "fda_requested": "A summary of the validation program and procedures, including PPQ and ongoing monitoring of intra-batch and inter-batch variation. A timeline for PPQ of each marketed product. PPQ protocols and procedures for equipment and facility qualification. A detailed program for designing, validating, maintaining and monitoring each process.",
+      "failure_quote": "your firm has not conducted process validation for the Glucagon-Like Peptide-1 Receptor Agonist (GLP-1) API Semaglutide manufactured at your site.",
+      "criticism_quote": "Without adequate process validation, your firm lacks basic assurance that you can reproducibly deliver products that meet specifications."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming material identity testing",
+      "what_failed": "The firm did not conduct identity tests on raw materials used in API manufacturing during a redacted stage.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing, there is no scientific evidence that raw materials conform to appropriate specifications before release.",
+      "fda_requested": "An independent review of the material system covering supplier qualification, expiry or retest dates and incoming material controls. The specifications used to test and release incoming lots. A description of how each lot will be tested for identity, strength, quality and purity, including COA reliability validation and a commitment to at least one identity test per lot. A summary of COA reliability results and the COA validation SOP. A summary of the program for qualifying contract testing facilities.",
+      "failure_quote": "you failed to conduct an identity test on the raw materials used for manufacturing of your API during (b)(4) , e.g., (b)(4) .",
+      "criticism_quote": "Without adequate testing, there is no scientific evidence to assure that your raw materials conform to appropriate specifications before release."
+    }
+  ]
+}

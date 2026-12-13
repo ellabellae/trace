@@ -1,0 +1,96 @@
+{
+  "slug": "cangene-biopharma-llc-dba-emergent-biosolutions-630316-08102022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6964,
+    "output_tokens": 2472
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "damaged tray units, particulates",
+      "what_failed": "Customer complaint investigations tied metal particulates in vials to tray units used in aseptic processing. Most of the examined tray units were apparently damaged and unsuitable for sterile production, and they should have been removed through preventive maintenance. The investigation called the particulates intrinsic to the process and took no further action.",
+      "firm_response": "The firm said it would improve inspection of all tray units, submit unacceptable trays for repair or replacement, and revise SOP 9087 to include examples of conditions needing maintenance assessment.",
+      "fda_criticism": "The response gave no substantive evidence that the tray units are suitable for use. It lacked a systemic review of the preventive maintenance program, documentation of actions on defective trays, and details on how trays will be identified and tracked.",
+      "fda_requested": "A CAPA plan for operations oversight of facilities and equipment, a CAPA plan for cleaning remediation, an independent review and remediation plan for the design, control, and maintenance of the tray units, and revised procedures for identifying, tracking and tracing tray units.",
+      "failure_quote": "Further evaluation of your tray units confirmed they were inadequate for use in sterile drug production and should have been removed as part of preventive maintenance.",
+      "criticism_quote": "You did not provide substantive evidence that your tray units are suitable for their intended purpose."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate maintenance procedure",
+      "what_failed": "SOP 9087 required visual inspection of tray units before use but did not specify how to document inspection, identification, segregation, evaluation, and repair or retirement of defective trays. Documentation and reconcilability of the inspections were also lacking.",
+      "firm_response": "The firm committed to revise SOP 9087 to include examples of conditions requiring maintenance assessment for repair or replacement.",
+      "fda_criticism": "The response lacked detail on how tray units will be identified and tracked, for example by unique ID, to ensure suitability before production use.",
+      "fda_requested": "Revised procedures that identify all tray units and cover tracking and tracing for maintenance and determination of suitability for use.",
+      "failure_quote": "it lacked specificity regarding how you document your activities for the inspection, identification, segregation, evaluation, and repair and/or retirement of defective tray units.",
+      "criticism_quote": "Also, you did not provide sufficient details regarding how your firm will ensure tray units are effectively identified and tracked (i.e., with unique identification number) to ensure suitability prior to use in production."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "particulate investigation inadequate",
+      "what_failed": "Investigations of visible particulate contamination classified metal and other particulates as intrinsic to the process and required no further action, though the particulates likely entered vials through tray manipulation.",
+      "firm_response": null,
+      "fda_criticism": "The response did not address how adequate investigation of intrinsic and extrinsic particulates will be ensured. The firm made no commitment to define and categorize particulates accurately or to evaluate visible particulate contamination properly.",
+      "fda_requested": "An independent review of the classification and investigation of particulate contamination, including particulate classification, investigations and CAPA.",
+      "failure_quote": "The investigation also deemed the metal and other particulates to be “intrinsic” to the manufacturing process and stated that no further action was required.",
+      "criticism_quote": "Your response also fails to address how you will ensure adequate investigation of intrinsic and extrinsic visible particulate contamination issues."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Investigators observed numerous instances of poor aseptic technique during interventions on the filling line. An operator leaned into the cabinet and blocked unidirectional airflow over open vials with no clearance of the exposed vials, an operator left the cabinet door open too long, and operators handled vial trays poorly.",
+      "firm_response": "The firm said it improved its program for monitoring aseptic processing personnel behavior and classroom training on aseptic behaviors.",
+      "fda_criticism": "The response did not say whether a risk assessment covering all batches within expiry was done, or whether available videos were reviewed for poor aseptic practices. It also did not provide the behavior monitoring procedure showing how observations are evaluated for impact on sterility.",
+      "fda_requested": "A plan for appropriate aseptic practices and cleanroom behavior with supervisory and QU oversight, a retrospective risk assessment of poor aseptic technique, a comprehensive independent contamination hazards risk assessment, and a detailed remediation plan.",
+      "failure_quote": "An operator was leaning into the aseptic filling cabinet which caused blockage of the unidirectional airflow over open glass vials.",
+      "criticism_quote": "You do not indicate whether you have conducted a risk assessment that encompasses all batches within expiry and reviewed available videos associated with the batches to identify any poor aseptic practices"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterile tool storage",
+      "what_failed": "Sterile tools used for interventions inside the filling cabinet were stored outside the cabinet next to the swing door, raising the chance of contamination.",
+      "firm_response": "The firm said it improved aseptic behavior monitoring and training, but the letter does not address tool storage specifically.",
+      "fda_criticism": "FDA said the storage location was inadequate and increased the potential for contamination.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards, including equipment placement and ergonomics, and a remediation plan.",
+      "failure_quote": "The inadequate storage location of the (b)(4) increases the potential for their contamination.",
+      "criticism_quote": "The inadequate storage location of the (b)(4) increases the potential for their contamination."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "deficient aseptic conduct procedure",
+      "what_failed": "SOP 9002 on personnel conduct in the sterile core did not strictly instruct personnel not to disrupt the path of unidirectional airflow during sterile manufacturing.",
+      "firm_response": null,
+      "fda_criticism": "FDA said aseptic operations need robust design and procedures and strict personnel discipline, and that the poor techniques observed could breach sterility assurance.",
+      "fda_requested": "A plan to ensure appropriate aseptic practices and cleanroom behavior, including supervisory and QU oversight.",
+      "failure_quote": "Your procedure is deficient in that it did not strictly instruct personnel to not disrupt the path of unidirectional air flow during sterile manufacturing process.",
+      "criticism_quote": "To safeguard sterility of the drug product in aseptic processing operations, you must establish robust operational design and procedures, and personnel must employ strict discipline."
+    }
+  ]
+}

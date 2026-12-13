@@ -1,0 +1,178 @@
+{
+  "slug": "allay-pharmaceuticals-llc-609023-01272021",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 8961,
+    "output_tokens": 6227
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation inadequate",
+      "what_failed": "The tablet manufacturing process was not adequately validated. The firm lacked data showing blend homogeneity, and PPQ blend samples were handled in a redacted way before analysis, which could mask blend variability.",
+      "firm_response": "The firm said it will perform concurrent validation to gather data on product behavior and has developed a revised validation protocol.",
+      "fda_criticism": "The firm gave no data showing where variability occurs or how it will be controlled before revalidating, and did not provide the revised protocol. Concurrent validation is inappropriate because the firm lacks understanding of its sources of variation, and it should rarely be used.",
+      "fda_requested": "A data-driven analysis of all sources of variability with a CAPA plan; a summary of the validation program covering intra- and inter-batch monitoring; a timeline for PPQ of each tablet product; and PPQ protocols plus equipment and facility qualification procedures.",
+      "failure_quote": "During your process performance qualification (PPQ), blend samples were (b)(4) before analysis. When samples are (b)(4) , it potentially masks the variability of your blend.",
+      "criticism_quote": "Your response is inadequate because you have not provided sufficient data to show where variability is occurring in your process and how you will control it before re-performing validation."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "OOS result during PPQ",
+      "what_failed": "A post-compression PPQ lot gave an out-of-specification assay result for one of the active ingredients.",
+      "firm_response": "The firm's deviation investigation into the OOS result was in progress, and it had developed a revised validation protocol.",
+      "fda_criticism": "The firm gave no data showing where variability occurs or how it will be controlled before revalidating, and did not provide the revised protocol. Its concurrent validation approach is inappropriate.",
+      "fda_requested": "A data-driven analysis of all sources of variability with a CAPA plan; a summary of the validation program; a PPQ timeline; and PPQ protocols plus qualification procedures.",
+      "failure_quote": "In addition, you obtained an out-of-specification (OOS) assay result for one of the active ingredients, (b)(4) , in your post-compression testing of (b)(4) strength PPQ lot (b)(4) .",
+      "criticism_quote": "Your use of a concurrent validation approach is inappropriate as you do not appear to have a high degree of understanding of the sources of variation in your manufacturing processes."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "sub-potent product samples",
+      "what_failed": "All three tablet samples FDA collected, two of them from process validation lots, were sub-potent for an active ingredient. One sample also failed content uniformity.",
+      "firm_response": "The firm agreed to voluntarily recall two lots and to destroy one undistributed lot.",
+      "fda_criticism": "FDA said these manufacturing failures show the firm lacks an adequate ongoing program for monitoring process control.",
+      "fda_requested": "A data-driven analysis of all sources of variability with a CAPA plan; a summary of the validation program with ongoing monitoring; a PPQ timeline; and PPQ protocols.",
+      "failure_quote": "All three samples were sub-potent for the active ingredient, (b)(4) . One of the three also failed content uniformity for (b)(4) .",
+      "criticism_quote": "Your manufacturing failures indicate that you do not have an adequate ongoing program for monitoring process control to ensure stable manufacturing operations and consistent drug quality."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS investigation inadequate",
+      "what_failed": "After FDA reported OOS assay results for a tablet lot, the firm's investigation was not thorough and identified no CAPA.",
+      "firm_response": "The firm stated it reviewed the batch records and analytical records.",
+      "fda_criticism": "The firm is responsible for conducting a thorough investigation once it becomes aware its product may not comply with CGMP.",
+      "fda_requested": "A comprehensive, independent assessment of the firm's investigation system with a remediation action plan.",
+      "failure_quote": "Your investigation into the OOS sample result was inadequate and did not identify CAPA.",
+      "criticism_quote": "Your response is inadequate as you are responsible for conducting a thorough investigation when you become aware that your product may not in compliance with CGMP."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "specifications not compendial",
+      "what_failed": "The assay specifications for two active ingredients, set with the product owner, were wider than the USP monograph acceptance criteria.",
+      "firm_response": "The firm updated the tablets' active ingredient assay specification.",
+      "fda_criticism": "Articles represented as compendial drugs must meet compendial standards. Product outside the USP criteria is adulterated under 501(b).",
+      "fda_requested": "A review of all products to confirm their specifications are appropriate, with a risk assessment and corrective actions; and updated procedures for routine specification review.",
+      "failure_quote": "The active ingredient assay specifications you developed with the product owner for (b)(4) and (b)(4) in your (b)(4) products were not appropriate.",
+      "criticism_quote": "Articles represented as a drug recognized in an official compendia must conform to the compendial standards for strength, quality, or purity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "released lots not assessed",
+      "what_failed": "The firm did not investigate whether previously released lots met the revised assay specification. FDA found 13 lots within expiry that exceeded the new specification during release or stability testing.",
+      "firm_response": "The firm stated it reviewed the batch records and analytical records.",
+      "fda_criticism": "These lots should have been identified in the firm's investigation, and the firm is responsible for investigating thoroughly.",
+      "fda_requested": "An action plan, timeline and results of retain sample testing for all tablet lots within expiry, with corrective actions for any OOS results, including customer notification and recalls.",
+      "failure_quote": "FDA investigators found 13 lots within expiry that exceeded your new assay specification during release or stability testing. These lots should have been identified in your investigation.",
+      "criticism_quote": "Your response is inadequate as you are responsible for conducting a thorough investigation when you become aware that your product may not in compliance with CGMP."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "long-term stability data lacking",
+      "what_failed": "Validation batches made with API from a new supplier between May and June 2019 were not placed on long-term stability until May 2020, so there were no adequate stability data supporting them.",
+      "firm_response": "The firm opened a deviation investigation, said the deficiencies will not recur, and plans to hire a stability coordinator.",
+      "fda_criticism": "The firm gave no interim measures for marketed products that lack long-term stability data.",
+      "fda_requested": "A comprehensive, independent assessment and CAPA plan for the stability program, and all procedures for the remediated program.",
+      "failure_quote": "The validation batches using the new API supplier were manufactured from May 16 to June 25, 2019, but not placed into a long-term stability study until May 1, 2020, almost a year later.",
+      "criticism_quote": "Your response is inadequate because you did not provide interim measures to address the products in the market that are lacking long term stability data."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability protocol not followed",
+      "what_failed": "The firm did not follow its stability protocol because disintegration testing was not performed consistently.",
+      "firm_response": "The firm opened a deviation investigation and plans to hire a stability coordinator.",
+      "fda_criticism": "The firm gave no interim measures for marketed products that lack stability data.",
+      "fda_requested": "A comprehensive, independent assessment and CAPA plan for the stability program that defines the attributes tested at each timepoint, and all related procedures.",
+      "failure_quote": "Also, you failed to follow your stability test protocol by not consistently performing disintegration testing.",
+      "criticism_quote": "Your response is inadequate because you did not provide interim measures to address the products in the market that are lacking long term stability data."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "API assay variability unevaluated",
+      "what_failed": "The quality unit did not evaluate differences between the supplier's API assay results and the firm's own results. For one API lot the difference was 7.8%, and the finished lot made from it failed USP assay and content uniformity in FDA testing.",
+      "firm_response": "The firm committed to investigating, and notifying the API manufacturer, whenever release results differ by more than 3%. It said the affected lot was not distributed and will be destroyed.",
+      "fda_criticism": "The firm did not justify how it set the threshold for investigating assay differences, and did not retrospectively review test results for its previous API supplier.",
+      "fda_requested": "Component specifications and test methods; a description of how each component lot will be tested; a summary of results evaluating COA reliability, with the related SOP.",
+      "failure_quote": "For example, your firm’s test results for API lot (b)(4) , used in the manufacture of (b)(4) tablets (b)(4) lot (b)(4) , had a difference of 7.8% from the API manufacturer’s certificate of analysis (COA).",
+      "criticism_quote": "You did not describe when and how you will requalify your API supplier or provide justification for how you determined when differences in API assay need to be investigated."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "supplier not qualified",
+      "what_failed": "Although the quality agreement made the firm responsible for qualifying manufacturers, it had not qualified the new API supplier and relied on the product owner to do so.",
+      "firm_response": "The firm said it recognizes the need for more interaction with the API manufacturer.",
+      "fda_criticism": "The firm did not describe when and how it will requalify its API supplier.",
+      "fda_requested": "A comprehensive independent review of the material system to determine whether all suppliers are qualified and incoming material controls are adequate.",
+      "failure_quote": "However, during the inspection you had not qualified the new API supplier and you relied on (b)(4) to perform qualification of the supplier, which is contrary to the agreement.",
+      "criticism_quote": "You did not describe when and how you will requalify your API supplier or provide justification for how you determined when differences in API assay need to be investigated."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "computerized system controls",
+      "what_failed": "Laboratory computerized systems had inadequate controls, including no enabled audit trails and no unique user passwords.",
+      "firm_response": "The firm contacted the manufacturer of its HPLC systems to purchase and validate the necessary equipment.",
+      "fda_criticism": "The firm did not assess the risk from lacking audit trail controls and unique user passwords.",
+      "fda_requested": "A description of a system to ensure retention and review of written and electronic laboratory data, including interim controls, defined roles, user privileges and procedural updates.",
+      "failure_quote": "Computerized systems in the laboratory had inadequate controls.",
+      "criticism_quote": "Also, you did not perform an assessment to determine the risk from failing to have audit trail enabled controls and unique user passwords."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "complaints not investigated",
+      "what_failed": "Complaints were not adequately reviewed and investigated.",
+      "firm_response": "The firm said its new complaint procedure includes tracking, trending and evaluating complaints.",
+      "fda_criticism": null,
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the quality unit has the authority and resources to function effectively.",
+      "failure_quote": "Your quality unit (QU) failed to adequately oversee the quality of components received from your supplier and your drug manufacturing operations.",
+      "criticism_quote": null
+    }
+  ]
+}

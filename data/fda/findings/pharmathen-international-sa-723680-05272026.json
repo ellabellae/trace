@@ -1,0 +1,164 @@
+{
+  "slug": "pharmathen-international-sa-723680-05272026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11873,
+    "output_tokens": 4337
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "smoke study airflow deficiency",
+      "what_failed": "Smoke studies on the aseptic vial filling line inside the RABS did not demonstrate unidirectional airflow; airflow exited the filling area, bounced off the operator's chest and re-entered the line.",
+      "firm_response": "The firm acknowledged systematic deficiencies including deficient airflow visualization and operator interventions. Its risk assessment recommended more training, procedure updates and a gap assessment of aseptic processes.",
+      "fda_criticism": "The response does not adequately address operator oversight or the scope and root cause of poor aseptic practices. The risk assessment does not sufficiently evaluate the deficiencies or support remediation of the aseptic operation, including the smoke study program.",
+      "fda_requested": "Independent review of past smoke studies, updated smoke studies after remediation, an independent contamination hazard risk assessment, a remediation plan with timelines, and a documentation systems assessment with CAPA.",
+      "failure_quote": "The airflow visualization studies (i.e., smoke studies) you performed for the (b)(4) aseptic vial filling line you use to fill sterile powder drug products for the U.S. market did not demonstrate unidirectional airflow.",
+      "criticism_quote": "Your response does not sufficiently address the inadequate oversight of operators, nor the scope and extent of the poor aseptic practices."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic operator behavior",
+      "what_failed": "Investigators saw multiple instances of inappropriate aseptic behavior. When removing fallen vials the operator blocked first air and exposed vials were not discarded. Smoke studies did not adequately evaluate fallen-vial removal or other critical manipulations.",
+      "firm_response": "The firm acknowledged deficient operator interventions and proposed additional training and procedure updates.",
+      "fda_criticism": "The response does not address the scope of poor aseptic practices or determine their root cause and potential impact on sterile products.",
+      "fda_requested": "Independent risk assessment of all human interactions in the ISO 5 area, including reduction or elimination of manual interventions, and a remediation plan.",
+      "failure_quote": "when removing empty fallen vials, the operator blocked first air, and exposed vials were not discarded.",
+      "criticism_quote": "It also does not determine their root cause and potential impact on sterile drug products."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "gram-negative environmental isolates",
+      "what_failed": "Multiple gram-negative microbes were found in ISO 5 air samples, which is highly atypical for an aseptic processing room. The firm attributed one instance to room disinfection practices and a redacted contamination.",
+      "firm_response": "The firm attributed one instance's probable cause to room disinfection practices and a redacted contamination.",
+      "fda_criticism": "FDA said recurring gram-negative identification must be thoroughly investigated to find root causes and fully remediate.",
+      "fda_requested": "Independent risk assessment covering cleaning and disinfection program, air quality in the ISO 5 area and surrounding room, and CAPA recommendations.",
+      "failure_quote": "Our inspection also found multiple instances of gram-negative microbes in ISO 5 air samples.",
+      "criticism_quote": "It is essential that you thoroughly investigate the recurring identification of gram-negative microbes in your aseptic processing environment to determine the root causes and fully remediate with appropriate actions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "interventions not documented",
+      "what_failed": "The firm does not document non-routine interventions in the batch record or whether vials are removed due to an intervention.",
+      "firm_response": null,
+      "fda_criticism": "FDA said aseptic operations must be executed to prevent contamination, and the firm's response did not address the poor aseptic practices.",
+      "fda_requested": "Assessment of documentation systems, including completeness of batch record entries, with a CAPA plan to ensure ALCOA records.",
+      "failure_quote": "Your firm also does not document non-routine interventions in the batch record, nor does it document whether vials are removed due to an intervention.",
+      "criticism_quote": "Your aseptic processes should be designed, and operations executed, to prevent contamination hazards to your sterile product."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate sterility and EM investigations",
+      "what_failed": "The firm did not adequately investigate OOS and OOL results. Investigations of sterility failures and significant environmental monitoring excursions lacked scientific rationale for root causes and effective CAPA.",
+      "firm_response": "The firm acknowledged the need for robust sterility failure investigations and that investigations had not addressed underlying factors of human error. Its proposed CAPAs were described as lacking detail.",
+      "fda_criticism": "The proposed CAPAs lack sufficient detail and a description of how their effectiveness will be evaluated.",
+      "fda_requested": "QU assessment and remediation plan; retrospective review of invalidated OOS results; OOS system review; independent assessment of the investigation system and CAPA program; third-party review of CAPA for sterility and media-fill failures over five years; laboratory assessment.",
+      "failure_quote": "Your firm did not adequately investigate out-of-specification (OOS) and out-of-limit (OOL) results.",
+      "criticism_quote": "However, your proposed CAPAs lack sufficient detail and a description of how effectiveness of these actions will be evaluated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "ineffective CAPA for operator error",
+      "what_failed": "The firm did not implement effective CAPA to reduce recurrence of operator error that contributed significantly to recurring sterility and media-fill failures over five years. Investigations did not analyze conditions that lead to human error.",
+      "firm_response": "The firm acknowledged that investigations had not sufficiently addressed underlying factors contributing to human error.",
+      "fda_criticism": "FDA said in-depth root-cause analysis is imperative to identify effective CAPA, including design remediations. The firm's proposed CAPAs lacked detail and an effectiveness evaluation.",
+      "fda_requested": "Independent third-party review of CAPA for sterility, media-fill and microbial deviation investigations over five years, addressing the need for sterile facility and process redesign; CAPA program assessment.",
+      "failure_quote": "Your firm did not implement effective CAPA to reduce recurrence of severe contamination hazards including, but not limited to, operator error that had contributed significantly to recurring sterility and media-fill failures over the past five years.",
+      "criticism_quote": "It is imperative that you conduct in-depth, root-cause analysis to identify effective CAPA including design remediations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "visible particulate failures uninvestigated",
+      "what_failed": "The firm lacked an adequate investigation when an injection product exceeded its visible particulate rejection limit. Multiple batches also had very high visual inspection rejection rates.",
+      "firm_response": "The firm committed to evaluating its visual inspection program, assessing the manufacturing process, identifying particles and implementing alternative inspection methods.",
+      "fda_criticism": "The response is inadequate because it lacks detail on how remediation will prevent foreign particle contamination.",
+      "fda_requested": "Independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with an action plan.",
+      "failure_quote": "Your firm also failed to investigate failures to meet in-process acceptance criteria for visible particulates.",
+      "criticism_quote": "You did not provide sufficient detail on how your remediation plans will prevent foreign particle contamination."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate room pressure differentials",
+      "what_failed": "Aseptic filling rooms had lower pressure than adjacent rooms, so contaminants can migrate from lower-classified into higher-classified areas where critical operations occur.",
+      "firm_response": "The firm acknowledged its legacy facility design and control strategy allowed the inappropriate condition to persist. It committed to establishing proper pressure cascades from higher to lower cleanliness areas, and suspended manufacturing in November 2025.",
+      "fda_criticism": "The response gave no CAPA details on implementing appropriate pressure cascades and did not perform a timely risk assessment of the impact of inadequate differentials.",
+      "fda_requested": "CAPA plan and timeline for proper pressure cascades between cleanrooms, including whether to install a new air handling system or modify the existing one; CAPA for oversight of facilities and equipment.",
+      "failure_quote": "For example, the aseptic filling rooms had lower pressure than the adjacent rooms.",
+      "criticism_quote": "You do not provide CAPA details on how you plan to implement appropriate cleanroom facility (b)(4) from areas of higher air cleanliness to those of lower classification."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "facility monitoring data not recorded",
+      "what_failed": "The firm did not routinely record differential pressure, temperature and humidity. Monitoring devices showed real-time data only, with no storage, so excursions went undocumented and there was no alarm history.",
+      "firm_response": "The firm acknowledged its outdated monitoring systems lack continuous data capture, alarm retention and trending, and agreed a system should continuously monitor, store, report and trend the data.",
+      "fda_criticism": "FDA said a suitable monitoring system with alarms and data retention is critical to control the environment and promptly detect emerging problems.",
+      "fda_requested": "CAPA plan for installation and validation of a compliant Facility Monitoring System; CAPA plan for operations management oversight of facilities and equipment with an independent consultant.",
+      "failure_quote": "Your monitoring devices displayed real-time data only and lack data storage capability.",
+      "criticism_quote": "A suitable facility monitoring system, with appropriate alarms and data retention, is critical to maintain appropriate environmental control throughout all your cleanrooms."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "microbiology records not contemporaneous",
+      "what_failed": "Microbial plates for sterility, environmental monitoring and water samples in incubators lacked documentation. Raw data on sample preparation and the batch/sample identification number were unavailable and not recorded contemporaneously.",
+      "firm_response": "The firm acknowledged raw data was not documented contemporaneously. It found 14 more batches with missing sterility documentation and invalidated sterility tests of all 16 batches. It committed to a third-party statistical data integrity review.",
+      "fda_criticism": "The response only discards sterility tests and does not holistically assess microbiological laboratory practices. The statistical sampling proposal is insufficient given the significance of the questionable practices.",
+      "fda_requested": "Independent laboratory assessment, including method validation and suitability; documentation systems assessment with CAPA; data integrity investigation, risk assessment and global CAPA.",
+      "failure_quote": "Our investigators found that microbial plates (for sterility, environmental monitoring, and water samples) in incubators lacked appropriate documentation.",
+      "criticism_quote": "You did not holistically assess microbiological laboratory practices to determine the full scope of the impact on microbiological test reliability."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "test report forms uncontrolled",
+      "what_failed": "Critical CGMP documentation forms printed from the IQVIA software, such as the sterility test report, were not adequately controlled.",
+      "firm_response": null,
+      "fda_criticism": "FDA stated proper document control and data management are foundational to CGMP and data should meet ALCOA principles.",
+      "fda_requested": "Documentation systems assessment with a CAPA plan to ensure ALCOA records throughout operations.",
+      "failure_quote": "We also noticed that critical CGMP documentation forms used to document test results printed from your IQVIA software (e.g., sterility test report) are not adequately controlled.",
+      "criticism_quote": "Proper document control and data management is foundational to CGMP to ensure the availability and integrity of data."
+    }
+  ]
+}

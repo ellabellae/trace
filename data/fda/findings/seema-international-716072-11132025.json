@@ -1,0 +1,108 @@
+{
+  "slug": "seema-international-716072-11132025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4862,
+    "output_tokens": 2322
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning failure",
+      "what_failed": "The firm did not clean separation equipment used for repackaging and relabeling an API; this was a repeat deviation from a prior inspection.",
+      "firm_response": "The firm said the dirty and rusted equipment was discarded and replaced, and that it is creating logbooks for cleaning and usage and finalizing an SOP.",
+      "fda_criticism": "The response fails to evaluate the impact and risk of using inadequately cleaned equipment on API, including API already on the market.",
+      "fda_requested": "A CAPA plan based on a retrospective assessment of the cleaning program, a summary of vulnerabilities in equipment cleaning lifecycle management, and improvements to cleaning effectiveness and ongoing verification.",
+      "failure_quote": "Your firm failed to clean separation equipment (b)(4) used for the repackaging and relabeling of your (b)(4) API. This is also a repeat deviation from a previous inspection.",
+      "criticism_quote": "Your response is inadequate because it fails to evaluate the impact and risk of using inadequately cleaned equipment in the manufacture of your API, including API currently on the market."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "stability program missing",
+      "what_failed": "The firm lacked stability data to support the expiry date assigned to its API; this was a repeat deviation.",
+      "firm_response": "The response did not specifically address the lack of stability testing or corrective actions.",
+      "fda_criticism": "Without an ongoing stability program, the firm cannot ensure its products remain acceptable throughout their expiry period.",
+      "fda_requested": "A comprehensive assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure system, an ongoing annual batch program, defined attributes per timepoint, and all related procedures.",
+      "failure_quote": "You lacked stability data to support your firm’s (b)(4) expiry date for your (b)(4) API. This is also a repeat deviation from a previous inspection.",
+      "criticism_quote": "Without an ongoing stability program, you cannot ensure that your products will remain acceptable throughout their expiry period."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "master batch records unapproved",
+      "what_failed": "The quality unit did not ensure written master batch records were reviewed and approved.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not adequately exercise its authority and responsibilities, including implementing effective procedures and adequate oversight.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the QU has authority and resources, including procedure review, QU oversight across operations, and full batch review before disposition.",
+      "failure_quote": "Your written master batch records were reviewed and approved.",
+      "criticism_quote": "Your quality unit (QU) did not adequately exercise its authority and responsibilities, including but not limited to implementing effective procedures and conducting adequate oversight of the drug products you manufacture."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "batch records not reviewed",
+      "what_failed": "The quality unit did not ensure completed batch records for an API were reviewed before release and distribution.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not adequately exercise its authority and responsibilities, including implementing effective procedures and adequate oversight.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, including a complete and final review of each batch and related information before QU disposition.",
+      "failure_quote": "Your completed batch records for your (b)(4) API were reviewed before release and distribution.",
+      "criticism_quote": "Your quality unit (QU) did not adequately exercise its authority and responsibilities, including but not limited to implementing effective procedures and conducting adequate oversight of the drug products you manufacture."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "identity testing not performed",
+      "what_failed": "The quality unit did not ensure identity testing was performed on bulk API.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not adequately exercise its authority and responsibilities, including implementing effective procedures and adequate oversight.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan to ensure identity, strength, quality, and purity of all products.",
+      "failure_quote": "Identity testing was performed on your bulk (b)(4) API.",
+      "criticism_quote": "Your quality unit (QU) did not adequately exercise its authority and responsibilities, including but not limited to implementing effective procedures and conducting adequate oversight of the drug products you manufacture."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification missing",
+      "what_failed": "The quality unit did not ensure an adequate supplier qualification program was in place.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not adequately exercise its authority and responsibilities, including implementing effective procedures and adequate oversight.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, including determining whether procedures are robust and appropriate.",
+      "failure_quote": "An adequate supplier qualification program is in place.",
+      "criticism_quote": "Your quality unit (QU) did not adequately exercise its authority and responsibilities, including but not limited to implementing effective procedures and conducting adequate oversight of the drug products you manufacture."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate API traceability",
+      "what_failed": "The firm received bulk API in bags without adequate labeling and certificates of analysis, so traceability was inadequate.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit did not adequately exercise its authority and responsibilities, including implementing effective procedures and adequate oversight.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, including QU oversight throughout operations.",
+      "failure_quote": "Adequate traceability of API, e.g., you received bulk (b)(4) API in (b)(4) bags, without adequate labeling and certificates of analysis.",
+      "criticism_quote": "Your quality unit (QU) did not adequately exercise its authority and responsibilities, including but not limited to implementing effective procedures and conducting adequate oversight of the drug products you manufacture."
+    }
+  ]
+}

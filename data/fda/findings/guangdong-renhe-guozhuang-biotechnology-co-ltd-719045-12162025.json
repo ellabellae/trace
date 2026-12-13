@@ -1,0 +1,67 @@
+{
+  "slug": "guangdong-renhe-guozhuang-biotechnology-co-ltd-719045-12162025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6655,
+    "output_tokens": 1540
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)",
+        "21 CFR 211.165(b)"
+      ],
+      "failure_type": "finished product release testing",
+      "what_failed": "The firm did not demonstrate that each finished OTC drug batch is tested for identity, strength, and microbial quality before release to the US.",
+      "firm_response": "The firm said it tests each batch before release, but did not provide the test data FDA requested on June 23, 2025.",
+      "fda_criticism": "Without adequate release testing there is no scientific evidence that products meet specifications before release; the firm gave no data to show testing is done.",
+      "fda_requested": "List of chemical and microbial specifications and test methods; action plan and timelines for testing reserve samples of all in-expiry batches shipped to the US; summary of reserve sample results with corrective actions; independent assessment of laboratory practices and a remediation plan.",
+      "failure_quote": "you did not demonstrate that you adequately test your OTC finished drug products prior to release for distribution to the United States.",
+      "criticism_quote": "Without adequate testing, there is no scientific evidence to assure that your drug products conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)"
+      ],
+      "failure_type": "incoming component identity testing",
+      "what_failed": "The firm did not show it performed identity testing, including the limit test for a redacted contaminant, on high-risk incoming components, so their acceptability was not assured.",
+      "firm_response": "The firm said it or its contract laboratory tested each shipment of each component lot, but provided no records when FDA requested the test data on June 23, 2025.",
+      "fda_criticism": "Without adequate testing the firm has no scientific evidence that incoming components meet specifications before use; a manufacturer must sample, test and examine incoming materials.",
+      "fda_requested": "Commitment to provide test results from retains of high-risk components within 30 days (or finished product retain testing); full risk assessment of in-expiry products and corrective actions; independent review of the material system and suppliers; component specifications; description of identity testing for each lot and COA reliance; summary of COA reliability testing and SOP; summary of contract laboratory oversight program.",
+      "failure_quote": "you failed to provide any records demonstrating that you tested your incoming components before use in manufacturing.",
+      "criticism_quote": "Without adequate testing, you do not have scientific evidence that incoming components conform to appropriate specifications prior to use in the manufacture of your drugs."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Lack of Process Validation",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "no process validation",
+      "what_failed": "The firm stated that no validation activities have been performed for its drug products.",
+      "firm_response": "The firm stated in its response that no validation activities have been performed for its drug products.",
+      "fda_criticism": "Process validation is needed to confirm a state of control, and successful process qualification is necessary before commercial distribution.",
+      "fda_requested": "Timeline for process performance qualification for each marketed product and how it will be ensured before future distribution; process performance protocols and written procedures for equipment and facility qualification.",
+      "failure_quote": "In your response, you stated that no validation activities have been performed for your drug products.",
+      "criticism_quote": "Successful process qualification studies are necessary before commercial distribution."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate (b)(4) System",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "unqualified water system",
+      "what_failed": "The firm provided no records that its redacted system producing an ingredient used in its products was qualified or tested, and it appears not to perform adequate chemical or microbiological analysis of what it generates.",
+      "firm_response": "The firm said it qualified its system but provided no records when FDA requested the data on June 23, 2025.",
+      "fda_criticism": "The ingredient must be suitable for its intended use and routinely tested to ensure ongoing conformance with chemical and microbiological attributes.",
+      "fda_requested": "System validation report and summary of improvements; procedure for ongoing control, maintenance and monitoring with action/alert limits; procedure for routine chemical and microbiological testing with appropriately stringent microbial limits.",
+      "failure_quote": "you failed to provide any records demonstrating that the (b)(4) system has been qualified or appropriately tested.",
+      "criticism_quote": "(b)(4) must be suitable for its intended use and routinely tested to ensure ongoing conformance with appropriate chemical and microbiological attributes."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7651,
+    "output_tokens": 3298
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)",
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no finished product microbial testing",
+      "what_failed": "Finished drug product was released without testing each batch for critical microbial attributes such as total count and absence of objectionable microorganisms.",
+      "firm_response": "Said it will validate a microbial rapid test system per USP <1223>, verify system suitability for each product type, and keep raw data for all tested batches.",
+      "fda_criticism": "Response lacks detail on testing each finished batch and has no risk assessment or retrospective review of products released without proper testing.",
+      "fda_requested": "List of chemical and microbial specifications and test methods; action plan for testing retain samples of all in-expiry batches; summary of retain results with corrective actions; independent assessment of laboratory practices.",
+      "failure_quote": "you released your finished drug product (b)(4) without testing for critical microbial attributes (e.g., total count, absence of objectionable microorganisms).",
+      "criticism_quote": "Your response is inadequate because it lacks sufficient detail regarding tests for each finished drug batch and fails to include a risk assessment or retrospective review of products released without appropriate testing."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)",
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "inadequate microbial limit specifications",
+      "what_failed": "Established microbial limits for total aerobic plate count were set many times higher than the USP <61> limit of 10² cfu.",
+      "firm_response": "Said it will validate a microbial rapid test system per USP <1223>, verify system suitability for each product type, and keep raw data for all tested batches.",
+      "fda_criticism": "Adequate microbial specifications and methods to detect objectionable organisms must be established; without per-batch testing there was no evidence batches were free of objectionable contamination.",
+      "fda_requested": "List of chemical and microbial specifications and test methods; independent assessment of laboratory practices with remediation plan.",
+      "failure_quote": "we reviewed your established microbiological limits for total aerobic plate count and note that they are set (b)(4) times greater than the United States Pharmacopeia (USP) <61> Microbiological Examination Of Nonsterile Products: Microbial Enumeration Tests limit of 10² cfu.",
+      "criticism_quote": "Adequate microbial specifications and testing methods to detect objectionable microorganisms in the presence of each drug product must be established."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.80(a)"
+      ],
+      "failure_type": "unsuitable component approved",
+      "what_failed": "The firm approved a redacted grade of a component that makes up a large share of a drug product, when at minimum a USP-grade material suitable and routinely tested for chemical and microbiological attributes was needed.",
+      "firm_response": "Said it will stop using the component, use only material meeting USP specifications, and start contract testing of current supply for microbiological and chemical quality.",
+      "fda_criticism": "Response did not address drug products already on the market made with the unsuitable component.",
+      "fda_requested": "Independent review of the materials system and supplier qualification; risk assessment for distributed product with actions; monitoring procedure; incoming lot microbial specifications; retain sample test results.",
+      "failure_quote": "Your firm approved “ (b)(4) ” for use as a component in your drug products.",
+      "criticism_quote": "Your response is inadequate because you failed to address drug products currently on the market that were manufactured using “ (b)(4) ”."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "Incoming raw materials including APIs were not tested for identity, purity, strength and other attributes, and USP lots were released to production without adequate acceptance testing.",
+      "firm_response": "Said it will withhold all incoming lots of USP material and other raw ingredients pending sampling, testing, and quality unit approval.",
+      "fda_criticism": "Response gives no details showing components meet compendial requirements and does not propose testing retain samples or analyzing previously used lots.",
+      "fda_requested": "Incoming component specifications; description of testing each lot including identity tests; COA reliability validation summary and SOP; summary of program for qualifying contract testing facilities.",
+      "failure_quote": "You released (b)(4) USP lots into production without performing adequate acceptance testing, including identity.",
+      "criticism_quote": "Your response is inadequate because you do not provide details to demonstrate that your components meet all compendial requirements (e.g., specific tests to be performed)."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "supplier COA not validated",
+      "what_failed": "The firm relied on suppliers' certificates of analysis without establishing the reliability of each supplier's test results at appropriate intervals.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence that components conform to specifications before use.",
+      "fda_requested": "Description of how COA reliability will be established through initial and periodic validation; summary of results evaluating COA reliability and the COA validation SOP.",
+      "failure_quote": "you relied on your suppliers’ certificate of analysis (COA) without establishing the reliability of each of your component suppliers’ test analyses at appropriate intervals.",
+      "criticism_quote": "Without adequate testing, you do not have scientific evidence that the components conform to appropriate specifications before their use in the manufacture of your drug products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The firm lacked stability data showing microbiological properties stay within specification through shelf life, could not provide raw microbiological data, and lacked adequate stability chambers for controlled temperature and humidity.",
+      "firm_response": "Said it will draft stability protocols, identify marketed products for immediate testing, retrieve samples, and assign interim expiry dates pending data.",
+      "fda_criticism": "Response lacks detail on the stability program, sampling and specifications, and has no retrospective risk assessment for distributed products; without stability studies there is no evidence products retain quality through shelf life.",
+      "fda_requested": "Independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed containers, ongoing program, and defined attributes per timepoint; all related procedures.",
+      "failure_quote": "Your firm does not have adequate stability testing data to demonstrate that the microbiological properties of your drug products meet established specifications",
+      "criticism_quote": "Your response is inadequate because it fails to include sufficient details on your stability program, including how you will ensure adequate sampling and appropriate specifications."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate production procedures",
+      "what_failed": "The quality unit failed to ensure adequate production procedures and process controls so drug products have their represented identity, strength, quality and purity; no process validation was performed.",
+      "firm_response": "Committed to drafting and approving procedures, retraining personnel, and performing process validation.",
+      "fda_criticism": "Response does not address quality unit resources and gives no details on how process validation will be conducted.",
+      "fda_requested": "Assessment and remediation plan for quality unit authority and resources; timeline for process validation of marketed products with risk assessment for distributed products.",
+      "failure_quote": "Establishment of adequate production procedures and process control to assure your drug products have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "criticism_quote": "You did not provide details about how you will conduct process validation."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.188(b)"
+      ],
+      "failure_type": "inadequate batch records",
+      "what_failed": "The quality unit failed to ensure batch production and control records document each significant manufacturing step for every batch.",
+      "firm_response": "Committed to updating batch records.",
+      "fda_criticism": "No revised batch production records were provided; complete and accurate records are needed to ensure processes are consistently followed and reproducible.",
+      "fda_requested": "Assessment of procedures and complete batch review before quality unit disposition decisions.",
+      "failure_quote": "Establishment of adequate batch production and control records that contain the accomplishment of each significant step in the manufacture, processing, packing, or holding of the batch, for each batch of drug product (21 CFR 211.188(b)).",
+      "criticism_quote": "Furthermore, you did not provide revised batch production records."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.165(e)"
+      ],
+      "failure_type": "test methods not validated",
+      "what_failed": "The quality unit failed to ensure test methods were validated for accuracy, sensitivity, specificity and reproducibility.",
+      "firm_response": "Committed to validating test methods.",
+      "fda_criticism": "Insufficient evidence that in-house methods are equivalent or superior to USP methods.",
+      "fda_requested": "Comprehensive independent assessment of laboratory practices, procedures and methods with a remediation plan.",
+      "failure_quote": "Validation of test methods to verify their accuracy, sensitivity, specificity, and reproducibility (21 CFR 211.165(e)).",
+      "criticism_quote": "In addition, you did not provide sufficient evidence to demonstrate in-house methods are equivalent or superior to the USP methods."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "par-health-usa-llc-endo-usa-inc-722121-04152026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9621,
+    "output_tokens": 3989
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic line design",
+      "what_failed": "Aseptic lines described as restricted access barrier systems lacked fundamental RABS design elements and were traditional filling lines requiring hundreds of manual interventions, with exposed product-contact equipment and personnel breaking first pass air.",
+      "firm_response": "Committed to reconfiguring a line, eliminating lubrication, improving setup sequence and ergonomics, and temporarily suspended manufacture and release of aseptically filled product pending third-party consultant review.",
+      "fda_criticism": "Response relied on retrospective review and only partially mitigated hazards rather than fixing fundamental design flaws; it did not show how adequate aseptic operations would be ensured.",
+      "fda_requested": "Independent comprehensive risk assessment of all contamination hazards in aseptic processes, equipment and facilities, and a detailed remediation plan with timelines and CAPA.",
+      "failure_quote": "Your aseptic processing cleanroom layout, filling equipment design, protection of ISO 5 areas, and the number and complexity of personnel interventions during setup and filling operations are deficient.",
+      "criticism_quote": "Your response is inadequate as the retrospective review does not overcome fundamental design flaws."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "Monitoring of critical filling equipment did not ensure each redacted item was periodically assessed for microbiological quality, and ISO 5 non-viable particulate sampling using long, bent tubing was not shown to give representative samples.",
+      "firm_response": "Committed to tightening ISO 5 non-viable particulate EM specifications to account for tubing length and to ensuring all redacted items are monitored.",
+      "fda_criticism": "Response was inadequate and did not address how meaningful data would be collected to support aseptic processes.",
+      "fda_requested": "Independent risk assessment covering air quality in the ISO 5 area and surrounding room, plus a remediation plan.",
+      "failure_quote": "Your EM program for ISO 5 non-viable particulate monitoring was deficient. You failed to demonstrate that your sample collection apparatus (using tubing (b)(4) long with (b)(4) bends) provides meaningful and representative samples.",
+      "criticism_quote": "Overall, your response fails to address how you will ensure adequate aseptic processing operations and collect meaningful data to support your aseptic processes."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Unidirectional Airflow",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate unidirectional airflow",
+      "what_failed": "Dynamic smoke studies did not show unidirectional airflow protecting the line, with air moving at a sharp angle toward vents; equipment design also made personnel block first pass air during assembly.",
+      "firm_response": "Reported improvements to operator ergonomics and setup sequence and a commitment to reconfigure a line.",
+      "fda_criticism": "Response only partially mitigated hazards rather than implementing more extensive changes to the aseptic operation.",
+      "fda_requested": "Independent risk assessment of equipment suitability, ergonomics and air quality in the ISO 5 area, and a detailed remediation plan.",
+      "failure_quote": "Your dynamic smoke studies did not demonstrate unidirectional airflow protection of the production line while barrier (b)(4) were (b)(4) .",
+      "criticism_quote": "Rather than implementing more extensive changes to the aseptic processing operation, you are attempting to partially mitigate significant aseptic processing line hazards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Process Simulation",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill not representative",
+      "what_failed": "Media fills used far fewer worst-case interventions than routine batches and had substantially smaller unit counts than some commercial batch sizes.",
+      "firm_response": "Committed to including the maximum number of interventions in media fills and addressing the need for lubricating production lines, but did not address media fill batch sizes.",
+      "fda_criticism": "Media fills should reflect worst-case interventions, and for manually intensive lines the unit count should approach maximum batch size; media fills cannot justify unsuitable lines.",
+      "fda_requested": "Comprehensive independent review of the process simulation program to ensure appropriate worst-case simulations.",
+      "failure_quote": "However, the number of worst-case interventions performed during routine batch manufacturing was significantly reduced in your media fill simulations.",
+      "criticism_quote": "If a media fill program fails to incorporate contamination risk factors and closely simulate actual drug product exposure, the state of process control and assurance of sterility cannot be accurately assessed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators reached over open vials and equipment, failed to disinfect the stopper bag during transfer, and cut open the stopper bag in the ISO 7 environment before emptying it into the ISO 5 line, contrary to written procedures.",
+      "firm_response": "Changed procedures and provided training for aseptic operators.",
+      "fda_criticism": "Response did not sufficiently acknowledge design flaws, excessive manual manipulations, insufficient barrier protection and other fundamental issues.",
+      "fda_requested": "Systematic plan with independent assessment and CAPA covering aseptic practices, cleanroom behavior, procedures, production and quality oversight.",
+      "failure_quote": "Cutting open the stopper bag and exposing stoppers to the ISO 7 environment prior to emptying the contents into the ISO 5 production line.",
+      "criticism_quote": "However, your response fails to sufficiently acknowledge design flaws (e.g., equipment ergonomic flaws that affect operator performance), excessive need for manual manipulations"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Personnel Capabilities",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "visual inspection personnel capability",
+      "what_failed": "Knapp studies showed inspectors often could not achieve 70% probability of detection for critical particulates larger than 150 microns.",
+      "firm_response": "Halted all visual inspection activities, hired a third-party consultant, and committed to enhanced personnel training.",
+      "fda_criticism": "Personnel should reliably detect particulates of 150 microns or greater at 70% probability of detection; response omitted assessment of products in commerce.",
+      "fda_requested": "Comprehensive assessment and remediation plan for the visual inspection program, including personnel qualification.",
+      "failure_quote": "demonstrated that personnel were often not able to achieve a probability of detection of 70% for certain critical particulates larger than 150 microns",
+      "criticism_quote": "At a minimum, personnel should reliably be capable of detecting particulates of 150 microns or greater at a 70% probability of detection."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Procedures and Particle Characterization",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "particulate defect misclassification",
+      "what_failed": "Critical defects were categorized as major and products were approved after passing AQL testing; several products were later recategorized as critical with AQL failures.",
+      "firm_response": "Committed to procedural changes to particle characterization/classification, retrospective trending and review, and enhanced training.",
+      "fda_criticism": "Response omitted assessment of products currently in commerce, so there is no assurance distributed products are essentially free of visible particulate matter.",
+      "fda_requested": "Assessment and remediation plan for the visual inspection program, including particle characterization and independent consultant review.",
+      "failure_quote": "You incorrectly categorized critical defects as major and subsequently approved products that passed acceptable quality limits (AQL) testing.",
+      "criticism_quote": "Your response omits an assessment of products currently in commerce. You continue to lack assurance that distributed products are essentially free of visible particulate matter."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Procedures and Particle Characterization",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "excessive visual re-inspections",
+      "what_failed": "Written procedures allowed multiple re-inspections for visual particulates in support of batch release.",
+      "firm_response": "Committed to limiting the number of re-inspections prior to batch disposition.",
+      "fda_criticism": "Procedures should clearly define and justify re-inspections; FDA generally does not recommend more than one re-inspection.",
+      "fda_requested": "Enhancements to the 100% visual inspection program and new written procedures.",
+      "failure_quote": "Your written procedures allowed multiple re-inspections for visual particulates, and you acknowledged that up to (b)(4) re-inspections may be performed in support of batch release.",
+      "criticism_quote": "Generally, FDA does not recommend more than one re-inspection in an attempt to release a batch with atypical defect levels 1 ."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Procedures and Particle Characterization",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "glass defect investigation inadequate",
+      "what_failed": "Since 2023, trends in glass defects were not thoroughly investigated; the adhered glass defect investigation did not assess full scope, and batches released in 2024 later showed internal adhered glass defects.",
+      "firm_response": "Stopped using the glass supplier, concluded no batch impact, and committed to retrospective deviation review and re-inspection of retained samples for adhered glass AQL failures.",
+      "fda_criticism": "The investigation failed to assess vials procured and used and impact across the product portfolio; the recurring defect was not properly addressed through CAPA.",
+      "fda_requested": "Assessment of supplier qualification changes and CAPA, and an independent assessment of the deviation and investigation system.",
+      "failure_quote": "Although you stopped using the glass supplier and determined the defect had no impact on your batches, your investigation failed to assess the full scope, including the number of vials procured and used, and the impact on your entire product portfolio.",
+      "criticism_quote": "Additionally, adhered glass defects represent a recurring problem inadequately detected by your visual inspection program and not properly addressed through CAPA."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Procedures and Particle Characterization",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "visual inspection AQL failures",
+      "what_failed": "CAPA 11768 was opened after the inspection to assess 28 AQL failures related to visual inspection, and only six were identified as needing CAPA improvement.",
+      "firm_response": "Halted visual inspection and hired a third-party consultant to remediate the process.",
+      "fda_criticism": "Response acknowledged serious deficiencies but omitted assessment of products in commerce.",
+      "fda_requested": "Comprehensive independent assessment of the system for investigating deviations, OOS results and failures, with a detailed action plan.",
+      "failure_quote": "Further, you initiated CAPA 11768 following our inspection to assess 28 AQL failures related to visual inspection. You identified six as needing CAPA improvement.",
+      "criticism_quote": "Your response acknowledges serious deficiencies in your visual inspection program, as you have halted all visual inspection activities and hired a third-party consultant to completely remediate your process."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "toyobo-co-ltd-614177-08192021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8026,
+    "output_tokens": 1124
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "particulate contamination investigation inadequate",
+      "what_failed": "Multiple batches of an injection solution had significant particulate defects, many extrinsic. The firm did not start timely investigations, did not find root causes, and its limits and triggers did not separate intrinsic from extrinsic particles. A ferrous complex found repeatedly was also not addressed.",
+      "firm_response": "The firm submitted an investigation update on June 18, 2021 saying procedures were improved and supplier audits were under way. It said it is highly possible that washing and sterilization could not remove particles adhered to stoppers or vials. It discussed 12 cited batches and expanded the investigation to batches still within expiry.",
+      "fda_criticism": "The response is inadequate. The firm did not adequately investigate extrinsic and intrinsic particulates, did not find root cause, and did not implement timely effective CAPA for persistent extrinsic particulate contamination. It did not address upstream causes or the immunogenic risk of the ferrous complex.",
+      "fda_requested": "An independent assessment of the investigation system with an action plan. An updated risk assessment of marketed batches, including extrinsic particulates within expiry and the iron complex impact. An independent review of injectable defect limits. An updated investigation of the extrinsic particulates with root causes and CAPA.",
+      "failure_quote": "When extrinsic particulates were identified within batches, you failed to initiate a timely investigation to determine root causes and assess the drug product impact.",
+      "criticism_quote": "You did not determine the root cause and implement a timely and effective CAPA to address persistent incidents of extrinsic particulate contamination in your sterile injectable product."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "data integrity investigation scope",
+      "what_failed": "Environmental monitoring data was manipulated: contact plates were not applied properly, surfaces were wiped before sampling, and Grade A particle data was reported as Grade B or repeated. The investigation did not establish the full extent of the breaches or the affected batches.",
+      "firm_response": "The firm said a product impact risk assessment showed sterility was not compromised. It attributed the root cause to employees not understanding CGMP and data integrity, and to pressure in handling deviations.",
+      "fda_criticism": "The investigation did not assess the full extent of the breaches, and there was insufficient data to determine which batches were affected. The firm lacked justification for its conclusion that sterility was not compromised. Its response did not address other areas of deficient data integrity.",
+      "fda_requested": "A plan for aseptic practices and oversight. A retrospective review of aseptic technique. A contamination hazards risk assessment and remediation plan. Retain sample testing. A QU assessment and remediation. A CAPA plan for operations oversight. A data integrity investigation, risk assessment and global CAPA strategy.",
+      "failure_quote": "Your investigation lacked a comprehensive assessment into the extent of the “falsification of airborne particles measurement records” and other breaches of data integrity occurring in the facility.",
+      "criticism_quote": "However, you lacked adequate justification for this conclusion, given the extent and nature of the data integrity breaches that occurred in the facility."
+    }
+  ]
+}

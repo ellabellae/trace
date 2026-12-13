@@ -1,0 +1,95 @@
+{
+  "slug": "greco-gas-inc-683090-08122024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8536,
+    "output_tokens": 2617
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component identity testing",
+      "what_failed": "The firm did not perform identity testing on each component lot used for medical gases (Oxygen USP, Nitrogen NF) and relied on supplier COAs without establishing their reliability at appropriate intervals.",
+      "firm_response": "Said it implemented procedures for testing Oxygen USP, provided an updated training record for raw material, and committed to a redacted action.",
+      "fda_criticism": "The procedures appeared to be the same version seen during inspection; no sufficient detail or evidence that each lot would be identity tested or that supplier COAs would be validated; no retrospective evaluation of marketed medical gases.",
+      "fda_requested": "Independent review of the material system and supplier qualification; chemical and microbiological specifications for incoming lots; description of testing for each component lot and COA validation approach; summary of COA reliability results and the COA validation SOP.",
+      "failure_quote": "Your firm failed to conduct identity testing for each component lot used in medical gas manufacturing, including Oxygen, USP and Nitrogen, NF.",
+      "criticism_quote": "You also did not provide sufficient detail or evidence of corrective actions taken to ensure each shipment of each batch of component received will be tested for identity or how you will ensure your suppliers’ COAs will be appropriately validated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "inadequate finished product testing",
+      "what_failed": "The firm did not adequately test finished medical gas batches for impurities and for identity and strength of Oxygen USP and Nitrogen NF before release.",
+      "firm_response": "Provided an updated training record for its finished product testing and release procedure and committed to a redacted action.",
+      "fda_criticism": "The procedures appeared to be the same version seen during inspection; no sufficient detail or evidence that each lot would be tested for all quality attributes before release; no retrospective evaluation of marketed product.",
+      "fda_requested": "List of chemical and microbial test methods and specifications used for lot disposition with written procedures; independent assessment of laboratory practices, methods, equipment, documentation and analyst competency with a remediation plan.",
+      "failure_quote": "Your firm failed to adequately test finished batches of your medical gases for impurities and for the identity and strength of your active ingredients, Oxygen, USP and Nitrogen, NF.",
+      "criticism_quote": "You also did not provide sufficient detail or evidence of corrective actions taken to ensure each lot of finished medical gas (e.g., Oxygen, USP) will be tested for all established quality attributes prior to their release."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(a)"
+      ],
+      "failure_type": "equipment calibration lapses",
+      "what_failed": "Pressure and vacuum gauges were not calibrated since November 2020 despite continued manufacturing, and the oxygen analyzer was not calibrated before each fill as procedure required.",
+      "firm_response": "Said it installed new pressure and vacuum gauges with current calibration and provided an updated training record for calibration procedures.",
+      "fda_criticism": "The procedures appeared to be the same version seen during inspection; no sufficient detail or evidence that equipment would stay calibrated; no retrospective evaluation of marketed medical gases.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment; assessment of how pressure excursions and a poorly calibrated oxygen analyzer could affect product quality and test results.",
+      "failure_quote": "For example, your pressure and vacuum gauges had not been calibrated since November 2020, despite subsequent continued manufacturing of medical gases using this equipment.",
+      "criticism_quote": "You also did not provide sufficient detail or evidence of corrective actions taken that will ensure your manufacturing and testing equipment will remain in a continued state of calibration."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "container-closure defects uninvestigated",
+      "what_failed": "Recurrent container-closure defects such as neck leaks and valve problems during medical gas manufacture were not investigated for root cause or CAPA.",
+      "firm_response": "Stated that container-closure leaks detected during normal filling are anticipated and therefore need no investigation; provided an updated training record for filling and testing procedures.",
+      "fda_criticism": "Gave no assurance that leaking container-closures do not pose significant patient risk; procedures appeared unchanged; no retrospective evaluation of marketed product.",
+      "fda_requested": "Independent assessment of the investigation system for deviations, discrepancies, complaints, OOS results and failures, with a remediation action plan.",
+      "failure_quote": "our investigator observed recurrent container-closure defects, such as neck leaks and valves, identified during the manufacture of your medical gases, including Oxygen, USP.",
+      "criticism_quote": "You did not provide any assurance that your leaking container-closures do not present a significant risk of harm to patients."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "non-contemporaneous data recording",
+      "what_failed": "Employees failed to record manufacturing and testing data at the time of performance, and no investigations were conducted: operators documented assay results for tests done by others, duplicated oxygen analyzer calibration results between records, and Nitrogen NF results were recorded without the needed testing equipment.",
+      "firm_response": "Confirmed investigators identified a concerning issue with incorrect serial numbers documented for redacted gases and provided an updated training record for filling and testing procedures.",
+      "fda_criticism": "Did not address how training is sufficient to ensure employees follow procedures and record accurate data; procedures appeared unchanged; no retrospective evaluation of marketed product.",
+      "fda_requested": "Complete assessment of documentation systems and a detailed CAPA plan to ensure attributable, legible, complete, original, accurate, contemporaneous records.",
+      "failure_quote": "Filling operators stated that they duplicate the results from oxygen analyzer calibrations between production records without performing the testing.",
+      "criticism_quote": "You also did not address how your training is sufficient to ensure your employees will follow your filling and testing procedures to include accurate manufacturing and testing data."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "inadequate quality unit oversight",
+      "what_failed": "The quality unit released medical gases without adequately reviewing finished batch records or confirming each batch met all quality attributes including identity, assay, impurities and labeling.",
+      "firm_response": "Said it formalized its quality unit, developed written procedures on roles and responsibilities, and provided an updated training record.",
+      "fda_criticism": "The procedures appeared to be the same version seen during inspection; no sufficient detail or evidence of ongoing QU oversight; failed to investigate scope including retrospective evaluation of marketed medical gases.",
+      "fda_requested": "Comprehensive assessment and remediation plan giving the QU authority and resources, including procedure robustness, oversight, final batch review before disposition, investigation approval, and management support.",
+      "failure_quote": "For example, your QU released medical gases without adequately reviewing the finished batch records or determining that each batch met all quality attributes, including identity, assay, impurities, and labeling.",
+      "criticism_quote": "You also did not provide sufficient detail or evidence of corrective actions taken that will ensure your QU maintains proper oversight of your firm’s operations."
+    }
+  ]
+}

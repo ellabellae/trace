@@ -1,0 +1,139 @@
+{
+  "slug": "brs-analytical-services-llc-711133-09172025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6404,
+    "output_tokens": 2579
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Cleanroom Design",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "aseptic cleanroom design",
+      "what_failed": "The ISO 5 aseptic area had gaps in its walls and large gaps at the floor, open to the unclassified warehouse. Some gaps had dirty mesh screens. Differential pressure to the warehouse was inadequate and not continuously monitored.",
+      "firm_response": null,
+      "fda_criticism": "The lack of physical and aerodynamic segregation posed an unacceptable risk to sterility and precluded maintaining asepsis.",
+      "fda_requested": null,
+      "failure_quote": "your ISO 5 area had gaps in the wall intended to separate it from the immediately surrounding unclassified warehouse, including large gaps between most wall sections and the floor.",
+      "criticism_quote": "The lack of both physical and aerodynamic segregation in your aseptic processing facility design posed an unacceptable risk to product sterility."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "Viable air monitoring was not routinely done during production despite procedure. The nonviable particle monitor sat on top of the filling cabinet rather than inside it. Environmental monitoring data was not routinely reviewed before batch release.",
+      "firm_response": null,
+      "fda_criticism": "Monitoring programs should give an early warning of contamination hazards; intensive aseptic operations warrant more extensive monitoring.",
+      "fda_requested": null,
+      "failure_quote": "you did not routinely perform viable air monitoring during production, despite a procedural requirement to do so.",
+      "criticism_quote": "Vigilant and responsive environmental and personnel monitoring programs provide meaningful information on the state of control of the aseptic processing operation"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Facility Maintenance Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "facility disrepair and uncleanliness",
+      "what_failed": "The aseptic processing room was in disrepair or unclean: discolored and residue-coated light panels above filling equipment, chipped paint on a floor scale, and discoloration on a sterilizer and a table.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "we observed your facility to be in a state of disrepair or unclean in several instances.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Operators blocked unidirectional airflow over open bottles, had exposed skin near safety glasses, used nonsterile masks and paper towels in ISO 5, and sealed a sterile holding tank port with an improper cover with condensation and air gaps.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Operators blocked unidirectional airflow during routine production by placing their gloved hands and hooded, masked heads directly over open sterilized bottles.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Media Fill Program",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill inadequate",
+      "what_failed": "Media fills incubated only a fraction of units rather than the number required by protocol, and ran far shorter than commercial filling runs lasting days.",
+      "firm_response": null,
+      "fda_criticism": "Required numbers of media fill units must be incubated and examined, and simulation duration for intensive lines should be no less than the actual manufacturing process.",
+      "fda_requested": null,
+      "failure_quote": "Your media fills failed to accurately simulate commercial operations.",
+      "criticism_quote": "Also, to accurately simulate contamination risks, the duration of the process simulation for (b)(4) intensive lines normally should be no less than the length of the actual manufacturing process."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Assurance of Sterilization",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterilization validation inadequate",
+      "what_failed": "Sterilization validation for product contact parts used no biological indicators; water in jars was tested for sterility instead. One jar tested positive for growth with no investigation. Sterilizing filters were not integrity tested per batch.",
+      "firm_response": null,
+      "fda_criticism": "Product contact equipment must be sterile; cycle validation requires rigorous physical and biological measurements.",
+      "fda_requested": null,
+      "failure_quote": "the (b)(4) sterilization validation process did not include the use of biological indicators.",
+      "criticism_quote": "Sterilization cycle validation is established through studies that incorporate rigorous physical and biological measurements."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Smoke Study",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke study",
+      "what_failed": "The smoke study did not evaluate unidirectional airflow, was done without actual filling equipment, and was not done under dynamic conditions.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your smoke study did not adequately demonstrate unidirectional air flow in the ISO 5 area that was used for the aseptic filling of (b)(4) drug products.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit oversight failure",
+      "what_failed": "The quality unit allowed distribution of sterile drug products made under unacceptable conditions, and failed to ensure an effective qualification and validation program and adequate antimicrobial effectiveness studies.",
+      "firm_response": "The firm agreed to a voluntary recall of all products in distribution and committed to permanently cease drug production.",
+      "fda_criticism": "The findings indicate the quality unit was not fully exercising its authority or responsibility.",
+      "fda_requested": "Provide the quality unit appropriate authority and sufficient resources; notify FDA before resuming manufacturing and summarize remediation and CAPA.",
+      "failure_quote": "Your quality unit (QU) failed to maintain adequate CGMP oversight and allowed the distribution of sterile (b)(4) drug products manufactured under unacceptable conditions",
+      "criticism_quote": "Significant findings in this letter indicate that your QU was not fully exercising its authority or responsibility."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit procedures lacking",
+      "what_failed": "Procedures describing quality unit roles and responsibilities, including raw material supplier qualification, were not adequately followed.",
+      "firm_response": null,
+      "fda_criticism": "The findings indicate the quality unit was not fully exercising its authority or responsibility.",
+      "fda_requested": "Provide the quality unit appropriate authority and sufficient resources.",
+      "failure_quote": "you failed to ensure that adequate procedures were followed describing the roles and responsibilities of the QU including, but not limited to, raw material supplier qualification.",
+      "criticism_quote": "Significant findings in this letter indicate that your QU was not fully exercising its authority or responsibility."
+    }
+  ]
+}

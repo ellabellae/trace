@@ -1,0 +1,210 @@
+{
+  "slug": "baxter-international-inc-733231-09292026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 13889,
+    "output_tokens": 5412
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Lack of Complete and Comprehensive Separation",
+      "rules_cited": [
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "beta-lactam cross-contamination separation",
+      "what_failed": "Cephalosporin and a redacted drug class are made in one building and separation was not complete; environmental monitoring has repeatedly detected cephalosporin in multiple areas of the other side since January 2025.",
+      "firm_response": "Committed to strengthen investigations of positive cephalosporin findings, create a tracking form, and improve low-level recovery. Acknowledged uncertainty about causes and that personnel movement was a weakness but likely not the sole factor.",
+      "fda_criticism": "Response did not address how complete and comprehensive separation will be ensured, and did not reevaluate original risk management decisions and risk controls. Design must preclude any incidental air, personnel, material or equipment interaction as a contamination vector.",
+      "fda_requested": "Independent evaluation of facility modifications for separation; updated independent risk assessment of beta-lactam hazards; remediation plan with timelines; documentation systems assessment and CAPA.",
+      "failure_quote": "since January 2025, your environmental monitoring (EM) program used to monitor containment of beta-lactam drug products has detected cephalosporin in several instances and in multiple areas of the (b)(4) side of the building.",
+      "criticism_quote": "Your response is inadequate because it fails to adequately address how you will ensure complete and comprehensive separation."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Cephalosporin Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "inadequate environmental monitoring program",
+      "what_failed": "The cephalosporin monitoring program could not promptly detect loss of containment: sampling was insufficient in number and location, swab qualification did not assure low-level recovery, and samples were evaluated past solution stability limits.",
+      "firm_response": "Committed to improve low-level recovery and create a tracking form to prevent missed samples.",
+      "fda_criticism": "The inadequacies risk underrepresenting true contamination, create potential for false negatives, and limit data for QU risk-based decisions.",
+      "fda_requested": "Expanded risk-based EM with scientifically justified methods, locations and frequencies; enhanced trending and responsive systems; personnel and material flow mapping; specific CAPA.",
+      "failure_quote": "While your monitoring program detected recurring cross-contamination, it was inadequate to promptly detect loss of containment and cephalosporin contamination in your facility.",
+      "criticism_quote": "These inadequacies create risk for underrepresentation of true contamination hazards throughout your facility, create potential for false negative results"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Cephalosporin Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "inadequate finished product testing",
+      "what_failed": "Testing of drug products for cephalosporin contamination used a single unit regardless of batch size, though contamination is generally nonuniformly distributed.",
+      "firm_response": null,
+      "fda_criticism": "Small sample results are unlikely to detect contamination in a batch exposed to the hazards, leaving substantial uncertainty about contamination variability.",
+      "fda_requested": "Scientifically justified sampling of finished drug product batches.",
+      "failure_quote": "your testing of (b)(4) drug products for potential contamination consisted of a single unit regardless of batch size.",
+      "criticism_quote": "Results obtained from testing a small sample size are unlikely to detect contamination that may exist in a batch exposed to the contamination hazards identified at your firm."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Cephalosporin Monitoring",
+      "rules_cited": [
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "failing samples discarded",
+      "what_failed": "Multiple failing cephalosporin environmental samples were mistakenly discarded before further analysis.",
+      "firm_response": "Committed to create a tracking form to help prevent missed samples.",
+      "fda_criticism": null,
+      "fda_requested": "Full investigations and data on any failing cephalosporin samples discarded since August 2024, including location, date, recovery amount and extra testing planned.",
+      "failure_quote": "We also note that you mistakenly discarded multiple failing cephalosporin environmental samples before further analysis could be conducted.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Biological Indicator Recoveries and Inadequate (b)(4) Validation",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate decontamination validation",
+      "what_failed": "Requalification runs of a redacted process routinely recovered multiple biological indicator survivors across multiple lines, yet all studies were accepted without evaluating variability or product impact; BI locations lacked justification and cycles were repeated without investigation.",
+      "firm_response": "Committed to engage a redacted expert, revise acceptance criteria to industry standards, open non-conformance reports on BI growth, and evaluate alternative technology.",
+      "fda_criticism": "Response lacks detail and documentation on how adequate decontamination will be achieved in the interim before long-term remediation. Acceptance criteria were inappropriate.",
+      "fda_requested": "Independent review, report, CAPA and timelines for the redacted methods; program for designing, validating and monitoring each system; remediation plan.",
+      "failure_quote": "Notably, your acceptance criteria were inappropriate in that they allowed routine recovery of multiple BI survivors per re-qualification run.",
+      "criticism_quote": "Your response is inadequate in that it does not provide sufficient detail or supporting documentation to describe how adequate (b)(4) will be achieved during the interim period prior to completion of long-term remediation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Aseptic Process Simulation",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "media fill not worst-case",
+      "what_failed": "A redacted intervention was simulated about a redacted number of times in a media fill, while production records show it occurs significantly more often.",
+      "firm_response": "Committed to update the minimum number of simulations based on a 2026 retrospective review that covered only a limited portion of production.",
+      "fda_criticism": "Response does not ensure worst-case production activities and conditions are challenged across all lines; without this, process control and sterility assurance cannot be assessed.",
+      "fda_requested": "Comprehensive independent review of the process simulation (media fill) program, including worst-case conditions.",
+      "failure_quote": "The intervention of (b)(4) was simulated approximately (b)(4) times during a media fill, but production records indicate a significantly higher occurrence of this intervention.",
+      "criticism_quote": "Your response is inadequate as it does not ensure worst-case production activities and conditions are challenged across all (b)(4) lines."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic environmental monitoring",
+      "what_failed": "Critical operational steps were conducted in redacted enclosures but only a redacted monitor was present in one of them, and surfaces were not monitored for microbiological contamination.",
+      "firm_response": "Committed to improve the EM program; timeline for added viable air monitoring was unclear.",
+      "fda_criticism": "Effective EM provides early warning of emerging contamination hazards; the response left the timeline for additional viable air monitoring unclear.",
+      "fda_requested": "Summary table of all EM results showing microbial growth since January 1, 2023, with location, date, CFU count, organism ID and investigations.",
+      "failure_quote": "However, there was only a (b)(4) in one of these (b)(4) . In addition, surfaces were not monitored for microbiological contamination.",
+      "criticism_quote": "the timeline for implementation of additional viable air monitoring in the (b)(4) is unclear."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Airflow",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate airflow visualization",
+      "what_failed": "Airflow visualization studies were missing for some lines and insufficient on others (e.g., not worst-case), and studies revealed substantial turbulence in a redacted enclosure housing processing equipment, which the firm acknowledged.",
+      "firm_response": "Committed to perform airflow visualization studies on all lines and use the data to locate BIs and EM; no commitment to upgrade infrastructure or replace equipment.",
+      "fda_criticism": "Response lacks a commitment to upgrade manufacturing infrastructure, including equipment replacement, in long-term remediation. Design of the aseptic operation poses excessive contamination risk.",
+      "fda_requested": "Independent evaluation of airflow unidirectionality with dynamic smoke studies after remediation; independent risk assessment; remediation plan covering line and cleanroom design.",
+      "failure_quote": "you lacked airflow visualization studies in (b)(4) of your (b)(4) lines. In addition, your airflow visualization studies were insufficient",
+      "criticism_quote": "Your response is inadequate as you lack a commitment to upgrade your manufacturing infrastructure, including equipment replacement, as part of your long-term remediation plan."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "visual inspection program inadequate",
+      "what_failed": "Operators doing visual inspection were not properly qualified: challenge kits had excessively large particulates, operators were not challenged at the low end of the visible range, and inspection rates were too fast; detection rates were poor even with longer inspection times.",
+      "firm_response": "Committed to enhance the visual inspection program including probability of detection studies. Said complaint and retain data show controls remain effective.",
+      "fda_criticism": "Response inadequate: particulate was found in retain and complaint samples after release, it did not address the spike in particulate defects from 2024 to 2025, and no assurance exists that products are essentially free of visible particulates.",
+      "fda_requested": "Independent assessment and remediation plan for visual inspection; assessment of each unexpired sterile injectable lot for freedom from visible particles; interim risk mitigation plan.",
+      "failure_quote": "Operators were not appropriately challenged to ensure they were capable of reliably detecting particulates within the lower end of the visible spectrum.",
+      "criticism_quote": "There remains a lack of assurance that your injectable drug products are essentially free from visible particulates while you work on long-term remediation."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "particulate complaints inadequate CAPA",
+      "what_failed": "Significant particulate complaints from 2023 to 2025 occurred; a returned cefazolin sample had cardboard particulate and the investigation cited inadequate visual inspection as a contributing cause, yet CAPA was insufficient and no field action was initially taken, with a recall agreed only after FDA contacted the firm in July 2026.",
+      "firm_response": "Investigation stated field action was not warranted; the firm later agreed to recall the lot on July 17, 2026.",
+      "fda_criticism": "Insufficient CAPA to remediate the inspection program, and the firm did not initiate recall until contacted by the Agency.",
+      "fda_requested": "Assessment of the 2025 spike in particulate defects, deviation, recall and complaint data, and a remediation plan with dates.",
+      "failure_quote": "on May 9, 2025, after testing a returned cefazolin complainant sample you confirmed foreign particulate contamination was consistent with cardboard",
+      "criticism_quote": "Your investigation concluded that inadequacies of visual inspection were a contributing cause, but you did not implement sufficient CAPA to ensure remediation of your visual inspection program."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Leaking Units",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "leak investigations lacked CAPA",
+      "what_failed": "Investigations into systemic container-closure integrity failures lacked effective CAPA despite a rising leak rate; media fill units leaked during incubation since 2023 and numerous leak complaints were received.",
+      "firm_response": "Acknowledged the investigation system needs strengthening, will evaluate a CCIT layered control, and will do a retrospective review of critical NCRs and lab investigations for the last year.",
+      "fda_criticism": "Limiting the retrospective review lacks scientific justification since the leak rate rose annually from 2023 to 2026; the response does not address impact on already produced product or detail CAPA improvements, and NCRs opened decreased as leaks rose.",
+      "fda_requested": "Assessment of the investigation system, CAPA program, and process capability including all container-closure integrity failure modes.",
+      "failure_quote": "Your investigations into the “systemic nature” of container-closure integrity failures lacked effective CAPA to address the significantly increased rate of leak defects in your injectable drug products.",
+      "criticism_quote": "Limiting a retrospective review to (b)(4) lacks adequate scientific justification as your leak trending data illustrated the leak rate has consistently increased annually from 2023 to 2026."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Sterility Failure",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "sterility failure invalidated",
+      "what_failed": "A 2025 cefazolin sterility failure was attributed to a non-integral test container and invalidated as a no-test without a Phase II investigation, despite records initially showing integrity was verified; the lot was released in July 2025.",
+      "firm_response": "Maintained that incubating non-integral sterility test containers was the definitive root cause and committed to a closed membrane sterility testing system in the future.",
+      "fda_criticism": "Response does not explain why lab records described the container as integral, does not address lack of contemporaneous documentation of deviations, and the proposal does not ensure timely remediation.",
+      "fda_requested": "Assessment of the investigation system, CAPA program, and independent QU oversight.",
+      "failure_quote": "You invalidated the sterility result without adequate scientific justification and released this lot in July 2025.",
+      "criticism_quote": "Your response is inadequate as it fails to address why your lab records described the test container as integral."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Sterility Failure",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "prior similar sterility invalidation",
+      "what_failed": "The same container integrity problem was observed in an earlier sterility test of another lot, which was rejected, while the cefazolin lot was released.",
+      "firm_response": null,
+      "fda_criticism": "Any positive sterility test requires a comprehensive investigation of cause and extent and prompt review of aseptic process qualification.",
+      "fda_requested": null,
+      "failure_quote": "Notably, the same container integrity problem had been observed in the sterility test of (b)(4) , lot (b)(4) , in (b)(4) , which you rejected.",
+      "criticism_quote": "any positive sterility test result represents a serious CGMP issue that requires a comprehensive investigation into the cause and extent of the problem"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Sterility Failure",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "no-test used for BI failure",
+      "what_failed": "A no-test designation was used for a decontamination cycle requalification attempt that produced numerous positive biological indicators.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "In addition, a “no-test” designation was used for an (b)(4) cycle requalification attempt that resulted in numerous positive BIs.",
+      "criticism_quote": null
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "novel-laboratories-inc-dba-lupin-613385-06112021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7437,
+    "output_tokens": 1959
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Drug residue from previously made product was found inside a tablet press component that the quality unit had documented and released as clean. The press was used for several potent and non-potent products. Residue was also found in the air duct of a redacted system, whose cleaning and maintenance procedures did not cover those areas.",
+      "firm_response": "The firm tested the residues and confirmed active drug residue on the tablet press and two active ingredients (trimethoprim and tinidazole) in the duct. It said the residue results were below its MACO limits.",
+      "fda_criticism": "The firm did not test reserve samples of released, in-date products made on this non-dedicated equipment for cross-contamination. Being below MACO limits does not show cross-contamination did not occur. A component covered in residue gives no assurance of its integrity. The CAPA plan omits duct cleaning at product changeover.",
+      "fda_requested": "Test all in-date reserve samples of U.S.-released products made on the tablet press and the redacted equipment. Provide an independent retrospective assessment of cleaning effectiveness and a CAPA plan. Improve the cleaning validation program for worst-case conditions. Describe change management steps and updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Our investigators observed drug residue from previously manufactured drug product inside the (b)(4) on one of your tablet presses documented and released as clean by your quality unit.",
+      "criticism_quote": "Your response is inadequate because you did not test reserve samples of drug products released to the U.S. market and within expiry, that were manufactured on these pieces of non-dedicated equipment, for cross-contamination."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate process validation",
+      "what_failed": "The firm did not adequately validate the temazepam 15mg and 30mg capsule processes before transferring manufacturing to a new building. It did not assess process and equipment changes, released batches made with the unvalidated changes, and several batches had OOS content uniformity results.",
+      "firm_response": "The firm acknowledged suboptimal process performance as the root cause of the OOS results. It completed a validation study with the changes for both strengths, with all batches meeting specifications, and started a continuous process monitoring protocol.",
+      "fda_criticism": "The firm gave no assurance that batches released before validation have appropriate strength and quality, since extra content uniformity testing does not cover other quality attributes. The monitoring protocol only assesses dose uniformity, and OOT assay results were seen at product transfer.",
+      "fda_requested": "Provide a summary of the validation program, including the validation report, the monitoring protocol, and risk assessments. Provide a timeline for process performance qualification of marketed products. Provide improved in-process testing and monitoring.",
+      "failure_quote": "You failed to adequately validate the manufacturing processes for temazepam 15mg and 30mg capsules before the transfer of product manufacturing to a new building.",
+      "criticism_quote": "Your response is inadequate because you did not provide assurance that the batches released to the U.S. market, manufactured before validation, are of the appropriate strength and quality."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "weak quality unit oversight",
+      "what_failed": "The cleaning validation procedure for changing MACO limits did not require quality unit review of test methods and approved limits for potent and non-potent products on non-dedicated equipment. The firm did not ensure the methods could quantitate the new limits.",
+      "firm_response": "The firm revised its cleaning validation SOP to include a risk assessment and method impact assessment. It noted that laboratory management, not the QU, approves test method validation SOPs, which are being harmonized.",
+      "fda_criticism": "The firm did not provide a comprehensive assessment of all written procedures to ensure that procedures affecting product quality grant approval responsibility to the QU.",
+      "fda_requested": "Provide a comprehensive assessment and remediation plan so the QU has the authority and resources to function effectively. Describe how top management supports quality assurance.",
+      "failure_quote": "Your cleaning validation protocol procedure for the review and approval to change the MACO limits did not require adequate QU oversight.",
+      "criticism_quote": "Your response is inadequate because you failed to provide a comprehensive assessment of all written procedures to ensure that procedures impacting the identity, strength, quality, and purity of the drug products manufactured, grant the responsibility of approval to the QU."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)",
+        "21 CFR 211.180(e)"
+      ],
+      "failure_type": "annual product reviews overdue",
+      "what_failed": "The firm failed to complete annual product reviews on time. Several products with a 2019 APR due date were still pending at inspection, contrary to the firm's own procedure.",
+      "firm_response": "The firm said the people responsible for APRs also carry other QU tasks, and that its tabulated process was replaced with a new system.",
+      "fda_criticism": "FDA stated that significant findings indicate the QU is not fully exercising its authority and responsibilities, and the firm must give it adequate authority and resources.",
+      "fda_requested": "Provide a comprehensive assessment and remediation plan so the QU has the authority and resources to function effectively. Describe how top management supports quality assurance.",
+      "failure_quote": "You failed to adequately complete annual product reviews (APR) as required by 211.180(e) and your established procedure.",
+      "criticism_quote": "Significant findings as detailed in this letter indicate that your QU is not fully exercising its authority and/or responsibilities."
+    }
+  ]
+}

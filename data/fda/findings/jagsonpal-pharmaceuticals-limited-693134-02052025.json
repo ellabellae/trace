@@ -1,0 +1,38 @@
+{
+  "slug": "jagsonpal-pharmaceuticals-limited-693134-02052025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6029,
+    "output_tokens": 750
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "quality unit contractor oversight",
+      "what_failed": "The quality unit did not ensure that its contract manufacturer completed process validation, that master production instructions were complete, and that compendial analytical methods were verified as suitable for use.",
+      "firm_response": null,
+      "fda_criticism": "FDA regards contractors as extensions of the manufacturer; the firm is responsible for drug quality regardless of its agreements with the contract facility, and its quality systems are inadequate.",
+      "fda_requested": "Provide a comprehensive assessment and remediation plan for quality unit oversight, including qualification of contract manufacturers, and confirm the contract manufacturer is registered with FDA.",
+      "failure_quote": "However, you did not adequately ensure that process validation was completed by your CMO, that master production instructions were complete, and that compendial methods used to analyze your product were appropriately verified as suitable for their intended use.",
+      "criticism_quote": "FDA regards contractors as extensions of the manufacturer. You are responsible for the quality of your drugs regardless of agreements in place with your contract facility."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Access to Information During Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "limited inspection access to records",
+      "what_failed": "During the inspection, access to requested documents was limited: complete analytical data, equipment logbooks, and change control documents were not provided, with representatives citing a redacted facility status.",
+      "firm_response": null,
+      "fda_criticism": "When an owner, operator, or agent delays, denies, limits, or refuses an inspection, the drugs may be deemed adulterated under section 501(j) of the FD&C Act.",
+      "fda_requested": null,
+      "failure_quote": "complete analytical data, equipment logbooks, and change control documents were not provided upon request because, according to your representatives, the facility was in (b)(4) status.",
+      "criticism_quote": "When an owner, operator, or agent delays, denies, limits, or refuses an inspection, the drugs may be deemed adulterated under section 501(j) of the FD&C Act."
+    }
+  ]
+}

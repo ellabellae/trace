@@ -1,0 +1,168 @@
+{
+  "slug": "brands-international-corporation-689983-12172024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10310,
+    "output_tokens": 3674
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "A customer reported mold in a lotion batch. The investigation blamed the pumps but did not define the scope of contamination or extend to other products packaged with the same pumps; there was no evidence the problem was limited to two recalled batches.",
+      "firm_response": "The firm said it would develop a procedure for investigations and root cause analysis, and that no further investigation was needed because manufacturing and sales of the product had stopped. It later committed to expanding the recall to other products packaged with these pumps.",
+      "fda_criticism": "The response is inadequate: there is no evidence that root cause and scope were properly evaluated, and no comprehensive assessment of the complaint handling system.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system with a remediation action plan, and an action plan for product quality and patient safety risks in U.S. distribution, including customer notifications and recalls.",
+      "failure_quote": "your investigation did not clearly identify the scope of the contamination, and you failed to extend your investigation to other products packaged with the same pumps.",
+      "criticism_quote": "You lack evidence that you have properly evaluated the root cause and scope of the mold contamination."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "incomplete finished product testing",
+      "what_failed": "The quality unit released multiple batches of drug products without performing an active ingredient assay, and the test methods were not validated.",
+      "firm_response": "The firm said it would implement a finished product testing procedure and a protocol for validating analytical procedures.",
+      "fda_criticism": "The response is inadequate: it gives insufficient evidence that distributed products meet specifications and does not address the quality impact of releasing product on unvalidated methods.",
+      "fda_requested": "A list of chemical and microbial specifications and test methods, a plan and timelines for testing retain samples of all unexpired batches distributed to the U.S., a summary of results, and an independent assessment of laboratory practices with a remediation plan.",
+      "failure_quote": "your QU released multiple batches of drug products without performing active ingredient assay.",
+      "criticism_quote": "You do not provide sufficient evidence that distributed drug products conform to all appropriate finished product specifications."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not adequately test incoming components, including APIs, for identity. It released APIs based on supplier certificates of analysis without establishing their reliability, and did not show adequate identity testing of high-risk glycerin for DEG/EG.",
+      "firm_response": "The firm said it would develop a procedure for external or internal testing of incoming active ingredients and a plan to test glycerin for DEG and EG.",
+      "fda_criticism": "The response is inadequate: no evidence current raw material inventory meets identity and other specifications, insufficient detail on supplier qualification and COA validation, and no retroactive risk assessment of distributed products with high-risk components.",
+      "fda_requested": "DEG/EG test results from retains of high-risk components within 30 days, a full risk assessment with recalls as needed, a component testing and COA reliability plan including identity testing, specifications, a material system review, and a summary of the contract testing facility program.",
+      "failure_quote": "Your firm failed to adequately test incoming components, including active pharmaceutical ingredients (APIs), for identity before using them in the manufacture of your drug products.",
+      "criticism_quote": "You lack evidence that your current raw material inventory conforms with identity requirements and all other appropriate specifications."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(b)"
+      ],
+      "failure_type": "outdoor trailer material storage",
+      "what_failed": "Components, finished products and other items were stored in non-climate-controlled truck trailers on the property, contents could not be accurately described due to poor inventory management, and an API was stored outdoors exposed to the elements.",
+      "firm_response": "The firm said it would develop an inventory management procedure covering dispositioning of nonconforming material in the warehouse and trucks.",
+      "fda_criticism": "The response is inadequate: it fails to show adequate control over inventory, including materials stored in trailers outside the facility.",
+      "fda_requested": "A CAPA plan for routine management oversight of facilities and equipment, and plans for sufficient orderly storage space with protection from environmental elements.",
+      "failure_quote": "These trailers were not climate controlled, and you were unable to accurately describe the contents of the trailers due to your inadequate inventory management system.",
+      "criticism_quote": "You fail to demonstrate adequate controls over your inventory, including materials stored in trailers outside your facility."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(b)"
+      ],
+      "failure_type": "pest control failure",
+      "what_failed": "Pest traps in the raw material storage area were covered with filth and insects, and pest control provider reports showed an ongoing pest problem.",
+      "firm_response": "The firm said its pest control procedure would be improved and followed effectively.",
+      "fda_criticism": "The response is inadequate: it does not comprehensively evaluate the scope and product quality risk of the pest issue.",
+      "fda_requested": "A CAPA plan for routine management oversight of facilities and equipment, and plans for adequate storage space with protection from environmental elements.",
+      "failure_quote": "Pest traps inside your raw material storage area were covered with filth and insects, and reports from your pest control service provider showed an ongoing pest issue.",
+      "criticism_quote": "You also fail to comprehensively evaluate the scope and product quality risk of your pest control issue."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The quality unit did not establish and implement adequate procedures to validate processes and qualify equipment used to manufacture drug products.",
+      "firm_response": "The firm said it would update QU responsibility procedures and develop, improve and implement process validation procedures.",
+      "fda_criticism": "The response is inadequate: no comprehensive review of QU authority and insufficient detail on plans to execute process validation studies.",
+      "fda_requested": "A QU assessment and remediation plan, a validation program summary, a PPQ timeline, and a risk assessment for distributed products made without process validation.",
+      "failure_quote": "You failed to establish and implement adequate procedures to validate your processes and qualify the equipment used to manufacture your drug products.",
+      "criticism_quote": "You also lack sufficient details of your plans to fully execute process and cleaning validation studies."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "No cleaning validation studies were performed for non-dedicated equipment used to manufacture drug products.",
+      "firm_response": "The firm said it would develop, improve and implement cleaning validation procedures.",
+      "fda_criticism": "The response is inadequate: it lacks sufficient detail on plans to execute cleaning validation studies.",
+      "fda_requested": "Improvements to the cleaning validation program addressing worst-case conditions, and a summary of updated SOPs for cleaning verification and validation.",
+      "failure_quote": "You failed to perform cleaning validation studies for non-dedicated equipment used to manufacture your drug products",
+      "criticism_quote": "You also lack sufficient details of your plans to fully execute process and cleaning validation studies."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.137"
+      ],
+      "failure_type": "no stability testing program",
+      "what_failed": "The firm had no ongoing testing program to support the labeled expiry of distributed drug products, so there is no assurance they remain acceptable through expiry.",
+      "firm_response": "The firm said it would develop a stability testing program.",
+      "fda_criticism": "The response is inadequate: it provides no reserve sample test results or other scientific evidence to support expiration dates.",
+      "fda_requested": "A comprehensive independent assessment and CAPA plan for the stability program, and all procedures describing the remediated program.",
+      "failure_quote": "You failed to establish and maintain an ongoing testing program to support the labeled expiry on your distributed drug products.",
+      "criticism_quote": "Furthermore, you do not provide results of reserve sample testing or any additional scientific evidence to support your expiration dates."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delaying, Denying, and Limiting the Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "inspection hostility and interference",
+      "what_failed": "Management shouted at and shoved investigators, lab staff refused to open a stability chamber, management repeatedly intercepted staff questioning, restricted review of temperature records, and berated an employee being interviewed about mold results.",
+      "firm_response": null,
+      "fda_criticism": "Management behavior impeded the investigators and the review of the contamination investigation, so the firm limited the inspection.",
+      "fda_requested": null,
+      "failure_quote": "Your Quality Manager entered the laboratory and exhibited hostility by shoving and shouting at our investigators for conducting the inspection without their presence.",
+      "criticism_quote": "Your management staff’s behavior impeded our investigators during the inspection."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delaying, Denying, and Limiting the Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "complaint records not disclosed",
+      "what_failed": "The complaint list given to FDA omitted a customer complaint about mold in a lotion and its related investigations, which FDA later found in the QC laboratory office.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "This complaint, and its associated investigations, were not disclosed in the list of complaints provided to FDA.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delaying, Denying, and Limiting the Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "delayed batch distribution list",
+      "what_failed": "A Quality Assurance Supervisor claimed there was no system for tracking batches shipped to the U.S.; another employee refuted this, and the list was provided only after significant delay.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your Quality Assurance Supervisor initially claimed that you had no system to track batches of drugs shipped to the United States.",
+      "criticism_quote": null
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "winder-laboratories-llc-718601-01072026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5998,
+    "output_tokens": 1434
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Failure to Clean Equipment",
+      "rules_cited": [
+        "21 CFR 211.67(a)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Manufacturing equipment, including the tablet press and dedicated equipment, had visible product residue, oxidized metal and foreign material, yet was documented as clean and released by the quality unit. Similar cleaning deficiencies were cited in earlier inspections.",
+      "firm_response": "The firm implemented a new procedure requiring a flashlight to detect residues or surface abnormalities not visible to the naked eye, and trained staff on the revised procedures.",
+      "fda_criticism": "The response is inadequate because it gives no evidence that the cleaning methods are appropriate and effective, and does not assess the impact on product on the market and within expiry.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness, a CAPA plan, improvements to the cleaning validation program covering worst-case conditions, updated SOPs for cleaning verification and validation, and process performance protocols and equipment and facility qualification procedures.",
+      "failure_quote": "Multiple pieces of manufacturing equipment, including the (b)(4) and the Tablet Press, were observed to have drug product residue and oxidized metal surfaces, which were documented as being clean and were released by your quality unit.",
+      "criticism_quote": "Your response is inadequate because you do not provide evidence that your cleaning methods are appropriate and effective, nor do you assess the impact of your inadequate cleaning processes on drug product that is currently on the market and within expiry."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Failure to Maintain Equipment",
+      "rules_cited": [
+        "21 CFR 211.67(a)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "metal detector not maintained",
+      "what_failed": "A metal detector was nonfunctioning during the inspection, preventive maintenance checked only its appearance rather than function, and its qualification protocol did not include it. A metal screw was found in a sealed bottle of product.",
+      "firm_response": "The firm halted packaging until the metal detectors were repaired and preventive maintenance was performed.",
+      "fda_criticism": "The response is inadequate because the firm did not commit to completing qualification of the metal detector or to periodic requalification, nor to a retrospective risk assessment of batches processed while it was not working.",
+      "fda_requested": "Process performance protocols, written procedures for qualification of equipment and facilities, and a program for qualification of equipment and facility.",
+      "failure_quote": "the metal detection equipment MFG-1276 was found to be nonfunctioning during the inspection. Your preventive maintenance procedures were also inadequate, focusing only on the metal detector’s physical appearance rather than its operational functionality.",
+      "criticism_quote": "Your response is inadequate because you did not commit to completing the equipment qualification for the metal detector or describe how you will periodically requalify it."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.58"
+      ],
+      "failure_type": "facility not in good repair",
+      "what_failed": "The facility was not kept in good repair. Protective wall gaps in a machine room were hard to clean and contained unknown brown-yellow material, a ceiling vent in the tablet room was secured with tape, and walls in another room were unfinished and not cleanable.",
+      "firm_response": "The firm halted manufacturing, took corrective actions on the specific deficiencies, and said it would not resume until repairs were complete and the rooms met standards.",
+      "fda_criticism": "The response is inadequate because it did not provide a systemic, comprehensive CAPA plan to ensure the facility is and remains in a good state of repair.",
+      "fda_requested": "A CAPA plan for routine management oversight of facilities and equipment, and documented evidence such as photos of repairs made.",
+      "failure_quote": "Gaps were observed in the protective wall, covering the original underlying wall surface in the (b)(4) machine room, thus creating areas that are difficult to clean.",
+      "criticism_quote": "Your response is inadequate. You did not provide a systemic and comprehensive CAPA plan to ensure that your facility is and remains in a good state of repair."
+    }
+  ]
+}

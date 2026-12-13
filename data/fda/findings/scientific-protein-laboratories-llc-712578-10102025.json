@@ -1,0 +1,80 @@
+{
+  "slug": "scientific-protein-laboratories-llc-712578-10102025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5567,
+    "output_tokens": 2385
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "damaged equipment contact surface",
+      "what_failed": "The API-contact surface of a redacted processing table used for initial organ processing for pancrelipase had numerous grooves and scratches, which may let particulate matter contaminate the API.",
+      "firm_response": "The firm said it serviced the table to remove scratches, inspected all similar tables in use, and decommissioned and replaced units with similar wear. It said it controls for particles using a redacted detection method.",
+      "fda_criticism": "The response gave no preventive maintenance plan for the resurfaced table and no evaluation of whether the table material minimizes foreign metal particles. It gave no details of particle removal and no risk assessment of in-expiry APIs that may be contaminated.",
+      "fda_requested": "A retrospective independent review of all in-expiry batches that could be affected, including retain sample evaluation and three years of complaints. Also an evaluation of process and equipment changes to remove foreign material risk, a validation report and a study justifying extraneous particles, and a CAPA plan for operations oversight of facilities and equipment.",
+      "failure_quote": "our investigators observed numerous grooves and scratches on the API contact surface of a (b)(4) table, where you perform (b)(4) and initial processing of organs such as pancreases, used in the manufacture of pancrelipase.",
+      "criticism_quote": "Your response is inadequate because it does not provide a preventive maintenance plan to ensure that your resurfaced (b)(4) table is suitable for manufacturing."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "The investigation of assay failures in stability testing of thyroid-powder lots blamed the sampling procedure without sufficient evidence. The revised procedure uses sampling that can mask individually failing results, for a narrow therapeutic index drug.",
+      "firm_response": "The firm said it revised its investigation procedure to ensure consistent root-cause determination, set scope requirements, require CAPA for critical and major investigations, and instruct clients to hold APIs during investigations.",
+      "fda_criticism": "The investigation lacked sufficient evidence or rationale for the root cause. The response did not show adequate root cause identification, effective remediation, or expansion to other batches, and it lacked CAPA details and documentation.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system for deviations, discrepancies, complaints, OOS results and failures, and a detailed remediation action plan.",
+      "failure_quote": "Your investigation did not include sufficient evidence or rationale to support your purported root cause.",
+      "criticism_quote": "Your response is inadequate because it does not demonstrate that you adequately identify root cause, implement effective remediations, and expand the investigation to evaluate the effect(s) on other batches or APIs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "investigation not expanded",
+      "what_failed": "After a lipase assay failure in stability testing of distributed pancreatin lots, the firm did not expand the investigation to other pancreatin lots. It also did not notify customers of the failing results as its procedure required.",
+      "firm_response": "The firm said it revised its investigation procedure to set scope requirements for impact on other lots and to instruct clients to place APIs on hold during investigations.",
+      "fda_criticism": "The response did not show that the firm expands investigations to evaluate effects on other batches or APIs, and it lacked CAPA details and supporting documentation.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system and a detailed remediation action plan covering scope determination and CAPA effectiveness.",
+      "failure_quote": "You investigated lipase assay failure during stability testing of (b)(4) distributed pancreatin lots, but you failed to expand your investigation to other pancreatin lots.",
+      "criticism_quote": "Your response is inadequate because it does not demonstrate that you adequately identify root cause, implement effective remediations, and expand the investigation to evaluate the effect(s) on other batches or APIs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "repeat OOS root cause",
+      "what_failed": "A 2023 investigation into a residual limit failure in pancreatic enzyme concentrate led to a CAPA, but another failure occurred in 2024. The investigation did not assess all sources of process variability.",
+      "firm_response": "The firm said it revised its investigation procedure to ensure consistent and robust root-cause determination and to require CAPA determination for critical and major investigations.",
+      "fda_criticism": "The investigation lacked an adequate root cause analysis of all sources of variability. The response did not show adequate root cause identification or effective remediation, and lacked CAPA details and documentation.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system and an action plan covering root-cause evaluation and CAPA effectiveness.",
+      "failure_quote": "While you did not release these batches, your investigation lacked an adequate root cause analysis to assess all sources of variability in your manufacturing process that could be contributing to the failures.",
+      "criticism_quote": "Your response is inadequate because it does not demonstrate that you adequately identify root cause, implement effective remediations, and expand the investigation to evaluate the effect(s) on other batches or APIs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete positive-test investigations",
+      "what_failed": "Investigations of positive test results that led to batch rejections for pancrelipase products had critical gaps. They did not evaluate cleaning between contaminated batches, did not extend to all source material, and did not assess whether thyroid lots and affected pancreas material shared a supplier.",
+      "firm_response": "The firm said it revised its investigation procedure to set scope requirements for impact on other lots and processes and to require CAPA determination.",
+      "fda_criticism": "The processes are inherently high-risk because traditional viral clearance is generally not feasible. The response did not show adequate root cause identification or scope expansion, and lacked CAPA details and documentation.",
+      "fda_requested": "A comprehensive independent assessment of the investigation system and a detailed remediation plan covering scope determination, root-cause evaluation and CAPA effectiveness.",
+      "failure_quote": "Critical gaps in the investigation of positive (b)(4) results in the affected pancrelipase products included inadequate evaluation of cleaning procedures between contaminated batches, failure to extend the investigation beyond positive batches to all source material",
+      "criticism_quote": "Your response is inadequate because it does not demonstrate that you adequately identify root cause, implement effective remediations, and expand the investigation to evaluate the effect(s) on other batches or APIs."
+    }
+  ]
+}

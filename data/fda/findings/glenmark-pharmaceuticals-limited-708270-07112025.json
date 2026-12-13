@@ -1,0 +1,66 @@
+{
+  "slug": "glenmark-pharmaceuticals-limited-708270-07112025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9865,
+    "output_tokens": 1893
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate dissolution failure investigation",
+      "what_failed": "Investigation of repeated stability dissolution failures of potassium chloride ER capsules did not establish a supported root cause. The API particle size explanation was insufficient and the process-change explanation lacked scientific evidence and ignored other process changes.",
+      "firm_response": "Firm recalled all in-expiry batches in June 2024, reviewed process changes, and attributed failures to combined API particle size and solution content. It is running a DoE study on two particle sizes and varying solution contents.",
+      "fda_criticism": "The response does not address other significant changes (e.g., 2017 process changes) that could affect dissolution. The firm's study lacked morphology data, and the DoE omits process parameters previously found critical to dissolution.",
+      "fda_requested": "Provide the investigation and related studies, the DoE protocol and report, a list and evaluation of all process changes since launch, and a review of other products with similar profiles. Also provide an independent assessment of the investigation system and the CAPA program.",
+      "failure_quote": "There were several dissolution failures for potassium chloride extended-release (ER) capsules during stability testing.",
+      "criticism_quote": "However, your investigation was not sufficient to adequately determine root cause(s) of your repeated dissolution failures during long-term stability testing."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "unsupported root cause, CAPA unvalidated",
+      "what_failed": "Investigations of stability dissolution failures of another capsule product did not adequately support the root cause. The firm revised master batch record parameters as CAPA without validation studies and distributed more batches before suspending manufacture.",
+      "firm_response": "Firm said it made batches with stringent parameters within the validated range and that validation was not needed for fine tuning. It later started further CAPA with experimental batches and a technical evaluation, and committed to revalidate the process.",
+      "fda_criticism": "The original validated ranges are unsupported and the revised parameters were not adequately established. Validation should have preceded the revised batch records, and the experimental batch design was insufficiently described.",
+      "fda_requested": "Provide the verification batch report, the CAPA protocol and report for experimental batches, and the technical evaluation of dissolution variability. Also provide an independent assessment of the investigation and CAPA systems.",
+      "failure_quote": "You proposed changes to the master batch record parameters for the (b)(4) process as your corrective action and preventative action (CAPA), but did not perform sufficient validation studies to confirm your root cause determination prior to distribution of more batches.",
+      "criticism_quote": "Your response is inadequate. We note your original validated ranges are not supported, and you did not adequately establish the revised processing parameters to ensure effective remediations for the dissolution failures."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "overdue stability testing",
+      "what_failed": "The firm did not follow its written stability procedure. A large number of stability samples for U.S. commercial products were tested late, many by 3 months or more, delaying detection of dissolution failures, field alert reports and recalls.",
+      "firm_response": "Firm described the backlog and root causes and said all delayed testing was completed by December 2024. It added management oversight, plans to increase QC resources, and a stability load assessment.",
+      "fda_criticism": "The response lacks test results from the delayed analyses and the investigation report, and gives inadequate detail on the load assessment criteria. The impact assessment does not address patient risk.",
+      "fda_requested": "Provide the completed backlog stability data with an action plan for any OOS results, and the stability load assessment protocol, report and CAPA. Also provide an independent assessment and CAPA plan for the stability program and its procedures.",
+      "failure_quote": "you did not complete timely stability testing for approximately (b)(4) stability samples for U.S. commercial drug products within the stipulated timeline ( (b)(4) after sample pull).",
+      "criticism_quote": "Additionally, your impact assessment for the delayed stability analyses does not adequately address the risk to patient safety."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "test methods not validated",
+      "what_failed": "The firm did not validate, verify or transfer multiple test methods used for incoming API and drug product testing, such as content, identification and specific rotation tests.",
+      "firm_response": "Firm provided a retrospective gap assessment, acknowledged unvalidated methods, set completion dates for remaining studies, committed to an impact assessment, and completed an interim impact assessment.",
+      "fda_criticism": "The gap assessment missed methods such as in-house testing and elemental impurities testing. The interim impact assessment does not justify result reliability, and system suitability and calibration controls cannot substitute for validation.",
+      "fda_requested": "Provide an independent assessment of all test methods, including contract laboratories, for validation or verification, suitability and stability-indicating capability. Also provide a remediation protocol to ensure methods are validated.",
+      "failure_quote": "Your senior leadership confirmed multiple test methods used for incoming API and drug product testing of quality attributes, such as (b)(4) content, identification, and specific rotation, have not been validated, verified, or appropriately transferred.",
+      "criticism_quote": "Your response is inadequate. Your gap assessment does not adequately address the lack of reference to method validation or verification studies for all appropriate methods,"
+    }
+  ]
+}

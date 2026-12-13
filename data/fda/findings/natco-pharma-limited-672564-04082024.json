@@ -1,0 +1,66 @@
+{
+  "slug": "natco-pharma-limited-672564-04082024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6085,
+    "output_tokens": 1865
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "inadequate equipment cleaning",
+      "what_failed": "Non-dedicated redacted equipment (VS/034 and T/020) labeled as cleaned still had visible residue. Testing confirmed multiple APIs above the allowable limit, and swabs of similar equipment also found API residues.",
+      "firm_response": "The firm attributed the residues to a potential cause tied to a redacted factor and concluded tablets made in VS/034 were not contaminated. It said it implemented a new cleaning process in August 2022, but only for 3 of the units used in production. It committed to suspend US production on the affected equipment.",
+      "fda_criticism": "Cross-contamination is not uniform, so control-sample and placebo-batch testing did not prove products were free of contaminants. The response did not address contamination on product contact surfaces and relied on reserve sample testing alone. It gave no interim control for the remaining equipment and no finished product test results, and it ignored unknown peaks in swab samples.",
+      "fda_requested": "Provide an independent retrospective assessment of cleaning effectiveness and the scope of cross-contamination. Provide a CAPA plan with improvements to the cleaning lifecycle program, including an independent consultant review covering analytical method adequacy, unknown peaks, and other sources of cross-contamination.",
+      "failure_quote": "Our investigators observed residue inside the (b)(4) and throughout the (b)(4) of two non-dedicated (b)(4) , identified as VS/034 and T/020, and labeled as “cleaned.”",
+      "criticism_quote": "Cross-contamination is not uniform, and your testing of control samples and placebo batches failed to scientifically prove that your products are free of contaminants from your visibly dirty equipment."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate discrepancy investigation",
+      "what_failed": "The investigation into missing batch record pages for a powder batch lacked supporting evidence. Critical manufacturing steps were recorded 25 days after production, and the cause was blamed on operator inattention.",
+      "firm_response": "The firm committed to review all investigations from January 2021 to the end of 2023 and hired a third-party consultant to assess its documentation system.",
+      "fda_criticism": "Investigations closed without an evidence-supported root cause or CAPA. The response lacked the protocol followed and a comprehensive assessment of the type and extent of records destroyed.",
+      "fda_requested": "Provide an independent assessment of the systems for investigating deviations, discrepancies, complaints, OOS results and records management, with a remediation plan. Provide an independent CAPA program assessment and a full report on investigation inadequacies and documentation control for all batches from January 2021 to the end of 2023.",
+      "failure_quote": "Your investigation related to missing batch record pages for (b)(4) mg powder batch (b)(4) lacked evidence to support your conclusion.",
+      "criticism_quote": "Your response is inadequate. Your response does not include the protocol followed and lacks a comprehensive assessment into the type and extent of records destroyed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate discrepancy investigation",
+      "what_failed": "The investigation into missing sample weight balance printouts for a tablet batch concluded analyst error after the sample weight had been changed 22 days after analysis. No evidence-supported root cause or CAPA was established.",
+      "firm_response": "The firm committed to review all investigations from January 2021 to the end of 2023 and hired a third-party consultant to assess its documentation system.",
+      "fda_criticism": "Investigations closed without an evidence-supported root cause or CAPA. The response lacked the protocol followed and a comprehensive assessment of the type and extent of records destroyed.",
+      "fda_requested": "Provide an independent assessment of the systems for investigating deviations, discrepancies, complaints, OOS results and records management, with a remediation plan. Provide an independent CAPA program assessment and a full report on investigation inadequacies and documentation control for all batches from January 2021 to the end of 2023.",
+      "failure_quote": "You changed the sample weight 22 days after analysis. You concluded that the most probable cause was analyst error.",
+      "criticism_quote": "You concluded your investigations without a root cause determination supported by evidence or initiating CAPA."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "questionable CGMP record destruction",
+      "what_failed": "The inspection documented questionable practices by employees in the disposition and destruction of CGMP records.",
+      "firm_response": "The firm committed to review all investigations from January 2021 to the end of 2023 and hired a third-party consultant to assess its documentation system.",
+      "fda_criticism": "The response lacked the protocol followed and a comprehensive assessment of the type and extent of records destroyed.",
+      "fda_requested": "Provide an independent assessment of the records management system with a remediation plan. Provide a full report on documentation control for all batches from January 2021 to the end of 2023 intended for the US market.",
+      "failure_quote": "The inspection also documented questionable practices regarding the disposition and destruction of CGMP records by employees.",
+      "criticism_quote": "Your response is inadequate. Your response does not include the protocol followed and lacks a comprehensive assessment into the type and extent of records destroyed."
+    }
+  ]
+}

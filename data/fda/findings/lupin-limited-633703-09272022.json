@@ -1,0 +1,94 @@
+{
+  "slug": "lupin-limited-633703-09272022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6907,
+    "output_tokens": 2466
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning effectiveness not supported",
+      "what_failed": "Risk assessments of cleaning procedures for non-dedicated equipment lacked data showing the cleaning removes genotoxic impurities and residual API to acceptable levels. Quantifiable impurity levels near the limit were found in four batches and not investigated.",
+      "firm_response": "Committed to restrict manufacture of certain APIs to dedicated equipment and use a dedicated solvent recovery unit, but only dedicated solvent recovery tanks during specific product campaigns.",
+      "fda_criticism": "Solvent recovery tanks are not dedicated to specific products, so cross-contamination risks remain. The firm must assess risk and validate procedures for non-dedicated solvent recovery equipment.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness; CAPA plan for the cleaning program; improvements to cleaning validation including worst-case conditions and updated SOPs.",
+      "failure_quote": "Quantifiable levels of (b)(4) ( (b)(4) ) ( (b)(4) ppm) near the limit of not more than (b)(4) ppm was identified in four of the (b)(4) batches. No further investigation into these findings was conducted.",
+      "criticism_quote": "As your solvent recovery tanks are not dedicated to specific products only, the cross-contamination risks remain and you must appropriately assess the risk and validate procedures to ensure cross-contamination does not occur from your non-dedicated solvent recovery equipment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unsupported first-batch identification",
+      "what_failed": "The firm lacked documentation supporting its identification of the first batches made on non-dedicated equipment after changeover. Specific equipment was not identified and use of the same equipment as the preceding API was not shown.",
+      "firm_response": null,
+      "fda_criticism": "All intermediates and API made on non-dedicated equipment used for these drugs should undergo validated sampling and testing for genotoxic impurities.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness covering all multi-product equipment; CAPA plan; improved cleaning validation program.",
+      "failure_quote": "You lacked documentation to support your identification of the first batch of (b)(4) , (b)(4) or (b)(4) APIs manufactured on non-dedicated equipment following changeover from (b)(4) API manufacture.",
+      "criticism_quote": "All intermediates and API manufactured on non-dedicated equipment used to manufacture (b)(4) drugs should be subject to validated sampling and analytical testing to ensure they are not contaminated with unacceptable levels of genotoxic impurities."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "indirect cross-contamination unaddressed",
+      "what_failed": "The cross-contamination protocol did not address indirect sources such as non-dedicated equipment used to recover solvents.",
+      "firm_response": "Committed to a dedicated solvent recovery unit, but dedicated solvent recovery tanks only during specific product campaigns.",
+      "fda_criticism": "Solvent recovery tanks are not dedicated to specific products, so cross-contamination risk remains and must be assessed and validated.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness; CAPA plan; improved cleaning validation program.",
+      "failure_quote": "The protocol does not address cross-contamination from indirect sources including non-dedicated equipment used to recover solvents.",
+      "criticism_quote": "As your solvent recovery tanks are not dedicated to specific products only, the cross-contamination risks remain and you must appropriately assess the risk and validate procedures to ensure cross-contamination does not occur from your non-dedicated solvent recovery equipment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "conflicting impurity data disregarded",
+      "what_failed": "The firm reported quantifiable genotoxic impurities in all tested batches in a carryover study, yet its risk assessment said the same impurities were not detected in the same batches. It disregarded the unfavorable results and concluded there was no carryover risk.",
+      "firm_response": null,
+      "fda_criticism": "Unfavorable analytical results were disregarded without appropriate scientific justification.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness; CAPA plan; improved cleaning validation program.",
+      "failure_quote": "You disregarded the unfavorable analytical results without appropriate scientific justification.",
+      "criticism_quote": "You disregarded the unfavorable analytical results without appropriate scientific justification."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process monitoring inadequate",
+      "what_failed": "The process yields quantifiable levels of a genotoxic impurity in some batches at irregular frequency. The firm concluded purging was effective and in-process monitoring was unnecessary, and did not investigate the appearance of the impurity.",
+      "firm_response": "Committed to a process capability analysis and a comprehensive risk-based review of currently manufactured products.",
+      "fda_criticism": "Benchtop data suggests effective purging, but commercial data shows purging does not remove genotoxic impurities to a consistent level. Added testing is needed.",
+      "fda_requested": "Investigation with CAPA on genotoxic impurity formation; process capability analysis data and conclusions including special cause variation; risk-based review procedure.",
+      "failure_quote": "You did not further investigate the appearance of quantifiable levels of (b)(4) Impurity (b)(4) in some batches of (b)(4) and (b)(4) even though you declare the manufacturing process capable of effectively purging this impurity.",
+      "criticism_quote": "While your benchtop data suggests your purging is effective, your commercial manufacturing data shows your purging does not remove all genotoxic impurities to a consistent level."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "OOS result not investigated",
+      "what_failed": "An out-of-specification swab result in a cleaning verification protocol was not identified as a deviation. The final report stated no deviations or OOS results and concluded the cleaning was validated.",
+      "firm_response": null,
+      "fda_criticism": "The report concluded the cleaning was validated despite failing data, and it was reviewed and approved.",
+      "fda_requested": "Assessment and remediation plan to empower the quality unit; retrospective review of all data used to qualify or validate API processes for nonconforming results.",
+      "failure_quote": "Section 10.0 of the final report notes no deviations or OOS results were observed despite the OOS result.",
+      "criticism_quote": "The report concludes the Type B cleaning of equipment is validated to effectively remove chemical residues from equipment despite failing data and the subsequent review and approval of this report."
+    }
+  ]
+}
