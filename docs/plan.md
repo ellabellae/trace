@@ -25,13 +25,13 @@ Design rule: Trace must not add work. It may ask the investigator for something 
 | Affected batches | Computed by lookup across batch records. No AI. |
 | Challenge | Two steps: retrieve the most similar precedents, then have Claude compare the draft against only those. A challenge with no precedent behind it is dropped. Runs live. |
 | Learning | No separate feature. Section 4 shows, for each similar past deviation, the CAPA applied and whether the failure recurred afterwards. Every keep, dismiss and answer is written to an action log. |
-| Real data | All drug CGMP warning letters since 2021 (about 540), plus the FY2025 inspection observations spreadsheet. |
+| Real data | FDA drug CGMP warning letters since 2021 to prescription, biologic, ingredient, sterile over-the-counter and compounding manufacturers (about 170 to 200 of 537). Consumer-product letters are excluded. Plus the FY2025 inspection observations spreadsheet. |
 | Site data | Fully simulated, six sources, labelled "simulated" in the app. |
 | Source systems | Each source is read through its own connector and every record shows its source system and record number there. Tiles say "simulated connection". Real product names where known. |
 | Email | Not a source and not an output. Trace does not draft emails. |
 | Missing records | When a record that should exist is absent or incomplete in a source system, Trace shows the gap and its owner. The investigator can raise a request on the investigation, tied to that record, or treat the gap as a finding. The site includes a few deliberate gaps. |
 | System names | Tiles read Veeva Vault (deviations, SOPs), SAP (batch records), LabWare (lab results), IBM Maximo (maintenance), and a generic HR and training system (people). Examples, not a claim about any company's setup. |
-| Recurring problems | The QA seat lists groups of deviations Trace believes share a cause and that have no CAPA: how many, over what period, what was tried, whether it recurred. Trace does not recommend a CAPA. Built last, cut first. Scored against the answer key. |
+| Recurring problems | The QA seat lists groups of deviations Trace believes share a cause and that have no CAPA. Each shows four signals side by side, with no combined score: severity, recurrence (including whether an earlier fix failed), batch impact, and regulatory exposure from the FDA findings library and citation counts. Trace does not recommend a CAPA. Recalls are not used: they are rare for an innovator site. Built last, cut first. Scored against the answer key. |
 | Stack | Python scripts for data; Next.js app on Vercel; Supabase (Postgres) as the only database and the contract between them. |
 | Cut | Manager seat, CAPA tracking screen, engineer profiles and quizzes, meeting scheduling, Form 483 PDFs, FDA dashboard, recalls API, printable export. |
 
