@@ -147,7 +147,11 @@ export async function findPrecedents(
   return [...merged.values()]
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map(({ row: r }) => ({
+    .map(({ row }) => toPrecedent(row, keyword.wordForStem));
+}
+
+function toPrecedent(r: Row, wordForStem: Map<string, string>): Precedent {
+  return {
       id: r.id,
       firm: r.firm,
       issueDate: r.issue_date,
@@ -158,9 +162,20 @@ export async function findPrecedents(
       fdaCriticism: r.fda_criticism,
       quote: r.failure_quote,
       quoteParts: r.marked ? splitHighlights(r.marked, r.failure_quote) : [{ text: r.failure_quote, hit: false }],
-      matchedWords: (r.stems ?? []).map((s) => keyword.wordForStem.get(s) ?? s),
+      matchedWords: (r.stems ?? []).map((s) => wordForStem.get(s) ?? s),
       similarity: r.similarity ?? null,
-    }));
+  };
+}
+
+// The precedents behind a set of challenges, by finding id.
+export async function precedentsById(ids: string[]): Promise<Map<string, Precedent>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db()<Row[]>`
+    select f.id, f.rules_cited, f.failure_type, f.what_failed, f.fda_criticism, f.failure_quote,
+           l.firm, l.issue_date::text, l.url
+    from findings f join letters l on l.id = f.letter_id
+    where f.id = any(${ids}::text[]) and not l.held_out`;
+  return new Map(rows.map((r) => [r.id, toPrecedent(r, new Map())]));
 }
 
 // Turns text into a vector with the same model that embedded the findings

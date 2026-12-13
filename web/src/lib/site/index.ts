@@ -93,6 +93,13 @@ export const SEAT_PEOPLE: Record<"investigator" | "qa", string> = { investigator
 
 // "Today" for the 30-day clock. The site was generated to end on
 // 2026-12-12. Set TRACE_TODAY (YYYY-MM-DD) to hold the clocks at a fixed date.
+// Today as a calendar date, in the server's own time zone.
+export function siteTodayDate(): string {
+  const d = siteToday();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return process.env.TRACE_TODAY ?? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 export function siteToday(): Date {
   const fixed = process.env.TRACE_TODAY;
   return fixed ? new Date(`${fixed}T12:00:00Z`) : new Date();

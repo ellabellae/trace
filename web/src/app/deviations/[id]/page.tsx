@@ -2,11 +2,16 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassificationText, ClockBar, StatePill } from "@/components/badges";
+import { ChallengePanel } from "@/components/challenge-panel";
 import { EvidenceBySource } from "@/components/evidence";
 import { PrecedentsPanel } from "@/components/precedents-panel";
+import { QaDecision } from "@/components/qa-decision";
 import { SectionEditor } from "@/components/section-editor";
-import { gapActions } from "@/lib/action-log";
+import { submitForApproval } from "@/app/actions";
+import { historyFor, type LoggedAction } from "@/lib/action-log";
+import { challengesFor, gateBlock } from "@/lib/challenge-store";
 import { CLASSIFICATION_LABEL, formatDate, plural } from "@/lib/format";
+import { precedentsById } from "@/lib/precedents";
 import { gatherEvidence } from "@/lib/gather";
 import { approvalBlock, canWrite, clockFor } from "@/lib/rules";
 import { affectedBatches, proposeClassification } from "@/lib/scope";
@@ -15,6 +20,8 @@ import { currentSeat } from "@/lib/seat";
 import { getSite, siteToday } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+// Challenge calls Claude live from a server action on this page.
+export const maxDuration = 180;
 
 export default async function DeviationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -27,7 +34,21 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const evidence = gatherEvidence(site, deviation);
   const affected = affectedBatches(site, deviation);
   const proposal = proposeClassification(site, deviation, affected);
-  const [similar, handled] = await Promise.all([similarPastDeviations(site, deviation), gapActions(deviation.id)]);
+  const [similar, history, challenges] = await Promise.all([
+    similarPastDeviations(site, deviation),
+    historyFor(deviation.id),
+    challengesFor(deviation.id),
+  ]);
+  const cited = await precedentsById(challenges.map((c) => c.finding_id));
+  // What was done about each missing record: the latest request or finding.
+  const handled = new Map<string, LoggedAction>(
+    history.filter((h) => h.action === "request_raised" || h.action === "gap_recorded_as_finding").map((h) => [h.target ?? "", h]),
+  );
+  const challengeHasRun = history.some((h) => h.action === "challenge_run");
+  const gate = gateBlock(challengeHasRun, challenges);
+  const returned = history.findLast((h) => h.action === "investigation_returned");
+  const lastSubmit = history.findLast((h) => h.action === "submitted_for_qa_approval");
+  const showReturn = returned && (!lastSubmit || lastSubmit.at < returned.at) && deviation.state !== "Closed";
   const writable = canWrite(deviation, seat, person);
   const openGaps = evidence.gaps.filter((g) => !handled.has(g.key)).length;
 
@@ -60,25 +81,39 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         <div className="space-y-3">
           <ClockBar clock={clockFor(deviation, siteToday())} />
           {writable && (
-            <div className="max-w-56">
+            <form action={submitForApproval} className="max-w-56">
+              <input type="hidden" name="deviation_id" value={deviation.id} />
               <button
-                type="button"
-                disabled
-                className="w-full cursor-not-allowed rounded-md border border-line bg-paper px-3 py-1.5 text-sm font-medium text-muted"
+                type="submit"
+                disabled={gate !== null}
+                className="w-full rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-surface hover:bg-ink/85 disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-paper disabled:text-muted"
               >
                 Submit for QA approval
               </button>
-              <p className="mt-1 text-xs text-muted">
-                Opens once Trace has challenged the draft and each challenge is answered. Challenge is built next.
-              </p>
-            </div>
+              <p className="mt-1 text-xs text-muted">{gate ?? "Every challenge is answered. Nothing is exported; this is the last step."}</p>
+            </form>
           )}
         </div>
       </header>
 
-      {seat === "qa" && (
+      {showReturn && (
+        <p className="mt-5 rounded-lg border border-warn/40 bg-warn-soft px-4 py-3 text-sm">
+          <span className="font-medium">Returned by {personName(returned.person_id)} on {formatDate(returned.at)}: </span>
+          {returned.detail.reason}
+        </p>
+      )}
+      {seat === "qa" && deviation.state === "Awaiting QA approval" && (
+        <QaDecision
+          deviationId={deviation.id}
+          current={deviation.classification}
+          proposed={proposal.classification}
+          block={approvalBlock(deviation, person)}
+        />
+      )}
+      {deviation.state === "Closed" && deviation.approver && (
         <p className="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm">
-          {approvalBlock(deviation, person) ?? "You may approve this investigation. Approving and returning are built next."}
+          Approved by {personName(deviation.approver)}
+          {deviation.closed_at ? ` and closed on ${formatDate(deviation.closed_at)}` : ""}.
         </p>
       )}
 
@@ -168,7 +203,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                     <span className="text-sm text-muted">
                       Raised {formatDate(s.deviation.raised_at)}
                       {s.deviation.classification ? `, ${s.deviation.classification}` : ""}
-                      {s.deviation.closed_at ? `, closed ${formatDate(s.deviation.closed_at)}` : `, ${s.deviation.state.toLowerCase()}`}
+                      {s.deviation.closed_at ? `, closed ${formatDate(s.deviation.closed_at)}` : `, not closed (${s.deviation.state})`}
                     </span>
                   </div>
                   <p className="mt-1">{s.deviation.description}</p>
@@ -200,7 +235,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                       <dt className="w-32 shrink-0 text-muted">Afterwards</dt>
                       <dd className={s.followedBy ? "font-medium" : ""}>
                         {s.followedBy
-                          ? `Followed ${s.followedBy.days} days after ${s.deviation.closed_at ? "it was closed" : "it was raised"} by ${s.followedBy.isCurrent ? "this deviation" : s.followedBy.id}.`
+                          ? `A similar deviation followed ${s.followedBy.days} days later: ${s.followedBy.isCurrent ? "this one" : s.followedBy.id}.`
                           : "No similar deviation since."}
                       </dd>
                     </div>
@@ -228,6 +263,33 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <Written text={deviation.sections.capa_decision ?? null} />
           )}
         </Section>
+
+        {(writable || challengeHasRun || challenges.length > 0) && (
+          <ChallengePanel
+            deviationId={deviation.id}
+            challenges={challenges}
+            precedents={cited}
+            hasRun={challengeHasRun}
+            hasDraft={Boolean(deviation.sections.root_cause_and_correction)}
+            canAct={writable}
+          />
+        )}
+
+        {history.length > 0 && (
+          <section className="rounded-xl border border-line bg-surface p-5">
+            <h2 className="text-base font-semibold">Action log</h2>
+            <ol className="mt-2 space-y-1 text-sm">
+              {history.map((h) => (
+                <li key={h.id} className="flex flex-wrap gap-x-2">
+                  <span className="w-24 shrink-0 text-muted">{formatDate(h.at)}</span>
+                  <span>
+                    {personName(h.person_id)} ({h.seat === "qa" ? "QA approver" : "investigator"}): {ACTION_TEXT[h.action] ?? h.action}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
       <aside className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
         <Suspense fallback={<p className="rounded-xl border border-line bg-surface p-5 text-muted">Searching FDA warning letters for precedents.</p>}>
@@ -238,6 +300,18 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
     </>
   );
 }
+
+const ACTION_TEXT: Record<string, string> = {
+  section_saved: "saved a section",
+  request_raised: "raised a request for a missing record",
+  gap_recorded_as_finding: "recorded a missing record as a finding",
+  challenge_run: "challenged the draft",
+  challenge_answered_with_evidence: "answered a challenge with evidence",
+  challenge_answered_with_disagreement: "recorded a disagreement with a challenge",
+  submitted_for_qa_approval: "submitted the investigation for QA approval",
+  investigation_approved: "approved and closed the investigation",
+  investigation_returned: "returned the investigation",
+};
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (

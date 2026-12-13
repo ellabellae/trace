@@ -29,7 +29,7 @@ test("only the owning investigator writes, and only before submission", () => {
 });
 
 test("the 30-day clock counts from the day raised", () => {
-  const today = new Date("2026-12-12T15:00:00Z");
+  const today = new Date(2026, 11, 12, 15);
   assert.deepEqual(clockFor(deviation({ raised_at: "2026-12-12T09:30:00" }), today), { day: 1, daysLeft: 30, status: "on_track", closedInDays: null });
   assert.equal(clockFor(deviation({ raised_at: "2026-11-15T23:10:00" }), today).status, "due_soon");
   assert.equal(clockFor(deviation({ raised_at: "2026-11-01T01:00:00" }), today).daysLeft, -11);

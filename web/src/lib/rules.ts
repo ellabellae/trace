@@ -40,6 +40,9 @@ export type Clock = {
   closedInDays: number | null;
 };
 
+// The calendar date where the server runs, so "today" does not flip at UTC midnight.
+const localDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const dayNumber = (iso: string) => Math.floor(Date.parse(iso.slice(0, 10)) / DAY);
 
 export function clockFor(deviation: Pick<Deviation, "raised_at" | "closed_at">, today: Date): Clock {
@@ -48,7 +51,7 @@ export function clockFor(deviation: Pick<Deviation, "raised_at" | "closed_at">, 
     const taken = dayNumber(deviation.closed_at) - raised;
     return { day: taken + 1, daysLeft: CLOCK_DAYS - taken, status: "closed", closedInDays: taken };
   }
-  const elapsed = dayNumber(today.toISOString()) - raised;
+  const elapsed = dayNumber(localDate(today)) - raised;
   const daysLeft = CLOCK_DAYS - elapsed;
   const status = daysLeft < 0 ? "overdue" : daysLeft <= 7 ? "due_soon" : "on_track";
   return { day: elapsed + 1, daysLeft, status, closedInDays: null };

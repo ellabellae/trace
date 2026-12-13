@@ -110,7 +110,11 @@ export async function similarPastDeviations(site: Site, deviation: Deviation, li
   const ownWords = deviation.description.toLowerCase().match(/[a-z]+/g) ?? [];
   const wordFor = (stem: string) => ownWords.find((w) => w.startsWith(stem.slice(0, Math.max(3, stem.length - 1)))) ?? stem;
   const stemsOf = new Map(scored.map((s) => [s.id, s.stems ?? []]));
-  const timeline = [...chosen, deviation].sort((a, b) => a.raised_at.localeCompare(b.raised_at));
+  // "Afterwards" counts only followers that are close in meaning as well as
+  // linked by records, so an unrelated event on the same machine is not
+  // presented as the same problem coming back.
+  const strong = chosen.filter((d) => lists.embedding.includes(d.id) && relational.has(d.id));
+  const timeline = [...strong, deviation].sort((a, b) => a.raised_at.localeCompare(b.raised_at));
   return chosen.map((d) => {
     const reasons = [...(relational.get(d.id)?.reasons ?? [])];
     if (lists.embedding.includes(d.id)) reasons.push(`Close in meaning (similarity ${(similarity.get(d.id) ?? 0).toFixed(2)})`);
@@ -119,13 +123,11 @@ export async function similarPastDeviations(site: Site, deviation: Deviation, li
       reasons.push(`Shared wording: ${shared.join(", ")}`);
     }
     const next = timeline.find((t) => t.raised_at > d.raised_at);
-    const from = siteTime(d.closed_at ?? d.raised_at.slice(0, 10)).getTime();
+    const days = next ? Math.round((siteTime(next.raised_at.slice(0, 10)).getTime() - siteTime(d.raised_at.slice(0, 10)).getTime()) / DAY) : 0;
     return {
       deviation: d,
       reasons,
-      followedBy: next
-        ? { id: next.id, days: Math.max(0, Math.round((siteTime(next.raised_at.slice(0, 10)).getTime() - from) / DAY)), isCurrent: next.id === deviation.id }
-        : null,
+      followedBy: next ? { id: next.id, days, isCurrent: next.id === deviation.id } : null,
     };
   });
 }

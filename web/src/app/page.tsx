@@ -18,8 +18,8 @@ export default async function QueuePage() {
       <>
         <h1 className="text-2xl font-semibold tracking-tight">Investigations awaiting QA approval</h1>
         <p className="mt-1 max-w-2xl text-muted">
-          {plural(submitted.length, "investigation")} submitted. Classifying, approving and returning are built next;
-          for now this seat can read each one and see whether it may approve it.
+          {plural(submitted.length, "investigation")} submitted, oldest first. Open one to classify it, then approve or
+          return it. You cannot approve an investigation you wrote.
         </p>
         <Table site={site} rows={submitted} today={today} approvalFor={(d) => approvalBlock(d, person)} />
       </>
