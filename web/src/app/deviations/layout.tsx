@@ -30,7 +30,18 @@ export default async function DeviationsLayout({ children }: { children: React.R
             const status = statusOf(d);
             return (
               <li key={d.id}>
-                <QueueLink id={d.id}>
+                <QueueLink
+                  id={d.id}
+                  detail={
+                    <span className="mt-1.5 block pl-4">
+                      <span className="block text-sm font-medium">{d.title ?? d.description.slice(0, 70)}</span>
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+                        <StatusPill status={status} />
+                        <span className="text-muted">{name(d.owner) ?? "No owner"}</span>
+                      </span>
+                    </span>
+                  }
+                >
                   <span className="flex items-center gap-2" title={`${d.title ?? d.description.slice(0, 70)} · ${status} · ${name(d.owner) ?? "No owner"}`}>
                     <StatusPill status={status} dotOnly />
                     <span className="font-mono text-xs text-muted">{d.id}</span>

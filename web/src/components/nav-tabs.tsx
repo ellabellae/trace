@@ -30,7 +30,8 @@ export function NavTabs() {
 }
 
 // A row in the deviations queue; marks itself when its deviation is open.
-export function QueueLink({ id, children }: { id: string; children: React.ReactNode }) {
+// The open deviation's row also shows its detail (full title, status, owner).
+export function QueueLink({ id, children, detail }: { id: string; children: React.ReactNode; detail?: React.ReactNode }) {
   const active = usePathname() === `/deviations/${id}`;
   return (
     <Link
@@ -39,6 +40,7 @@ export function QueueLink({ id, children }: { id: string; children: React.ReactN
       className={`block px-4 py-2 ${active ? "bg-accent-soft" : "hover:bg-paper"}`}
     >
       {children}
+      {active && detail}
     </Link>
   );
 }
