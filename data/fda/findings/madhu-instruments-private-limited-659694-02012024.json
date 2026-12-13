@@ -1,0 +1,38 @@
+{
+  "slug": "madhu-instruments-private-limited-659694-02012024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4345,
+    "output_tokens": 1066
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "facility disrepair, insanitary conditions",
+      "what_failed": "The sterile-product manufacturing facility was in disrepair: peeling ceiling paint in ISO 7 rooms, a plastic bag over a HEPA filter impeding airflow, broken wall-base tiles with residue, and holes patched with makeshift materials and masking tape.",
+      "firm_response": "The firm acknowledged its cleaning and sanitization SOP was inadequate and its preventive maintenance plan was not implemented properly. It introduced a new cleaning checklist and revised its cleaning SOPs.",
+      "fda_criticism": "The response did not include a retrospective review and risk assessment of product quality and contamination risks. The firm had not developed a cleaning and sanitization regimen that minimizes contamination, and the facility must be designed and maintained to prevent added contaminants even though the products are terminally sterilized.",
+      "fda_requested": "A plan assessing vulnerabilities in equipment cleaning and disinfection and in facility and equipment design, with remediations and timelines; a plan for routine management oversight of facilities and equipment; and documentation of corrective actions such as work orders, room qualification and repair photos.",
+      "failure_quote": "Peeling paint on the ceilings of your firm’s ISO 7 manufacturing rooms.",
+      "criticism_quote": "Your response is inadequate because you failed to conduct a retrospective review and assessment of the risks to product quality, including all potential contamination risks."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "dirty equipment and surfaces",
+      "what_failed": "Manufacturing equipment was visibly dirty and stained with oil or grease residues. The product-catching cardboard box was lined with stained, soiled masking tape, and printer paper was taped to the work surface used for filling and packaging.",
+      "firm_response": "The firm acknowledged its cleaning and sanitization SOP was inadequate and introduced a new cleaning checklist and revised cleaning SOPs.",
+      "fda_criticism": "The firm lacked adequate controls to maintain a suitable production environment and prevent contamination. It had not developed a cleaning and sanitization regimen that minimizes contamination risk, despite earlier commitments to improve its cleaning procedures.",
+      "fda_requested": "A plan assessing vulnerabilities in equipment cleaning and disinfection practices and in facility and equipment design, with remediations and timelines; a plan for management oversight of facilities and equipment; and supporting documentation of corrective actions.",
+      "failure_quote": "During the FDA inspection, your manufacturing equipment, including (b)(4) machines were found to be visibly dirty and appeared to be stained with oil or grease residues.",
+      "criticism_quote": "Previously you had committed to improving your cleaning procedures but thus far have not adequately developed a cleaning and sanitization regimen that minimizes the risk of contamination."
+    }
+  ]
+}

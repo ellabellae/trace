@@ -1,0 +1,94 @@
+{
+  "slug": "rechon-life-science-ab-701040-04302025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8751,
+    "output_tokens": 2761
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "An operator touched a redacted component of the aseptic line with a gloved hand during setup. The ampoule-line SOP allowed fingertip adjustment with a sanitized glove, and smoke study videos showed contact during assembly.",
+      "firm_response": "Firm provided CAPAs (operator awareness training, a deviation investigation covering 2 years of swab samples, a procedure revision, rejection of the affected batch). It said no contact occurred and that the SOP prohibited touching.",
+      "fda_criticism": "The firm's claim conflicts with its SOP and the smoke study videos. It gave no environmental monitoring trend data, and the revised procedure still allows gloved fingertip adjustments. Only sterile instruments should be used for interventions.",
+      "fda_requested": "Comprehensive contamination hazard risk assessment, remediation plan with timelines, plan for aseptic practices and supervisory/QA oversight, and a risk assessment of how poor technique affected sterility.",
+      "failure_quote": "This unacceptable practice of touching the (b)(4) with gloved hands was permitted in your standard operating procedure (SOP-0870-3.0) for filling and sealing on the ampoule line.",
+      "criticism_quote": "However, this assertion conflicts with your procedure and operator practices demonstrated in your smoke study videos."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate EM excursion investigation",
+      "what_failed": "CAPAs for persistent objectionable organisms (gram-negative and spore formers) in ISO 5 and 7 areas and on personnel since 2022 were not robust. The investigation of eight gram-negative occurrences attributed them to talking and staff illness without a holistic evaluation of contamination sources.",
+      "firm_response": "Firm gave awareness training and a sampling procedure update, and said it would require mouth covers in ISO 8 areas and a second layer of shoe covers. It stated it had no current issue with objectionable microorganisms.",
+      "fda_criticism": "The firm gave insufficient evidence for its statement that it has no current objectionable organism issue. It did not address ill operators working in aseptic areas, which its own deviation named as the root cause.",
+      "fda_requested": "Independent assessment of the investigation system with an action plan, and an independent review of the personnel and environmental monitoring program with a remediation plan and timeline.",
+      "failure_quote": "your investigation did not provide a holistic evaluation of all potential contamination sources and personnel practices in the facility contributing to the adverse trend.",
+      "criticism_quote": "Although you state you do not have a “current issue related to objectionable microorganisms, i.e. spore formers and gram-negative bacteria,” you fail to provide sufficient evidence to support this statement."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS result invalidated",
+      "what_failed": "An OOS assay investigation for an injection batch blamed a non-functional injector syringe without adequate scientific justification. The original result was invalidated with no obvious laboratory error and no manufacturing assessment, and a passing retest was recorded.",
+      "firm_response": "Firm acknowledged the laboratory investigations contain gaps and revised procedures to include hypothesis testing.",
+      "fda_criticism": "Revised procedures do not require a manufacturing investigation before invalidating data unless there is an obvious laboratory error. The firm did not retrospectively review invalidated laboratory data for US-marketed products.",
+      "fda_requested": "Retrospective independent review of all invalidated OOS results for US products on the market and within expiry, plus a review and remediation plan for OOS investigation systems and an overall investigation system assessment.",
+      "failure_quote": "You invalidated the original results without an obvious laboratory error and no manufacturing assessment was performed.",
+      "criticism_quote": "Your revised procedures do not require a manufacturing investigation to be conducted prior to invalidating data unless it is an obvious laboratory error."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "disinfection process not validated",
+      "what_failed": "The firm did not validate the effectiveness, distribution and reproducibility of a redacted decontamination process for aseptic filling lines. Spore-forming bacteria were recovered in ISO 7 areas and biological indicators were positive on aseptic lines.",
+      "firm_response": "Firm said the biological indicators were informational only, admitted the SOP title was misleading and retitled it, and said it would work with its vendor on a mapping study.",
+      "fda_criticism": "The firm gave no evidence of adequate surface coverage, material compatibility, or acceptable residues. A mapping study is not validation, which requires documented evidence of consistent removal or inactivation of microorganisms.",
+      "fda_requested": "CAPA plan from a retrospective assessment of the cleaning and disinfection program, improvements to the cleaning validation program, and updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Your firm failed to validate and assess the effectiveness, distribution, and reproducibility of (b)(4) decontamination to ensure it can safely achieve a state of control in aseptic rooms against objectionable microorganisms.",
+      "criticism_quote": "A mapping study is not validation of the disinfectant. Validation requires documented evidence that the disinfection process consistently removes or inactivates known or possible pathogens."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "sticky residue on cleanroom surfaces",
+      "what_failed": "Walls and floors of several ISO 8 production rooms were sticky and left visible residue when wiped, and fibers from disposable coveralls were stuck to the walls in one room.",
+      "firm_response": "Firm said its QC microbiology group found the sticky surfaces. Its investigation attributed this to a build-up of new disinfectants and a possible interaction with facility materials, and its CAPA added wiping surfaces after cleaning.",
+      "fda_criticism": "The firm did not provide the deviation investigation identifying the residue, a contamination risk assessment, or an assessment of cleaning validation for the new cleaning agents.",
+      "fda_requested": "CAPA plan from a retrospective assessment of the cleaning and disinfection program, improvements to the cleaning validation program including worst-case conditions, and updated SOPs for cleaning verification and validation.",
+      "failure_quote": "Our investigators observed walls and floors of numerous ISO 8 production rooms were sticky and left visible (b)(4) residue when wiped by the hand.",
+      "criticism_quote": "You did not provide the deviation investigation for the evaluation and identification of the (b)(4) residue and a risk assessment of contamination to the drug product."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.58"
+      ],
+      "failure_type": "building not maintained",
+      "what_failed": "Peeling paint on the ceiling, and bubbled paint and rust at the bottom of the door, were seen in an ISO 7 room that provides access to an aseptic filling line.",
+      "firm_response": "Management said at the walk-through that the peeling paint may be due to the surface material being incompatible with the cleaning agent.",
+      "fda_criticism": "The building must be maintained to prevent exposure of sterile articles to potential contamination hazards.",
+      "fda_requested": "CAPA plan for routine, vigilant operations management oversight of facilities and equipment, including prompt detection of problems, repairs, preventive maintenance, upgrades and management review.",
+      "failure_quote": "Our investigators observed peeling paint on the ceiling as well as bubbled paint and rust at the bottom of the door in ISO 7 room (b)(4) .",
+      "criticism_quote": "It is critical that the building is maintained to prevent exposure of sterile articles to potential contamination hazards in the manufacturing operation."
+    }
+  ]
+}

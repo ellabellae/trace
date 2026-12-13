@@ -1,0 +1,75 @@
+{
+  "slug": "delsam-pharma-llc-657340-02132024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7860,
+    "output_tokens": 1771
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of Delsam Pharma LLC",
+      "rules_cited": [],
+      "failure_type": "inadequate product quality procedures",
+      "what_failed": "The distributor lacked adequate procedures to ensure ophthalmic drug products made by its contract manufacturer met quality attributes and were free of microbial contamination.",
+      "firm_response": "No response was received from the firm to the inspection findings.",
+      "fda_criticism": "The firm is responsible for ensuring the drugs it distributes are not adulterated and are made in accordance with CGMP, regardless of its contract manufacturing arrangements.",
+      "fda_requested": "Provide a detailed plan to ensure it does not receive or deliver adulterated drugs, including a full evaluation of its supplier and contract manufacturer qualification program.",
+      "failure_quote": "your firm failed to have adequate procedures to ensure that all ophthalmic drug products produced for your firm met appropriate quality attributes and were free of microbial contamination.",
+      "criticism_quote": "You are responsible for ensuring that the drugs you distribute are not adulterated and are manufactured in accordance with CGMP requirements."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of Delsam Pharma LLC",
+      "rules_cited": [],
+      "failure_type": "supplier qualification missing",
+      "what_failed": "The firm had no adequate supplier qualification procedures to ensure drug products from its contract manufacturer were made in compliance with CGMP before US distribution.",
+      "firm_response": "No response was received from the firm to the inspection findings.",
+      "fda_criticism": "The firm is responsible for the quality of its drugs regardless of agreements with the contract facility, and contractors are extensions of the manufacturer.",
+      "fda_requested": "Provide a full evaluation of its supplier and contract manufacturer qualification program, including a plan for periodic audits of suppliers, and an evaluation of current suppliers and contract manufacturers.",
+      "failure_quote": "You also failed to have adequate supplier qualification procedures to ensure that the drug products received from Global Pharma Healthcare Private Limited were manufactured in compliance with CGMP prior to being distributed in the United States.",
+      "criticism_quote": "You are responsible for the quality of your drugs regardless of agreements in place with your contract facility. You are required to ensure that the drugs you distribute are not adulterated."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of Delsam Pharma LLC",
+      "rules_cited": [],
+      "failure_type": "complaint handling deficient",
+      "what_failed": "The firm had no written procedures for handling written and oral complaints and did not document or investigate complaints it received.",
+      "firm_response": "No response was received from the firm to the inspection findings.",
+      "fda_criticism": "As a distributor, the firm must communicate complaints to its contract manufacturer in a timely manner for appropriate follow-up.",
+      "fda_requested": "Provide a full evaluation of its handling of complaints.",
+      "failure_quote": "you lacked written procedures describing the handling of all written and oral complaints regarding your drug products and failed to document and investigate complaints that were received.",
+      "criticism_quote": "As a distributor, it is imperative that you communicate complaints to your CMO in a timely manner for appropriate follow-up."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Receipt and Distribution of Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 301(c)",
+        "FD&C Act 301(a)"
+      ],
+      "failure_type": "distributed non-sterile ophthalmic drugs",
+      "what_failed": "The firm received and distributed a shipment of Artificial Tears and Artificial Eye Ointment from its contract manufacturer that FDA testing found to be non-sterile.",
+      "firm_response": null,
+      "fda_criticism": "Products made at the contract manufacturer were adulterated, and receiving and distributing them violates the FD&C Act.",
+      "fda_requested": "Provide a detailed plan to ensure it does not receive or deliver adulterated drugs in interstate commerce.",
+      "failure_quote": "You distributed products in this shipment that were found to be not sterile by FDA testing.",
+      "criticism_quote": "Your receipt in interstate commerce of adulterated drugs, and the delivery or proffered delivery thereof, is a violation of section 301(c) of the FD&C Act"
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Pseudomonas aeruginosa Outbreak and FDA Testing of Samples",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "container closure integrity failure",
+      "what_failed": "FDA container closure integrity testing of an Artificial Eye Ointment batch found 1 of 20 units allowed microbial ingress, and the batch was also non-sterile.",
+      "firm_response": null,
+      "fda_criticism": "The container-closure system lacks integrity and is insufficient for maintaining sterility.",
+      "fda_requested": null,
+      "failure_quote": "FDA tested 20 units, and 1 unit was found to allow microbiological ingress, which confirmed that your container-closure system lacks integrity and is insufficient for maintaining sterility.",
+      "criticism_quote": "which confirmed that your container-closure system lacks integrity and is insufficient for maintaining sterility."
+    }
+  ]
+}

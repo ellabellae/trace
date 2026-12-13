@@ -1,0 +1,148 @@
+{
+  "slug": "jost-chemical-co-626894-07182022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7633,
+    "output_tokens": 3189
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate complaint and OOS investigation",
+      "what_failed": "A mold complaint on a Potassium Sulfate lot and mold OOS results in other lots were not investigated adequately. No formal recall was initiated, the investigation was not expanded to other potentially affected lots, and documentation of campaign, history and remediation was lacking.",
+      "firm_response": "The firm proposed to improve its investigation procedures.",
+      "fda_criticism": "The firm did not commit to evaluate products made from the March 2018 failure through the September 2018 CAPA implementation. Its OOS procedure lacks detail to ensure thorough investigation of all potentially affected lots or evaluation of CAPA effectiveness.",
+      "fda_requested": "A retrospective three-year review of OOS investigations, the revised OOS procedure, an independent assessment of the investigation system with an action plan, and a summary of retain sample testing of all in-expiry batches.",
+      "failure_quote": "In addition, your retests showed pervasive mold in three lots, but you did not expand your investigation sufficiently to include other potentially impacted lots to fully address the scope of the problem.",
+      "criticism_quote": "In addition, your OOS investigation procedure does not include sufficient detail to ensure your quality unit (QU) conducted a thorough investigation to evaluate all lots potentially affected by an unexplained discrepancy"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation inadequate",
+      "what_failed": "Cleaning validation for non-dedicated equipment did not document the campaign length evaluated, the cleaning procedure did not define campaign length, and the validation lacked microbial testing.",
+      "firm_response": "The firm said it is performing cleaning validation for a redacted-length lot campaign.",
+      "fda_criticism": "The response still lacks evaluation of the remaining equipment, microbial testing, and evaluation of bioburden during prolonged runs. Cleaning procedures allow other cleaning agents that were never validated.",
+      "fda_requested": "A CAPA plan from an independent retrospective assessment of the cleaning program, improved cleaning validation covering worst-case conditions, updated procedures, and all cleaning validation reports with agents, trains and APIs identified.",
+      "failure_quote": "However, your cleaning validation (18PRO054) did not document or detail the campaign length evaluated for all equipment.",
+      "criticism_quote": "Notably, your cleaning procedures allow for other cleaning agents to be used, for which no cleaning validation was provided."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation scope limited",
+      "what_failed": "Cleaning validation was done on only one equipment train using a worst-case product, and the remaining API equipment was not adequately evaluated.",
+      "firm_response": "The firm said it is performing cleaning validation for a redacted-length lot campaign.",
+      "fda_criticism": "The response lacks adequate evaluation of the remaining equipment used in API manufacture.",
+      "fda_requested": "Improved cleaning validation with all worst-case conditions identified, and all cleaning validation reports with the rationale for agents and APIs selected.",
+      "failure_quote": "However, your cleaning validation program did not adequately evaluate the remaining equipment used to manufacture API at your firm.",
+      "criticism_quote": "Although you state you are currently performing cleaning validation for a (b)(4) lot campaign, your cleaning validation lacks the following:"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no media growth promotion",
+      "what_failed": "The microbial test procedure had no growth promotion studies for in-house prepared media and relied only on the vendor certificate of analysis.",
+      "firm_response": "The firm said it will take a redacted action.",
+      "fda_criticism": "The firm did not commit to review historical microbiological data to evaluate the impact of inadequate laboratory practices on result reliability.",
+      "fda_requested": "An independent assessment of laboratory practices with a remediation plan, an assessment of microbiological hazards in manufacturing, a risk assessment of distributing potentially contaminated API, and investigations of all batches with objectionable contamination or microbial OOS results.",
+      "failure_quote": "Your procedure did not include growth promotion studies to verify the adequacy of the media for its intended use.",
+      "criticism_quote": "However, you do not commit to review historical microbiological data to evaluate the impact of inadequate microbiological laboratory practices on the reliability of test results."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analyst not identified",
+      "what_failed": "Microbial testing records did not identify the analysts who inoculated the plates.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "An independent assessment of laboratory practices, documentation and analyst competencies with a remediation plan.",
+      "failure_quote": "the records reviewed did not include the identity of the analysts who inoculated the plates for microbial testing.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no unique passwords",
+      "what_failed": "Laboratory instruments used to generate analytical data for finished API lacked unique passwords.",
+      "firm_response": "The firm proposed to issue unique passwords.",
+      "fda_criticism": "The response lacks interim control measures and procedural changes, and no retrospective review of data to evaluate the impact of inadequate controls.",
+      "fda_requested": "An independent assessment and CAPA plan for laboratory system security and integrity, including user privileges and unique credentials, plus a data integrity remediation investigation, risk assessment and global CAPA plan.",
+      "failure_quote": "You lacked unique passwords for laboratory instruments used to generate analytical data for finished API products.",
+      "criticism_quote": "Your response does not include interim control measures and procedural changes for the control and review of analytical data."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "data deletion not prevented",
+      "what_failed": "Analytical systems lacked controls to prevent users from deleting electronic data.",
+      "firm_response": null,
+      "fda_criticism": "The firm made no commitment to retrospectively review laboratory and production data to assess the impact of inadequate data controls.",
+      "fda_requested": "An independent assessment and CAPA plan for laboratory system security, with interim controls for retention of laboratory data.",
+      "failure_quote": "Your analytical systems lacked controls to prevent users from deleting electronic data.",
+      "criticism_quote": "Lastly, you do not commit to perform a retrospective review of laboratory and production data to evaluate the impact of inadequate controls over CGMP data on the reliability of your results."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no audit trail review procedures",
+      "what_failed": "There were no procedures for the quality unit's review of audit trails for production and laboratory equipment.",
+      "firm_response": "The firm proposed to establish an audit trail and review procedure.",
+      "fda_criticism": "The firm did not specify how often audit trails of analytical instrument systems would be reviewed.",
+      "fda_requested": "Detailed procedures for use and review of audit trail data and the current status of audit trail implementation for each system.",
+      "failure_quote": "You lacked procedures governing the review of audit trails of both production and laboratory equipment by your QU.",
+      "criticism_quote": "You also have not specified the frequency of audit trail reviews of your analytical instrument systems."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no critical alarm controls",
+      "what_failed": "There were no procedures or controls for critical alarms in the production process.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not provide details on the criteria for selecting critical process steps for alarms.",
+      "fda_requested": null,
+      "failure_quote": "You lacked procedures or controls for critical alarms for your production process.",
+      "criticism_quote": "In addition, you do not provide details for evaluating criteria for the selection of critical process steps for alarms."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Water systems",
+      "rules_cited": [],
+      "failure_type": "water quality not demonstrated",
+      "what_failed": "The firm did not show that the redacted water used to clean equipment is suitable. Mold counts varied significantly and about 83 percent of microbial product failures were mold-related.",
+      "firm_response": "The firm provided a 2021 water report in its response.",
+      "fda_criticism": "Current testing frequency and water quality standards are inadequate to ensure control over manufacturing processes.",
+      "fda_requested": null,
+      "failure_quote": "You have not demonstrated that the (b)(4) used to clean your manufacturing equipment is suitable for its intended use.",
+      "criticism_quote": "Your current frequency of testing and water quality standards are inadequate to ensure control over your manufacturing processes."
+    }
+  ]
+}

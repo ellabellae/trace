@@ -1,0 +1,136 @@
+{
+  "slug": "intas-pharmaceuticals-limited-662868-11212023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11837,
+    "output_tokens": 3653
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "visual inspection data manipulation",
+      "what_failed": "Since 2021 visual inspectors manipulated particle and defect counts on manual visual inspection records to keep batches within rejection limits and avoid deviations and investigations.",
+      "firm_response": "Acknowledged the discrepancies, attributing them to inadequate data management, training, procedures and quality oversight. Disqualified the inspectors and moved them to secondary packaging, and committed to a consultant data integrity audit, a remediation plan, and an assessment of marketed injectables.",
+      "fda_criticism": "Response inadequate: no comprehensive evaluation of other CGMP records for inaccuracy or manipulation, no comprehensive CAPA plan, and no adequate address of managers' failure to act on data integrity lapses or of weak production supervision and governance.",
+      "fda_requested": "Explanation of why relocated inspectors were considered not in CGMP activities; a QA authority and resources assessment; a documentation systems assessment and CAPA with ALCOA; a plan to prevent manipulation of CGMP records; and a CAPA plan for production management oversight.",
+      "failure_quote": "Since 2021, visual inspectors manipulated particle and other defect counts on manual visual inspection records in many instances, in order to keep the finished product batches within rejection limits.",
+      "criticism_quote": "Your response is inadequate because you have not conducted a comprehensive evaluation of other CGMP records in which data may have been reported inaccurately or otherwise manipulated by your employees."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "identical defect counts recorded",
+      "what_failed": "At least nine visual inspectors recorded identical numbers of defects across all defect categories on inspection records for trays of a redacted product.",
+      "firm_response": "Acknowledged the discrepancies in visual inspection records and disqualified the inspectors.",
+      "fda_criticism": "Response did not provide a comprehensive review of other records or a CAPA plan, and did not address ineffective supervision by managers.",
+      "fda_requested": "Plan to prevent manipulation and enhance control of all CGMP records, with a gap analysis and CAPA by an independent qualified consultant.",
+      "failure_quote": "This practice was repeatedly performed by at least nine different manual visual inspectors on trays of (b)(4) .",
+      "criticism_quote": "You do not provide a comprehensive corrective action and preventative action (CAPA) plan with a systematic approach to correct these oversight deficiencies."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate QA oversight",
+      "what_failed": "QA did not review or oversee visual inspection records, and production managers and supervisors did not ensure reliable data, so the altering of defect counts continued.",
+      "firm_response": "Cited inadequate quality oversight of visual inspection as a contributing factor and reported training of inspectors, QA and managers.",
+      "fda_criticism": "Firm did not adequately address managers' failure to act on observed data integrity lapses and lacked a comprehensive review of operations management and supervision.",
+      "fda_requested": "Comprehensive assessment and remediation plan so QA has authority and resources, and a description of how top management supports QA and reliable operations.",
+      "failure_quote": "there was a lack of QA department review and oversight of visual inspection records, and your firm continued this egregious pattern of recording and altering defect counts.",
+      "criticism_quote": "you fail to adequately address the managers’ failure to act on observed data integrity lapses."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "particulate investigation inadequate",
+      "what_failed": "Investigations of batches failing visual inspection rejection limits were closed without identifying or characterizing the particles or their sources; one injection batch exceeded white and glass particle limits and was closed with no root cause.",
+      "firm_response": "Acknowledged failure to characterize particulates and committed to revise manual inspection procedures, perform particle characterization and identify particle sources.",
+      "fda_criticism": "Response inadequate: no commitment to ensure appropriate definition and categorization of intrinsic and extrinsic particulates or to fully evaluate visible particulate contamination.",
+      "fda_requested": "Independent assessment of the overall investigation system for deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "These investigations were closed without identifying the particles or their sources.",
+      "criticism_quote": "Although you commit to perform particle characterization to identify the source of particulates during investigations, you do not commit to ensure appropriate definition and categorization of observed intrinsic and extrinsic particulates"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "NVP excursions not investigated",
+      "what_failed": "Non-viable particle limits were exceeded in ISO 5 aseptic filling areas and no investigations were done because excursions did not persist for the redacted duration in the procedure; this included multiple probe failures and a filling machine stoppage, with no requirement to clear open containers.",
+      "firm_response": "Said removal of open containers would be added to relevant SOPs for NVP excursions.",
+      "fda_criticism": "Response inadequate: no commitment to remove the inappropriate time-based criterion for initiating NVP deviations, and no retrospective review of all batches with NVP levels outside ISO 5 limits. Any excursion should be investigated.",
+      "fda_requested": "Independent retrospective evaluation of all ISO 5 NVP deviations, root causes, and a relevant CAPA plan.",
+      "failure_quote": "During aseptic filling, non-viable particle (NVP) count limits were exceeded in ISO 5 aseptic processing areas and no investigations were conducted because these excursions did not persist for more than (b)(4) , as stated in your procedure.",
+      "criticism_quote": "The use of any timeframe-based criteria to initiate a NVP deviation is unacceptable."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate inspector qualification kit",
+      "what_failed": "The challenge test kit used to qualify manual visual inspectors was made from vials of a previous batch with unknown particle sizes, included an unrepresentative added particle, and QA kept no defect library.",
+      "firm_response": "Committed to create a new kit with known certified particle sizes, revise kit preparation procedures and include a reference defect library.",
+      "fda_criticism": "Response inadequate: it does not state how including the redacted particle in the qualification kit is representative of the process.",
+      "fda_requested": null,
+      "failure_quote": "The challenge test kit used to qualify manual visual inspectors was created using good and rejected vials from a previous batch, with unknown sizes of particles present in the vials.",
+      "criticism_quote": "You do not state how including the (b)(4) particle to your qualification kit is representative of your process to qualify visual inspectors."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation inadequate",
+      "what_failed": "Process validation for a redacted tablet product lacked inter- and intra-batch evaluation, left processing parameters to operator discretion with variation between batches, and lacked justification for sample sizes, despite OOS results and rough surfaces.",
+      "firm_response": "Acknowledged the lack of variability evaluation and insufficient operator guidance; committed to an impact assessment, revised validation procedures, statistical evaluation of variability, and process validation of the redacted stage.",
+      "fda_criticism": "Validation data did not provide sufficient assurance that process consistency is maintained throughout production batch operations.",
+      "fda_requested": "Independent assessment of the validation program for ongoing state of control, with CAPA, plus improved in-process testing and monitoring to detect variation in each batch.",
+      "failure_quote": "Your firm failed to adequately validate the manufacturing process for (b)(4) mg (b)(4) tablets.",
+      "criticism_quote": "The process validation study, and commercial manufacturing data, did not provide sufficient assurance of that process consistency is maintained throughout production batch operations."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "dynamic smoke studies missing",
+      "what_failed": "Procedures did not require smoke studies under dynamic conditions in critical areas, and none evaluated unidirectional airflow during tub loading into the RABS or for the mobile LAF.",
+      "firm_response": "Revised procedures for dynamic smoke studies, said studies were now performed for the tub loading process, and committed to assess all parenteral filling lines.",
+      "fda_criticism": "Response inadequate: no smoke study video and report showing unidirectional airflow under dynamic conditions for the tub loading process.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards in aseptic processes, equipment and facilities, plus a detailed remediation plan with timelines.",
+      "failure_quote": "Your procedures did not include a requirement for smoke studies to be performed in dynamic conditions in classified critical areas.",
+      "criticism_quote": "You do not provide the smoke study video and report evaluating unidirectional airflow patterns under dynamic conditions"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "decontamination cycle qualification",
+      "what_failed": "Qualification of a redacted decontamination cycle failed to ensure adequate decontamination and worst-case locations; a transport port was not assessed with biological indicators and an overlap and fold went unaddressed.",
+      "firm_response": "Acknowledged indicators were not placed at those locations, requalified the cited unit, committed to review all units, and found five other units lacking indicators at those locations.",
+      "fda_criticism": "Further evaluation is needed to find weak spots in decontamination; the strategy emphasizes chemical indicators, but biological indicators are essential.",
+      "fda_requested": "Comprehensive risk assessment of all contamination hazards in aseptic operations, including independent assessment, and a remediation plan with timelines.",
+      "failure_quote": "The qualification of the (b)(4) cycle of the (b)(4) equipped with transport ports failed to ensure adequate decontamination and worst-case locations in the (b)(4) used in manufacturing.",
+      "criticism_quote": "However, biological indicators are essential to any evaluation to identify and evaluate locations that may lack assurance of sufficient (b)(4) exposure."
+    }
+  ]
+}

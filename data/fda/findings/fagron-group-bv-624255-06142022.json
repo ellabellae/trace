@@ -1,0 +1,80 @@
+{
+  "slug": "fagron-group-bv-624255-06142022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7541,
+    "output_tokens": 2092
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation inadequate",
+      "what_failed": "No completed cleaning validation supported current cleaning practices across non-dedicated repackaging cabins handling potent drugs. The 2008 study no longer reflected practice, and preliminary niacin and progesterone swab results showed carryover well above the allowable limit.",
+      "firm_response": "Firm said it was conducting a supplemental validation. It provided a follow-up report covering only niacin, and committed to revise cleaning procedures, perform more validation and evaluate segregation of materials by room.",
+      "fda_criticism": "The follow-up report omitted progesterone despite failing residue results and covered only some container surfaces. The firm did not do a comprehensive risk assessment or give interim plans for cleaning while revalidation was under way.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness, a CAPA plan, improvements to the cleaning validation program covering worst cases, updated SOPs, and results of retain sample testing for cross-contamination.",
+      "failure_quote": "your firm was unable to provide a completed cleaning validation study to support your current cleaning practices.",
+      "criticism_quote": "Your response is inadequate because you failed to demonstrate that your cleaning procedures are adequate to prevent cross-contamination of repackaged API."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment not adequately cleaned",
+      "what_failed": "Investigators saw visible powder residue on non-dedicated equipment after cleaning was logged complete following progesterone repackaging. A cleaning log for a cabin was filled in during lidocaine repackaging before cleaning had started, and the log was later destroyed by an employee with no copy provided.",
+      "firm_response": "Firm said it was revising cleaning procedures and would do additional cleaning validation.",
+      "fda_criticism": "The firm did not show its cleaning procedures prevent cross-contamination, and gave no interim plans to ensure equipment was adequately cleaned during revalidation.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness covering all equipment used for multiple products, a CAPA plan, and updated cleaning SOPs.",
+      "failure_quote": "after the cleaning activities were documented as complete, our investigators observed visible powder residue on non-dedicated equipment",
+      "criticism_quote": "failed to detail interim plans to ensure that your equipment is adequately cleaned while cleaning revalidation studies were in progress."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "OOS bioburden not investigated",
+      "what_failed": "The firm did not open an investigation into a June 5, 2020 out-of-specification bioburden result from its water system, which is used as a drug component, despite its own procedure requiring actions.",
+      "firm_response": "Firm acknowledged CAPAs and investigations were deficient and said it would do a retrospective analysis of results and decide actions.",
+      "fda_criticism": "The firm did not investigate the failing results for root cause, risk to patients and quality, scope, or CAPA implementation and effectiveness.",
+      "fda_requested": "Retrospective independent review of invalidated OOS results, production review for OOS without a lab cause, and a remediation plan for the OOS investigation system.",
+      "failure_quote": "your firm did not initiate an investigation into OOS bioburden counts from your water system (which is used as a drug component).",
+      "criticism_quote": "You failed to perform an investigation into the failing results to evaluate potential root causes, assess risk to patient safety and product quality, determine the scope and magnitude of the discrepancies, and implement and verify effectiveness of CAPAs."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "laboratory data integrity controls",
+      "what_failed": "Computers connected to CGMP laboratory equipment allowed unrestricted changes to or deletion of data supporting drug release.",
+      "firm_response": "Firm said it would evaluate and implement actions so equipment used in CGMP operations complies with 21 CFR Part 11.",
+      "fda_criticism": "Fixing laboratory equipment alone is insufficient. The firm needs procedures ensuring the quality unit reviews all production and control data and audit trails for batch release, and it did not assess the effect on drug quality.",
+      "fda_requested": "Assessment and remediation plan for the quality unit's authority and resources, independent laboratory assessment, and a review of the material and supplier system.",
+      "failure_quote": "investigators observed computers connected to CGMP-related laboratory equipment that allowed changes to or deletion of data generated to support the release of drugs without restriction.",
+      "criticism_quote": "Your response is inadequate because simply addressing laboratory equipment deficiencies is insufficient to achieve overall CGMP compliance."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "contract labs not qualified",
+      "what_failed": "The quality unit did not qualify the contract laboratories used to support product release, citing resource issues. This repeated an observation from the 2017 inspection.",
+      "firm_response": "Firm committed to qualify its contract laboratories and immediately hire more quality unit personnel to support supplier qualification.",
+      "fda_criticism": "The firm did not show how additional personnel would adequately remediate quality unit deficiencies or assess how the deficiencies affected drug quality.",
+      "fda_requested": "Summary of the program for qualifying and overseeing contract testing facilities, and a comprehensive quality unit assessment and remediation plan.",
+      "failure_quote": "you acknowledged that your QU did not qualify the contract laboratories you used to support product release due to resource issues.",
+      "criticism_quote": "you failed to assess how the deficiencies noted above may have affected drug quality or identified how additional personnel will adequately remediate your QU deficiencies."
+    }
+  ]
+}

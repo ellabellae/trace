@@ -1,0 +1,125 @@
+{
+  "slug": "carefusion-213-llc-722729-04302026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11032,
+    "output_tokens": 3562
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Complaint Investigations",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "Investigation of a complaint of black specks and possible mold on a sterile product was deficient. It was not extended to other lots made under the same conditions or on the same equipment, did not examine cleaning, maintenance or personnel factors, and there was no evidence the promised follow-up project was started.",
+      "firm_response": "Engaged a consultant for a comprehensive quality system review, revised complaint handling SOPs, enhanced training for investigators, and is conducting a retrospective review of past complaints.",
+      "fda_criticism": "Response did not explain how the quality unit failed in oversight of numerous investigations tied to repeated, systemic quality deficiencies. Procedural updates and training alone do not address the systemic failures.",
+      "fda_requested": "Independent assessment and remediation of the investigation system and CAPA program, and a three-year independent retrospective review of all complaint investigations with root cause, sample, production review and trend assessments.",
+      "failure_quote": "your investigation into a complaint of black specks and possible mold on sterile (b)(4) was deficient. You concluded the most likely root cause was the unintentional introduction of particulate matter from the manufacturing environment",
+      "criticism_quote": "You have not adequately explained how your quality unit failed in its oversight of numerous investigations associated with repeated and systemic product quality deficiencies that led to customer complaints."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Complaint Investigations",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "Investigation of a complaint about broken pieces, missing components and illegible printing blamed equipment vibration but was not extended to other batches on the same equipment and ignored the illegible printing.",
+      "firm_response": "Engaged a consultant for a comprehensive quality system review, revised complaint handling SOPs, enhanced training for investigators, and is conducting a retrospective review of past complaints.",
+      "fda_criticism": "Response did not explain the quality unit's oversight failure over numerous investigations; procedural updates and training alone do not address systemic failures.",
+      "fda_requested": "Independent retrospective review of all complaint investigations for three years, prioritizing non-integral products and foreign contamination, plus assessment of the investigation system.",
+      "failure_quote": "You indicated that the probable root cause of (b)(4) pieces and missing (b)(4) was equipment vibrations during manufacturing, but you did not extend the investigation to other batches processed on the same equipment.",
+      "criticism_quote": "Procedural updates and training alone do not address the systemic failures that allowed deficient investigations to persist undetected by quality unit oversight."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Complaint Investigations",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "widespread complaint investigation failures",
+      "what_failed": "Numerous other complaint investigations failed to follow procedures, extend to other potentially affected batches, or include appropriate market action assessments, among more than 2,500 complaints since September 2023.",
+      "firm_response": "Engaged a consultant for a comprehensive quality system review, revised complaint handling SOPs, enhanced training for investigators, and is conducting a retrospective review of past complaints.",
+      "fda_criticism": "Response did not explain the quality unit's oversight failure over numerous investigations; procedural updates and training alone do not address the systemic failures.",
+      "fda_requested": "Independent assessment of the complaint handling program, CAPA program and investigation system with action plans, and a retrospective complaint review.",
+      "failure_quote": "FDA investigators observed numerous other examples in which your firm failed to conduct thorough investigations related to complaints, including failing to follow investigation procedures",
+      "criticism_quote": "Procedural updates and training alone do not address the systemic failures that allowed deficient investigations to persist undetected by quality unit oversight."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Out-of-Specification (OOS) Investigations and CAPA",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "sterility failure investigation inadequate",
+      "what_failed": "After a lot failed sterility testing during stability, the investigation attributed it to defects in sealing material. It was not extended to batches made with other lots of that material from the same supplier, did not address the scope of the container-closure integrity issue, and no comprehensive CAPA addressed the material and inspection problems.",
+      "firm_response": "Extended the investigation to all lots of the material, inspected retain samples, found additional defects but no sterility failures, and concluded the failure was isolated to the recalled lot.",
+      "fda_criticism": "Isolation conclusion is contradicted by the supplier's statement that the defects are inherent and cannot be eliminated; no explanation of how breaches will be detected; the extended investigation came only after FDA identified gaps.",
+      "fda_requested": "Review and remediation plan for OOS investigation systems; independent review of process capability and quality performance including defect classification, trending, yield and process capability indices.",
+      "failure_quote": "you failed to properly extend your investigation to batches manufactured with other lots of (b)(4) from the same supplier.",
+      "criticism_quote": "Your conclusion that the sterility failure was isolated to one incoming (b)(4) lot is contradicted by the supplier’s statements that (b)(4) are inherent to their process and cannot be eliminated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "biological indicator verification missing",
+      "what_failed": "No quantitative spore population verification was performed on in-house prepared biological indicators used for sterilization verification and batch release since the 2015 validation, relying on vendor certificates, calculations and growth/no growth testing.",
+      "firm_response": "Performed verification studies on recent BI preparations, committed to ongoing verification, and stated no product impact because process parameters ensure reproducibility.",
+      "fda_criticism": "Firm did not assess the impact of missing verification; reproducibility assumes adequate spore populations that were not demonstrated; no-growth results cannot be attributed to effective sterilization.",
+      "fda_requested": "Chemical and microbial specifications and retain sample testing plan and results; explanation of unsterilized product distribution; plan to transition to terminal sterilization or justification; comprehensive process description.",
+      "failure_quote": "you have failed to perform quantitative verification of the spore population for these BIs since the initial validation.",
+      "criticism_quote": "Your response is inadequate because you did not assess the impact of the lack of quantitative verification of your BIs."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)",
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "sterilizer chamber cleaning inadequate",
+      "what_failed": "Residue and debris were found inside sterilizer chambers; operators repeatedly failed to document chamber cleaning while multiple U.S. batches were sterilized, and the water used in the process was not tested for chemical or microbiological specifications.",
+      "firm_response": "Engaged a third-party expert to redesign cleaning validation, committed to implement cleaning validation, identified the residue, reviewed chromatography data, and did a risk assessment concluding existing controls would detect contamination.",
+      "fda_criticism": "Commitment to cleaning validation does not address product in distribution; controls conclusion is contradicted by complaints; identifying the residue does not explain why cleaning failed.",
+      "fda_requested": "Retrospective cleaning effectiveness assessment, CAPA plan for cleaning, improved cleaning validation, and water system monitoring procedures.",
+      "failure_quote": "we noted multiple instances of your operators’ failure to appropriately document (b)(4) during a period when multiple U.S. batches were being sterilized.",
+      "criticism_quote": "Your commitment to implement cleaning validation does not address products currently in distribution manufactured under the conditions documented during the inspection."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)",
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "residue on production surfaces",
+      "what_failed": "Residue was observed on air vents, walls and equipment surfaces in production, packaging, rinsing and washroom areas despite logs showing cleaning, and broken material was found on sterilized ampoules next to assembly lines.",
+      "firm_response": "Identified the residue as a material used in certain products and reviewed chromatography data to confirm no cross-contamination.",
+      "fda_criticism": "Identifying the residue and reviewing chromatography data do not explain why cleaning procedures failed to prevent accumulation.",
+      "fda_requested": "Independent retrospective cleaning effectiveness assessment, CAPA plan for cleaning, and operations management oversight plan for facilities and equipment.",
+      "failure_quote": "FDA investigators observed (b)(4) residue on air vents, walls, and equipment surfaces in your main production area, packaging lines, ampoule rinsing room, and equipment washroom",
+      "criticism_quote": "Additionally, your identification of the (b)(4) residue and review of chromatography data do not address why your cleaning procedures failed to prevent its accumulation."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)",
+        "21 CFR 211.42(c)"
+      ],
+      "failure_type": "contamination control inadequate",
+      "what_failed": "Personnel wore face masks improperly contrary to gowning procedures, a bioburden excursion in non-sterile product identified Streptococcus pneumoniae, and multiple environmental monitoring excursions occurred in filling areas.",
+      "firm_response": "Concluded that existing process controls at various stages would detect and reject products with residues, contaminants or microorganisms.",
+      "fda_criticism": "Conclusion that controls would detect contamination is contradicted by customer complaints, given the contamination, debris, gowning violations and EM excursions observed.",
+      "fda_requested": "Independent assessment of the bioburden control program and of the environmental monitoring program, with trend analysis and CAPA.",
+      "failure_quote": "FDA investigators observed personnel wearing face masks improperly in violation of your gowning procedures.",
+      "criticism_quote": "Your conclusion that existing controls would robustly detect contamination is contradicted by the nature of the customer complaints received by your firm"
+    }
+  ]
+}

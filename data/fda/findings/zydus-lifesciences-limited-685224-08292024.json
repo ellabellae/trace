@@ -1,0 +1,96 @@
+{
+  "slug": "zydus-lifesciences-limited-685224-08292024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8061,
+    "output_tokens": 2886
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Cross-contamination",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "cross-contamination investigation inadequate",
+      "what_failed": "Multiple cross-contamination events from a redacted drug product occurred in later batches on shared equipment due to inadequate cleaning. The investigation did not cover all impacted batches, all equipment, or the adequacy of test methods, and cleaning studies missed the product's stickiness and some contact surfaces.",
+      "firm_response": "Firm decided to use dedicated equipment for the redacted product and committed to monitor batches made on shared equipment through shelf life for related substances. A voluntary recall of Verapamil Hydrochloride Injection batches was conducted on July 2, 2024.",
+      "fda_criticism": "Contamination is generally nonuniformly distributed, so testing alone is insufficient to determine the scope of the cross-contamination and mitigate risk. Firm also gave no rationale that tested samples represented overall batch contamination.",
+      "fda_requested": "A comprehensive, independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan covering investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, QU oversight and written procedures.",
+      "failure_quote": "Your investigation failed to consider all impacted batches, all manufacturing equipment involved, and the adequacy of your testing methods used to release contaminated drug products.",
+      "criticism_quote": "Your response is inadequate because this type of contamination is generally nonuniformly distributed and testing alone is insufficient to determine the scope of the cross-contamination issue and mitigate associated risks."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Glass Particulate Contamination",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "glass particulate investigation inadequate",
+      "what_failed": "Root cause of glass particulates in multiple Cyanocobalamin Injection batches was not determined; batches were repeatedly visually inspected until within specification and then released. Operators were also not adequately qualified, as the qualification kit used different particle sizes and vials than commercial inspection.",
+      "firm_response": "Firm discontinued the product in August 2022, reported no glass complaints, updated visual inspection qualification kits with appropriately sized particles, and will inspect control samples monthly through expiry. A voluntary recall was conducted June 27, 2024.",
+      "fda_criticism": "Absence of current customer complaints neither verifies a robust quality system nor shows adequate process controls to conclude glass fragments are not present.",
+      "fda_requested": "A comprehensive, independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan covering investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, QU oversight and written procedures.",
+      "failure_quote": "Without identifying a root cause, you conducted successive visual inspections of batches until glass particulates were within specification and then released batches of Cyanocobalamin Injection USP 1000mcg/mL, 1mL",
+      "criticism_quote": "The lack of current customer complaints alone is neither a verification of a robust quality system nor indication that you have appropriate process controls in place to conclude that glass fragments may not be present in your products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "During start-up and filling, operators disrupted first-air in ISO 5 areas by reaching over sterile vials and stoppers during interventions without removing affected items, and touched stoppers with RABS components while aligning the stopper equipment.",
+      "firm_response": "Firm said operators followed procedures, interventions are evaluated during airflow studies, no discrepancies were observed, and there were no media fill or sterility failures in 2 years.",
+      "fda_criticism": "Response did not address the observed poor aseptic technique, how review and approval of qualification and validation studies will be ensured, or a commitment to comprehensively review similar studies.",
+      "fda_requested": "Comprehensive contamination hazard risk assessment, remediation plan, plan for aseptic practices and supervisory/QU oversight, retrospective review of the impact of poor aseptic technique, and evaluation of the stopper conveyer track design.",
+      "failure_quote": "For example, operators disrupted first-air in your ISO-5 areas by reaching over sterile (b)(4) vials, (b)(4) stoppers, and the stopper (b)(4) during interventions without removing the affected vials or stoppers.",
+      "criticism_quote": "Your response is inadequate because your response does not adequately address the poor aseptic technique that was observed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Airflow Simulations",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate airflow smoke studies",
+      "what_failed": "Smoke studies for a filling line did not demonstrate unidirectional airflow during interventions in the ISO 5 RABS area; airflow went outward and upward and smoke was not visible to show HEPA air reaching critical areas. The stopper conveyer track design also appears to block first-air.",
+      "firm_response": "Firm attributed the lack of visible smoke to the location and limited number of smoke sticks and said it conducted new smoke studies.",
+      "fda_criticism": "Response did not address how adequate review and approval of qualification and validation studies will be ensured, nor commit to a comprehensive review of similar studies.",
+      "fda_requested": "Risk assessment of all contamination hazards including airflow and equipment placement, remediation plan with timelines, and an evaluation of the stopper conveyer track design for unidirectional airflow.",
+      "failure_quote": "your airflow simulations (smoke studies) for filling line (b)(4) did not adequately demonstrate unidirectional airflow during (b)(4) interventions within the (b)(4) -RABS ISO 5 area.",
+      "criticism_quote": "You also did not address how you will ensure adequate review and approval of qualification and validation studies where deficiencies may exist."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "PPQ sampling inadequate",
+      "what_failed": "PPQ studies lacked adequate statistical sampling to assess intra- and inter-batch variability; for one injection product, no acceptance criteria for variation were set and only singular results were reported for critical quality attributes.",
+      "firm_response": "Firm said sampling was adequate and products are in a state of control, with variability below a redacted standard deviation. It committed to revise procedures, do retrospective reviews and additional PPQ studies.",
+      "fda_criticism": "The variability evaluation did not result from enhanced sampling but from analytical results already in PPQ summary reports, which were composite samples and results.",
+      "fda_requested": "An assessment of each drug product process for a data-driven program controlling all sources of variability, and timelines for further PPQ studies where a state of control is not established.",
+      "failure_quote": "your PPQ study for (b)(4) Injection USP (b)(4) mg/vial failed to establish acceptance criteria for intra- and inter-batch variation.",
+      "criticism_quote": "Your response is inadequate because your evaluation of variability does not appear to be the result of enhanced sampling, but from analytical testing results already provided in your PPQ summary reports which consisted of composite samples and results."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)",
+        "21 CFR 211.100(b)"
+      ],
+      "failure_type": "PPQ missing stoppering data",
+      "what_failed": "Firm did not collect data during PPQ studies for certain redacted drug products to assess whether vial stoppering prevented air ingress and maintained a specified redacted condition.",
+      "firm_response": "Firm said it now conducts 100% leak tests for its sterile injectable drug products.",
+      "fda_criticism": null,
+      "fda_requested": "An assessment of each drug product process for a data-driven program controlling all sources of variability, and timelines for further PPQ studies where a state of control is not established.",
+      "failure_quote": "You also failed to collect (b)(4) data during your PPQ studies for your (b)(4) drug products to assess whether stoppering of the vials within your (b)(4) adequately prevented unintended ingress of air",
+      "criticism_quote": null
+    }
+  ]
+}

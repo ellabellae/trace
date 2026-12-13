@@ -1,0 +1,52 @@
+{
+  "slug": "xiamen-kang-zhongyuan-biotechnology-co-ltd-719320-03232026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4742,
+    "output_tokens": 1383
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "insanitary manufacturing conditions",
+      "what_failed": "Facility was in disrepair, poorly cleaned and maintained: grime and discolored lubricant on equipment, standing water on floors and inside equipment marked clean, a dirty transfer tube, unknown droplets above equipment, flies, a live cockroach, and apparent mold on air-conditioning vents in the bulk drug and component storage area.",
+      "firm_response": "Firm said it immediately cleaned the machine with lubricant contamination and planned to implement a cleaning and validation plan.",
+      "fda_criticism": "Response was inadequate because the firm did not conduct a retrospective review and risk assessment of product quality, including all potential contamination risks.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment; procedures showing buildings can be kept pest-free, clean and sanitary; documentation supporting corrective actions such as work orders, room qualification, photos of repairs, and systemic plans.",
+      "failure_quote": "You do not have adequate controls in place to maintain a suitable production environment and to prevent contamination of drug products manufactured at your facility.",
+      "criticism_quote": "Your response is inadequate because you failed to conduct a retrospective review and assessment of the risks to product quality, including all potential contamination risks."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Access to information during inspection, and delaying, denying, and limiting the inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "false testing documents provided",
+      "what_failed": "The Chief Quality Officer admitted to providing false documents related to testing of the finished drug product, and the firm made misleading statements during the inspection.",
+      "firm_response": "Firm committed to ensuring proper testing and recordkeeping protocols are in place before batch release.",
+      "fda_criticism": "Response was inadequate because the firm did not comprehensively evaluate other records where data may have been misrepresented or manipulated by employees.",
+      "fda_requested": "A comprehensive investigation into the extent of data inaccuracies, including a review of data for drugs distributed to the US and root causes; a current risk assessment of patient risks; and a global CAPA management strategy ensuring reliability and completeness of all data.",
+      "failure_quote": "Your Chief Quality Officer admitted to providing false documents related to the testing of your finished drug product.",
+      "criticism_quote": "Your response is inadequate because you did not conduct a comprehensive evaluation of other records in which data may have been misrepresented or manipulated by your employees."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Access to information during inspection, and delaying, denying, and limiting the inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "falsified ingredient testing records",
+      "what_failed": "Firm provided a logbook for ingredient quality testing that had blank entries on August 13 but contained recorded information when provided on August 15; the firm later acknowledged the associated laboratory records were missing.",
+      "firm_response": "Firm acknowledged the associated laboratory records were \"missing\" and committed to proper testing and recordkeeping protocols before batch release.",
+      "fda_criticism": "Response was inadequate because the firm did not comprehensively evaluate other records where data may have been misrepresented or manipulated by employees.",
+      "fda_requested": "A comprehensive investigation into the extent of data inaccuracies, including a review of data for drugs distributed to the US and root causes; a current risk assessment of patient risks; and a global CAPA management strategy ensuring reliability and completeness of all data.",
+      "failure_quote": "After repeated inquiries, you provided the manufacturing logbook to our investigators on August 15, 2025, with information recorded that had not been present on August 13, 2025, the date of our original request.",
+      "criticism_quote": "Your response is inadequate because you did not conduct a comprehensive evaluation of other records in which data may have been misrepresented or manipulated by your employees."
+    }
+  ]
+}

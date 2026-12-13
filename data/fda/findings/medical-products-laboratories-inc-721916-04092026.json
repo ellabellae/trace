@@ -1,0 +1,108 @@
+{
+  "slug": "medical-products-laboratories-inc-721916-04092026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10807,
+    "output_tokens": 2924
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Microbiological Results in Finished Drug Product and (b)(4) Samples",
+      "rules_cited": [
+        "21 CFR 211.113(a)"
+      ],
+      "failure_type": "objectionable microorganism controls",
+      "what_failed": "The firm used an unvalidated treatment protocol on filled batches to reduce microbial content. Its lab reported gross contamination (TNTC for TAMC and TYMC) in several non-sterile finished products. The firm's investigation ignored out-of-limit recoveries from its redacted system, and it released product based on resampling after the treatment.",
+      "firm_response": "The firm committed to stop using the treatment to rework failing batches and to place reworked batches on real-time stability. It also submitted a risk assessment concluding no health risk for two failing lots.",
+      "fda_criticism": "The risk assessment does not cover all products where the treatment was attempted. The response gives no plan for product quality and patient safety risks on treated or released lots. It does not address whether other bacterial species were present, and it gives no evidence that growth on yeast and mold plates was solely bacterial.",
+      "fda_requested": "Independent assessment of manufacturing operations and all microbiological hazards; risk assessment with customer notifications and recalls; complete investigations of all batches with contamination or failing results; appropriate microbial release specifications; retain sample testing; remediation plan for the redacted system; microbial count limits for that system; and a risk assessment of system failures on in-date lots.",
+      "failure_quote": "you used an unvalidated (b)(4) treatment protocol on filled drug product batches in an attempt to reduce microbiological content.",
+      "criticism_quote": "Your response is inadequate in that your risk assessment does not extend to all drug products where (b)(4) treatment was attempted"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation inadequate",
+      "what_failed": "The firm used a process qualification study from a different facility to make and release a product, and could not show its equipment, components and conditions were comparable to that site.",
+      "firm_response": "The firm described a retrospective review of in-date batches, updated its process validation procedure, and said it verified that validation studies exist for its products.",
+      "fda_criticism": "The response is inadequate because it did not evaluate the implications of changes made to product formulations.",
+      "fda_requested": "Summary of the validation program; timeline for PPQ on marketed products lacking studies; risk assessment for products distributed without validated processes; PPQ protocols and equipment/facility qualification procedures; and a lifecycle monitoring program.",
+      "failure_quote": "you used a process qualification study performed at a different facility to manufacture and release (b)(4) .",
+      "criticism_quote": "Your response is inadequate in that you did not evaluate the implications of changes made to product formulations for drug products that you manufacture."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation incomplete",
+      "what_failed": "Process validation for another product was started but had insufficient data. At the customer's direction the firm stopped completing validation yet kept manufacturing commercial batches.",
+      "firm_response": "The firm paused production of the product until validation is completed, and updated its validation procedure.",
+      "fda_criticism": "The response is inadequate because it did not evaluate the implications of changes made to product formulations.",
+      "fda_requested": "Summary of the validation program; timeline for PPQ on marketed products lacking studies; risk assessment for products distributed without validated processes; PPQ protocols and equipment/facility qualification procedures.",
+      "failure_quote": "At the direction of your customer, you discontinued your efforts to complete process validation for this product, yet you continued manufacturing batches for commercial distribution.",
+      "criticism_quote": "Your response is inadequate in that you did not evaluate the implications of changes made to product formulations for drug products that you manufacture."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug Product Microbiological Testing",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "microbial failure investigation inadequate",
+      "what_failed": "A lot failed TYMC. After the contract lab did not identify the fungal species, the firm concluded without evidence that contamination occurred during handling, transport or testing. It invalidated the result based on resampling and released the lot.",
+      "firm_response": null,
+      "fda_criticism": "Microbial contamination may not be uniform, so a sample may not represent the batch. Final product testing does not ensure controls are in place, and the firm must fully investigate failures to assess product quality impact.",
+      "fda_requested": "Independent assessment and action plan for the investigation system covering deviations, complaints, OOS results and failures; and a retrospective review of invalidated failing/OOS results.",
+      "failure_quote": "you concluded, without evidence, that contamination occurred “during handling, transportation and/or testing.” You invalidated this failing result based on results of resampling and released the lot.",
+      "criticism_quote": "Microbiological contamination may not be uniformly distributed. A product sample may not be representative of the type or level of contamination within the batch."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Stability Assay",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS stability results invalidated",
+      "what_failed": "In two incidents the firm invalidated subpotent stability assay OOS results without adequate scientific justification, relying on resampling data with no identified laboratory error.",
+      "firm_response": "The firm's response did not perform a retrospective review of invalidated OOS results or discuss improperly invalidated results for products still on the market.",
+      "fda_criticism": "The response fails to perform a retrospective review of invalidated OOS results or discuss improperly invalidated results for products that remain on the market.",
+      "fda_requested": "Retrospective independent review of all invalidated failing/OOS results for in-date U.S. products, and a remediation plan for OOS investigation systems.",
+      "failure_quote": "in two separate incidents, you invalidated OOS stability results for subpotent assay without adequate scientific justification.",
+      "criticism_quote": "Your response also fails to perform a retrospective review of invalidated OOS results or discuss improperly invalidated results for drug products which remain on the market."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Complaint Investigations",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint investigation inadequate",
+      "what_failed": "For complaints of product crystallization, the firm attributed it to transportation and/or storage in winter without considering formulation changes or the status of process validation.",
+      "firm_response": "The firm committed to reopen complaints of crystallization and discoloration while pausing manufacture, and to revise complaint and investigation procedures, but did not provide revised procedures.",
+      "fda_criticism": "The investigation failed to consider formulation changes or process validation status, and the firm did not provide the revised procedures.",
+      "fda_requested": "Independent assessment of the investigation system for deviations, discrepancies, complaints, OOS results and failures, with a detailed remediation action plan.",
+      "failure_quote": "upon receiving complaints of product crystallization in (b)(4) , you concluded that this crystallization was due to “transportation and/or storage” during winter months.",
+      "criticism_quote": "Your investigation failed to consider changes made to the formulation or the status of process validation activities for the formulation."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program inadequate",
+      "what_failed": "The stability study supported an expiration only at a narrower temperature range, but the firm labeled much wider storage conditions at the customer's instruction without supporting data. The later reduced range was still outside the stability data.",
+      "firm_response": "The firm committed to revise the stability protocol and place future lots on stability, and said it can no longer rely on written justifications from product owners to deviate from CGMP.",
+      "fda_criticism": "The response lacks a comprehensive review of the stability program and the revised protocol, and describes no retrospective review of batches lacking stability data to support expiry and storage conditions.",
+      "fda_requested": "Independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed container-closure, an ongoing program, defined attributes per timepoint, and procedures.",
+      "failure_quote": "your firm labeled much wider storage conditions as (b)(4) to (b)(4) degrees Fahrenheit at the instruction of your customer, without adequate data to support the wider labeled storage conditions.",
+      "criticism_quote": "Your response is inadequate in that you do not include a comprehensive review of your stability program, nor do you provide your revised stability protocol."
+    }
+  ]
+}

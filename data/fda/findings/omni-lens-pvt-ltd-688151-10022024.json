@@ -1,0 +1,52 @@
+{
+  "slug": "omni-lens-pvt-ltd-688151-10022024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5186,
+    "output_tokens": 1056
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit responsibilities delegated",
+      "what_failed": "The firm delegated quality unit responsibilities to its contract manufacturers and lacked adequate oversight and procedures to ensure they operate in compliance with CGMP.",
+      "firm_response": null,
+      "fda_criticism": "By delegating QU duties, the firm did not have adequate oversight and procedures for its CMOs and did not effectively oversee the quality of their manufacturing operations.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the QU has authority and resources, including review of procedures, QU oversight, batch review before disposition, oversight of investigations, and a description of top management support for quality.",
+      "failure_quote": "By delegating your QU responsibilities, your firm failed to have adequate oversight and procedures for your CMOs to ensure they operate in compliance with CGMPs.",
+      "criticism_quote": "The records and information you provided demonstrate that your firm did not effectively exercise its responsibilities to oversee the quality of your CMO’s manufacturing operations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate aseptic processing room",
+      "what_failed": "The CMO lacks an adequately designed aseptic processing room for manufacturing ophthalmic drops and has not performed dynamic airflow visualization studies for aseptic processing.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not effectively oversee its CMO's operations, which lacked an adequately designed aseptic processing room and airflow studies.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the QU has authority and resources, including oversight throughout operations; FDA also referenced its aseptic processing guidance.",
+      "failure_quote": "your CMO lacks an adequately designed aseptic processing room where ophthalmic drop products are manufactured and has not performed the following:",
+      "criticism_quote": "The records and information you provided demonstrate that your firm did not effectively exercise its responsibilities to oversee the quality of your CMO’s manufacturing operations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "missing effectiveness testing",
+      "what_failed": "The CMO did not perform a redacted effectiveness test for benzalkonium chloride-containing ophthalmic products.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not effectively oversee its CMO's manufacturing operations.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the QU has authority and resources, including oversight throughout operations.",
+      "failure_quote": "(b)(4) effectiveness testing for benzalkonium chloride containing ophthalmic products",
+      "criticism_quote": "The records and information you provided demonstrate that your firm did not effectively exercise its responsibilities to oversee the quality of your CMO’s manufacturing operations."
+    }
+  ]
+}

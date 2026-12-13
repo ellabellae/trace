@@ -1,0 +1,214 @@
+{
+  "slug": "sagent-pharmaceuticals-inc-636636-07272022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7881,
+    "output_tokens": 4504
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "first air blocked in ISO 5",
+      "what_failed": "First pass air was missing over open IV bags before filling and blocked for exposed sterile closures during introduction and conveyance on IV bag filling lines.",
+      "firm_response": "Firm said new smoke studies would be done, equipment relocated, machinery and barriers assessed, and operators trained; supporting documents (CMTs, change controls) were not provided.",
+      "fda_criticism": "FDA could not fully evaluate the corrective actions because the referenced CMTs and change controls were not provided.",
+      "fda_requested": null,
+      "failure_quote": "Your facility is designed and operated in a way that first air is either not provided or blocked within ISO 5 areas where critical in-process operations are performed.",
+      "criticism_quote": "We are unable to fully evaluate some of your corrective actions due to lack of adequate supporting documentation."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "turbulent airflow smoke studies",
+      "what_failed": "Smoke studies showed turbulent, non-laminar air in an ISO 5 zone near IV bag filling and sealing areas.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your smoke studies demonstrated that the air in an ISO 5 classified zone was turbulent and non-laminar near areas where IV bag filling and sealing are performed.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate contamination investigation",
+      "what_failed": "The firm did not adequately evaluate product or take corrective action after microbial contamination was recovered in the ISO 5 aseptic processing area.",
+      "firm_response": "Firm said ISO 5 limits would change, monitoring limits would be standardized, and the monitoring program evaluated; CMTs and document change controls were not provided.",
+      "fda_criticism": "Supporting documentation for the described corrective actions was lacking.",
+      "fda_requested": "Provide CMTs 2021-435 and 2021-436 and completed document change controls DCC-002749 and DCC-003733.",
+      "failure_quote": "You did not perform adequate product evaluation and take appropriate corrective action after microbial contamination was recovered within the ISO 5 aseptic processing area.",
+      "criticism_quote": "We are unable to fully evaluate some of your corrective actions due to lack of adequate supporting documentation."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "closure sterility not maintained",
+      "what_failed": "The firm did not maintain sterility of inter seals and outer closures for IV bags; bags and capped ports were exposed to air worse than ISO 5 before and during assembly and capping.",
+      "firm_response": "Firm provided a risk assessment for capping and a study on cap sterility.",
+      "fda_criticism": "No supporting documentation such as air certification reports showed the caps and bags are not exposed to worse than ISO 5 air.",
+      "fda_requested": "Provide supporting documentation, such as air certification reports, showing caps and bags are not exposed to worse than ISO 5 air during loading, conveying, and capping.",
+      "failure_quote": "Your firm does not maintain the sterility of inter seals and outer closures for IV bags during production.",
+      "criticism_quote": "you did not provide any supporting documentation, such as air certification reports, to demonstrate that the caps and bags are not exposed to worse than ISO 5 quality air during loading, conveying, and capping."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "dirty equipment in cleanrooms",
+      "what_failed": "ISO-classified areas had visibly dirty equipment and hard-to-clean surfaces, including chipped paint, rust, tape and residue buildup near where parisons are cut and conveyed to aseptic filling.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "The ISO-classified areas had visibly dirty equipment and difficult to clean surfaces.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "no sterile hold time",
+      "what_failed": "Sterilized wrapped equipment and utensils were stored in an unclassified transition area without an established hold time to ensure they stay sterile.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "were stored in your “transition area,” an unclassified area, without an established hold time to ensure that these items remain sterile.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iii)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate aseptic air supply",
+      "what_failed": "The firm did not establish an adequate filtered, positive-pressure air supply in aseptic processing areas.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to establish an adequate air supply (b)(4) particulate air filters under positive pressure in the aseptic processing areas (21 CFR 211.42(c)(10)(iii)).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The firm lacked an adequate system for monitoring environmental conditions in aseptic processing areas.",
+      "firm_response": "Firm said it would revise particle monitoring and evaluate the whole environmental monitoring program; supporting records were not provided.",
+      "fda_criticism": "Referenced CMTs and change controls were not supplied, so corrective actions could not be fully evaluated.",
+      "fda_requested": "Provide CMTs 2021-435 and 2021-436 and completed change controls DCC-002749 and DCC-003733.",
+      "failure_quote": "Your firm failed to establish an adequate system for monitoring environmental conditions in aseptic processing areas (21 CFR 211.42(c)(10)(iv)).",
+      "criticism_quote": "We are unable to fully evaluate some of your corrective actions due to lack of adequate supporting documentation."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.94(b)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "container closure protection",
+      "what_failed": "The firm did not ensure container closure systems protect against foreseeable external factors that can cause deterioration or contamination.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to ensure container closure systems provide protection against foreseeable external factors in storage and use that can cause deterioration or contamination of the drug product (21 CFR 211.94(b)).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.63",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate equipment design",
+      "what_failed": "Equipment was not of appropriate design, size, and location for its intended use and for cleaning and maintenance.",
+      "firm_response": "Firm said the bag filling line would be decommissioned and a new corporate policy PQL-QA-0025 implemented.",
+      "fda_criticism": "Firm did not provide a copy of PQL-QA-0025 or CMT 2021-444.",
+      "fda_requested": "Provide PQL-QA-0025 and CMT 2021-444.",
+      "failure_quote": "Your firm failed to use equipment in the manufacture, processing, packing, or holding of drug products that is of appropriate design, adequate size, and suitably located to facilitate operations for its intended use and for its cleaning and maintenance (21 CFR 211.63).",
+      "criticism_quote": "However, you did not provide a copy of PQL-QA-0025 or CMT 2021-444 referenced in your response for policy implementation and employee training."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.65(b)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment substance contamination",
+      "what_failed": "The firm did not ensure lubricants, coolants, and similar substances do not contact components, containers, closures, or products so as to alter quality.",
+      "firm_response": "Firm said the bag filling line would be decommissioned, product-contact lubricants assessed, and SOP-VAL-0103 revised.",
+      "fda_criticism": "Firm did not provide the revised SOP-VAL-0103 or CMTs 2021-438 and 2021-439.",
+      "fda_requested": "Provide the revised SOP-VAL-0103 and CMTs 2021-438 and 2021-439.",
+      "failure_quote": "Your firm failed to ensure that substances required for equipment operations, such as lubricants and coolants, do not come in contact with components, drug product containers, closures,",
+      "criticism_quote": "However, you did not provide a copy of the revised SOP-VAL-0103 or CMTs 2021-438 and 2021-439 referenced in your response for SOP revisions and employee training."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.192",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate investigations",
+      "what_failed": "The firm did not thoroughly investigate unexplained discrepancies or failures of batches or components to meet specifications.",
+      "firm_response": "Firm said it would move to compliance software for non-conformances and CAPAs, enhance investigation training, and revise SOP-QA-0157.",
+      "fda_criticism": "Firm did not provide CMT 2021-414 or SOP-QA-0157.",
+      "fda_requested": "Provide CMT 2021-414 and a copy of SOP-QA-0157.",
+      "failure_quote": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "criticism_quote": "CMT 2021-414 referenced in your response pertaining to your changes to investigations, CAPAs, and related training."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.67(a)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning sterilization",
+      "what_failed": "The firm did not clean, maintain, and sanitize or sterilize equipment and utensils at appropriate intervals to prevent contamination.",
+      "firm_response": "Firm said SOP-VAL-0103 would be revised and employee training conducted.",
+      "fda_criticism": "Firm did not provide SOP-VAL-0103 or CMT 2021-439.",
+      "fda_requested": "Provide SOP-VAL-0103 and CMT 2021-439.",
+      "failure_quote": "Your firm failed to clean, maintain, and, as appropriate for the nature of the drug, sanitize and/or sterilize equipment and utensils at appropriate intervals to prevent malfunctions or contamination",
+      "criticism_quote": "However, you did not provide a copy of SOP-VAL-0103 or CMT 2021-439 referenced in your response for SOP revisions and employee training."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "aseptic procedures not validated",
+      "what_failed": "The firm did not establish and follow written procedures to prevent microbial contamination of sterile products, including validation of aseptic and sterilization processes.",
+      "firm_response": "Firm said SOP-P-0435 would be revised.",
+      "fda_criticism": "Firm did not provide SOP-P-0435, CMT 2021-411, or supporting documentation such as third-party lethality studies.",
+      "fda_requested": "Provide SOP-P-0435, CMT 2021-411, and supporting documentation including third-party lethality studies.",
+      "failure_quote": "Your firm failed to establish and follow appropriate written procedures that are designed to prevent microbiological contamination of drug products purporting to be sterile,",
+      "criticism_quote": "However, you did not provide a copy of SOP-P-0435 or CMT 2021-411 referenced in your response."
+    }
+  ]
+}

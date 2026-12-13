@@ -1,0 +1,80 @@
+{
+  "slug": "intas-pharmaceuticals-limited-721151-03302026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6577,
+    "output_tokens": 2273
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS assay investigations",
+      "what_failed": "CAPAs for persistent subpotent assay stability OOS results in a redacted tablet product were not robust. Confirmed stability OOS results continued since 2023, expiry period was changed multiple times, and batches were recalled.",
+      "firm_response": "Firm recalled several batches, changed batch processing, revised the assay sample preparation method, and tested all distributed batches within shelf life, which met specification. It attributed low assay values to incomplete extraction in the method rather than product degradation.",
+      "fda_criticism": "Response did not explain why the extraction limitation was missed in method validation, did not extend the impact assessment to assay values at the higher end of the specification, and did not correlate market complaints or adverse events with low-assay batches.",
+      "fda_requested": "Impact assessment of batches within expiry with below-target assay; OOS investigations for the cited batch and all assay OOS failures since inspection; assessment of each drug product process for variability control; independent assessment of the investigation system; third-party assessment and remediation plan for the CAPA program.",
+      "failure_quote": "Your corrective and preventive actions (CAPAs) to address your persistent OOS assay results for (b)(4) tablets were not robust, as evidenced by the continued trend of subpotent assay stability failures",
+      "criticism_quote": "Your response does not address why the extraction limitation was not identified during the original method validation or explain what failures in your method validation process allowed this critical deficiency."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate stability OOS investigation",
+      "what_failed": "The investigation of a 12-month stability OOS failure named \"product behavior\" as root cause and recalled the batch, but did not adequately evaluate reserves of all distributed batches or batches using the same API lot to decide on market action.",
+      "firm_response": "Firm recalled the batch and later tested all distributed batches within shelf life for the U.S. market, all of which met specification.",
+      "fda_criticism": "Response did not extend impact assessment fully or review complaints and adverse events against low assay batches.",
+      "fda_requested": "Impact assessment of batches within expiry with below-target assay and identification of common variables; OOS investigations for the cited batch.",
+      "failure_quote": "You identified the root cause as “product behavior” and recalled this batch. You did not adequately evaluate the reserves of all distributed batches or reserve batches using the same API lot to determine if market action is warranted, as required.",
+      "criticism_quote": "Your response does not review or correlate market complaints or adverse events with low assay batches, which would be critical for a patient safety assessment."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "unsound root cause attribution",
+      "what_failed": "After the initial OOS, samples were retested using a revised method with different sample preparation, giving different results. Two batches still failed, yet the investigation did not evaluate why or whether the method contributed to variability, and attributed failures to product behavior.",
+      "firm_response": "Firm attributed low assay values to analytical limitation (incomplete extraction) and submitted a change to the Agency; new results were closer to the lower specification end.",
+      "fda_criticism": "Attributing failure to inherent product behavior is not scientifically sound when a method change yields a different outcome. Variability in new results does not clearly explain why results are outside the target assay value.",
+      "fda_requested": "Assessment of each drug product process to identify and control sources of variability; OOS investigations for cited batch and later assay OOS failures.",
+      "failure_quote": "Your investigation failed to evaluate why these batches still failed or assess whether the analytical method itself contributes to result variability.",
+      "criticism_quote": "Attributing a failure to inherent drug product behaviors is not scientifically sound when a change in the test method yields a different outcome."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS result invalidated",
+      "what_failed": "After the revised method in July 2025, a low assay result on a control batch was invalidated as \"solution preparation error\" without conclusive evidence, even though sample preparation was deemed satisfactory in the Phase I investigation. No analyst-training CAPA was issued, and the initial OOS was discarded with insufficient documentation and omitted from final reporting.",
+      "firm_response": null,
+      "fda_criticism": "Invalidation lacked conclusive supporting evidence and contradicted the Phase I finding that sample preparation was satisfactory.",
+      "fda_requested": "OOS investigations for all assay failures since the inspection; independent assessment of the investigation system covering root cause evaluation and all phases of investigations.",
+      "failure_quote": "you invalidated an assay result of (b)(4) % for a sample batch ( (b)(4) ) used as a control due to “solution preparation error” without conclusive supporting evidence",
+      "criticism_quote": "without conclusive supporting evidence, despite the sample preparation analysis being deemed “satisfactory” during the laboratory Phase I investigation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "electronic batch record integrity",
+      "what_failed": "A QA employee instructed the software vendor to change electronic batch records, including replacing an employee ID for \"Dispensed by\" in a batch record. The change was not captured in the audit trail, not noted in the record, and not managed through the quality system. Procedural controls for post-completion modifications were lacking.",
+      "firm_response": "Firm said the vendor changes only corrected inaccuracies and that such requests were terminated. It committed to employee interviews, deviation investigations, a retrospective review of emails to the vendor, and an audit trail review of all U.S. batches.",
+      "fda_criticism": "Firm gave no documentation of deviations or interviews, did not explain why QA opened no deviation or why the batch record had no comment on the ID change, and its email review excluded other software vendors.",
+      "fda_requested": "Retrospective review of software-related communications and audit trails with vendors; product impact assessment; effectiveness checks of data integrity CAPAs; performance qualification deviations for a filling machine; assessment and remediation plan for the quality unit.",
+      "failure_quote": "Your quality assurance employee instructed your software vendor to make changes to your electronic batch record which were not captured in the audit trail or managed through your quality system.",
+      "criticism_quote": "You fail to explain why Quality Assurance did not initiate a deviation upon finding discrepancies or why the batch record contained no comments or remarks about the employee identification change."
+    }
+  ]
+}

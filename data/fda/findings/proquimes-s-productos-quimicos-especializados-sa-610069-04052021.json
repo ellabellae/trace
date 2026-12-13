@@ -1,0 +1,66 @@
+{
+  "slug": "proquimes-s-productos-quimicos-especializados-sa-610069-04052021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5710,
+    "output_tokens": 1463
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm manufactured and distributed a USP API to the U.S. without validating its manufacturing process, and confirmed twice that no process validation had been performed.",
+      "firm_response": "In response to FDA's records requests (April 16, 2020 and June 1, 2020), the firm said it did not perform process validation and provided no documents.",
+      "fda_criticism": "Without process validation documentation, the firm cannot demonstrate that its process consistently produces API meeting predetermined quality attributes.",
+      "fda_requested": "A remediation plan with management oversight over the manufacturing lifecycle, a summary of the validation program, a timeline for PPQ of each marketed API, process performance protocols and equipment/facility qualification procedures, and a program for designing, validating, controlling and monitoring each process.",
+      "failure_quote": "you indicated that you did not perform process validation and therefore did not provide any documents.",
+      "criticism_quote": "Without process validation documentation, you cannot demonstrate that your manufacturing process can consistently produce API that meet predetermined quality attributes."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment qualification missing",
+      "what_failed": "Critical manufacturing equipment used for API distributed to the U.S. was never qualified; the firm described the equipment as unqualified.",
+      "firm_response": "The firm stated it did not perform equipment qualification and could not provide documents, and said the equipment was \"unqualified.\"",
+      "fda_criticism": "Continued and suitable performance of manufacturing equipment is important to ensure batch-to-batch consistency of API.",
+      "fda_requested": "A comprehensive evaluation of equipment used in API manufacturing and a CAPA plan ensuring only suitably designed and well-controlled equipment is used.",
+      "failure_quote": "You have not conducted qualification of critical manufacturing equipment.",
+      "criticism_quote": "The continued and suitable performance of manufacturing equipment is important to ensure batch-to-batch consistency during the manufacturing of API."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "Cleaning of shared API manufacturing equipment was not validated, and the firm confirmed it had not performed cleaning validation.",
+      "firm_response": "The firm said cleaning validation information was not available and that it did not perform cleaning validation; it again said the cleaning procedure was not validated.",
+      "fda_criticism": "Inadequate removal of raw materials and residues during cleaning can result in cross-contamination of the API.",
+      "fda_requested": "Improvements to the cleaning validation program addressing worst-case conditions, a description of change management steps before introducing new equipment or products, and a summary of updated SOPs for verifying and validating cleaning procedures.",
+      "failure_quote": "Your process of cleaning shared API manufacturing equipment is not validated.",
+      "criticism_quote": "Inadequate removal of raw materials and residues from manufacturing equipment during cleaning can result in cross-contamination of your API."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming component identity testing",
+      "what_failed": "Incoming raw materials used for API intended for the U.S. were not adequately tested; no identity test was performed on each lot of each component.",
+      "firm_response": "The firm said it does not perform identity tests because of a lack of resources.",
+      "fda_criticism": "Identity testing is critical to ensure the identity of each lot of each component before use in API manufacture.",
+      "fda_requested": "A comprehensive review of the material system including supplier qualification and retest dates, the specifications used to test and release incoming components, a description of how each lot will be tested, how any reliance on supplier COAs will be established, and a commitment to at least one identity test per lot.",
+      "failure_quote": "you indicated that an identity test is not performed due to the lack of resources.",
+      "criticism_quote": "Such testing is critical to ensure the identity of each lot of each component used in the manufacture of API prior to their use."
+    }
+  ]
+}

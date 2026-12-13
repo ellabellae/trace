@@ -1,0 +1,36 @@
+{
+  "slug": "ezricare-llc-658390-02132024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6912,
+    "output_tokens": 850
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of EzriCare LLC",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification inadequate",
+      "what_failed": "The firm had no adequate supplier qualification procedures to confirm that the contract manufacturer made drug products in compliance with CGMP before distribution in the US. It also had no written agreements or procedures requiring its contract manufacturers to meet CGMP or to make suitable release decisions.",
+      "firm_response": "The firm said its supplier was responsible for formulation, packaging and labeling, and that the supplier denied it direct contact with its own CMO on multiple occasions, yet it continued distributing.",
+      "fda_criticism": "The product was a multidose ophthalmic drug with no preservative, which in part rendered it injurious to health. The firm kept distributing even though it was denied contact with its CMO. It remains responsible for the quality of the drugs it distributes.",
+      "fda_requested": "Provide a full evaluation of the supplier and contract manufacturer qualification program, including a plan for periodic supplier audits, and an evaluation of current suppliers and contract manufacturers.",
+      "failure_quote": "you failed to have adequate supplier qualification procedures to ensure that the drug products received from Global Pharma Healthcare Private Limited were manufactured in compliance with CGMPs prior to being distributed in the United States.",
+      "criticism_quote": "your multidose ophthalmic drug product, labeled as EzriCare Artificial Tears, did not include a preservative, which in part rendered it injurious to health."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of EzriCare LLC",
+      "rules_cited": [],
+      "failure_type": "complaint handling procedures missing",
+      "what_failed": "The firm received multiple complaints about its Artificial Tears but had no written procedures for handling written and oral complaints. It also failed to document and investigate the complaints it received.",
+      "firm_response": null,
+      "fda_criticism": "As a distributor, the firm must communicate complaints to its CMO in a timely manner so that appropriate follow-up can occur.",
+      "fda_requested": "Provide a full evaluation of the firm's handling of complaints.",
+      "failure_quote": "you lacked written procedures describing the handling of all written and oral complaints for your drug products and failed to document and investigate complaints that were received.",
+      "criticism_quote": "As a distributor, it is imperative that you communicate complaints to your CMO in a timely manner for appropriate follow-up."
+    }
+  ]
+}

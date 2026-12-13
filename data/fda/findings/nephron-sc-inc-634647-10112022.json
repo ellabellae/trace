@@ -1,0 +1,80 @@
+{
+  "slug": "nephron-sc-inc-634647-10112022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11310,
+    "output_tokens": 2892
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "cross contamination investigation inadequate",
+      "what_failed": "Testing found bupivacaine from the outsourcing operation cross-contaminating at least three lots. The firm did not identify the root cause or scope of affected lots in a timely way. It kept using the same container closure system and autoclave cycles while the phase two investigation stayed open for nearly a year.",
+      "firm_response": "The firm submitted an updated investigation extending evaluation to other products using the same CCS, with limited autoclave studies and limited testing. It concluded cross-contamination was negligible and that running autoclave cycles between products reduced carry-over. It also submitted Field Alert Reports on May 27, 2022 and later recalled a lot.",
+      "fda_criticism": "The response ignored other contamination sources and CCS flaws such as material quality and breach leaks. It relied on very small samples although contamination is nonuniform, and it assumed 'not detected' results represented whole lots. It relied on retain samples alone and misapplied ICH Q3B to extraneous contaminants. It did not address effects on sterility assurance or potency.",
+      "fda_requested": "Specific CAPA for the cross-contamination incidents with independent consultant review: cleaning and maintenance enhancements, other contamination sources, analytical method adequacy, and investigation scope. Also an updated cleaning validation program covering worst cases, change management steps, and commitment to LCMS testing between autoclaved lots. Also an independent assessment of CCS suitability and a comprehensive assessment of the investigation and CAPA systems.",
+      "failure_quote": "Your firm’s testing found cross contamination of drugs in at least three lots of drug products. You failed to adequately identify the root cause or scope of potentially impacted lots in a timely manner.",
+      "criticism_quote": "Your response is inadequate. Your investigation does not consider other sources of contamination. With only limited data, you conclude that the measured level of cross-contamination was “negligible.”"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill failure CAPA inadequate",
+      "what_failed": "Two media fill failures detected Pseudomonas aeruginosa in the BFS mandrel cooling water. The firm requalified the BFS with only a single repeat media fill after repairing the leak and disinfecting, without comprehensive CAPA.",
+      "firm_response": "The firm committed to flush the BFS cooling water reservoirs, set up a CIP program for the cooling water systems, and trend flush frequency. It added a preventive maintenance pre-check using visual inspection for moisture.",
+      "fda_criticism": "A single media fill is insufficient to requalify aseptic operations; comprehensive CAPA and three consecutive successful runs are expected. Visual moisture inspection will not prevent cooling water ingress. The firm did not review the fundamental design and integrity of the BFS machinery or cooling system.",
+      "fda_requested": "An independent comprehensive review of BFS design, control and maintenance, including all water ingress failure modes. A CAPA to prevent recurrence of waterborne gram-negative contamination of the BFS.",
+      "failure_quote": "Your firm experienced two media fill failures, in which Pseudomonas aeruginosa (gram-negative rods) was detected in your BFS mandrel cooling water.",
+      "criticism_quote": "A single media fill is insufficient to support the requalification of your aseptic operations. In this situation, a comprehensive CAPA should be implemented followed by three successful and consecutive runs to requalify your aseptic process after a media fill failure."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "invalidated water results, no evidence",
+      "what_failed": "After WFI system maintenance in June 2020, Pseudomonas aeruginosa and other species were found, including seven TNTC samples. The firm attributed the results to laboratory error from a presumed contaminated redacted item and invalidated them without clear evidence. The source was not confirmed, CAPA was limited to retraining, and the SOP-required autoclaving step was not followed or documented.",
+      "firm_response": null,
+      "fda_criticism": "The invalidation lacked clear evidence of laboratory error. The firm did not confirm the contamination source, did not address the missed autoclaving step, and its retrospective batch review for Pseudomonas was minimal. Highly pathogenic organisms require urgent remediation, and finished product testing alone cannot establish sterility.",
+      "fda_requested": "A procedure for water system monitoring with appropriate daily microbial testing. A procedure for ongoing control, maintenance and monitoring ensuring water meets Purified Water and WFI USP specifications. A comprehensive assessment of the investigation system.",
+      "failure_quote": "Your investigation attributed the results to laboratory error, due to a presumed contaminated (b)(4) , and invalidated the results without clear evidence establishing laboratory error as the cause.",
+      "criticism_quote": "Your minimal retrospective review of batch data for the presence of Pseudomonas spp. is also inadequate. The presence of highly pathogenic microorganisms in your environment can present severe risks that can be potentially fatal to patients."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inappropriate ISO 5 action levels",
+      "what_failed": "The firm did not set appropriate environmental monitoring action levels for the ISO 5 critical area. As a result, it failed to investigate three of six ISO 5 viable samples over 1 CFU on its BFS lines. It also applied the USP <797> compounding action level to sterile drug production.",
+      "firm_response": "The firm revised ISO 5 action levels for air, surface and some personnel monitoring. It investigated excursions in ISO 5 air sampling and concluded they posed no negative risk to sterility assurance.",
+      "fda_criticism": "The firm did not do a comprehensive retrospective assessment of historical EM data for actionable events. It did not assess whether its EM and PM alert and action levels are appropriate. USP <797> is not an appropriate standard for conventional manufacturing.",
+      "fda_requested": "A comprehensive contamination hazard risk assessment of aseptic processes, equipment and facilities, and a remediation plan with timelines. Investigations of all environmental data reaching alert and action levels over the past two years. A plan to review EM/PM levels, procedures and CAPA.",
+      "failure_quote": "Because of the inappropriate action level, you failed to investigate three of six ISO viable EM samples that were > 1 CFU in your BFS lines.",
+      "criticism_quote": "However, your response is inadequate because you did not conduct a comprehensive retrospective assessment of historical EM data for actionable events and you failed to provide an assessment of your established EM and PM alert and action levels"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "inadequate environmental monitoring sampling",
+      "what_failed": "The ISO 5 viable and non-viable air sampling on the BFS machines was not shown to give a representative sample. Sample tubing was held between the door jamb and door, potentially disrupting airflow. The procedure did not describe the tubing configuration.",
+      "firm_response": "The firm gave a rationale for the sampling procedure and agreed to sample as close to the fill point as possible. It cited the manufacturer's recommendation that tubing be free of tight bends.",
+      "fda_criticism": "The firm gave no supporting studies showing the sampling method adequately monitors ISO 5. It did not revise procedures to set the tubing configuration so the airflow path is not impeded. Instruments should be placed in an orientation shown to obtain a meaningful sample.",
+      "fda_requested": "An independent assessment and CAPA for the EM and facility monitoring program. The actual tubing length and distance to the fill point with photographs, studies showing the EM program works as configured, and revised procedures for tubing configuration. Also a CAPA plan for operations management oversight of facilities and equipment.",
+      "failure_quote": "The air sample tubing was held between the door jamb and the door to your BFS, potentially disrupting the air flow to your sampling instruments.",
+      "criticism_quote": "Your response is inadequate because, you did not provide supportive studies evaluating whether your sampling method is capable of adequality monitoring your ISO 5 environment as intended."
+    }
+  ]
+}

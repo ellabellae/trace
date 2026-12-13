@@ -1,0 +1,66 @@
+{
+  "slug": "cipla-limited-660904-11172023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11285,
+    "output_tokens": 2030
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate complaint investigations",
+      "what_failed": "Investigations into about 3,000 Albuterol inhaler complaints (mostly no spray or empty/less weight) lacked timely CAPA and were not extended to other batches. Defective valve particles blocked drug delivery, yet the complaints were rated non-critical, no FAR was filed and no market action was taken until a later recall.",
+      "firm_response": "The firm said controls were adequate, complaints were 0.011% of units distributed, the two confirmed defective-valve complaints were isolated events, and no FAR or market action was needed. It later recalled six batches in June 2023.",
+      "fda_criticism": "FDA said the defective valve issue appears unresolved, with about 2,000 more complaints in 2023 involving valve lots beyond those identified. Complaint-to-units ratio is not an acceptable quality indicator, severity was not evaluated, and the recall scope was not based on a comprehensive risk assessment.",
+      "fda_requested": "An independent assessment of the investigation and CAPA systems, a retrospective review of all Albuterol complaints and investigations since April 2020, a review of the complaint handling program, and a management strategy with interim measures to protect patients.",
+      "failure_quote": "Your investigations into quality defect complaints of Albuterol Sulfate Inhalation Aerosol were inadequate because they lacked appropriate and timely corrective actions and preventive actions (CAPAs).",
+      "criticism_quote": "The ratio of the number of spontaneous complaints received from customers to the total number of units distributed is not an acceptable indicator of product quality and does not safeguard consumers."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Media Fill Contamination Incidents",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill failures",
+      "what_failed": "The firm did not evaluate a pattern of aborted and contaminated media fills on its filling lines between February 2021 and March 2022. Gram-negative organisms were isolated (Ralstonia, Pseudomonas, Stenotrophomonas), investigations did not find root causes or implement effective CAPAs, and personnel and EM data were not substantively evaluated. One questionable investigation was approved and the run counted toward line qualification.",
+      "firm_response": "The firm's response described the investigation attributing the Pseudomonas contamination to a puncture during handling.",
+      "fda_criticism": "FDA said the response has no overall assessment of the invalidated media fills, no explanation of the pattern of gram-negative findings, and no major improvements to aseptic design and equipment maintenance. It also said the handling-puncture explanation lacked evidence.",
+      "fda_requested": "A third-party review of the media fill program, a review of the source of recurring gram-negatives, a CAPA plan for operations oversight of equipment and facilities, a retrospective evaluation of media fill failures, a contamination hazard risk assessment and a remediation plan.",
+      "failure_quote": "You failed to appropriately investigate root causes and implement effective CAPAs to prevent recurrence of contamination events.",
+      "criticism_quote": "Your response is inadequate because there is no overall assessment of these atypical invalidations of media fills, explanation of the adverse pattern of gram-negative microbe findings in your aseptic processing operational environment, or major improvements to ensure more reliable aseptic operational design and equipment maintenance."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "The firm stopped surface sampling of filling components on its aseptic lines from January 2020 to August 2022 without justification. The revised August 2022 plan lacked justification for sampling sufficiency and did not rotate sampling among the locations.",
+      "firm_response": "The firm said it had adequate controls to assure sterility and that there was no impact on batches made on these lines.",
+      "fda_criticism": "FDA said the response is inadequate because it lacks a scientifically sound EM plan.",
+      "fda_requested": "A comprehensive assessment and CAPA plan for the EM program, including justification of sampling locations, frequency, alert and action limits, sampling techniques and trending.",
+      "failure_quote": "You failed to provide adequate justification for the discontinuation of filling (b)(4) surface monitoring on your (b)(4) lines.",
+      "criticism_quote": "Your response is inadequate in that it lacks a scientifically sound EM plan."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "uncontrolled destruction of records",
+      "what_failed": "The quality unit failed to oversee retention of original CGMP records. A truck and a central scrapyard held bags of scrap containing torn weigh slips for drug packaging and a microbiology sample label with QA signatures, intended for shredding.",
+      "firm_response": "The firm created new document disposal procedures, revised procedures to retain intact or torn weigh slips with batch packaging records, and trained employees.",
+      "fda_criticism": "FDA said the response is inadequate because it is unclear whether other documents in the scrapyard were assessed, and it does not assess how poor documentation practices affected distributed product.",
+      "fda_requested": "An assessment of the extent of data integrity deficiencies, a global CAPA plan, an assessment of documentation systems with a CAPA plan, and a current risk assessment of the effects on drug quality.",
+      "failure_quote": "The bags of scrap included, but were not limited to, numerous torn pieces of printer weigh slips pertaining to drug product packaging, and a microbiology laboratory sample label with Quality Assurance wet signatures.",
+      "criticism_quote": "Your response is inadequate. It is unclear if you assessed other documents found in the scrap yard. Additionally, your response does not assess how poor documentation practices affected distributed drug product."
+    }
+  ]
+}

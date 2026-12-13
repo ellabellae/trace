@@ -1,0 +1,66 @@
+{
+  "slug": "s-j-international-enterprises-public-company-limited-668482-01262024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5805,
+    "output_tokens": 1642
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate quality unit oversight",
+      "what_failed": "The quality unit did not control alteration of production records, did not require documentation of laboratory sample preparation, and did not review raw analytical data before releasing materials or finished products. Production staff could change master batch records before printing, weight print-outs were not retained, and the QU reviewed only results entered in the enterprise system.",
+      "firm_response": "The firm submitted a response to the Form FDA 483, which FDA found inadequate because it lacked sufficient detail or evidence of corrective actions.",
+      "fda_criticism": "FDA stated the QU did not provide adequate oversight and control of manufacturing operations, and that an adequate QU overseeing all operations is necessary to consistently ensure drug quality.",
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the QU has authority and resources, including: whether procedures are robust, QU oversight of operations, complete batch review before disposition, oversight and approval of investigations, and how top management supports quality.",
+      "failure_quote": "For example, production staff are able to alter master batch records, including modifying batch formulations and other parameters or formulations before printing.",
+      "criticism_quote": "An adequate QU overseeing all manufacturing operations is necessary to consistently ensure drug quality."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.188"
+      ],
+      "failure_type": "incomplete batch records",
+      "what_failed": "Production data were recorded on laminated sheets with erasable markers that could be easily altered or lost. The firm could not provide the permanent scanned versions, and only production staff, not the QU, had access to them.",
+      "firm_response": "The firm stated the temporary records are scanned and retained, but could not provide the permanent versions. It also submitted a general response to the Form FDA 483 that FDA found inadequate.",
+      "fda_criticism": "Without adequate and complete batch records, the firm cannot assure uniformity of drug products from batch to batch and may be unable to investigate product deviations.",
+      "fda_requested": "A complete assessment of documentation systems across manufacturing and laboratory operations, and a detailed CAPA plan to ensure attributable, legible, complete, original, accurate, contemporaneous records. Also a data integrity investigation, risk assessment and global CAPA management strategy.",
+      "failure_quote": "You recorded production data on laminated sheets using erasable markers that could be easily altered or lost.",
+      "criticism_quote": "Without adequate and complete batch records, you cannot assure the uniformity of your drug products from batch to batch and may impact your ability to adequately investigate any product deviations."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delaying, Denying, Limiting, or Refusing a Drug Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "delayed inspection records access",
+      "what_failed": "The firm only provided or allowed access to a limited number of requested documents despite repeated requests. For the U.S. product's current labeling, it provided one poor-quality, illegible photograph on the last day of the inspection.",
+      "firm_response": null,
+      "fda_criticism": "Delaying, denying, limiting, or refusing an inspection may cause the drugs to be deemed adulterated under section 501(j) of the FD&C Act.",
+      "fda_requested": null,
+      "failure_quote": "Yet, your firm only provided or allowed access to a limited number of documents.",
+      "criticism_quote": "When an owner, operator, or agent delays, denies, limits, or refuses an inspection, the drugs may be deemed adulterated under section 501(j) of the FD&C Act."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Delaying, Denying, Limiting, or Refusing a Drug Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "withheld laboratory investigation logs",
+      "what_failed": "Staff said there were no OOS results, non-conformances or investigations and provided blank logs for 2021-2023. The investigator later found populated logs on an electronic drive, including an apparent raw material OOS entry for the active ingredient, and they were provided only after discovery.",
+      "firm_response": "Staff initially stated there were no out-of-trend, OOS, incidents, non-conformances or investigations and provided blank logs.",
+      "fda_criticism": "Delaying, denying, limiting, or refusing an inspection may cause the drugs to be deemed adulterated under section 501(j) of the FD&C Act.",
+      "fda_requested": null,
+      "failure_quote": "Only after discovery by our investigator were these logs provided to our investigator.",
+      "criticism_quote": "When an owner, operator, or agent delays, denies, limits, or refuses an inspection, the drugs may be deemed adulterated under section 501(j) of the FD&C Act."
+    }
+  ]
+}

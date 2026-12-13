@@ -1,0 +1,80 @@
+{
+  "slug": "bhargava-phytolab-private-limited-691610-12182024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7790,
+    "output_tokens": 2101
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Active Pharmaceutical Ingredient CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate API batch testing",
+      "what_failed": "The firm did not perform adequate laboratory testing of its redacted APIs to confirm conformance to specifications; for example, a limit test was not performed on a redacted material.",
+      "firm_response": "The firm stated its results meet acceptance criteria and that it relies on the supplier COA for a redacted material.",
+      "fda_criticism": "The response does not adequately describe whether each lot will be fully tested for appropriate quality attributes before use in drug product manufacturing or distribution to other manufacturers.",
+      "fda_requested": "An independent assessment of manufacturing design and control with a review of hazards affecting chemical and microbiological attributes; the supplier qualification procedure; a timeline for PPQ of each marketed API with protocols and qualification procedures.",
+      "failure_quote": "You do not perform adequate testing for your (b)(4) . For example, (b)(4) limit testing was not performed on (b)(4) .",
+      "criticism_quote": "Your response does not adequately describe whether each lot of (b)(4) will be fully and adequately tested for appropriate quality attributes prior to use in drug product manufacturing or distribution to other (b)(4) drug product manufacturers."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Active Pharmaceutical Ingredient CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation not performed",
+      "what_failed": "The firm stated during the inspection that process validation was not performed for production of a redacted API, so there is no assurance the process is reproducible.",
+      "firm_response": null,
+      "fda_criticism": "Without process validation, the firm lacks assurance that the process is reproducible and produces API meeting predetermined specifications and quality attributes.",
+      "fda_requested": "A timeline for performing PPQ for each marketed API, with process performance protocols and written procedures for qualification of equipment and facilities.",
+      "failure_quote": "during the inspection, you stated process validation was not performed for the production of (b)(4) .",
+      "criticism_quote": "Therefore, you lack assurance that the process is reproducible and able to produce an active pharmaceutical ingredient (API) meeting its predetermined specifications and quality attributes."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Active Pharmaceutical Ingredient CGMP Deviations",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not show it adequately tests incoming lots of a redacted raw material, relying on the vendor COA, which did not cover potentially harmful impurities.",
+      "firm_response": "The firm said impurity testing will be performed on every lot by a contract test laboratory.",
+      "fda_criticism": "The firm has no plan to qualify the contract laboratory, and there is no assurance that previously distributed lots are safe and free from harmful impurities.",
+      "fda_requested": "An independent review of the material system and supplier qualification; chemical and microbiological specifications for incoming components; COA reliability data and SOP; how each lot will be tested for identity, strength, quality and purity; a summary of the program for qualifying contract testing laboratories.",
+      "failure_quote": "you relied on your vendor’s COA for (b)(4) testing that did not include potentially harmful impurities (e.g., (b)(4) ).",
+      "criticism_quote": "However, you lack a plan to qualify the contract testing laboratory that will adequately perform the testing of your incoming lots of (b)(4) for potentially harmful impurities."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug Product CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "water system design deficiencies",
+      "what_failed": "A redacted system used to make a component of the drug products was poorly designed and maintained: it had a dead leg and did not circulate continuously, risking biofilm, and was not adequately monitored.",
+      "firm_response": "The firm responded regarding validation of the system.",
+      "fda_criticism": "The response did not explain how the design will be ensured appropriate, how the system will be maintained, sampled and scrutinized to detect loss of control, or how the water used during remediation will be suitable.",
+      "fda_requested": "A validation program summary with PPQ and ongoing monitoring; an independent assessment of the system's design, control and maintenance; a remediation plan; current action/alert limits; a risk assessment of lots in U.S. distribution with planned actions such as notifications and recalls.",
+      "failure_quote": "your (b)(4) system included a dead leg and was not continuously circulating, which could foster the development of biofilms.",
+      "criticism_quote": "Your response regarding validation of your (b)(4) system is inadequate."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Finished Drug Product CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic process not validated",
+      "what_failed": "The firm supplied aseptically filled products to the U.S. without validating its aseptic process; it stated it had not performed media fills. It has not shipped such products to the U.S. since 2021.",
+      "firm_response": "The firm committed to cease production of the sterile products at this facility for the U.S. market.",
+      "fda_criticism": "Aseptic filling and closing operations must be validated before manufacture and distribution, and FDA is concerned the firm lacks controls to ensure sterility.",
+      "fda_requested": "Facility and process improvements for aseptic conditions; a corrective action plan; sterilization methods, equipment lists, validation protocols and reports; a media fill program summary with SOPs; clarification of whether sterile manufacturing for the U.S. will resume.",
+      "failure_quote": "Your firm supplied aseptically filled (b)(4) to the US without adequate validation of your aseptic process. For example, during the inspection you stated that you have not performed media fills.",
+      "criticism_quote": "To ensure the sterility of products purporting to be sterile, aseptic filling and closing operations must be adequately validated before manufacture and distribution."
+    }
+  ]
+}

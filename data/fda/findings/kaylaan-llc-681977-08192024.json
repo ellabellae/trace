@@ -1,0 +1,96 @@
+{
+  "slug": "kaylaan-llc-681977-08192024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8721,
+    "output_tokens": 2301
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "no finished product release testing",
+      "what_failed": "The firm did not test batches of toothpaste tablets with fluoride for identity and strength of the active ingredient before release, and did no in-process testing. Many batches were distributed since 2021 untested.",
+      "firm_response": "Said it will develop testing protocols for identity and strength, is working with a third-party lab, and will develop an in-process testing program.",
+      "fda_criticism": "No procedure ensuring finished products meet quality standards before release and no retrospective risk assessment for distributed batches; conformance of batches to specifications is unknown.",
+      "fda_requested": "List of chemical and microbial specifications and test methods; action plan and timelines for testing reserve samples of distributed in-expiry batches; summary of reserve sample results with corrective actions if substandard.",
+      "failure_quote": "You failed to perform release testing of batches of Kaylaan Toothpaste Tablets with Fluoride.",
+      "criticism_quote": "You do not provide a procedure describing how your firm will ensure finished products meet appropriate quality standards prior to release, and you do not provide a retrospective risk assessment for distributed batches."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did no identity testing of incoming raw materials, including the sodium fluoride active ingredient, and relied on supplier COAs without validating them.",
+      "firm_response": "Said it will begin identity testing with a third-party lab, develop a vendor management procedure, and provided a new supplier form.",
+      "fda_criticism": "Lacks procedures for sampling, identity testing and COA validation; no raw material specifications; new form lacks specifications; vendor and contract lab qualification not described; existing in-expiry components not addressed.",
+      "fda_requested": "Independent review of the material system and supplier qualification; component specifications; description of component testing and COA validation including an identity test per lot; summary of COA reliability results and SOP; contract lab oversight program.",
+      "failure_quote": "You failed to conduct any test to confirm the identity of incoming raw materials.",
+      "criticism_quote": "You lack procedures for raw material sampling and identity testing, and for validating your suppliers’ COAs."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "inadequate quality unit",
+      "what_failed": "The firm lacked a quality unit with appropriate oversight and had no written quality procedures, including for personnel qualifications, stability testing, annual product review and batch records.",
+      "firm_response": "Said it will develop a quality unit with procedures covering stability studies, annual product reviews and batch manufacturing.",
+      "fda_criticism": "No written procedures for required activities such as periodic product evaluation, no scientific data supporting expiration dating, and no revised batch production records.",
+      "fda_requested": "Assessment and remediation plan for quality unit authority and resources; independent assessment and CAPA for the stability program with procedures; assessment of documentation systems with CAPA plan.",
+      "failure_quote": "You lacked a quality unit (QU) with appropriate oversight for the manufacture of your drug products, and you did not have written quality procedures.",
+      "criticism_quote": "You do not include written procedures for activities required by CGMP including, but not limited to, the periodic evaluation of your drug products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Lack of process validation",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm did not validate processes or qualify equipment for its OTC products, changed the formula without change control, and had product defects such as chipping and sticking tablets.",
+      "firm_response": "Said it will develop a master validation plan and change control system, provided unexecuted IQ/OQ for tablet presses and mixers, plans PQ, and claimed no product impact.",
+      "fda_criticism": "No scientific evidence of no product impact, no commitment to test reserve samples of distributed products, and no commitment to complete validation before further distribution.",
+      "fda_requested": "Remediation plan for management oversight; validation program summary; PPQ timeline and protocols; equipment and facility qualification procedures; process assessments; independent assessment of in-process monitoring and sampling.",
+      "failure_quote": "You failed to validate your processes and qualify the equipment used to manufacturer your OTC drug products.",
+      "criticism_quote": "You provide no scientific evidence that your lack of validated processes does not impact the product’s quality."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Lack of cleaning validation",
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "The firm conducted no cleaning validation and had no cleaning procedures or logs.",
+      "firm_response": "Said it will start a cleaning validation study and develop written cleaning and maintenance procedures.",
+      "fda_criticism": "No detailed cleaning procedure and no evidence the cleaning methods are appropriate for its products and processes.",
+      "fda_requested": "CAPA plan based on retrospective assessment of the cleaning program; summary of vulnerabilities and improvements; summary of SOPs for cleaning verification and validation.",
+      "failure_quote": "You stated you have not conducted any cleaning validation studies of your drug manufacturing equipment.",
+      "criticism_quote": "You do not provide a detailed cleaning procedure, nor do you provide evidence your cleaning methods are appropriate for your products and processes."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.58"
+      ],
+      "failure_type": "facility not maintained",
+      "what_failed": "The OTC manufacturing facility had peeling floor paint, cracked windows repaired with tape, and vents and light fixtures above tablet presses covered in white powder.",
+      "firm_response": "Said repairs and cleaning will be done, preventive inspection and maintenance schedules will be set, and claimed no product impact.",
+      "fda_criticism": "No evidence of completed repairs and no scientific evidence to evaluate the product quality impact of the deficient facility.",
+      "fda_requested": "CAPA plan for routine management oversight of facilities and equipment; independent retrospective assessment of cleaning effectiveness and cross-contamination hazards.",
+      "failure_quote": "Our investigator observed paint peeling from the floor, and windows that were cracked and repaired with tape.",
+      "criticism_quote": "You do not provide evidence of your completed repairs. You also lack scientific evidence to sufficiently evaluate the product quality impact of your deficient facility."
+    }
+  ]
+}

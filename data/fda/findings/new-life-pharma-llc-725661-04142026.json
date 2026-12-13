@@ -1,0 +1,128 @@
+{
+  "slug": "new-life-pharma-llc-725661-04142026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7110,
+    "output_tokens": 2665
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic process validation missing",
+      "what_failed": "The firm made sterile multi-dose semaglutide and tirzepatide vials without validating its aseptic conditions: no media fills, smoke studies, cleaning validation or routine environmental monitoring were done.",
+      "firm_response": "Firm's March 6, 2026 response said production was paused until media fill validation studies are completed; FDA found the response lacked adequate evidence of corrective actions.",
+      "fda_criticism": "These gaps show the firm lacked the basic controls needed to ensure sterility, which placed patients at serious risk of receiving non-sterile products.",
+      "fda_requested": "Confirm that the firm will not manufacture drugs in the future.",
+      "failure_quote": "you did not perform aseptic processing simulations (media fills), airflow visualization (smoke) studies, cleaning validation, or establish a routine environmental monitoring program.",
+      "criticism_quote": "Your failure to implement these requirements placed patients at serious risk of receiving non-sterile products, which could result in severe infections or other life-threatening complications."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate ISO 8 manufacturing conditions",
+      "what_failed": "The firm made sterile products under purported ISO 8 conditions without adequate microbiological and particulate data, so the conditions did not meet ISO 5 critical-area standards for aseptic operations.",
+      "firm_response": null,
+      "fda_criticism": "These deficiencies show the firm lacked the basic controls necessary to ensure the sterility of its drug products.",
+      "fda_requested": null,
+      "failure_quote": "you manufactured these drug products under purported ISO 8 conditions without adequate supporting microbiological and particulate data.",
+      "criticism_quote": "These deficiencies demonstrate that your firm lacked the fundamental controls necessary to ensure the sterility of your drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "production procedures not established",
+      "what_failed": "The quality unit did not ensure adequate written procedures for production and process control were established for the sterile vials.",
+      "firm_response": null,
+      "fda_criticism": "The failures show the quality unit did not meet its basic responsibility to ensure CGMP compliance and that products meet quality standards.",
+      "fda_requested": null,
+      "failure_quote": "Failure to establish adequate written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "criticism_quote": "These failures demonstrate that your quality control unit did not fulfill its fundamental responsibility to ensure that your manufacturing operations comply with CGMP requirements and that your drug products meet appropriate quality standards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "Samples of each component were not tested for identity and conformity with specifications for purity, strength, and quality.",
+      "firm_response": null,
+      "fda_criticism": "The failures show the quality unit did not meet its basic responsibility to ensure CGMP compliance and that products meet quality standards.",
+      "fda_requested": null,
+      "failure_quote": "Failure to test samples of each component for identity and conformity with all appropriate written specifications for purity, strength, and quality (21 CFR 211.84(d)(1) and 211.84(d)(2)).",
+      "criticism_quote": "These failures demonstrate that your quality control unit did not fulfill its fundamental responsibility to ensure that your manufacturing operations comply with CGMP requirements and that your drug products meet appropriate quality standards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "sterility pyrogen testing missing",
+      "what_failed": "The firm did not conduct appropriate laboratory testing to determine whether each batch purporting to be sterile and pyrogen-free met those requirements.",
+      "firm_response": null,
+      "fda_criticism": "The failures show the quality unit did not meet its basic responsibility to ensure CGMP compliance and that products meet quality standards.",
+      "fda_requested": null,
+      "failure_quote": "Failure to conduct appropriate laboratory testing to determine whether each batch of drug product purporting to be sterile and pyrogen-free conforms to such requirements (21 CFR 211.167(a)).",
+      "criticism_quote": "These failures demonstrate that your quality control unit did not fulfill its fundamental responsibility to ensure that your manufacturing operations comply with CGMP requirements and that your drug products meet appropriate quality standards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "equipment cleaning procedures missing",
+      "what_failed": "The firm did not establish and follow written procedures for cleaning and maintenance of equipment.",
+      "firm_response": null,
+      "fda_criticism": "The failures show the quality unit did not meet its basic responsibility to ensure CGMP compliance and that products meet quality standards.",
+      "fda_requested": null,
+      "failure_quote": "Failure to establish and follow written procedures for cleaning and maintenance of equipment (211.67(b)).",
+      "criticism_quote": "These failures demonstrate that your quality control unit did not fulfill its fundamental responsibility to ensure that your manufacturing operations comply with CGMP requirements and that your drug products meet appropriate quality standards."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.137(a)"
+      ],
+      "failure_type": "expiration date unsupported",
+      "what_failed": "The drug product bore an expiration date that was not supported by appropriate stability testing.",
+      "firm_response": null,
+      "fda_criticism": "The failures show the quality unit did not meet its basic responsibility to ensure CGMP compliance and that products meet quality standards.",
+      "fda_requested": null,
+      "failure_quote": "Failure to assure that the drug product bore an expiration date that was supported by appropriate stability testing (21 CFR 211.137(a)).",
+      "criticism_quote": "These failures demonstrate that your quality control unit did not fulfill its fundamental responsibility to ensure that your manufacturing operations comply with CGMP requirements and that your drug products meet appropriate quality standards."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Limiting the Inspection",
+      "rules_cited": [
+        "FD&C Act 501(j)"
+      ],
+      "failure_type": "inspection access denied",
+      "what_failed": "The firm denied investigators access to two areas of the manufacturing suite labeled \"Area Not In Use\" and confirmed it was refusing access.",
+      "firm_response": "The firm told investigators they lacked authority to enter these areas and confirmed it was refusing access.",
+      "fda_criticism": "FDA's inspection authority extends to all areas of drug manufacturing facilities, including areas designated as not in use; the firm's designation does not limit it.",
+      "fda_requested": null,
+      "failure_quote": "your firm denied FDA investigators access to two areas within the manufacturing suite labeled “Area Not In Use” stating the investigators did not have authority to enter these areas.",
+      "criticism_quote": "FDA’s inspection authority under section 704(a) of the FD&C Act, 21 U.S.C. 374(a), extends to all areas of drug manufacturing facilities, including areas designated as “not in use.”"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "glicerinas-industriales-sa-de-cv-633340-06132022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 3138,
+    "output_tokens": 10
+  },
+  "findings": []
+}

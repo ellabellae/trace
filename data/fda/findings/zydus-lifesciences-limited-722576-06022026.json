@@ -1,0 +1,52 @@
+{
+  "slug": "zydus-lifesciences-limited-722576-06022026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6260,
+    "output_tokens": 1282
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84"
+      ],
+      "failure_type": "incoming talc asbestos testing",
+      "what_failed": "The firm did not show that incoming talc was tested for asbestos per current USP requirements. Its IR identification data lacked the required scale expansions and did not cover the required wavenumber ranges for tremolite, chlorite and serpentines.",
+      "firm_response": null,
+      "fda_criticism": "Because appropriate asbestos-detecting testing was not performed on talc components, the firm failed to assure the acceptability of these components for use in manufacture.",
+      "fda_requested": "Independent-laboratory asbestos testing of retains for all talc lots used in drug products within expiry (or finished product retains if component retains are unavailable); an independent assessment of laboratory practices, procedures, methods and specifications with a remediation plan; and a full risk assessment of in-expiry products with at-risk ingredients, with actions such as notifications and recalls.",
+      "failure_quote": "You have not demonstrated that you have appropriately tested incoming talc, a drug component, used in the manufacture of your (b)(4) drug products.",
+      "criticism_quote": "Because you have not performed appropriate testing that detects asbestos in your talc components, among other things, you failed to assure the acceptability of these drug components for use in manufacture of your drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "IR data altered to pass",
+      "what_failed": "Talc identification records showed an out-of-specification wavenumber result removed from an IR instrument report and multiple passing wavenumbers added, making a failing test appear to meet release specifications.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit failed to maintain data integrity and oversee testing, showing a lack of authority and control over critical quality decisions.",
+      "fda_requested": "Results of a comprehensive investigation into the extent of the data anomalies with CAPA for drugs distributed to the US; and an assessment and remediation plan to ensure the quality unit has authority and resources, including procedure review, QU oversight provisions, and final review of representative in-expiry batches before disposition.",
+      "failure_quote": "an out-of-specification (OOS) wavenumber result was removed from an infrared instrument report and multiple passing wavenumbers were added.",
+      "criticism_quote": "Your QU failed in its responsibility to maintain data integrity and provide adequate oversight of testing procedures, demonstrating a lack of authority and control over critical quality decisions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "suspect identical talc results",
+      "what_failed": "Talc certificates of analysis showed statistically unlikely patterns of wavenumbers; from 2022 to 2025, 21 of 29 approved results had identical maxima across different lots and dates, raising authenticity concerns.",
+      "firm_response": null,
+      "fda_criticism": "The pattern raises concerns about the authenticity of the reported results, and the quality unit did not provide adequate oversight to maintain data integrity.",
+      "fda_requested": "Results of a comprehensive investigation into the extent of the data anomalies with CAPA for drugs distributed to the US; and an assessment and remediation plan to ensure the quality unit has authority and resources.",
+      "failure_quote": "Between 2022 and 2025, out of 29 approved analytical results, 21 reports have identical maxima at (b)(4) , and (b)(4) cm⁻¹ across different lots and dates.",
+      "criticism_quote": "a review of all submitted certificates of analysis for talc show a pattern of numerous wavenumbers that may be statistically unlikely and raises concerns regarding the authenticity of the reported results."
+    }
+  ]
+}

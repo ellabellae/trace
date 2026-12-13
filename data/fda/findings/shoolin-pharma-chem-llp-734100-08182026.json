@@ -1,0 +1,80 @@
+{
+  "slug": "shoolin-pharma-chem-llp-734100-08182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8626,
+    "output_tokens": 2233
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "insanitary production conditions",
+      "what_failed": "The production facility had layered unidentified residues, leaking lines, corroded equipment surfaces, residue-covered walls, floors and equipment, and improperly gowned staff (including open-toed sandals) near open processing and API packaging.",
+      "firm_response": null,
+      "fda_criticism": "The conditions were described as gross insanitary conditions in a facility lacking adequate sanitary conditions, with a risk of contamination with filth and chemical residues.",
+      "fda_requested": "A comprehensive facility remediation plan, detailed procedures to keep buildings and equipment clean and sanitary, and photographic evidence of completed remediation.",
+      "failure_quote": "Specifically, our investigator observed evidence of layered unidentified residues, improperly gowned employees in the production area, and corroded equipment surfaces near open processing lines and API packaging.",
+      "criticism_quote": "CDER is including photographs of your facility in this warning letter to document the gross insanitary conditions violations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Layers of unidentified residue and apparent rust were on and around product contact surfaces of nondedicated equipment. No written cleaning or maintenance procedures existed, and no cleaning verification by swab or rinse testing had been done.",
+      "firm_response": "The firm acknowledged the absence of formal cleaning and maintenance procedures and committed to develop SOPs, validate a cleaning process, set up preventive maintenance, and repair or replace affected equipment.",
+      "fda_criticism": "The response did not comprehensively address cleaning and maintenance deficiencies or prevent recurrence. It lacked a worst-case residue risk assessment, hold time evaluation for bioburden, and a detailed cleaning process.",
+      "fda_requested": "An independent retrospective cleaning effectiveness assessment, a CAPA plan, improved cleaning validation addressing worst cases, change management steps for new equipment or products, and updated cleaning SOPs.",
+      "failure_quote": "Our investigators observed layers of unidentified residue and apparent rust on and around product contact surfaces of various nondedicated manufacturing equipment used in the production of your APIs.",
+      "criticism_quote": "Your response is inadequate because it fails to comprehensively address cleaning and maintenance deficiencies or to outline a system for preventing recurrence."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete laboratory records",
+      "what_failed": "The firm could not provide equipment printouts, notebooks, worksheets or analytical data showing that the testing on its certificates of analysis was performed. Contract laboratory results were also reported on firm letterhead without naming the testing entity.",
+      "firm_response": "The firm acknowledged the record failures and committed to controlled documentation systems, audit-trail review, investigation and reconstruction of missing raw data, and good documentation practices training.",
+      "fda_criticism": "The response lacked evidence of implemented corrective actions and did not include a retrospective review and risk assessment of the impact on the validity of reported results.",
+      "fda_requested": "An independent assessment of laboratory practices, a documentation systems assessment with a CAPA plan, and a global CAPA strategy ensuring reliable, complete data.",
+      "failure_quote": "your firm was unable to provide any evidence that the testing reported on your certificates of analyses had actually been performed.",
+      "criticism_quote": "Your response is inadequate because it fails to provide evidence of implemented corrective actions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The firm could not provide lab records supporting expiry dates for tadalafil and sildenafil citrate. Stability chambers were powered off or out of specification for temperature or humidity, and scheduled tadalafil stability samples could not be located.",
+      "firm_response": "The firm acknowledged the deficiencies and proposed revising SOPs, investigating missing samples and affected time points, and assessing the impact on ongoing studies.",
+      "fda_criticism": "The response did not explain why chambers were powered off and gave insufficient detail or evidence of corrective actions. Without an adequate program, APIs cannot be assured to meet specifications through shelf-life.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed container-closure systems, an ongoing annual program, defined attributes per timepoint, and procedures.",
+      "failure_quote": "Additionally, your sample storage chambers were observed to be powered off, and out-of-specification for temperature and/or humidity when powered on.",
+      "criticism_quote": "Your response is inadequate because it does not address why the chambers were powered off, and it does not provide sufficient detail or evidence of corrective actions to bring your operations into compliance with CGMP."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "quality unit oversight failure",
+      "what_failed": "The quality unit failed to oversee API operations. It did not assess impurity and cross-contamination risks, establish cleaning procedures, qualify contract labs, validate manufacturing, calibrate equipment, test materials before use, or perform annual product reviews.",
+      "firm_response": "The firm acknowledged inadequate QU oversight and lack of a validation lifecycle approach, and committed to establishing an independent QU with authority to address the deficiencies.",
+      "fda_criticism": "The response gave no detailed remediation plan or evidence of implemented corrections, did not evaluate impact on released batches, and did not commit to withhold distribution until CAPAs are verified.",
+      "fda_requested": "A comprehensive assessment and remediation plan giving the QU authority and resources, including review of procedures, QU oversight, batch review before disposition, and investigation oversight.",
+      "failure_quote": "Your quality unit (QU) failed to exercise its basic responsibilities for oversight of API production and testing operations.",
+      "criticism_quote": "Your response is inadequate because you did not provide a detailed remediation plan or procedures to address the identified deficiencies, nor did you provide any evidence of implemented corrections."
+    }
+  ]
+}

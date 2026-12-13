@@ -1,0 +1,99 @@
+{
+  "slug": "bio-medical-pharmaceutical-manufacturing-corporation-719654-02052026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9614,
+    "output_tokens": 2755
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic facility design",
+      "what_failed": "The firm manufactured a product that must be sterile without classified cleanrooms or ISO 5 conditions for filling and sealing. The facility was insanitary, with filling lines lying on an unclean porous floor, a poorly conditioned production tank, no sanitary fittings, and stagnant liquid in hoses and sampling equipment. The product was neither aseptically processed nor terminally sterilized.",
+      "firm_response": "The firm's response did not give an adequate CAPA plan for making sterile products.",
+      "fda_criticism": "The response lacked an appropriate action plan to ensure sterility. Sterilization, aseptic filling, and closing must be designed, qualified, and run under appropriate conditions, including a high-quality clean environment.",
+      "fda_requested": "A comprehensive risk assessment of contamination hazards in aseptic processes, equipment, and facilities; a detailed remediation plan with timelines; and an assessment of whether terminal sterilization is possible.",
+      "failure_quote": "Our investigators observed that your facility lacked classified cleanrooms for production, as well as ISO 5 conditions for aseptic filling and sealing.",
+      "criticism_quote": "Your response is inadequate because you do not provide an adequate plan for corrective action and preventive action (CAPA) for manufacturing (b)(4) drug products intended to be sterile."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Equipment",
+      "rules_cited": [
+        "21 CFR 211.63",
+        "21 CFR 211.100(a)",
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "inadequate water system design",
+      "what_failed": "The firm's redacted ambient non-circulating system, used as a component in its drug products, had dead legs that could foster biofilm. Stagnant liquid stayed in the sampling hose and distribution system when not in use.",
+      "firm_response": "The firm said it removed the dead legs, revised its hose storage procedure, and would run the system continuously, record maintenance events, and sample more often.",
+      "fda_criticism": "The firm did not replace the unsuitable system with an appropriately designed one. It gave no system validation plans and no plans for maintenance, control, testing, and monitoring, including microbiological tests.",
+      "fda_requested": "A comprehensive remediation plan for the system; a validation report after installing an appropriate system; total microbial count limits and whether endotoxin testing is intended; a risk assessment of batches in distribution; and a CAPA plan for facilities and equipment oversight.",
+      "failure_quote": "For example, your ambient non-circulating (b)(4) system included dead legs which could foster the development of biofilms.",
+      "criticism_quote": "Your response is inadequate because you failed to replace the unsuitable (b)(4) system observed during the inspection with a new appropriately designed system."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Lack of process validation",
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation lacking",
+      "what_failed": "The firm lacked adequate equipment qualification and process validation for its drug products. Its claimed validated sterilization process was flawed by insanitary conditions, an insufficient redacted material, a manually intensive process, and no batch sterility testing.",
+      "firm_response": "The firm's response described a \"current validated\" sterilization manufacturing process.",
+      "fda_criticism": "The process described in the response was fundamentally flawed, and the firm lacked other basic elements of a reliable sterile manufacturing operation needed to support a validated process.",
+      "fda_requested": "A summary of the validation program and procedures; a timeline for process performance qualification for each marketed product with a risk assessment for products made without validation; process performance protocols and qualification procedures; and a program for ongoing monitoring of variation.",
+      "failure_quote": "you lacked adequate qualification of equipment and validation of processes used to manufacture your drug products.",
+      "criticism_quote": "The “current validated” sterilization manufacturing process provided in your response is fundamentally flawed as evidenced by:"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Lack of cleaning validation",
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "The firm made sterile and non-sterile OTC drugs and cosmetics on shared, non-dedicated equipment without cleaning validation studies. Its cleaning procedure used a redacted agent as the sterilization step and lacked validated contact times, concentration verification, residue removal, and proof of sterility assurance.",
+      "firm_response": null,
+      "fda_criticism": "The procedure lacked critical elements. Inadequate removal of active ingredients and residues during cleaning can cross-contaminate drug products.",
+      "fda_requested": "A CAPA plan based on a retrospective assessment of the cleaning and disinfection program; improvements to the cleaning validation program covering worst-case conditions; and updated SOPs for verifying and validating cleaning.",
+      "failure_quote": "You failed to conduct cleaning validation studies to demonstrate that your cleaning, disinfection, and sterilization practices, as applicable, are adequate to remove contaminants and residues from your drug product manufacturing equipment.",
+      "criticism_quote": "While (b)(4) can be an effective disinfectant, your procedure lacks critical elements such as validated contact times, concentration verification, residue removal, and demonstration that the cleaning process consistently achieves the sterility assurance levels required for sterile drug products."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)",
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "no sterility release testing",
+      "what_failed": "The firm did not conduct appropriate laboratory testing, including sterility testing, on each batch of its drug product that is required to be sterile, and did not perform appropriate sterility testing before batch release.",
+      "firm_response": "The firm said the microbiological media lots used for testing are validated.",
+      "fda_criticism": "The response was inadequate because media, sample size, incubation time and temperature, and other elements of the test methods were inappropriate. The firm also did not consider a risk assessment or retrospective review of products released without appropriate testing.",
+      "fda_requested": "An independent assessment of laboratory practices and a remediation plan; a list of chemical and microbial specifications and test methods; and a plan and timelines for full testing of retain samples of distributed batches within expiry, with a summary of results.",
+      "failure_quote": "You did not conduct appropriate laboratory testing, including sterility testing, for each batch of (b)(4) drug product that is required to be sterile.",
+      "criticism_quote": "Your response is inadequate. For example, media used, sample size, incubation time and temperatures, and other elements of your test methods are inappropriate."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)",
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "no objectionable microorganism testing",
+      "what_failed": "The firm did not conduct appropriate laboratory testing of each batch of drug product required to be free of objectionable microorganisms.",
+      "firm_response": "The firm said the microbiological media lots used for testing are validated.",
+      "fda_criticism": "The test methods were inappropriate, and the firm did not explain how its own or contract labs would perform adequate release testing on all OTC finished products. Additional batch testing beyond compendial methods may be needed to identify objectionable microbes.",
+      "fda_requested": "An independent assessment of laboratory practices and a remediation plan; a list of chemical and microbial specifications and test methods; and a plan for full testing of retain samples of batches within expiry.",
+      "failure_quote": "You did not conduct appropriate laboratory testing of each batch of drug product, such as (b)(4) , required to be free of objectionable microorganisms.",
+      "criticism_quote": "You also do not provide sufficient details as to how you will ensure that your laboratory or your contract testing laboratories will perform adequate release testing on all OTC finished drug products."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "md-pharmaceutical-supply-llc-637815-11222022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5349,
+    "output_tokens": 1709
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "returned API complaint investigation",
+      "what_failed": "A returned phentolamine mesylate API lot was reported as having quality issues, yet it was redistributed to another customer without an adequate quality investigation. The supplier later told the firm to destroy the remaining inventory of that lot.",
+      "firm_response": "The firm said it established SOP MD#3-Returned goods for handling returned goods.",
+      "fda_criticism": "The response gave no retrospective review of distribution operations and supplier-identified quality issues. The new procedure lacks storage condition verification for returned and redistributed API.",
+      "fda_requested": "Assess the overall system for investigating deviations, discrepancies, complaints, OOS results and failures, with an action plan. Also provide a plan addressing quality and patient safety risks for distributed API, including complaints, notifications, returns and recalls.",
+      "failure_quote": "Nonetheless, you redistributed the same lot of API to a different customer without performing an adequate investigation to assess drug quality.",
+      "criticism_quote": "You did not provide a retrospective review of your distribution operations, including product quality issues identified by your supplier to assess if other API are impacted."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "COA expiration date discrepancy",
+      "what_failed": "The firm held two COAs with different expiration dates (2024 vs 2023) for one aminocaproic acid API lot and did not investigate whether the longer expiry was justified before distributing it.",
+      "firm_response": "The firm said it established SOP MD#3-Returned goods for handling returned goods.",
+      "fda_criticism": "The response gave no retrospective review of distribution operations and quality issues identified by the supplier to assess whether other API are affected.",
+      "fda_requested": "Assess the overall system for investigating deviations, discrepancies, complaints, OOS results and failures, with an action plan. Also provide a plan addressing quality and patient safety risks for distributed API.",
+      "failure_quote": "However, you did not initiate an investigation to assess whether the change in the expiration date was accurate and appropriate and whether the API lot you distributed with a year longer expiration date was scientifically justified.",
+      "criticism_quote": "You did not provide a retrospective review of your distribution operations, including product quality issues identified by your supplier to assess if other API are impacted."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "storage conditions not monitored",
+      "what_failed": "Temperature probes for the controlled substances area and refrigerator were not working, humidity was not monitored, and no temperature or humidity records could be provided to show API storage met manufacturers' requirements.",
+      "firm_response": "The firm said it established SOP MD#5-Temperature and Humidity Controls for temperature and humidity monitoring.",
+      "fda_criticism": "The firm did not show that probe locations represent worst-case conditions. The procedure does not name who performs monitoring or how data is controlled, maintained and reviewed.",
+      "fda_requested": "Assess storage, holding and environmental monitoring controls with all CAPA, including procedures and equipment maintenance. Also assess documentation systems and provide a CAPA plan to ensure records are attributable, legible, complete, original, accurate and contemporaneous.",
+      "failure_quote": "You were unable to provide records for temperature and humidity monitoring to demonstrate that your facility held API under appropriate storage conditions that comply with manufacturers’ temperature and humidity storage requirements.",
+      "criticism_quote": "You did not provide information on how the probe locations you select to monitor temperature and humidly are representative of the worst-case environmental conditions of your storage areas."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "repackaging without mix-up controls",
+      "what_failed": "The firm relabeled dasatinib monohydrate API and repackaged sirolimus API in an uncontrolled, open environment with no label issuance, line clearance or batch record, risking mix-ups and cross-contamination.",
+      "firm_response": "The firm said it will no longer perform repackaging and relabeling operations.",
+      "fda_criticism": "The firm gave no retrospective assessment to ensure no API mix-ups or cross-contamination occurred in distribution.",
+      "fda_requested": "Assess the distribution operation, including reconciliation of all API received against API distributed to identify label mix-ups. Provide an action plan for any mix-ups or cross-contamination found, including notifications and recalls.",
+      "failure_quote": "you relabeled Dasatinib monohydrate API and repackaged sirolimus API without label issuance, line clearance procedures, and documentation such as a batch record.",
+      "criticism_quote": "You did not provide a retrospective assessment to ensure that no API distribution mix-ups or cross-contamination occurred."
+    }
+  ]
+}

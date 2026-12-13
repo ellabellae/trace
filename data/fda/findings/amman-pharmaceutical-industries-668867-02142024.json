@@ -1,0 +1,178 @@
+{
+  "slug": "amman-pharmaceutical-industries-668867-02142024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 12063,
+    "output_tokens": 4734
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Design of Facility and Equipment",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "aseptic line design flaws",
+      "what_failed": "Aseptic filling lines required excessive manual interventions, left product-contact equipment exposed, used many aseptic connections in poor air classifications, had hard-to-clean surfaces, and equipment set-up was not aseptic. This compromised ISO 5 protection.",
+      "firm_response": "Firm said it would perform a retrospective evaluation of indicators of sterility assurance, including EM, personnel monitoring, media fills and sterility testing.",
+      "fda_criticism": "A retrospective review does not overcome fundamental design flaws or the lack of data to evaluate daily sterility assurance. The basic design deficiencies and manual interventions compromise the ability to maintain aseptic conditions.",
+      "fda_requested": "Independent contamination-hazard risk assessment, detailed remediation plan with timelines including redesign of lines and cleanrooms, CAPA plan for operations management oversight of facilities and equipment.",
+      "failure_quote": "Your processing lines, as designed, required manually intensive operations during equipment setup and throughout routine production, and did not provide acceptable protection of the ISO 5 area.",
+      "criticism_quote": "Your response is inadequate as a retrospective review does not overcome fundamental design flaws or the lack of measurements of data to evaluate daily sterility assurance."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring",
+      "what_failed": "Environmental and personnel monitoring were too infrequent, media for personnel monitoring was exposed for extended periods, and isolates were not routinely identified, giving insufficient data on cleanroom microflora.",
+      "firm_response": "Firm said it would perform a retrospective evaluation of EM, personnel monitoring, media fills and sterility testing.",
+      "fda_criticism": "Persistently deficient environmental controls leave a fundamental lack of meaningful retrospective data to support daily sterility assurance. Isolate identification is essential to investigate contamination routes.",
+      "fda_requested": "Independent assessment of the EM program, including limits, sampling frequencies, deviation investigations, trend analysis, and a comprehensive CAPA plan.",
+      "failure_quote": "Microorganisms isolated during environmental monitoring of your aseptic manufacturing areas were not subjected to routine identification.",
+      "criticism_quote": "Your response failed to consider that persistently deficient environmental controls (e.g., poor design of processing lines, lack of data integrity, and insufficient environmental monitoring) provide a fundamental lack of meaningful retrospective data to support daily sterility assurance."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Unidirectional airflow",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "airflow studies static only",
+      "what_failed": "Airflow qualification in critical areas was done only under static conditions, with no dynamic evaluation of unidirectionality.",
+      "firm_response": null,
+      "fda_criticism": "The airflow qualification was insufficient to evaluate suitability of the aseptic processing lines.",
+      "fda_requested": "Independent risk assessment covering air quality and airflow in the ISO 5 area and surrounding rooms.",
+      "failure_quote": "Airflow studies were performed under static conditions only. Evaluation of airflow under dynamic conditions was not conducted to determine unidirectionality.",
+      "criticism_quote": "The qualification of airflow in critical areas was insufficient to evaluate aseptic processing line suitability."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Monitoring of Aseptic Processing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "unreported microbial excursions",
+      "what_failed": "Firm told investigators it had no alert, action or out-of-limit findings in two years, but over 50 microbial excursions, including out-of-limit recoveries in ISO 5 and ISO 7 areas, were found during inspection.",
+      "firm_response": "Firm stated it had no alert, action, or out-of-limit findings for the previous 2 years.",
+      "fda_criticism": "Laboratory data showing no microbial recovery cannot be considered valid given significant data integrity breaches.",
+      "fda_requested": "Independent assessment of the EM program and comprehensive CAPA plan.",
+      "failure_quote": "However, during our inspection, we observed that over 50 microbial excursions occurred (including out-of-limit recoveries from ISO 5 and ISO 7 areas).",
+      "criticism_quote": "Laboratory data indicating the absence of microbial recovery cannot be considered valid in light of the significant data integrity breaches that call into question the general reliability of your firm’s test results."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Process Simulation",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "no media fills before shipping",
+      "what_failed": "Firm shipped product purporting to be sterile to the US for an extended period without first performing process simulations (media fills) or dynamic smoke studies, or adequately documenting interventions.",
+      "firm_response": "Firm's response included batch record changes and operator qualification procedures with training.",
+      "fda_criticism": "The response ignores design flaws, excessive manual manipulations and insufficient barrier protection. Lack of qualification and validation studies posed an unacceptable hazard.",
+      "fda_requested": "Plan for appropriate aseptic practices and oversight; risk assessment of the effect on sterility.",
+      "failure_quote": "your firm had shipped product purporting to be sterile to the United States for an extended period without first conducting process simulations (e.g., media fills) or adequately documenting required operator interventions.",
+      "criticism_quote": "Your lack of qualification and validation studies posed an unacceptable hazard, as these studies are of fundamental importance before a company determines whether operations are suitable to permit production and distribution of medicines for consumers."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Technique and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Operators repeatedly breached aseptic technique during filling: contacting sterile apparatus with forearms, not wearing goggles, crawling under equipment, touching eyes and phones, touching product-contact hosing, and infrequently sanitizing gloves.",
+      "firm_response": "Firm's response included batch record changes, operator qualification procedures and training.",
+      "fda_criticism": "The response fails to acknowledge design flaws such as ergonomics, excessive manual manipulations, and insufficient barrier protection.",
+      "fda_requested": "Plan to ensure aseptic practices and supervisory and QA oversight; risk assessment of how poor technique affected sterility.",
+      "failure_quote": "Investigators observed operators repeatedly exhibiting poor aseptic practices during filling operations on",
+      "criticism_quote": "However, your response fails to acknowledge design flaws (e.g., equipment ergonomic flaws that influence operator behaviors), excessive need for manual manipulations, insufficiency of barrier protection"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Sterilization of All Equipment that Contacts Sterile Product Constituents",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "equipment not sterilized",
+      "what_failed": "Multiple pieces of product-contact equipment such as hoppers and tracks were only cleaned and disinfected, not sterilized, and personnel touched sterile items improperly.",
+      "firm_response": null,
+      "fda_criticism": "Cleaning and disinfection is not equivalent to sterilization, which requires validated cycles based on physical and biological measurements. Sterile instruments must be used and maintained under ISO 5.",
+      "fda_requested": "Frequency of sterilization of all product-contact parts and critical surfaces, plus CAPA for equipment sterilized less than daily.",
+      "failure_quote": "Your firm failed to sterilize multiple pieces of equipment (e.g., hoppers, tracks) that directly contacted",
+      "criticism_quote": "It is essential that sterile equipment is used in the processing of all elements of the sterile product."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "unreliable microbiology records",
+      "what_failed": "Microbiology records were discrepant and missing; over 20 actionable ISO 5 recoveries were seen during inspection although the firm claimed none in 2 years, and contamination on EM plates was not documented. Sampling locations and incubation and colony count data were inaccurate or undocumented.",
+      "firm_response": "Firm is conducting a holistic data management review and hired a third-party microbiology consultant to review logbooks and data sheets retrospectively.",
+      "fda_criticism": "The response does not consider the gaps and uncertainties of retrospective review given the pattern of overwritten, discarded and unrecorded data.",
+      "fda_requested": "Comprehensive investigation into the extent of data inaccuracies, risk assessment, and global CAPA with data integrity remediation.",
+      "failure_quote": "We also observed contamination on ISO 5 EM plates, but later found that your microbiology analysts failed to document those results in lab records.",
+      "criticism_quote": "However, your response fails to fully consider the gaps and uncertainties in a retrospective review when there has been a significant adverse pattern of data that was overwritten, discarded, and unrecorded."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "HPLC integration manipulation",
+      "what_failed": "Analysts manipulated chromatographic integration parameters to get passing results for a lot; an out-of-specification result was documented only after the investigator requested recalculation under established procedures.",
+      "firm_response": "Firm claimed the integration errors were isolated to a single test by one chemist.",
+      "fda_criticism": "The response lacked a basis for the claim that errors were isolated to a single test by one chemist.",
+      "fda_requested": "Comprehensive investigation of data inaccuracies, including interviews and retrospective evaluation of testing data.",
+      "failure_quote": "Your analytical chemists were able to manipulate chromatographic integration parameters to erroneously obtain results meeting the established specifications for",
+      "criticism_quote": "Your response also lacked a basis for your claim that errors in setting chromatographic integration parameters were isolated to a single test performed by one chemist."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "HPLC raw data overwritten",
+      "what_failed": "Original source data (metadata) from the HPLC was not retained, so audit trails could not be reviewed; original data had been overwritten.",
+      "firm_response": null,
+      "fda_criticism": "Reliability of data is compromised when complete and accurate records of test results are not kept, undermining the quality unit's ability to ensure compliance.",
+      "fda_requested": "Investigation of record destruction and deletions, with a retrospective evaluation of testing data integrity.",
+      "failure_quote": "Your firm did not retain original source data (metadata) from the HPLC equipment to ensure audit trails could be properly reviewed.",
+      "criticism_quote": "Reliability of data is fundamentally compromised when there is a failure to record or maintain complete and accurate records of test results, or conditions associated with all tests."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "inadequate record and operations oversight",
+      "what_failed": "The quality unit failed to ensure production and laboratory records were reviewed for errors, that adequate laboratory facilities were used, and that personnel performed aseptic operations appropriately.",
+      "firm_response": "Firm plans a holistic quality system review, retained a third-party microbiology consultant, and set up a data governance team.",
+      "fda_criticism": "Findings show the firm lacks an effective quality system; the QU was not enabled to exercise proper authority or inadequately carried out its responsibilities, with lacking management oversight.",
+      "fda_requested": "Comprehensive assessment and remediation plan giving the QU authority and resources, including procedures review, oversight, batch review, and investigation approval.",
+      "failure_quote": "Ensure that production and laboratory records were adequately reviewed for errors, adequate laboratory facilities were used by your firm, and that personnel performed aseptic operations appropriately.",
+      "criticism_quote": "However, significant findings in this letter demonstrate that your firm does not operate an effective quality system in accordance with CGMP."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "data integrity oversight failure",
+      "what_failed": "The quality unit failed to ensure data was attributable, legible, contemporaneous, original and accurate; serious data breaches occurred in laboratory and production operations.",
+      "firm_response": "Firm established a data governance team and retained a third-party microbiology consultant.",
+      "fda_criticism": "The QU was not enabled to exercise proper authority and/or insufficiently implemented its responsibilities; the quality system does not ensure data accuracy and integrity.",
+      "fda_requested": "Comprehensive data integrity investigation, risk assessment, and global CAPA management strategy.",
+      "failure_quote": "Ensure that data was attributable, legible, contemporaneously recorded, original, and accurate. For example, serious data breaches and documentation failures occurred in your laboratory and production operations.",
+      "criticism_quote": "Your quality system does not adequately ensure the accuracy and integrity of data to support the safety, effectiveness, and quality of the drugs you manufacture."
+    }
+  ]
+}

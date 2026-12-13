@@ -1,0 +1,159 @@
+{
+  "slug": "pharmedica-usa-llc-648269-04282023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6110,
+    "output_tokens": 3026
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "insanitary sterile manufacturing conditions",
+      "what_failed": "Drug products meant to be sterile were made in a facility with no ISO classified areas (including ISO 5) and in a state of disrepair.",
+      "firm_response": null,
+      "fda_criticism": "Products intended to be sterile were prepared under conditions where they may become contaminated with filth or rendered injurious to health.",
+      "fda_requested": null,
+      "failure_quote": "the investigator observed that your facility lacked ISO classified areas, including ISO 5, for sterile drug product manufacturing, and your manufacturing facility was in a state of disrepair.",
+      "criticism_quote": "drug products intended or expected to be sterile were prepared, packed, or held under insanitary conditions, whereby they may have become contaminated with filth or rendered injurious to health"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "aseptic facility and sterility controls",
+      "what_failed": "A multi-dose, preservative-free OTC ophthalmic product was made without adequate facility design, controls and procedures to ensure sterility; the firm said it did not know ophthalmics must be sterile and that the facility is not equipped for sterile manufacture.",
+      "firm_response": "During the inspection the firm said it was unaware ophthalmic products must be sterile and acknowledged the facility is not designed or equipped for sterile products. It later recalled the ophthalmic drops for non-sterility and agreed to cease production.",
+      "fda_criticism": "Non-sterile ophthalmics pose risk of infection and vision loss, and multi-dose ophthalmics need a suitable preservative to minimize hazard from contamination during use.",
+      "fda_requested": "Refer to FDA aseptic processing guidance; if operations resume, notify FDA, summarize remediation, and engage a qualified consultant.",
+      "failure_quote": "without adequate facility design, controls, and procedures to ensure sterility of containers/closures and finished ophthalmic drug product.",
+      "criticism_quote": "If ophthalmic drugs are not sterile, they pose an unacceptable risk to patients including infection and potential for vision loss."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm did not qualify equipment or validate manufacturing processes, performed no process performance qualification studies, and had no ongoing process monitoring program.",
+      "firm_response": null,
+      "fda_criticism": "Process qualification is necessary before commercial distribution, with ongoing oversight to maintain a stable operation.",
+      "fda_requested": "If operations resume, summarize remediation and CAPA; refer to FDA process validation guidance.",
+      "failure_quote": "You have not performed process performance qualification (PPQ) studies, nor do you have an ongoing program for monitoring process control",
+      "criticism_quote": "Successful process qualification studies are necessary before commercial distribution."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)",
+        "21 CFR 211.165(b)"
+      ],
+      "failure_type": "sterility release testing missing",
+      "what_failed": "No appropriate laboratory testing, including sterility testing, was done for each batch of ophthalmic product required to be sterile.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence that products conform to specifications before release.",
+      "fda_requested": null,
+      "failure_quote": "You did not conduct appropriate laboratory testing, including sterility testing, for each batch of drug product (e.g., ophthalmic) that are required to be sterile.",
+      "criticism_quote": "Without adequate testing, you do not have adequate scientific evidence to assure that your drug products conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)",
+        "21 CFR 211.165(b)"
+      ],
+      "failure_type": "microbial release testing missing",
+      "what_failed": "No appropriate testing for objectionable microorganisms was done on each batch of nasal spray.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence that products conform to specifications before release.",
+      "fda_requested": null,
+      "failure_quote": "You did not conduct appropriate laboratory testing of each batch of drug product (e.g., nasal spray) required to be free of objectionable microorganisms.",
+      "criticism_quote": "Without adequate testing, you do not have adequate scientific evidence to assure that your drug products conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm did not adequately test components used in its ophthalmic and nasal spray products, accepted supplier components without establishing reliability of supplier test results, and did not obtain or review certificates of analysis for all components.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence components conform to specifications before use.",
+      "fda_requested": null,
+      "failure_quote": "your firm accepts components from your suppliers without establishing the reliability of your suppliers’ test analyses, and you did not obtain or review the suppliers’ certificate of analysis (COA) for all components",
+      "criticism_quote": "Without adequate testing, you do not have scientific evidence that the components conform to appropriate specifications prior to use in the manufacture of your drug products."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "quality unit procedures lacking",
+      "what_failed": "The quality unit lacked adequate procedures describing its roles and responsibilities, including supplier qualification, batch release, complaints, process validation, equipment cleaning and CGMP training.",
+      "firm_response": null,
+      "fda_criticism": "Even a very small quality unit remains accountable for overseeing all systems and reviewing manufacturing results.",
+      "fda_requested": "If operations resume, engage a qualified consultant for a six-system audit and CAPA evaluation.",
+      "failure_quote": "Adequate procedures describing roles and responsibilities of the QU, including but not limited to supplier qualification, batch release, complaints, process validation, equipment cleaning, and CGMP training",
+      "criticism_quote": "Even when a QU consists of one or only a few, those persons are still accountable for overseeing ongoing effectiveness of all systems and procedures"
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program not followed",
+      "what_failed": "The quality unit failed to ensure adherence to a stability program.",
+      "firm_response": null,
+      "fda_criticism": "Even a very small quality unit remains accountable for overseeing all systems and reviewing manufacturing results.",
+      "fda_requested": null,
+      "failure_quote": "Adherence to a stability program (21 CFR 211.166(a)).",
+      "criticism_quote": "Even when a QU consists of one or only a few, those persons are still accountable for overseeing ongoing effectiveness of all systems and procedures"
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.188"
+      ],
+      "failure_type": "incomplete batch records",
+      "what_failed": "The quality unit failed to ensure batch records were consistent and complete.",
+      "firm_response": null,
+      "fda_criticism": "Even a very small quality unit remains accountable for overseeing all systems and reviewing manufacturing results.",
+      "fda_requested": null,
+      "failure_quote": "Consistent and complete batch records (21 CFR 211.188).",
+      "criticism_quote": "Even when a QU consists of one or only a few, those persons are still accountable for overseeing ongoing effectiveness of all systems and procedures"
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate investigations deviations",
+      "what_failed": "The quality unit failed to ensure adequate investigations and deviations handling.",
+      "firm_response": null,
+      "fda_criticism": "Even a very small quality unit remains accountable for overseeing all systems and reviewing manufacturing results.",
+      "fda_requested": null,
+      "failure_quote": "Adequate investigations and deviations (21 CFR 211.192).",
+      "criticism_quote": "Even when a QU consists of one or only a few, those persons are still accountable for overseeing ongoing effectiveness of all systems and procedures"
+    }
+  ]
+}

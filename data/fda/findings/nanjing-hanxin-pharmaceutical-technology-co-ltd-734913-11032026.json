@@ -1,0 +1,24 @@
+{
+  "slug": "nanjing-hanxin-pharmaceutical-technology-co-ltd-734913-11032026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4858,
+    "output_tokens": 581
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification failure",
+      "what_failed": "The quality unit failed to adequately qualify the supplier of a critical starting material for an API shipped to the U.S. The qualified supplier was a site whose drugs FDA had found adulterated and placed on Import Alert 66-40. The firm also named itself rather than the actual manufacturer for the API.",
+      "firm_response": "In response to FDA's follow-up request, the firm said that after November 2025 production was moved to a subsidiary. The firm did not provide documentation on manufacture of the API in its initial records response.",
+      "fda_criticism": "FDA said the firm's oversight of suppliers is deficient. It was also concerned that naming the firm rather than the actual manufacturer may have been an attempt to circumvent import safeguards and could expose consumers to substandard APIs.",
+      "fda_requested": "A systemic CAPA plan to remediate the supplier qualification program, and a QU assessment and remediation plan. Also stability data supporting retest dates, a list of all drugs distributed in the last three years with original suppliers, and customer notification for lots made from non-compliant suppliers.",
+      "failure_quote": "Based on the records and information you provided, your quality unit (QU) failed to adequately qualify your suppliers of critical raw materials for the manufacturing of (b)(4) API at your facility.",
+      "criticism_quote": "Your oversight of your suppliers is deficient. FDA is also concerned that identifying your firm and not the actual manufacturer of (b)(4) API may have been an attempt to circumvent safeguards associated with the (b)(4)"
+    }
+  ]
+}

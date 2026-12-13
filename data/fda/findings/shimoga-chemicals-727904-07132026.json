@@ -1,0 +1,122 @@
+{
+  "slug": "shimoga-chemicals-727904-07132026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9657,
+    "output_tokens": 3236
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Data Integrity Concerns",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unreported HPLC injections",
+      "what_failed": "Multiple HPLC injections for related substances and assay were not documented in laboratory batch records. For batch CC/005/24-25 an unreported injection gave an OOS assay result while only a passing result was recorded, and the batch was released and distributed without electronic data review.",
+      "firm_response": "The firm acknowledged undocumented trial injections, unreported data, discarded printouts and inadequate review of electronic records. It committed to a retrospective review of all U.S. batches and to hiring a third-party data integrity expert.",
+      "fda_criticism": "The response does not describe a thorough retrospective investigation into the OOS result for batch CC/005/24-25 distributed to the U.S. market.",
+      "fda_requested": "An independent assessment of laboratory practices and a remediation plan. A retrospective independent review of invalidated OOS results for U.S. API over three years. A review and remediation plan for OOS investigation systems.",
+      "failure_quote": "Multiple instances of unreported sample injections for related substances and assay testing by high performance liquid chromatography (HPLC) were not documented in laboratory batch records.",
+      "criticism_quote": "However, your response does not describe a thorough retrospective investigation into the OOS result for batch CC/005/24-25 distributed to the U.S. market."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Sampling and Control Procedures Concerns",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate sampling procedures",
+      "what_failed": "Batch records did not specify sampling quantities, locations, method, or timing. Samples were reportedly taken after a redacted step from arbitrary locations, and in-process testing occurred only when the owner provided samples.",
+      "firm_response": null,
+      "fda_criticism": "The response does not describe an adequate sampling program or an evaluation of the impact of inadequate sampling.",
+      "fda_requested": "An independent assessment of in-process monitoring and sampling operations with a remediation plan. Improved in-process testing and monitoring to detect variation.",
+      "failure_quote": "Your firm lacked adequate sampling procedures and records for clomiphene citrate USP in that batch records did not specify appropriate sampling instructions, quantities, or locations.",
+      "criticism_quote": "Your response is inadequate. You do not describe an adequate sampling program or an evaluation of the impact of inadequate sampling."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Method Verification Concerns",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test methods not verified",
+      "what_failed": "No verification studies were done for any test methods for clomiphene citrate USP (identification, related substances, residual solvent, assay). The residual solvent method used by the contract lab was also not verified.",
+      "firm_response": "The firm said it will validate its test methods and create a new procedure to ensure future methods are validated.",
+      "fda_criticism": "The response does not discuss retrospective retain sample testing using appropriately verified methods by a qualified third-party laboratory.",
+      "fda_requested": "An independent assessment of laboratory methods, procedures and equipment with a remediation plan.",
+      "failure_quote": "Your firm did not perform verification studies for any test methods, including but not limited to identification, related substances by HPLC, residual solvent, and assay by HPLC for clomiphene citrate USP.",
+      "criticism_quote": "However, you do not discuss retrospective retain sample testing using appropriately verified methods by a qualified third-party laboratory."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Process Validation",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate process validation",
+      "what_failed": "Process validation reports for clomiphene citrate USP and its key starting materials did not reflect actual practice, omitted a redacted operation, and did not address routine hold times. A material was held for a long period without defined limits or supporting studies.",
+      "firm_response": "The firm acknowledged the lack of validation, committed to initiating validation protocols, and began a retrospective batch record review of U.S. batches.",
+      "fda_criticism": "The response lacks detail: it does not define the scope of the record review, the acceptance criteria for validation protocols, or corrective actions if discrepancies are found.",
+      "fda_requested": "A summary of the validation program and procedures. A timeline for process performance qualification and a risk assessment for distributed API. Process performance protocols and equipment and facility qualification procedures.",
+      "failure_quote": "Your process validation reports do not accurately reflect actual manufacturing practices.",
+      "criticism_quote": "Specifically, you have not defined the scope of your record review, the acceptance criteria for your validation protocols, or the corrective actions to be taken if discrepancies are identified."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Cleaning Procedures",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate cleaning procedures",
+      "what_failed": "Cleaning procedures for non-dedicated equipment lacked defined acceptance criteria, methods, materials, contact times and verification. Management said only a single type of water is used for all cleaning, contradicting the written procedures.",
+      "firm_response": "The firm committed to cleaning validation and a risk assessment for shared equipment.",
+      "fda_criticism": "The response lacks adequate details on cleaning validation or a cross-contamination risk assessment for shared equipment.",
+      "fda_requested": "Improvements to the cleaning validation program covering worst-case conditions. A summary of updated SOPs for cleaning verification and validation, and change management steps before new equipment or API.",
+      "failure_quote": "Your cleaning procedures lacked specificity regarding cleaning methods, materials, contact times, and verification requirements.",
+      "criticism_quote": "However, you fail to provide adequate details regarding cleaning validation or an appropriate cross-contamination risk assessment for shared equipment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Investigation Handling",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no OOS investigations",
+      "what_failed": "The quality unit documented no OOS, out-of-trend or laboratory investigations for over two years despite many batches, even though investigators found events that should have triggered them, including the unreported OOS assay for batch CC/005/24-25.",
+      "firm_response": "The firm acknowledged that discrepancies and potential OOS events were not adequately investigated.",
+      "fda_criticism": "The firm gave no commitment to conduct a formal OOS investigation for batch CC/005/24-25.",
+      "fda_requested": "An assessment and remediation plan so the quality unit has authority and resources, including oversight of investigations and batch review before disposition.",
+      "failure_quote": "While your firm has not documented any OOS investigations, out-of-trend investigations, or laboratory incidents over at least the last two years",
+      "criticism_quote": "While you acknowledge discrepancies and potential OOS events were not adequately investigated, you do not provide a commitment to conduct any formal OOS investigation for batch CC/005/24-25."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Stability Program Deficiencies",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "deficient stability program",
+      "what_failed": "There was no raw data supporting the long-term stability study. Commercial batches were not placed on stability annually as the procedure requires, with no U.S. batches placed in 2025 and 2026. Stability samples were stored in packaging not evaluated for equivalence to the commercial container-closure.",
+      "firm_response": "The firm stated that the ongoing stability study continues.",
+      "fda_criticism": "The response fails to address the absence of raw data from the foundational 2015 study or the failure to place commercial batches on stability annually per its own procedure.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including stability-indicating methods and studies in the marketed container-closure system.",
+      "failure_quote": "Your firm lacked raw test data, electronic or hardcopy, to support the results of your long-term stability study.",
+      "criticism_quote": "You state that the ongoing stability study continues, but you fail to address the absence of raw data from the foundational 2015 study or your failure to place commercial batches on stability annually, as required by your own procedure."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "CGMP Training Concerns",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate personnel training",
+      "what_failed": "An analyst who performed unreported injections lacked documented laboratory and CGMP training. No training records existed for a production operator who performed a redacted operation on a batch distributed in the U.S.",
+      "firm_response": "The firm acknowledged using untrained or insufficiently trained personnel and gave a general commitment to retraining.",
+      "fda_criticism": "The commitment lacks a specific documented training matrix, a schedule, or qualification criteria for affected personnel.",
+      "fda_requested": "Position descriptions with defined qualifications for key personnel. Evidence that trained skills are applied in day-to-day operations, including managerial oversight.",
+      "failure_quote": "an analyst who performed unreported injections lacked documented laboratory training and CGMP training.",
+      "criticism_quote": "This commitment lacks a specific, documented training matrix, a training schedule, or qualification criteria for affected personnel."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "aurobindo-pharmaceutical-limited-618091-01122022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5519,
+    "output_tokens": 966
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "change impact not evaluated",
+      "what_failed": "The firm raised the acceptable limit of a redacted parameter in an API starting material without fully evaluating the effect on API quality. It assessed only some potential impurities, relied on a purge step not part of the approved large-scale process, and used the existing related substances method without determining response factors for the new impurities.",
+      "firm_response": "In its second response the firm provided spike and purge study results to show how the impurities are removed in the manufacturing process.",
+      "fda_criticism": "The responses were inadequate because the spike and purge studies were not completed before the change to the starting material was implemented.",
+      "fda_requested": "Provide a comprehensive, independent assessment of the change management system, including procedures to ensure changes are justified, reviewed and approved by the quality unit, and provisions for determining change effectiveness.",
+      "failure_quote": "You only evaluated (b)(4) potential impurities formed via (b)(4) where (b)(4) and did not consider the generation of the other substituted potential impurities before increasing the (b)(4) limit",
+      "criticism_quote": "However, your responses are inadequate as these studies were not completed before the implementation of this change to the (b)(4) starting material."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate method transfer investigation",
+      "what_failed": "A GC-MS method transfer failed the inter-laboratory precision criteria because of peak splitting. The investigation did not consider all potential equipment sources, the failing result was invalidated without scientific rationale and omitted from the transfer report, and no controls were set to ensure only acceptable columns are used.",
+      "firm_response": "The firm reaffirmed that the column was the root cause, that the method was adequately transferred, and that the failure was isolated. Its second response cited an interaction of the sample with the deteriorated column.",
+      "fda_criticism": "If the root cause is an inherent instability between the sample and a deteriorated column, the firm gave no equipment controls to prevent future peak splitting and did not consider whether the method was appropriate for its intended testing.",
+      "fda_requested": "Provide an independent assessment of the investigation system with an action plan, a retrospective independent review of invalidated OOS results over three years, and a review of all analytical and microbiological method transfers for discrepancies not described in the approved reports.",
+      "failure_quote": "The failing result was invalidated without a scientific rationale and was not reported in the “problems faced” or “corrective actions taken” sections of the approved method transfer report.",
+      "criticism_quote": "you failed to provide any equipment controls to prevent peak splitting in the future, nor did you consider whether the analytical method was appropriate for the intended (b)(4) testing."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "regenerative-processing-plant-llc-672154-08162024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 13907,
+    "output_tokens": 3404
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill contamination uninvestigated",
+      "what_failed": "In June 2022 initial media fills, a LITE batch had three contaminated units and a PRO batch had one. Neither was evaluated for an assignable cause or followed by successful revalidation.",
+      "firm_response": "Firm described corrective actions on aseptic process validation, but FDA found its new media fill records still had critical design issues.",
+      "fda_criticism": "Later media fill records showed critical design issues, including media not shown to support growth and a study not representative of the full process and container closure.",
+      "fda_requested": "Media fill samples should represent the entire batch, the commercial container-closure system, and processing conditions.",
+      "failure_quote": "Neither batch was evaluated for an assignable cause of contamination or followed by successful revalidation.",
+      "criticism_quote": "Please be advised, it is important that media fill samples represent the entire batch, the commercial container-closure system, and processing conditions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill sampling inadequate",
+      "what_failed": "In media fills from November 2022 to April 2023, only an AQL-based sample of filled units was incubated and examined rather than all integral filled units.",
+      "firm_response": null,
+      "fda_criticism": "All filled units representative of routine commercial process should be incubated and examined to meaningfully assess aseptic process capability.",
+      "fda_requested": null,
+      "failure_quote": "your firm incubated and examined a select number of filled units based on an acceptable quality level (AQL) sampling plan, rather than all integral, filled units.",
+      "criticism_quote": "All filled units representative of the routine commercial process should be incubated and examined to provide a meaningful assessment of the capability of your aseptic process."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media growth promotion missing",
+      "what_failed": "No growth promotion testing was done on the media used to fill units in the media fill studies, so the data were unreliable.",
+      "firm_response": "Firm's later media fill records still lacked growth promotion results.",
+      "fda_criticism": "Growth promotion testing is needed to show the media can support growth of microorganisms; without it, the data are unreliable.",
+      "fda_requested": null,
+      "failure_quote": "Your media fill data were not reliable because you did not conduct growth promotion testing for (b)(4) media utilized to fill units during both media fill studies.",
+      "criticism_quote": "Growth promotion testing demonstrates whether the media is capable of supporting the growth of microorganisms that may be present."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "environmental monitoring procedures deficient",
+      "what_failed": "Written environmental monitoring procedures did not define alert or action levels for viable monitoring (air, surface, personnel), and one incubation log listed the action level as N/A.",
+      "firm_response": "Firm described corrective actions on environmental monitoring.",
+      "fda_criticism": "FDA could not fully evaluate the corrective actions for lack of supporting documentation, such as data showing no microbial excursions in the ISO 5 hood.",
+      "fda_requested": null,
+      "failure_quote": "EM alert or action levels are not defined for viable microorganism monitoring such as active air sampling, surface sampling, and personnel monitoring within your procedures.",
+      "criticism_quote": "we are unable to fully evaluate your corrective actions due to lack of adequate supporting documentation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(iv)"
+      ],
+      "failure_type": "EM media growth promotion missing",
+      "what_failed": "Viable environmental monitoring data were unreliable because no growth promotion testing was done on the media used.",
+      "firm_response": "Firm said it tested all media lots in inventory.",
+      "fda_criticism": "Firm gave no evidence that media lots used during production of distributed lots were suitable, did not discuss impact on distributed lots, and did not provide the growth promotion procedure.",
+      "fda_requested": null,
+      "failure_quote": "your environmental monitoring data for viable microorganisms in your aseptic processing area used to manufacture your ophthalmic products was not reliable because your firm did not conduct growth promotion testing for media utilized.",
+      "criticism_quote": "you did not provide evidence that lots of media used for environmental monitoring during production of distributed lots were suitable for use, nor did you discuss the potential impact to distributed lots."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program inadequate",
+      "what_failed": "Stability studies for Regener-Eyes PRO failed objectives, including failures and pH values out of range, so they do not support 24-month room temperature storage.",
+      "firm_response": "Submitted stability data in February 2024 covering a limited period.",
+      "fda_criticism": "The data do not support a two-year expiry; pH shows a downward trend and may not meet requirements at the end of expiry.",
+      "fda_requested": null,
+      "failure_quote": "your stability studies for Regener-Eyes® PRO ophthalmic solution do not support storage of the product at room temperature for 24 months as provided on product labeling.",
+      "criticism_quote": "under both conditions, the pH results are demonstrating a downward trend, and it is unclear whether the pH will meet requirements at the end of a proposed two year expiry."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)"
+      ],
+      "failure_type": "component identity testing missing",
+      "what_failed": "The firm did not conduct identity tests on receipt of lots of sterile sodium chloride used for the tonicity solution, nor on glycerin used in its products.",
+      "firm_response": "Response lacked sufficient detail to assure sodium chloride was actually used in batches made before procedures were revised.",
+      "fda_criticism": "Response did not give sufficient details to assure sodium chloride was used before procedure revisions.",
+      "fda_requested": null,
+      "failure_quote": "your firm does not conduct identity tests when receiving lots of sterile (b)(4) sodium chloride, an ingredient used to manufacture the “tonicity solution” and glycerin",
+      "criticism_quote": "your response did not include sufficient details to provide assurance that sodium chloride was, in fact, used to manufacture batches of your ophthalmic products prior to revising your procedures"
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.188(b)(3)"
+      ],
+      "failure_type": "batch records incomplete",
+      "what_failed": "Batch records did not identify sterile sodium chloride as a component, though the firm said the tonicity solution contains only it.",
+      "firm_response": "Response lacked sufficient detail to show sodium chloride was used before procedures were revised.",
+      "fda_criticism": "Response did not give assurance sodium chloride was used in earlier batches.",
+      "fda_requested": null,
+      "failure_quote": "completed batch records for your Regener-Eyes® PRO and Regener-Eyes® LITE products do not identify that sterile (b)(4) sodium chloride is used as a component",
+      "criticism_quote": "your response did not include sufficient details to provide assurance that sodium chloride was, in fact, used to manufacture batches of your ophthalmic products prior to revising your procedures"
+    },
+    {
+      "violation_number": 6,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "The process for cleaning and disinfecting the biological safety cabinets and supporting cleanrooms was not validated.",
+      "firm_response": "Submitted a disinfectant efficacy study in its August 2023 response.",
+      "fda_criticism": "The study had results outside acceptance criteria for B. subtilis spore reduction for two disinfectants.",
+      "fda_requested": null,
+      "failure_quote": "you had not validated your process for cleaning and disinfecting the Biological Safety Cabinets (BSCs) and supporting cleanrooms where your ophthalmic products were manufactured.",
+      "criticism_quote": "Tables 4 and 5 of the referenced document indicate B. subtilis spore reduction values of (b)(4) , which does not meet your acceptance criteria."
+    },
+    {
+      "violation_number": 7,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.180(a)"
+      ],
+      "failure_type": "records not retained",
+      "what_failed": "Records for the discontinued amniotic fluid product (complaint, distribution, receiving, storage, manufacturing) could not be located during inspection though retention was required until June 2024.",
+      "firm_response": null,
+      "fda_criticism": "FDA is significantly concerned that records for the amniotic fluid product could not be obtained, and noted possible adulteration for delaying, denying or limiting inspection.",
+      "fda_requested": null,
+      "failure_quote": "she could not locate any records such as complaint records, distribution records, receiving records, storage records, and manufacturing records.",
+      "criticism_quote": "We have significant concerns that FDA investigators were unable to obtain records pertaining to the manufacture and distribution of your Regener Eyes® ophthalmic solution product containing amniotic fluid upon request from you during the inspection."
+    },
+    {
+      "violation_number": 8,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.170(b)"
+      ],
+      "failure_type": "reserve samples not retained",
+      "what_failed": "The firm no longer had reserve samples of the amniotic fluid Regener-Eyes product, which were required to be kept until June 2024.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "your Chief Strategist indicated that the firm was no longer in possession of reserve samples of amniotic fluid derived Regener-Eyes® and no longer kept documentation pertaining to these activities.",
+      "criticism_quote": null
+    }
+  ]
+}

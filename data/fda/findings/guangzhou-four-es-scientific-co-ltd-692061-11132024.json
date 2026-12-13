@@ -1,0 +1,24 @@
+{
+  "slug": "guangzhou-four-es-scientific-co-ltd-692061-11132024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4632,
+    "output_tokens": 564
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "inadequate contract manufacturer oversight",
+      "what_failed": "The quality unit did not adequately oversee its contract manufacturer or have procedures to ensure CGMP compliance. The CMO's specification for a product labeled sterile had only an aerobic plate count limit, not a sterility test meeting USP <71>. The CMO itself was cited for CGMP violations and placed on import alert.",
+      "firm_response": "The firm submitted the CMO's specifications in its March 18, 2024 response, showing an aerobic plate count specification for the product labeled sterile.",
+      "fda_criticism": "FDA said the firm is responsible for the quality of its drugs regardless of agreements with contract facilities, and that contractors are extensions of the manufacturer. Sterile products must meet USP <71> sterility testing, and the CMO's records review found significant CGMP violations.",
+      "fda_requested": "Provide a comprehensive assessment and remediation plan giving the QU authority and resources, including evaluation of the contract manufacturer qualification program, batch review before disposition, investigation oversight, and a full evaluation of the drug product specifications.",
+      "failure_quote": "Your product is labeled as sterile. However, in your response dated March 18, 2024, you submitted specifications from your CMO for your (b)(4) product labeled as sterile, showing microbiological testing with specifications of “≤ (b)(4) ” for aerobic plate count.",
+      "criticism_quote": "You, including your QU, are responsible for the quality of your drugs regardless of agreements in place with your contract facilities."
+    }
+  ]
+}

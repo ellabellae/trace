@@ -1,0 +1,54 @@
+{
+  "slug": "medline-inc-724347-05282026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6970,
+    "output_tokens": 1511
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate contamination investigations",
+      "what_failed": "Objectionable microorganisms such as B. cereus were isolated from finished drug product samples about nine times and from the manufacturing environment in at least five samples. The firm did not adequately investigate or implement effective CAPA to find root causes and prevent recurrence.",
+      "firm_response": "The firm acknowledged gaps in adherence to corrective actions and cGMP, suspended production in October 2025, and committed to verifying corrective actions before resuming. It cited earlier CAPA and stated no batches with failing microbiological results were released.",
+      "fda_criticism": "The response did not explain why prior CAPA failed. Investigations did not identify root causes of product contamination or the source of B. cereus in the environment, including bulk material from another site. Finished product testing cannot be the sole basis for release since contamination is not uniformly distributed.",
+      "fda_requested": "Independent risk assessment of contamination hazards, remediation plan, independent assessment of sterilization options, assessment of the investigation system, retrospective review of critical investigations for three years, and assessment and remediation of the CAPA program.",
+      "failure_quote": "You failed to adequately investigate and implement corrective actions and preventive actions (CAPA) to determine root causes and prevent recurrence of these repeated contamination incidents.",
+      "criticism_quote": "Your response is inadequate because you have not explained why your previous CAPA attempts were not successful."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Deficient Manufacturing Practices",
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "poor aseptic operator practices",
+      "what_failed": "Operators used cleaning tools without suitable gloves and then repeatedly touched product-contact items. The firm's own investigations identified objectionable aseptic behaviors as a root cause of B. cereus contamination.",
+      "firm_response": "The firm acknowledged gaps in adherence to corrective actions and cGMP, suspended production in October 2025, and committed to verify corrective actions. It cited prior CAPA including cleanroom behavior corrections and retraining.",
+      "fda_criticism": "The proposed corrections do not remediate flawed facility and process design, and similar corrective actions were tried unsuccessfully before.",
+      "fda_requested": "A systematic plan to assure aseptic practices, cleanroom behavior and procedure adherence, with independent assessment of actual practices, production management oversight, quality unit oversight, written procedures, and the effect on drug quality.",
+      "failure_quote": "Your manufacturing operators engaged in practices that pose significant contamination risk to (b)(4) drug products, such as using cleaning tools without suitable gloves and then repeatedly touching the (b)(4) .",
+      "criticism_quote": "Your response is inadequate. Your proposed corrections are insufficient to remediate flawed facility and process design. You have unsuccessfully attempted similar corrective actions in the past."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Cleaning and Disinfection",
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "inadequate cleaning and disinfection",
+      "what_failed": "Operators routinely deviated from procedures for cleaning and disinfecting manufacturing equipment. Many deviation investigations noted failures to properly clean and disinfect equipment and valves, which have been a root cause of B. cereus contamination since 2023.",
+      "firm_response": "The firm cited prior CAPA including corrections to cleaning and maintenance procedures, contamination controls, and retraining.",
+      "fda_criticism": "The proposed corrections are insufficient to remediate flawed facility and process design, and similar corrective actions failed previously.",
+      "fda_requested": "An independent assessment and CAPA plan from a retrospective review of the cleaning, disinfection, and sterilization program, with vulnerabilities summarized and improvements described.",
+      "failure_quote": "Your manufacturing operators have routinely deviated from procedures for cleaning and disinfection of your drug manufacturing equipment, including (b)(4) for (b)(4) drug products.",
+      "criticism_quote": "Your response is inadequate. Your proposed corrections are insufficient to remediate flawed facility and process design. You have unsuccessfully attempted similar corrective actions in the past."
+    }
+  ]
+}

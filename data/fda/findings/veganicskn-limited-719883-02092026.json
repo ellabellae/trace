@@ -1,0 +1,70 @@
+{
+  "slug": "veganicskn-limited-719883-02092026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7396,
+    "output_tokens": 1742
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "untimely OOS investigation",
+      "what_failed": "The firm waited from August 28, 2024 to December 4, 2024 to begin the Phase II OOS investigation. The quality unit released and shipped the batch to the U.S. while the investigation was ongoing, based on retest passing results. No root cause was found and the investigation closed July 11, 2025.",
+      "firm_response": "The firm opened a CAPA to update its drug product release procedure and ran a risk assessment to decide the final disposition of the lot, which is still within expiry, and any market action.",
+      "fda_criticism": "The response gave no justification for taking nearly 11 months to complete the OOS investigation. It did not determine the root cause of the OOS result and did not comprehensively assess the quality system to ensure all OOS investigations are adequate.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results for U.S. products on the market and within expiry, plus a comprehensive review and remediation plan for the OOS investigation systems, including QU oversight and revised procedures.",
+      "failure_quote": "Your contract testing laboratory reported an OOS result for (b)(4) on August 28, 2024, but you did not initiate the Phase II investigation until December 4, 2024.",
+      "criticism_quote": "Your response is inadequate because it fails to provide a justification for not completing your OOS investigation for nearly 11 months."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component identity testing",
+      "what_failed": "The firm did not adequately test a high-risk incoming component for identity before use. It accepted the material on the supplier's COA without establishing supplier reliability, and used an expired lot in drug production.",
+      "firm_response": "The firm opened a CAPA, performed a risk assessment, sent all remaining drums for testing, and is evaluating reformulating its products to a lower-risk excipient.",
+      "fda_criticism": "The risk assessment was theoretical and not correlated to actual test results for all affected lots. The firm admitted its identity testing was inadequate yet relied on past acceptance decisions. The response did not address drug product already made and distributed, and lacked a retrospective assessment with analytical testing, a review of other at-risk components, and interim controls.",
+      "fda_requested": "Test results from retains of all lots of high-risk components, or finished product testing if no retain exists; a full risk assessment of in-expiry products with recalls as needed; a description of component lot testing including USP identity parts A, B and C; chemical specifications; an independent review of the material system; a summary of the contract test lab oversight program; and COA reliability results with the SOP.",
+      "failure_quote": "Your firm did not adequately test your incoming component, (b)(4) , for identity prior to use in manufacturing.",
+      "criticism_quote": "Your response is inadequate. Your risk assessment is theoretical."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "quality unit procedures inadequate",
+      "what_failed": "The quality unit lacked adequate procedures describing its roles, responsibilities, authorities and oversight. Production personnel performed functions that should be QA responsibilities.",
+      "firm_response": null,
+      "fda_criticism": "FDA concluded the firm's quality systems are inadequate and the QU did not adequately exercise its authority and responsibilities.",
+      "fda_requested": "A comprehensive assessment and remediation plan ensuring the QU has authority and resources, including review of procedures, QU oversight of operations, full batch review before disposition, and oversight of investigations.",
+      "failure_quote": "Establishment of adequate procedures describing their roles, responsibilities, authorities, and oversight (e.g., production personnel perform functions that should be QA responsibilities (21 CFR 211.22(a) and 21 CFR 211.22(d)).",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "production procedures not validated",
+      "what_failed": "The QU did not ensure production and process control procedures were designed to assure drug product quality, for example bulk hold time validation studies were not completed.",
+      "firm_response": null,
+      "fda_criticism": "FDA concluded the firm's quality systems are inadequate and the QU did not adequately exercise its authority and responsibilities.",
+      "fda_requested": "A comprehensive assessment and remediation plan ensuring the QU has authority and resources, including review of procedures, QU oversight of operations, full batch review before disposition, and oversight of investigations.",
+      "failure_quote": "That production and process control procedures are designed to assure the quality of drug products (e.g., completion of bulk hold time validation studies) (21 CFR 211.100(a)).",
+      "criticism_quote": "Your firm’s quality systems are inadequate."
+    }
+  ]
+}

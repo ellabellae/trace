@@ -1,0 +1,24 @@
+{
+  "slug": "dr-bernes-whole-health-products-665456-11222023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5841,
+    "output_tokens": 485
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "FD&C Act 501(a)(1)"
+      ],
+      "failure_type": "microbial contamination sterility failure",
+      "what_failed": "FDA lab testing of a lot of MSM 5% eye drops found fungal and bacterial contamination, and the lot failed USP <71> sterility testing, making the ophthalmic product adulterated.",
+      "firm_response": "The firm said the products are made by a contract manufacturer and agreed to a voluntary recall. It recalled lot 6786 to the consumer level on August 26, 2023, and is recalling all lots of its eye drop and mist products due to potential microbial contamination.",
+      "fda_criticism": "FDA said microorganisms in an eye product pose a high risk to patients, including vision-threatening or life-threatening infections. It also said the firm is responsible for the quality of drugs made by contract facilities.",
+      "fda_requested": "FDA asked the firm to state in writing within fifteen working days the steps taken to address the violations and prevent recurrence, with copies of related documentation.",
+      "failure_quote": "FDA laboratory testing of a batch of Dr. Berne's MSM DROPS 5% Solution drug product (lot 6786, “Best By 032025”) found that it contained microbial contamination.",
+      "criticism_quote": "The presence of microorganisms in conjunction with the route of administration poses a high risk to patients."
+    }
+  ]
+}

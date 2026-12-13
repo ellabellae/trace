@@ -1,0 +1,38 @@
+{
+  "slug": "cetylite-industries-inc-622823-04142022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5232,
+    "output_tokens": 1007
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "unvalidated test method used",
+      "what_failed": "The firm tested its gel product with the compendial method for the aerosol form instead of the USP gel monograph, without validating suitability. It also did not complete validation of its custom release method, so equivalence to the USP method was not shown.",
+      "firm_response": "The firm said it would use its custom method for release testing going forward. It did not include a validation package, and its data showed differing assay results between its custom methods and the USP method for the gel.",
+      "fda_criticism": "The firm provided no data showing its methods are equivalent to or better than USP. It also had no plan to address product quality or patient safety risks if a previously released batch failed specification. The label does not state the product fails USP, so the USP gel monograph is the regulatory method.",
+      "fda_requested": "Commit to using current USP compendial methods until alternatives are shown equivalent or better. Provide a comprehensive equivalence study. Retest all reserve samples of released in-expiry drugs with a validated method. Provide an action plan for product quality and patient safety risks, including customer notifications, recalls, or withdrawals.",
+      "failure_quote": "You utilized a compendial method for the aerosol form instead of using the compendial method for Benzocaine, Butamben, and Tetracaine Hydrochloride Gel to analyze your drug product.",
+      "criticism_quote": "Your response is inadequate, since you have not provided data to demonstrate the methods your firm uses for the determination are equivalent to or better than USP."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "An OOS potency result for tetracaine HCl in the gel was confirmed by the USP method. The firm retested with two additional methods without scientific justification, obtained passing results, and released the lot without justification for invalidating the OOS results.",
+      "firm_response": "The firm said it believed its OOS investigation was thorough and supported the quality unit's decision to release the lot.",
+      "fda_criticism": "The firm retested repeatedly until it got a passing result, with no scientifically sound justification, even though the compendial method gave an OOS. Retesting procedures must rest on sound principles and validated, verified methods.",
+      "fda_requested": "Provide a retrospective independent review of all invalidated OOS results for in-expiry US products. Review production for any OOS with inconclusive or no laboratory root cause. Provide a comprehensive remediation plan for the OOS investigation system, including revised procedures.",
+      "failure_quote": "Without adequate scientific justification you again retested the sample using two additional methods (b)(4) and (b)(4) and obtained passing results.",
+      "criticism_quote": "Your response is inadequate, you repeatedly tested the sample until you achieved a passing result without establishing a scientifically sound justification for the repeated tests including an OOS when you used the compendial method."
+    }
+  ]
+}

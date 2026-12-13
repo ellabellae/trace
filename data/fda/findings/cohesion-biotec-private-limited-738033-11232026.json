@@ -1,0 +1,52 @@
+{
+  "slug": "cohesion-biotec-private-limited-738033-11232026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4622,
+    "output_tokens": 897
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm did not show it performed process validation for its APIs before commercial distribution to the U.S. market. When asked, it answered that it had not conducted process validation.",
+      "firm_response": "When asked if it had conducted process validation, the firm responded \"No\".",
+      "fda_criticism": "Successful process qualification is necessary before commercial distribution, followed by ongoing oversight of process performance and product quality to maintain a state of control.",
+      "fda_requested": null,
+      "failure_quote": "you did not demonstrate that you performed process validation of your drugs prior to commercial distribution to the U.S. market.",
+      "criticism_quote": "Successful process qualification studies are necessary before commercial distribution."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analytical method validation missing",
+      "what_failed": "The firm did not show that its analytical and microbiological test methods were suitable to evaluate drug quality. Asked whether it had validated or verified its methods, it answered no.",
+      "firm_response": "When asked if it had performed method validation or verification, the firm responded \"No\".",
+      "fda_criticism": "Testing is essential to ensure drugs conform to predetermined quality attributes and are appropriate for their intended use.",
+      "fda_requested": null,
+      "failure_quote": "you did not demonstrate that your analytical and microbiological testing methods were suitable to evaluate the quality of your drugs manufactured at this facility.",
+      "criticism_quote": "Testing is an essential part of ensuring that the drugs you manufacture conform to all predetermined quality attributes and are appropriate for their intended use."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate raw material testing",
+      "what_failed": "The firm did not show adequate testing of raw materials. Its certificates of analysis lacked an appropriate total organic carbon test for purified water.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing, the firm has no scientific evidence that raw materials meet specifications before use, and it must do full testing before production use.",
+      "fda_requested": null,
+      "failure_quote": "the certificate of analysis reports that you provided do not include an appropriate total organic carbon test for purified water.",
+      "criticism_quote": "Without adequate testing, you lack scientific evidence that your raw materials conform to appropriate specifications prior to use in the manufacture of your drugs."
+    }
+  ]
+}

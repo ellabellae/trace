@@ -1,0 +1,82 @@
+{
+  "slug": "international-medication-systems-limited-727560-07022026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8958,
+    "output_tokens": 2274
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate contamination investigation",
+      "what_failed": "Investigation of too-numerous-to-count microbial results with insect larvae on an ISO 5 air plate and an ISO 7 personnel plate (epinephrine lot EA038A5) found no supported root cause, blamed insects entering sealed plates, rated risk low, and the lot was released.",
+      "firm_response": "Firm said the contamination was post-exposure adventitious contamination external to the filling suite, judged the two events isolated, the risk low, and no corrective actions needed.",
+      "fda_criticism": "The post-exposure hypothesis is poorly supported by data; two severe same-day events in adjacent rooms show a breakdown in contamination control, and not implementing corrective actions is a critical investigation deficiency.",
+      "fda_requested": "Third-party assessment and remediation of the investigation system, a CAPA program assessment, independent review of field alert reports and complaints with re-investigation, and a third-party pest control program assessment.",
+      "failure_quote": "Your investigation failed to identify a scientifically-supported root cause, instead attributing these exceedingly high environmental monitoring findings to an unsubstantiated hypothesis involving insect infiltration of sealed monitoring plates.",
+      "criticism_quote": "Your investigation outcome based on a “post-exposure” hypothesis remains poorly supported by data."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint investigations without root cause",
+      "what_failed": "Over 90 customer complaints since December 2023, many about container-closure defects such as glass breakage and vial cracking, were closed without identifying a root cause; three field alert reports for contamination were also filed.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Independent review and update of all field alert reports and customer complaints within expiry, including re-investigation of contamination and container-closure complaints, with root cause analyses and corrective actions.",
+      "failure_quote": "Since December 2023, you received over 90 customer complaints, many related to container-closure deficiencies such as glass breakage/vial cracking, (b)(4) . Many of your investigations were closed without identifying a root cause.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic line design deficiencies",
+      "what_failed": "Aseptic filling lines called RABS lack fundamental RABS design elements and require operators to stand in the ISO 5 area and manually open stopper bags and transfer stoppers, with no environmental monitoring of this activity.",
+      "firm_response": "Firm added an environmental monitoring location, conducted airflow studies claiming operator movement does not affect first air, and proposed upgrading the facility within two years, including upgrading an adjacent area to ISO 5.",
+      "fda_criticism": "The response does not address the fundamental design flaws, since the risks come from extensive manual interventions in ISO 5, and a two-year plan does not mitigate the immediate risk to product quality.",
+      "fda_requested": "Independent contamination hazard risk assessment, detailed remediation plan with timelines for line and cleanroom redesign, operations management oversight CAPA, and a retrospective risk assessment of batches within expiry.",
+      "failure_quote": "Your current process requires an operator to stand within a (b)(4) ISO 5 area. The operator manually cuts open numerous (e.g., approximately (b)(4) ) stopper bags per batch and transfers stoppers using a (b)(4) scoop.",
+      "criticism_quote": "Your proposal does not address the fundamental design flaws of your aseptic processing lines, as the primary contamination risks stem from extensive manual interventions within the ISO 5 processing area itself."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "flawed airflow smoke studies",
+      "what_failed": "Smoke studies used to evaluate unidirectional airflow in the critical area were fundamentally flawed; wand placement and movement and other factors precluded meaningful assessment of airflow directionality.",
+      "firm_response": "Firm conducted airflow studies in the ISO 5 area and claimed operator movement has no impact to first air and maintains unidirectional airflow.",
+      "fda_criticism": "The response was inadequate because it did not address the fundamental design flaws and a long-term upgrade does not mitigate current risk.",
+      "fda_requested": "Critical evaluation of airflow unidirectionality with a qualified consultant, with dynamic smoke studies using neutrally buoyant media after remediation.",
+      "failure_quote": "Your firm also failed to adequately evaluate unidirectional airflow in the critical area, as the smoke studies conducted were fundamentally flawed.",
+      "criticism_quote": "Additionally, a long-term plan to upgrade the facility in two years is inadequate because it does not address how you will mitigate the immediate and ongoing risk to product quality posed by your current operations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "contaminated water system equipment",
+      "what_failed": "A source storage tank feeding a downstream system and used for equipment cleaning had interior surfaces coated in dark plaques of gross contamination; piping was repaired with sealant and threaded connections with seal tape replaced sanitary fittings.",
+      "firm_response": "Firm identified the plaques as biofilm, called it predictable and environmentally normal, attributed growth to tank light transmission, said downstream quality was unaffected based on passing tests, and cleaned the tank.",
+      "fda_criticism": "Cleaning the tank does not address design and maintenance flaws that allowed growth, a source tank must not become a contamination reservoir, and passing downstream tests do not justify using a grossly contaminated tank.",
+      "fda_requested": "Third-party assessment of the system, a remediation plan with evaluation of design vulnerabilities, interim quality assurance plans, and a validation report with IQ/OQ/PQ after installation.",
+      "failure_quote": "During the inspection, we observed gross contamination in the (b)(4) storage tank feeding the (b)(4) system with interior surfaces coated in dark-colored plaques.",
+      "criticism_quote": "Your proposed corrective action of simply cleaning the storage tank is insufficient because it fails to address the fundamental design and maintenance flaws that allowed unchecked (b)(4) growth and gross contamination."
+    }
+  ]
+}

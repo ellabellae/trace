@@ -1,0 +1,52 @@
+{
+  "slug": "azurity-pharmaceuticals-inc-656489-09202024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7388,
+    "output_tokens": 1309
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint trend not investigated",
+      "what_failed": "The quality unit did not investigate about 86 crystallization complaints on two injection batches received within two months of distribution, and only evaluated the trend once the inspection began. A Field Alert Report was filed and the batches were recalled during the inspection.",
+      "firm_response": "The firm acknowledged the investigations were not adequate and committed to a more robust process for evaluating complaints and expediting actions.",
+      "fda_criticism": "The response was inadequate because it lacked supporting documentation of the commitments and did not include a retrospective review of complaints and manufacturing investigations.",
+      "fda_requested": "An independent assessment of the investigation system with an action plan, a CAPA program assessment, a retrospective review of all complaints and investigations, a review of the complaint handling program, and a management strategy with interim measures.",
+      "failure_quote": "Your QU did not investigate numerous complaints involving crystallization of two (b)(4) Injection (b)(4) mg/mL batches.",
+      "criticism_quote": "Your response is inadequate as you fail to provide supporting documentation of your commitments. Additionally, you fail to provide a retrospective review of complaints and manufacturing investigations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "incomplete lead complaint investigation",
+      "what_failed": "After a complaint about possible lead in two batches, the investigation covered only one batch and left out a third batch that used the same component. The firm said it did no testing to check for lead.",
+      "firm_response": "The firm acknowledged the investigations were not adequate and committed to a more robust process for evaluating complaints and expediting actions.",
+      "fda_criticism": "The response was inadequate because it lacked supporting documentation of the commitments and did not include a retrospective review of complaints and manufacturing investigations.",
+      "fda_requested": "An independent assessment of the investigation system with an action plan, a CAPA program assessment, a retrospective review of all complaints and investigations, a review of the complaint handling program, and a management strategy with interim measures.",
+      "failure_quote": "Additionally, your firm stated during our inspection that no testing was conducted to investigate whether lead was present.",
+      "criticism_quote": "Your response is inadequate as you fail to provide supporting documentation of your commitments. Additionally, you fail to provide a retrospective review of complaints and manufacturing investigations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability results not assessed",
+      "what_failed": "Stability batches of a redacted drug product repeatedly gave out-of-specification results for an unknown impurity that had been seen since 2019 and grown over time. No root cause or mitigation was identified at inspection, and the firm stopped production during the inspection.",
+      "firm_response": "The firm acknowledged inadequate evaluation of impurities during process validation and committed to reassess the stability method.",
+      "fda_criticism": "The response was inadequate because it lacked documentation supporting the commitments and did not include a retrospective review of stability results for other drug products.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, covering stability-indicating methods, marketed container-closure studies, an ongoing program and defined test attributes. Also the related procedures, and a retrospective risk assessment of all in-expiry batches on the U.S. market, including retain sample testing.",
+      "failure_quote": "Your firm’s investigations documented that this unknown impurity had been seen in stability studies since 2019 and had increased over time for all batches.",
+      "criticism_quote": "Your response is inadequate as you fail to provide documentation supporting your commitments. Additionally, you fail to provide a retrospective review of stability results of your other drug products."
+    }
+  ]
+}

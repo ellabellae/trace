@@ -1,0 +1,52 @@
+{
+  "slug": "nortec-quimica-sa-639894-12082022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6388,
+    "output_tokens": 1495
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "computer system access controls",
+      "what_failed": "Analysts could delete and overwrite data on the stand-alone IR and UV-Vis computers. Over 100 deleted files, including files with batch numbers, were found in the recycle bins. The systems used a common username with no password, and the computers were not backed up.",
+      "firm_response": "The firm restricted access and permissions in the automated data system, implemented back-up practices for stand-alone systems, and opened an investigation into the contents of the recycle bin files.",
+      "fda_criticism": "The response does not address the overall lack of traceability of previous analyses, has no comprehensive strategy to confirm the validity of past data used to release drugs, and does not show that records relied upon for batch release are complete and accurate.",
+      "fda_requested": "A comprehensive third-party assessment and CAPA plan for computer system security and integrity. It should cover hardware and software inventories, user privileges, security provisions, procedures and training, data controls, audit trail review procedures, and interim controls. A data integrity investigation, risk assessment, and global CAPA management strategy were also requested.",
+      "failure_quote": "Your analysts had access to delete and overwrite data. Our investigator observed over 100 deleted files in the recycle bins on the infrared (IR) spectrophotometer computer and on the ultraviolet-visible (UV-Vis) spectrophotometer computer.",
+      "criticism_quote": "However, your response is inadequate because it does not address the overall lack of traceability of previous drug analyses, nor does it include a comprehensive strategy to confirm the validity of the previous analytical data used to release drugs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Responsibilities of the Quality Unit",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete raw data review",
+      "what_failed": "The quality unit did not review the complete raw data from the chromatography software. It did not check the spectra data or audit trails for appropriate methods, sequence setup, and manual integration.",
+      "firm_response": "The firm plans to implement electronic review of chromatography software data and a risk assessment of analytical data for API distributed in the US over the last two years.",
+      "fda_criticism": "The response lacks detail on how the electronic review would be done, including whether complete raw data, methods, injection sequences, and system suitability will be evaluated. It also does not describe how manual integration will be verified.",
+      "fda_requested": "Controls ensuring manual integration is performed only under defined circumstances per a QU-approved protocol. A comprehensive review of manual integrations for US products within expiry. A reanalysis plan for batches within retest dates. Data integrity investigation and risk assessment.",
+      "failure_quote": "Your QU did not review the complete record of the raw data generated during each test in the software for your chromatography system.",
+      "criticism_quote": "However, your response is inadequate because it lacks sufficient details describing the process of how the electronic review of this existing data would be performed"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Laboratory Control Records",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "uncontrolled analytical worksheet forms",
+      "what_failed": "The analytical worksheet forms used to record QC lab test results were uncontrolled. They had no unique number, signature, or other traceable element showing when or by whom they were issued.",
+      "firm_response": "The firm plans to implement a process to ensure traceability of the analytical worksheet forms.",
+      "fda_criticism": "The response lacks detail on how forms would be managed after issuance. It does not propose investigating the lack of traceability of previous analyses or assessing the impact of incomplete records on API quality.",
+      "fda_requested": "A complete assessment of documentation systems across manufacturing and laboratory operations, with a detailed CAPA plan to ensure attributable, legible, complete, original, accurate, contemporaneous records. A data integrity investigation and risk assessment were also requested.",
+      "failure_quote": "the “analytical worksheet forms” used for recording testing results in the quality control (QC) laboratory are not controlled as there was no unique number, signature, or any other traceable element on the forms themselves to identify when or by whom it was issued.",
+      "criticism_quote": "However, your response is inadequate because it did not provide sufficient details to describe the process of how these documents would be managed after they had been issued"
+    }
+  ]
+}

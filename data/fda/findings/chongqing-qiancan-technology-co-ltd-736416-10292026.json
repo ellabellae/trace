@@ -1,0 +1,25 @@
+{
+  "slug": "chongqing-qiancan-technology-co-ltd-736416-10292026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 3501,
+    "output_tokens": 468
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Refusal to Provide Records",
+      "rules_cited": [
+        "FD&C Act 301(e)",
+        "FD&C Act 704(a)(4)"
+      ],
+      "failure_type": "refused records request",
+      "what_failed": "The API manufacturer did not provide records FDA requested under section 704(a)(4). It de-registered and discontinued its drug listing, and said it could not meet FDA requirements. APIs it made were still within expiry and in the U.S. market.",
+      "firm_response": "The firm replied on June 30, 2026 that it was unable to meet FDA requirements. It had de-registered and discontinued its listing on June 29, 2026, and re-registered on July 13, 2026.",
+      "fda_criticism": "The requested records were never provided even though the firm's APIs were still within expiry and being imported, so FDA has no indication of the level of quality assurance for the drugs.",
+      "fda_requested": "A written response within fifteen business days. The firm may also request an FDA inspection and submit information showing its products are not in violation.",
+      "failure_quote": "The requested records were never provided despite APIs manufactured by your firm being imported to the U.S. market and still being within expiry.",
+      "criticism_quote": "Because your firm failed to respond to the section 704(a)(4) records requests and associated communication attempts, we have no indication of the level of quality assurance for drugs listed as having been manufactured at your facility."
+    }
+  ]
+}

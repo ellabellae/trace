@@ -1,0 +1,165 @@
+{
+  "slug": "indoco-remedies-limited-691594-12162024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7913,
+    "output_tokens": 4065
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "microbiology lab particles",
+      "what_failed": "Numerous non-viable dark particles were seen in redacted plates used for microbiological analyses in the laboratory.",
+      "firm_response": "Discontinued and discarded the implicated filter lot, is seeking an alternate vendor, and did a retrospective data review finding no similar instances; concluded lapses were rare with no product impact.",
+      "fda_criticism": "Firm did not holistically assess microbiological laboratory conditions and practices and their effect on result reliability; the retrospective review relied on events analysts did not record and its no-impact conclusion lacked scientific justification.",
+      "fda_requested": "Independent assessment of laboratory practices and a remediation plan; retrospective independent review of microbiological data for U.S. products within expiry; independent review of the material system and supplier qualification for equipment and test supplies.",
+      "failure_quote": "A. Numerous non-viable dark particles were observed in (b)(4) plates used for microbiological analyses in your laboratory.",
+      "criticism_quote": "You do not holistically assess microbiological laboratory conditions and practices and their impact on the reliability of microbiological test results."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "microbiology filter particles",
+      "what_failed": "Non-viable dark particles were observed on a redacted filter used for microbiological testing.",
+      "firm_response": "Discontinued and discarded the implicated filter lot and is trying to identify an alternate vendor.",
+      "fda_criticism": "Firm did not holistically assess microbiological laboratory conditions and their impact on test reliability.",
+      "fda_requested": "Independent assessment of laboratory practices; review of supplier qualification and incoming material controls for test supplies.",
+      "failure_quote": "B. Non-viable dark particles were observed on filter (b)(4) used for (b)(4) microbiological testing.",
+      "criticism_quote": "You do not holistically assess microbiological laboratory conditions and practices and their impact on the reliability of microbiological test results."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "media plate surface quality",
+      "what_failed": "In-house prepared media plates did not consistently have smooth surfaces needed for maximum contact with test articles to support microbial growth.",
+      "firm_response": null,
+      "fda_criticism": "Firm did not holistically assess microbiological laboratory conditions and practices and their impact on test result reliability.",
+      "fda_requested": "Independent assessment of laboratory practices, procedures, equipment and analyst competencies, with a remediation plan.",
+      "failure_quote": "C. Media plates prepared in-house did not consistently possess smooth surfaces needed to ensure maximum contact of test articles to facilitate the growth of any microbiological organisms present.",
+      "criticism_quote": "You do not holistically assess microbiological laboratory conditions and practices and their impact on the reliability of microbiological test results."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "filter contact on plates",
+      "what_failed": "Analysts did not consistently ensure the filter made contact with the media plate during microbiological testing.",
+      "firm_response": "Did a retrospective review of testing data, found no similar instances of air bubbles, and concluded such lapses were rare with no product quality impact.",
+      "fda_criticism": "The retrospective review relied on documentation of events analysts were not recording, and its no-impact conclusion lacked scientific justification because filter-media contact is essential for growth and identification of organisms.",
+      "fda_requested": "Independent assessment of analyst competencies and laboratory practices; retrospective independent review of microbiological test data for U.S. market products.",
+      "failure_quote": "D. Analysts did not consistently ensure filter (b)(4) on media plates during microbiological testing needed to ensure maximum contact of filter (b)(4) to facilitate the growth of any microbiological organisms present.",
+      "criticism_quote": "Your retrospective review protocol to identify instances of (b)(4) filter (b)(4) during testing is insufficient as it relies on documentation of events that were not being recorded by your analysts."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "airflow study smoke visualization",
+      "what_failed": "Airflow (smoke) study videos in ISO 5 areas showed excessive smoke that prevented visualization of airflows; the problem repeated from the 2023 inspection.",
+      "firm_response": "Committed to additional training for personnel executing airflow studies and to conduct new studies.",
+      "fda_criticism": "Prior corrective actions were inadequate, and the firm did not commit to reassessing its training program or the failure of earlier CAPA to fix airflow studies.",
+      "fda_requested": "Independent assessment of training for airflow study personnel; independent assessment of CAPA effectiveness including root cause; revised airflow study protocol, report, videos, and an independent assessment of them.",
+      "failure_quote": "Specifically, the presence of excessive smoke prevented visualization of airflows.",
+      "criticism_quote": "You do not commit to reassessing your training program or the failure of previously implemented corrective action and preventive action (CAPA) to remediate the airflow studies."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "RABS rough surfaces",
+      "what_failed": "Rough metal surfaces and an incomplete redacted item were seen on the RABS framework above the stopper loading chute in an ISO 5 area.",
+      "firm_response": "Inspected lines for uneven rough surfaces, committed to future inspections and procedure updates, and did awareness training for Engineering personnel.",
+      "fda_criticism": "Earlier remediation of the RABS failed to holistically address its condition; the response did not evaluate inspector training, comprehensively assess all lines and equipment design, assess procedures on equipment design, or assess the quality unit's role.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, including use of qualified third-party consultants.",
+      "failure_quote": "A. Rough metal surfaces and an incomplete (b)(4) were observed on the Line (b)(4) Restricted Access Barrier System (RABS) framework in the area above the stopper loading chute.",
+      "criticism_quote": "Your remediation activities failed to wholistically address the conditions of the Line (b)(4) RABS."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "RABS protruding items",
+      "what_failed": "Redacted items were seen protruding through the interior of the RABS above the stopper loading chute.",
+      "firm_response": "Inspected lines for rough surfaces, committed to future inspections and procedure updates, and did awareness training for Engineering personnel.",
+      "fda_criticism": "The response did not comprehensively assess all lines and equipment for suitable design and materials, or the quality unit's role in facility and equipment suitability.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, including third-party consultant use.",
+      "failure_quote": "B. (b)(4) or (b)(4) were observed protruding through the interior of RABS (b)(4) on the Line (b)(4) RABS in the area above the stopper loading chute.",
+      "criticism_quote": "Perform a comprehensive assessment of all lines and equipment therein to ensure appropriate design and suitability of materials of construction and equipment."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "unsecured electrical conduit",
+      "what_failed": "Conduit with exposed wires, not properly secured to the adjoining surface, was present in the filtration area.",
+      "firm_response": "Identified the root cause as improper verification of the conduit and conducted awareness training for Engineering personnel.",
+      "fda_criticism": "The response did not evaluate training of inspection personnel or comprehensively assess procedures governing equipment design and user requirements.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment, including third-party consultant use.",
+      "failure_quote": "C. (b)(4) conduit was present with exposed wires and not properly secured to the adjoining surface in the Line (b)(4) filtration area.",
+      "criticism_quote": "Comprehensively assess procedures governing equipment design to ensure appropriate user requirements are established."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint investigation tip blockage",
+      "what_failed": "Investigation of dispensing tip blockage complaints blamed improper patient storage, but cited sources did not support the root cause and the experiment compared fresh solution to innovator product expired about 2.5 years.",
+      "firm_response": "Reported its investigation, revised its complaint handling procedure and planned to evaluate equipment that detects missing container closure components.",
+      "fda_criticism": "Firm did not provide sound scientific data supporting that atmospheric exposure of the excipient solely caused the tip blockage complaints.",
+      "fda_requested": "A scientifically sound tip blockage investigation with root cause, CAPA and effectiveness checks; independent evaluation of complaint handling procedures including third parties.",
+      "failure_quote": "Your investigation is deficient for reasons including, but not limited to: 1. Neither of the scientific publication sources cited in your investigation support your root cause.",
+      "criticism_quote": "You do not provide sound scientific data or other relevant information supporting your conclusion that atmospheric exposure of (b)(4) in these products is solely responsible for the tip blockage complaints."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint investigation empty units",
+      "what_failed": "Complaints of drug products missing tips or received empty were repeatedly found to have no quality impact, conflicting with the fill volume quality attributes.",
+      "firm_response": "Revised its complaint handling procedure and planned to evaluate equipment that detects missing container closure components.",
+      "fda_criticism": "Firm did not adequately address empty units being received by patients.",
+      "fda_requested": "Independent evaluation of complaint handling procedures and practices, including third parties, with CAPA and effectiveness mechanisms.",
+      "failure_quote": "This conclusion conflicts with the finished product quality attributes for fill volume.",
+      "criticism_quote": "You also did not adequately address empty units being received by patients."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "Empower messages not reviewed",
+      "what_failed": "Warning and error messages in the chromatography software's Message Center were not reviewed, including many error messages over a 20-day period, and procedures did not require review of all audit trail data.",
+      "firm_response": "Revised chromatography procedures to require Message Center review, did a comprehensive review with risk assessments, and indicated it does not review the Message Center as its procedure for one plant requires.",
+      "fda_criticism": "The firm's review missed discrepancies, such as nearly all 'cannot be altered' messages tied to one user, and did not investigate the high number of 'User Abort' messages.",
+      "fda_requested": "Independent retrospective assessment of Empower Message Center data for the last three years with a report, including trending by user, method and equipment.",
+      "failure_quote": "Warning and error messages in the Empower Message Center included in your chromatography data software are not reviewed.",
+      "criticism_quote": "Your review of data in the Empower Message Center failed to identify unexpected discrepancies including approximately 32 of the 33 instances"
+    }
+  ]
+}

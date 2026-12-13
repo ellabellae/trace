@@ -1,0 +1,50 @@
+{
+  "slug": "lighteyez-limited-665450-02152024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8292,
+    "output_tokens": 1361
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "FD&C Act 501(a)(1)"
+      ],
+      "failure_type": "microbial contamination ophthalmic product",
+      "what_failed": "FDA testing of a batch of MSM Eye Repair Drops found gross microbial growth in all ten composite samples, including Pseudomonas, Mycobacterium, Mycolicibacterium and Methylorubrum species, in a sterile eye product.",
+      "firm_response": "The firm agreed on a call to voluntarily recall its sterile products, and later posted a website service alert recalling only the one batch. It has since ceased communication with FDA.",
+      "fda_criticism": "Contaminated eye drops bypass natural body defenses and could cause ocular infections up to life-threatening ones. The firm has not initiated a recall through FDA and communication stopped.",
+      "fda_requested": "Complete investigations extended to all sterile batches with potential microbial contamination or OOS microbiological results, with root causes of the contamination. Respond to the recall request for all batches of MSM Eye Repair Drops and other sterile products within expiry.",
+      "failure_quote": "FDA laboratory testing of MSM Eye Repair Drops, batch “P15D7 April 11th 2023” obtained directly from your LightEyez website found gross microbial contamination.",
+      "criticism_quote": "The presence of microorganisms in conjunction with the route of administration poses a high risk to patients."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulteration Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "inadequate quality oversight of contractor",
+      "what_failed": "The firm did not exercise adequate quality oversight of its contract manufacturer's activities, such as further processing and use of water suitable for intended use. The manufacturer reported a malfunctioning water system that led to unfiltered municipal water being used in the ophthalmic product.",
+      "firm_response": "The U.S. manufacturer responded on August 25, 2023, confirming that components came from LightEyez and that a malfunctioning water system led to unfiltered municipal water use.",
+      "fda_criticism": "FDA could not inspect either firm because neither was found at the listed address and communications ceased.",
+      "fda_requested": "Provide the updated headquarters address, the names and addresses of all facilities and contract manufacturers for the U.S. market, and a complete list of all drug products offered in the U.S.",
+      "failure_quote": "Your firm failed to have adequate quality oversight responsibility over your manufacturer’s activities (e.g., further processing, use of water suitable for intended use) as required by 21 CFR 211.22(a).",
+      "criticism_quote": "Based on FDA’s investigation and the cessation of communications with FDA by your firm and (b)(4) , we are unable to inspect the manufacturing operations of either LightEyez or (b)(4) ."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Suitable Container Closures",
+      "rules_cited": [],
+      "failure_type": "container closure inadequate protection",
+      "what_failed": "The firm's website tells consumers to insert a foreign object into the dropper tip or remove the tip to clear blockages, risking contamination with particulates or microorganisms. The website also acknowledges that the container closure leaks, especially in air shipments.",
+      "firm_response": "The firm's website acknowledges leaking, especially in international air shipments.",
+      "fda_criticism": "A container closure system should protect the dosage form from factors that degrade quality over shelf life, and the unclogging instructions risk contamination with particulates or microorganisms.",
+      "fda_requested": null,
+      "failure_quote": "Your recommendations instruct consumers to insert a foreign object into the dropper tip nozzle and/or remove the dropper tip to clear a blockage, which risks contamination of your ophthalmic drug products with foreign particulate matter and/or microorganisms.",
+      "criticism_quote": "A container closure system should provide the dosage form with adequate protection from factors that can cause a degradation in the quality of that dosage form over its shelf life."
+    }
+  ]
+}

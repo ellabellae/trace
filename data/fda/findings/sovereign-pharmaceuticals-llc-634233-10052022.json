@@ -1,0 +1,66 @@
+{
+  "slug": "sovereign-pharmaceuticals-llc-634233-10052022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8307,
+    "output_tokens": 1769
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation OOS results",
+      "what_failed": "During process performance qualification of bulk tablets, multiple out-of-specification results occurred for blend drum assay, tablet assay (outside USP monograph limits) and tablet weight, showing the process was not in a state of control.",
+      "firm_response": "The firm said its investigation needed a review of ongoing tablet test data, that additional drum sample failures did not need investigations, and that blend sampling would continue as is. It committed to revalidate the blend process and replace drum sampling with a \"reliable sampling process.\"",
+      "fda_criticism": "The response was inadequate: the firm did not provide enough data to show where process variability occurred, and the failures show no adequate ongoing program to monitor process control.",
+      "fda_requested": "Analysis of all sources of variability, process step capability and a CAPA plan; a validation program summary; a PPQ timeline; PPQ protocols and equipment/facility qualification procedures; a review of specifications for all other products; and an independent assessment of manufacturing design and control including microbiological hazards.",
+      "failure_quote": "Your firm failed to adequately validate the manufacturing processes for bulk (b)(4) tablets. Specifically, during process performance qualification (PPQ) for in-process blend powder drum assay testing, several out-of-specification (OOS) results were obtained",
+      "criticism_quote": "Your firm did not provide sufficient data to show where variability in your process was occurring. Your manufacturing process failures indicate that you do not have an adequate ongoing program for monitoring process control"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "About 27 validation and commercial batches of tablets failed blend drum assay criteria and were compressed and released before being adequately investigated. A technical report blamed the drum sampling process.",
+      "firm_response": "The firm provided investigation INV-21-0017 and a Risk Assessment dated May 12, 2022, and concluded that additional OOS drum sample results did not require investigations.",
+      "fda_criticism": "The investigation covered only some batches and was not extended to all similarly impacted products. The firm did not assess other sources of variability, allowed continued use of a flawed sampling process, and did not identify correct CAPAs. Timely investigation was also lacking.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results with a report, and a comprehensive review and remediation plan for OOS investigation systems with revised procedures.",
+      "failure_quote": "FDA investigators found that approximately 27 validation and commercial batches of (b)(4) tablets with different strengths failed your blend powder drum assay acceptance criteria and were compressed and released before being adequately investigated.",
+      "criticism_quote": "Your firm failed to assess other sources of variability, allowed the continued use of flawed sampling processes and did not identify correct CAPAs."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "quality unit validation review",
+      "what_failed": "The quality unit approved validation reports stating no deviations occurred, although the reports contained drum assay failures and lacked required RSD calculations for drum assay data.",
+      "firm_response": "The firm acknowledged the quality unit's role and responsibilities in deficiently reviewing the validation reports.",
+      "fda_criticism": "The firm's response was inadequate, and it did not perform a comprehensive review of other systems similarly affected by a deficient quality unit.",
+      "fda_requested": "A risk assessment of the impact of inadequate review and approval of CGMP records, and a comprehensive assessment and remediation plan so the quality unit has authority and resources.",
+      "failure_quote": "Your firm’s QU failed to provide adequate quality review and approval for your (b)(4) tablet validation reports.",
+      "criticism_quote": "You also failed to perform a comprehensive review of similarly impacted systems by a deficient QU."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "stability chamber excursions uninvestigated",
+      "what_failed": "Despite written procedures requiring deviations for stability chamber excursions, the firm did not initiate investigations in multiple instances where excursions lasted up to 10 days.",
+      "firm_response": "The firm opened a deviation for the cited excursions and committed to checks of the stability chambers and a review of the monitoring system devices.",
+      "fda_criticism": "The firm did not provide enough data to show stability samples were not negatively impacted, and did not retrospectively review other similar excursions for CAPAs and product impact evaluations.",
+      "fda_requested": "A comprehensive assessment of whether stability samples are representative of marketed product through shelf life for all products potentially affected by chamber excursions.",
+      "failure_quote": "in multiple instances, your firm did not initiate investigations involving excursions lasting more than (b)(4) , and up to 10, days.",
+      "criticism_quote": "You failed to provide sufficient data to show that your stability samples were not negatively impacted by the excursions listed in the observation."
+    }
+  ]
+}

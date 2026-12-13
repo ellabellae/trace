@@ -1,0 +1,81 @@
+{
+  "slug": "unexo-lifesciences-private-limited-688163-11062024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8641,
+    "output_tokens": 2082
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.188"
+      ],
+      "failure_type": "incomplete batch production records",
+      "what_failed": "Torn batch production records were found in plastic bags on the rooftop, including records the firm could not locate during the inspection and duplicate incomplete records for U.S.-market batches. Management admitted records were retrospectively prepared for investigators.",
+      "firm_response": "Committed to investigate the retrospectively created records and assess data integrity practices and QU capability. Reconciled records for all U.S. batches within expiry, under review by an independent consultant, and said certain batches would be rejected and destroyed.",
+      "fda_criticism": "Response did not explain how non-contemporaneous records would be detected and investigated. Records created during the inspection cast doubt on the reconciled records. No rationale was given for rejecting only select batches, and no assurance that U.S. batches were consistently manufactured.",
+      "fda_requested": "Comprehensive investigation into the extent of data inaccuracies, risk assessment, CAPA plan, documentation system assessment, and QU remediation plan.",
+      "failure_quote": "batch production records were found torn in plastic bags on your rooftop.",
+      "criticism_quote": "Considering you created records during the inspection, FDA is concerned regarding the validity of your reconciled records generated at your facility for all products within expiry."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "missing laboratory raw data",
+      "what_failed": "Laboratory records lacked raw data supporting release testing. The internal test report for a patch batch lacked individual results for assay, patch weight, peel strength and rolling ball analysis, and the batch was released without the peel strength and rolling ball data.",
+      "firm_response": "Initiated a deviation to investigate missing raw data and engaged a third-party consultant to assess data integrity. Described analyst and laboratory manager checks of raw data and results.",
+      "fda_criticism": "No copy of the deviation or investigation plan was provided, nor detail on how the consultant would detect data integrity deficiencies. It was unclear whether QA oversees raw data review to ensure ALCOA principles.",
+      "fda_requested": "Comprehensive investigation into the extent of data inaccuracies, risk assessment, CAPA plan, documentation system assessment, and QU remediation plan.",
+      "failure_quote": "your internal test report for (b)(4) Patch product, batch (b)(4) , was missing the individual results for assay, patch weight, peel strength analysis and rolling ball analysis.",
+      "criticism_quote": "You do not provide a copy of your initiated deviation with a detailed investigation plan for identifying incomplete laboratory records."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22",
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "inadequate computer system access controls",
+      "what_failed": "A QC analyst could manipulate results, dates, and images of in-house and vendor stamp approvals on third-party laboratory component certificates of analysis, including duplicating stamp approvals across multiple COAs.",
+      "firm_response": "Stated the analyst was removed from regular duties.",
+      "fda_criticism": "Response did not explain in detail how controls and user privileges would be implemented for data integrity, or oversight of third-party laboratory data.",
+      "fda_requested": "Retrospective assessment of all raw data and results the QC analysts could manipulate, plus investigation, risk assessment, and CAPA for data integrity.",
+      "failure_quote": "your QC analyst had the ability to manipulate results, dates, and images of in-house and vendor stamp approvals on component certificate of analyses (COAs) from third-party contract laboratories",
+      "criticism_quote": "your response is inadequate because it does not explain in detail how appropriate controls will be implemented for maintaining data integrity and defining user privileges for computer systems"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "unclean equipment air vents",
+      "what_failed": "Unclean air conditioner vents were above production areas where drug products are exposed to air flowing from the vents.",
+      "firm_response": "Said the air conditioners cool and recirculate air from the air-handling unit and committed to investigate the cleaning deficiency for all air conditioners.",
+      "fda_criticism": "No copy of the investigation or corrective actions was provided, it was unclear whether the residue would be identified and cleaning procedures evaluated, and there was no assessment of previously manufactured products or reserve sample testing.",
+      "fda_requested": "Copy of deviation UDF/PRD/2024/024, cleaning procedure and verification studies, independent retrospective cleaning assessment, CAPA plan, cleaning validation improvements, updated SOPs, and equipment oversight plan.",
+      "failure_quote": "Our investigators observed unclean air conditioner vents above production areas that include the (b)(4) machine",
+      "criticism_quote": "Your response is inadequate because it does not include a copy of the investigation and corrective actions indicated."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Access to Information During Inspection",
+      "rules_cited": [],
+      "failure_type": "records unavailable during inspection",
+      "what_failed": "The only computer said to hold all electronic CGMP data, which was not backed up, was taken home by a QC analyst and unavailable. The QC manager's laptop had recent files and drives apparently deleted before being presented. COAs received via WhatsApp on a personal phone were deleted.",
+      "firm_response": null,
+      "fda_criticism": "This limited FDA's access to records for evaluating CGMP compliance, and the firm lacks controls to assure integrity and traceability of COAs from third-party laboratories.",
+      "fda_requested": null,
+      "failure_quote": "the only computer alleged to have all the electronic CGMP data, which was not backed up, was not available because the QC analyst took the computer home and could not be reached after multiple attempts.",
+      "criticism_quote": "This limited FDA’s access to records for inspection to evaluate the CGMP compliance status of your facility."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "sato-pharmaceutical-co-ltd-723059-05182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7169,
+    "output_tokens": 2621
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic filling line media fills",
+      "what_failed": "The ISO 5 aseptic filling line was unsuitable for its use. Between November 2022 and February 2025 it had at least six media fill failures, along with microbiological and particulate contamination, and corrective actions did not fix the underlying design problems.",
+      "firm_response": "Firm plans to update the line before media fills in October 2026 and to resume commercial production after successful media fills. It will replace bottle holders and revise smoke study procedures.",
+      "fda_criticism": "Corrective actions do not address the fundamental design deficiencies or the broader systemic failures in aseptic process design, environmental control, and contamination prevention.",
+      "fda_requested": "An independent contamination hazard risk assessment of aseptic processes, equipment, and facilities, and a detailed remediation plan with timelines, including design changes to lines and cleanrooms and qualification/validation plans.",
+      "failure_quote": "Between November 2022 and February 2025, your attempts to validate your aseptic filling line resulted in at least six media fill failures.",
+      "criticism_quote": "While you commit to replacing the bottle holders with (b)(4) holders and to revise your smoke study procedures, you do not address the broader systemic failures in aseptic process design, environmental control, and contamination prevention."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "unidirectional airflow design flaw",
+      "what_failed": "The air intake vents for the Grade A laminar airflow system are located so that, during interventions, air is drawn upward from the filling line. First-pass air did not reach the line, leaving the critical ISO 5 zone unprotected while sterile product was exposed.",
+      "firm_response": "Firm plans to update the line before media fills and to replace bottle holders.",
+      "fda_criticism": "The design is fundamentally flawed, and the firm's corrective actions are insufficient to address the fundamental design deficiencies.",
+      "fda_requested": "An independent contamination hazard risk assessment covering air quality and facility layout, and a remediation plan with design changes to the aseptic lines and cleanrooms.",
+      "failure_quote": "Your design of the ISO 5 area does not ensure unidirectional airflow protection of the aseptic processing line in the event of (b)(4) interventions.",
+      "criticism_quote": "Your response is inadequate. While you indicate plans to update the line prior to conducting media fills in October 2026 and resume commercial production after achieving (b)(4) successful media fills, your corrective actions are insufficient to address the fundamental design deficiencies in your aseptic processing operations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "deficient airflow visualization studies",
+      "what_failed": "Airflow visualization (smoke) studies on the filling line did not adequately show unidirectional airflow. The smoke source was moved rapidly by hand, its position prevented evaluation over the full operational height, and the technician at times blocked the view.",
+      "firm_response": "Firm committed to revise its smoke study procedures.",
+      "fda_criticism": "The firm's response does not address the broader systemic failures in aseptic process design, environmental control, and contamination prevention.",
+      "fda_requested": "An independent contamination hazard risk assessment including air quality in the ISO 5 area and human interactions, and a remediation plan.",
+      "failure_quote": "The airflow visualization studies you performed on the (b)(4) Filling Line failed to adequately demonstrate unidirectional airflow and were deficient in the following respects:",
+      "criticism_quote": "While you commit to replacing the bottle holders with (b)(4) holders and to revise your smoke study procedures, you do not address the broader systemic failures in aseptic process design, environmental control, and contamination prevention."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(b)",
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability methods not indicating",
+      "what_failed": "The firm has not established stability-indicating methods for its OTC products. HPLC analyses did not monitor or evaluate impurity peaks that appeared in stability chromatograms but not at release, including unmonitored degradation impurities in two lots.",
+      "firm_response": "Firm is conducting a retrospective investigation of stability chromatograms and will establish procedures requiring integration and monitoring of all chromatographic peaks.",
+      "fda_criticism": "The firm has not provided stability-indicating methods, comprehensive identification of degradation products, or health hazard evaluations for products on the U.S. market released without adequate stability-indicating methods.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure system, an ongoing program, defined attributes per timepoint, and procedures.",
+      "failure_quote": "Your firm has not established stability-indicating methods for the OTC products you distribute to the U.S. market.",
+      "criticism_quote": "However, you have not provided stability-indicating methods for your OTC products, comprehensive identification of degradation products, or health hazard evaluations for products currently on the U.S. market that were released without adequate stability-indicating methods."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "incomplete stability test parameters",
+      "what_failed": "Stability protocols omit critical quality attributes from routine testing. For example, one product's program lacks viscosity, degradation products, and dose uniformity testing, and another's lacks degradation products, particulate matter, and weight loss testing.",
+      "firm_response": null,
+      "fda_criticism": "The stability programs did not include the complete test parameters needed to assess stability characteristics, which compromises assurance of quality through the expiration period.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including detailed definition of the attributes to be tested at each timepoint and all related procedures.",
+      "failure_quote": "Your stability testing programs did not include complete test parameters necessary to adequately assess product stability characteristics.",
+      "criticism_quote": "The failure to monitor, identify, and control impurities throughout the drug product shelf life compromises your ability to ensure drug products maintain acceptable safety, identity, strength, purity, and quality throughout their expiration period."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "required microbiological testing omitted",
+      "what_failed": "The firm manufactured and released several OTC products to the U.S. market without required microbiological testing, including testing for Burkholderia cepacia complex.",
+      "firm_response": "Firm said it will test reference samples for Burkholderia cepacia complex and revise applicable procedures.",
+      "fda_criticism": "The firm provided no reserve sample results, health hazard evaluations, patient risk assessment, or evaluation of market action. It also gave no evidence that products passed testing at release and on stability, or that an ingredient met requirements.",
+      "fda_requested": "A list of chemical and microbial specifications and test methods, a plan and timelines for testing reserve samples of all in-date batches, a summary of retain sample results with corrective actions if needed, and test data for the affected products.",
+      "failure_quote": "Your firm manufactured and released several OTC products to the U.S. market without conducting required microbiological testing, including testing for Burkholderia cepacia complex.",
+      "criticism_quote": "you have not provided reserve sample testing results, health hazard evaluations for batches that were released without required microbiological testing, assessment of patient risk, or evaluation of the potential need for market action."
+    }
+  ]
+}

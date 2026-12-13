@@ -1,0 +1,136 @@
+{
+  "slug": "central-admixture-pharmacy-services-inc-675065-03252024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7021,
+    "output_tokens": 3468
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "visibly dirty production areas",
+      "what_failed": "Production areas and equipment were visibly dirty during the inspection of sterile drug production.",
+      "firm_response": "The firm said it cleaned the stains caused by cleaning agents and buffed all floors, but did not provide supporting documentation for the remediation of floor stains in Rooms E and F (ISO 7).",
+      "fda_criticism": "FDA could not fully evaluate the floor remediation because no supporting documentation was provided.",
+      "fda_requested": "Supporting documentation for remediation of the floor stains in Rooms E and F (ISO 7).",
+      "failure_quote": "1. Production areas and equipment were visibly dirty.",
+      "criticism_quote": "you did not provide supporting documentation for remediation of the floor stains in Rooms E and F (ISO 7)."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "ISO 5 contamination not evaluated",
+      "what_failed": "After microbial contamination was recovered in the ISO 5 aseptic processing area, the firm did not adequately evaluate the product or take appropriate corrective action.",
+      "firm_response": "The firm initiated Change Control CCR-4000314 to refurbish and passivate the ISO 5 workstations, with a completion date of September 29, 2023.",
+      "fda_criticism": "The firm did not provide supporting documentation that refurbishing and passivating the ISO 5 workstations was completed.",
+      "fda_requested": "Supporting documentation showing completion of refurbishing and passivating the ISO 5 workstations.",
+      "failure_quote": "You did not perform adequate product evaluation and take appropriate corrective action after microbial contamination was recovered within the ISO 5 aseptic processing area.",
+      "criticism_quote": "However, you have not provided supporting documentation regarding the completion of refurbishing and passivating workstations (ISO 5)."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "quality unit failed responsibilities",
+      "what_failed": "The quality control unit did not exercise its responsibility to ensure drug products complied with CGMP and met specifications for identity, strength, quality, and purity.",
+      "firm_response": "The firm said it started CAPAs and Notices of Quality Events but did not provide copies of all completed and retroactive investigation reports.",
+      "fda_criticism": "FDA could not fully evaluate the corrective actions because of missing supporting documentation.",
+      "fda_requested": "Copies of all completed and retroactive investigation reports, including those for data accuracy, environmental monitoring excursions, invalid and OOS results, non-conformances, and release before testing completed.",
+      "failure_quote": "Your firm’s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "criticism_quote": "However, your firm did not provide copies of all completed and retroactive investigation reports for, including but not limited to the following:"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate failure investigations",
+      "what_failed": "The firm did not thoroughly investigate unexplained discrepancies or failures of batches or components to meet specifications.",
+      "firm_response": "The firm said it started CAPAs and NQEs, but did not provide all completed and retroactive investigation reports.",
+      "fda_criticism": "Supporting documentation for the investigations was lacking, so FDA could not fully evaluate the corrective actions.",
+      "fda_requested": "Copies of all completed and retroactive investigation reports, including for invalid tests, OOS results, and non-conformance events.",
+      "failure_quote": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "criticism_quote": "However, your firm did not provide copies of all completed and retroactive investigation reports for, including but not limited to the following:"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "release testing incomplete",
+      "what_failed": "The firm did not have appropriate laboratory determination of conformance to final specifications, including identity and strength of each active ingredient, for each batch before release.",
+      "firm_response": "The firm said it started CAPAs and NQEs; it also said it would add sterility testing under CCR-4000317 but did not provide completed stability studies including sterility.",
+      "fda_criticism": "The firm did not provide documentation for releasing products before all testing was completed, and did not state it would use a compendial or validated method in the interim for rapid sterility release.",
+      "fda_requested": "Investigation reports on releasing drug products before all testing is completed.",
+      "failure_quote": "Your firm failed to have, for each batch of drug product, appropriate laboratory determination of satisfactory conformance to final specifications for the drug product, including the identity and strength of each active ingredient, prior to release (21 CFR 211.165(a)).",
+      "criticism_quote": "However, your firm did not provide copies of all completed and retroactive investigation reports for, including but not limited to the following:"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "aseptic equipment maintenance inadequate",
+      "what_failed": "The firm lacked an adequate system for maintaining equipment used to control aseptic conditions.",
+      "firm_response": "The firm initiated Change Control CCR-4000314 to refurbish and passivate the ISO 5 workstations, due September 29, 2023.",
+      "fda_criticism": "The firm provided no supporting documentation that the refurbishing and passivation was completed.",
+      "fda_requested": "Supporting documentation of completion of refurbishing and passivating ISO 5 workstations.",
+      "failure_quote": "Your firm failed to establish an adequate system for maintaining equipment used to control the aseptic conditions (21 CFR 211.42(c)(10)(vi)).",
+      "criticism_quote": "However, you have not provided supporting documentation regarding the completion of refurbishing and passivating workstations (ISO 5)."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability program inadequate",
+      "what_failed": "The firm did not establish and follow an adequate written stability testing program to determine storage conditions and expiration dates. Oxytocin stability results that were out of specification were rounded and averaged to report a passing result.",
+      "firm_response": "The firm said it would implement additional sterility testing in stability programs under CCR-4000317, but did not address oxytocin rounding and averaging of OOS results or the significant figures needed.",
+      "fda_criticism": "Responses did not address rounding and averaging of individual OOS results into a passing final result, or the significant figures needed for raw data. No completed stability studies including sterility were provided.",
+      "fda_requested": "Completed stability studies, including sterility, for products previously established using other studies in lieu of sterility testing.",
+      "failure_quote": "Your firm failed to establish and follow an adequate written testing program designed to assess the stability characteristics of drug products and to use results of stability testing to determine appropriate storage conditions and expiration dates (21 CFR 211.166(a)).",
+      "criticism_quote": "You do not address the practice of rounding and averaging individual out of specification results and then ultimately reporting as a passing final result."
+    },
+    {
+      "violation_number": 6,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)"
+      ],
+      "failure_type": "test method not validated",
+      "what_failed": "The firm did not establish and document the accuracy, sensitivity, specificity, and reproducibility of its test methods, including its rapid sterility test method.",
+      "firm_response": "The firm is evaluating the sterility method validation, plans to revise SOPs and train staff by May 31, 2024, and has third-party supplemental validation ongoing, estimated to finish April 30, 2024. It also said it revised laboratory glassware cleaning procedures for UPLC unknown peaks.",
+      "fda_criticism": "No completed validation report showed the rapid sterility method is specific and suitable while products continued to be distributed, and the firm did not commit to an interim compendial or validated method. No cleaning validation report was provided for the new glassware cleaning procedure.",
+      "fda_requested": "A completed validation report for the rapid sterility test method, and a cleaning validation report for the new laboratory glassware cleaning procedure.",
+      "failure_quote": "Your firm failed to establish and document the accuracy, sensitivity, specificity, and reproducibility of its test methods (21 CFR 211.165(e)).",
+      "criticism_quote": "Therefore, there is no assurance that your rapid sterility test method is able to provide valid results prior to release of each drug product lot."
+    },
+    {
+      "violation_number": 7,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "computer system access controls",
+      "what_failed": "The firm did not adequately control computer systems to ensure only authorized personnel could change master production and control records or other records.",
+      "firm_response": "The firm acknowledged that system access and permissions in its electronic documentation management system previously allowed unauthorized personnel to make changes.",
+      "fda_criticism": "The firm did not provide a completed investigation of whether any data or documents were modified or deleted through unauthorized access.",
+      "fda_requested": "A completed investigation determining whether data or documents were modified or deleted due to unauthorized access.",
+      "failure_quote": "Your firm failed to exercise appropriate controls over computer or related systems to assure that only authorized personnel institute changes in master production and control records, or other records (21 CFR 211.68(b)).",
+      "criticism_quote": "However, you have not provided a completed investigation determining if any data or documents were modified or deleted due to the unauthorized access."
+    }
+  ]
+}

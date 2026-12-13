@@ -1,0 +1,54 @@
+{
+  "slug": "legacy-pharmaceutical-packaging-llc-633735-10032022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5370,
+    "output_tokens": 1171
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "foreign tablet investigations inadequate",
+      "what_failed": "Two documented mix-ups, each with a foreign tablet found in a bottle of repackaged tablets, were investigated without extending the scope to other batches on the same packaging line or in the facility, despite identified equipment design, cleaning and line clearance problems.",
+      "firm_response": "The firm said it would expand its previous investigations and modify its root cause assessment for all investigations.",
+      "fda_criticism": "The response is inadequate because the firm has not yet extended the investigations to other batches.",
+      "fda_requested": "A comprehensive independent evaluation of packaging and labeling operations, an independent assessment of the investigation system with an action plan, a retrospective cleaning effectiveness assessment, and an action plan for product quality and patient safety risks, including complaint review and retain sample testing.",
+      "failure_quote": "you did not extend the investigation to determine whether other batches in the same packaging line or within the same facility may also have been impacted.",
+      "criticism_quote": "However, your response is inadequate because you have yet to extend the investigation to other batches."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "non-contemporaneous documentation not addressed",
+      "what_failed": "The firm identified non-contemporaneous documentation during its investigation but did not address records being filled out for work not performed, such as a filler cleaning checklist.",
+      "firm_response": "The firm said it would modify its root cause assessment for all investigations.",
+      "fda_criticism": "The response does not address why activities were not documented when performed, nor evaluate the reliability and accuracy of all manufacturing documentation.",
+      "fda_requested": "An independent assessment of the overall investigation system with a remediation action plan, plus an independent evaluation of packaging and labeling operations including human interactions with equipment.",
+      "failure_quote": "you failed to address records being filled out for work not performed, such as for the (b)(4) filler cleaning checklist.",
+      "criticism_quote": "In addition, your response does not address why activities were not documented at the time of performance, nor does it evaluate the reliability and accuracy of all manufacturing documentation."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drugs - Insanitary Conditions",
+      "rules_cited": [
+        "21 CFR 211.113(a)",
+        "FD&C Act 501(a)(2)(A)",
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "insanitary filling practices",
+      "what_failed": "An operator was recorded picking tablets up off the floor and putting them directly into the feed hopper during filling. The firm opened an event only after FDA raised it, and the event did not address preventing this practice.",
+      "firm_response": "The firm said it would update procedures so reclaimed material is placed into a pail and inspected before being returned to the line.",
+      "fda_criticism": "The response is inadequate because it did not evaluate product quality impact for the lot, give assurance that floor-contact material will not be reintroduced, extend the investigation to other batches, or include a risk assessment or retrospective review.",
+      "fda_requested": null,
+      "failure_quote": "one of your operators was observed to pick individual tablets up off of the floor and place them directly into the feed hopper.",
+      "criticism_quote": "However, your response is inadequate because you did not evaluate the impact on product quality for the lot where individual tablets were picked up off of the floor"
+    }
+  ]
+}

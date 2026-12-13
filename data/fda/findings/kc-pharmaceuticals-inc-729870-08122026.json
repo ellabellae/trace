@@ -1,0 +1,136 @@
+{
+  "slug": "kc-pharmaceuticals-inc-729870-08122026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 12078,
+    "output_tokens": 3971
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Media Fills",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill failures",
+      "what_failed": "The firm kept manufacturing and releasing aseptically processed sterile products after media fill failures in 2024 and inconclusive results. Media fill investigations were untimely and inadequate, with unsupported root causes and no effective corrective actions.",
+      "firm_response": "Committed to recalling batches made during the period between the failing media fills, improving QU escalation procedures, and engaging an outside consultant to oversee the QU for six months.",
+      "fda_criticism": "The response did not include a retrospective review of all media fills to ensure additional deviations, atypical events, and unexpected results were adequately represented in the media fill programs.",
+      "fda_requested": "Review prior passing media fills for missed deviations and unexpected results, explain actions to evaluate drugs distributed to the U.S., and provide an action plan for product quality and patient safety risks including customer notification and recalls.",
+      "failure_quote": "Your firm continued to manufacture and release sterile drug products manufactured by aseptic processing following media fill failures on June 21, 2024, September 4, 2024, and November 4, 2024",
+      "criticism_quote": "You did not provide a retrospective review of all media fills to ensure additional deviations, atypical events, and unexpected results during commercial manufacturing were adequately represented in your media fill programs."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Poor Practices in the Aseptic Processing Areas",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Operators showed poor practices in ISO 5 areas during commercial operations and media fills, such as inserting their upper torso into the RABS during interventions, breaching the barrier, performing interventions without forceps, and bypassing a component on hard-to-reach interventions.",
+      "firm_response": "Committed to retraining operators on aseptic behaviors, revising procedures, and engaging outside consultants to review practices.",
+      "fda_criticism": "The response did not address how adherence would be ensured going forward, including supervisory and QA oversight. The poor practices were not investigated for impact on distributed sterile products, and the aseptic processing design and manual intervention hazards were not reevaluated.",
+      "fda_requested": "Provide a systematic plan to assure adherence to aseptic practices, cleanroom behavior and procedures, with independent assessment and CAPA, and a comprehensive independent risk assessment of contamination hazards with a remediation plan.",
+      "failure_quote": "Operators inserting their upper torso into the (b)(4) restricted access barrier system ( (b)(4) RABS) during interventions, breaching the ISO 5 barrier.",
+      "criticism_quote": "You do not address how you plan to ensure operators follow appropriate procedures in the future, including supervisory and quality assurance oversight."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Airflow Visualization Studies (AVS) and Process Design",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate airflow smoke studies",
+      "what_failed": "Airflow visualization studies were inadequate: unidirectional airflow could not be evaluated in some, cameras were placed behind operators during interventions, and the smoke source was not always at the HEPA filter face. Worst-case environmental monitoring locations were also not defined through adequate risk assessment.",
+      "firm_response": "Committed to suspend filling until remediation including improved AVS is complete, to improve the smoke study protocol with external consultants, and to re-execute smoke studies in ISO 5, 7 and 8 areas before resuming.",
+      "fda_criticism": "The response did not address how products made with inadequate aseptic design and distributed to the U.S. would be evaluated for sterility assurance, and did not consider line design changes to minimize frequent operator interaction.",
+      "fda_requested": "Perform a critical evaluation of airflow unidirectionality with a qualified consultant under dynamic conditions after remediation, and provide a comprehensive independent risk assessment and remediation plan for aseptic line and cleanroom design.",
+      "failure_quote": "For example, unidirectional airflow could not be evaluated in certain AVS. There were interventions performed in which the camera is placed behind the operator and the impact of the intervention on the airflow cannot be visualized.",
+      "criticism_quote": "You did not address how drug products made with inadequate aseptic processing design and distributed to the U.S. market will be evaluated to ensure their sterility assurance."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate visual inspection",
+      "what_failed": "Post-fill visual inspection of aseptically filled OTC drug products could not identify particulates and defects in each unit, and the firm treated containers as not inspectable when they were not difficult to inspect. AQL testing excluded particulate and foreign matter defects.",
+      "firm_response": "Acknowledged that 100% visual inspection is not performed and that proper procedures or equipment are lacking, and committed to modify the visual inspection program before resuming production.",
+      "fda_criticism": "The firm did not consider a combination of inspection methods to detect the range of visible defects, and did not consider the impact of particulates or foreign matter in products distributed to the U.S.",
+      "fda_requested": "Evaluate customer complaints for overlooked particulates, and use a remediation plan for the visual inspection program incorporating USP <790> and <771>.",
+      "failure_quote": "Your post-fill visual inspection of aseptically filled over-the-counter (OTC) (b)(4) drug products was insufficient to identify particulate matter and defects which may be present in each unit.",
+      "criticism_quote": "you did not consider a combination of (b)(4) inspection methods to ensure detection of the wide array of potential visible product defects."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "unmonitored system alarms",
+      "what_failed": "The firm lacked a formal process for responding to alarms from a redacted system whose output is the main component of each formulation. Alarms occurred from 2024 to 2026 without documented systematic response, and commitments from a January 2025 regulatory meeting were incomplete.",
+      "firm_response": "Committed to creating new procedures for maintenance, operation and alarm response, and to a comprehensive review of alarm histories.",
+      "fda_criticism": "The firm did not provide documentation or details of the alarm review and its potential impact on drug products.",
+      "fda_requested": "Provide a remediation plan for design, control and maintenance of the system with validation report, microbial limits, a monitoring procedure, and a risk assessment of lots in distribution.",
+      "failure_quote": "For example, you lacked a formalized process and procedure for responding to your (b)(4) alarms. Alarms occurred at multiple timepoints from 2024 to 2026 without documented evidence of a systematic or appropriate response.",
+      "criticism_quote": "You did not provide documentation or details on the review of alarms for potential impact to drug products made with (b)(4) from your (b)(4) ."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "no stability-indicating methods",
+      "what_failed": "The firm had not established stability-indicating methods for its OTC drug products. For example, the naphazoline assay validation deferred the stress study to a later report, so specificity was not shown.",
+      "firm_response": "Acknowledged initial forced degradation studies could not be located and committed to repeat them, do a three-year retrospective review of API stability testing, and review prior annual product reviews.",
+      "fda_criticism": "Retrospective review using methods not validated as stability indicating gives insufficient confidence. The firm did not assess the impact of inadequate stability testing and potential degradants in products within expiry.",
+      "fda_requested": "Provide an independent laboratory assessment with remediation plan, and an independent assessment and CAPA plan for the stability program including stability-indicating methods, and commit to notify FDA within 3 days of stability failures.",
+      "failure_quote": "Your firm has not established stability indicating methods for the OTC (b)(4) drug products you distribute to the U.S. market.",
+      "criticism_quote": "Your review of retrospective data using methods that have not been validated as stability indicating provides insufficient confidence in your marketed drug products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "system suitability not performed",
+      "what_failed": "The firm did not adequately perform system suitability testing on laboratory equipment before testing critical samples; for example, TOC and conductivity measurements were routinely done without prior system suitability of the analyzer.",
+      "firm_response": "Acknowledged inadequate procedures and insufficient analyst and supervisor training, and committed to revise procedures and investigate other test methods.",
+      "fda_criticism": "The firm did not provide details of its historical system suitability review, did not address other examples on the Form FDA 483, and did not expand the review to other laboratory systems.",
+      "fda_requested": "Provide an independent assessment of laboratory practices with remediation plan, and a retrospective review of system suitability results including risk assessments and remediation plans.",
+      "failure_quote": "For example, your firm routinely performed total organic carbon (TOC) and conductivity measurements without prior system suitability of the analyzer.",
+      "criticism_quote": "You did not provide details of your review of historical system suitability results that concluded there were no adverse trends for drug products on the market within expiry."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": "Complaint Handling",
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "inadequate complaint handling",
+      "what_failed": "The complaint procedure was inadequate. Severity and adverse event determination caused delayed and incomplete investigations, investigations were prioritized by client rather than severity, and they were not timely.",
+      "firm_response": "Committed to revising the procedure and reviewing past complaints to ensure serious events are properly investigated.",
+      "fda_criticism": "The firm did not provide the status of open complaint investigations or whether more complaints had been received since the inspection closed.",
+      "fda_requested": "Provide a comprehensive independent review of the complaint system including a retrospective three-year review, and the status of open investigations and new complaints.",
+      "failure_quote": "Your approach to determining severity and adverse events resulted in delayed and incomplete investigations.",
+      "criticism_quote": "You did not provide the status of open complaint investigations or whether additional complaints have been received since the close of the inspection."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": "Stability Program",
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "stability program not followed",
+      "what_failed": "The QU did not ensure stability testing followed program procedures; stability time points and tests were missed, or incorrect tests were performed on batches in the program.",
+      "firm_response": "Acknowledged lack of QU oversight of the stability program and committed to an impact assessment with external consultants and a revised stability procedure.",
+      "fda_criticism": "The firm did not detail how the impact of incomplete stability testing would be assessed for batches distributed to the U.S.",
+      "fda_requested": "Provide an independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed containers, an ongoing annual batch program, and defined attributes per timepoint.",
+      "failure_quote": "Your firm missed stability time points, missed stability tests, or performed incorrect tests on batches placed into your stability program.",
+      "criticism_quote": "You did not provide details on how the impact of incomplete stability testing will be assessed for product batches that have been distributed to the US. market."
+    }
+  ]
+}

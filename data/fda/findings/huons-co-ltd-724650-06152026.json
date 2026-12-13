@@ -1,0 +1,136 @@
+{
+  "slug": "huons-co-ltd-724650-06152026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10123,
+    "output_tokens": 3621
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "data integrity, discarded plates",
+      "what_failed": "Testing worksheets for studies on a compounding tank and transfer line were only partly provided. A team leader had staff discard bioburden plates with significant growth and manipulate camera timestamps to backdate records. An endotoxin failure was never documented or investigated.",
+      "firm_response": "Said personnel involved in data manipulation are no longer employed, set up a data integrity team, and engaged an independent third-party consultant to audit. It later declined to provide the third-party assessment reports, calling them an internal audit.",
+      "fda_criticism": "Response lacked a CAPA plan with sufficient actions to implement management oversight and assure data integrity. FDA rejected the 'internal audit' label for the assessment, saying it is part of the investigation and subject to FDA review.",
+      "fda_requested": "Comprehensive investigation of data inaccuracies, risk assessment of the effects on drug quality, and a global CAPA and management strategy. This includes third-party oversight of the microbiology lab and annual consultant audits.",
+      "failure_quote": "However, your team leader had instructed staff to discard the bioburden plates with significant growth and had manipulated camera timestamps to create backdated documentation.",
+      "criticism_quote": "Your response is inadequate because it does not provide a corrective action and preventive action (CAPA) plan with sufficient actions to systemically implement management oversight and assure data integrity."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "uncontrolled blank forms",
+      "what_failed": "Investigators found 1,897 blank uncontrolled CGMP-related forms in the microbiology laboratories.",
+      "firm_response": "Said personnel involved in data manipulation are no longer employed, set up a data integrity team, and engaged a third-party consultant.",
+      "fda_criticism": "Response lacked a CAPA plan with sufficient actions to implement management oversight and assure data integrity.",
+      "fda_requested": "Comprehensive investigation of data inaccuracies and a global CAPA plan to ensure reliability and completeness of all data.",
+      "failure_quote": "During the walkthrough of your microbiology laboratories, we found 1,897 blank uncontrolled CGMP-related forms.",
+      "criticism_quote": "Your response is inadequate because it does not provide a corrective action and preventive action (CAPA) plan with sufficient actions to systemically implement management oversight and assure data integrity."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "falsified logbook pages",
+      "what_failed": "Completed logbook pages were cut out with a knife and replaced with fabricated pages made to look original. The microbiology team leader had an analyst backdate and omit bioburden testing information.",
+      "firm_response": "Said personnel involved in data manipulation are no longer employed, set up a data integrity team, and engaged a third-party consultant.",
+      "fda_criticism": "Response lacked a CAPA plan with sufficient actions to implement management oversight and assure data integrity.",
+      "fda_requested": "Interviews of current and former employees, a retrospective evaluation of data integrity deficiencies, and an assessment of whether responsible individuals can still influence CGMP data.",
+      "failure_quote": "Pages were removed from your logbook and replaced with newly fabricated pages.",
+      "criticism_quote": "Your response is inadequate because it does not provide a corrective action and preventive action (CAPA) plan with sufficient actions to systemically implement management oversight and assure data integrity."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS result invalidated improperly",
+      "what_failed": "A batch failed initial testing for unknown impurities. The firm tested a contaminated-glassware hypothesis using glassware marked for disposal, got a passing result, and used it to invalidate the original failing result.",
+      "firm_response": "Said it is conducting a retrospective assessment of all OOS investigations for US products on the market, with no specific completion timeline.",
+      "fda_criticism": "Response did not address the need for improved quality unit oversight of investigations or give a timeline. Data integrity issues compromise the quality unit's ability to evaluate lab data and OOS investigations.",
+      "fda_requested": "Independent retrospective review of all invalidated OOS results for US products over the last three years, plus an assessment and remediation plan to give the quality unit authority and resources.",
+      "failure_quote": "Your firm still used the passing hypothesis test results as justification to invalidate the original test result.",
+      "criticism_quote": "Your response is also inadequate because it fails to sufficiently address the need for improved quality unit (QU) oversight of investigations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "endotoxin OOS not investigated",
+      "what_failed": "Other out-of-specification results were not adequately investigated, including the endotoxin failure from the compounding tank and transfer line study.",
+      "firm_response": "Said it is conducting a retrospective assessment of all OOS investigations for US products on the market, with no specific completion timeline.",
+      "fda_criticism": "Response did not address the need for improved quality unit oversight of investigations. Data integrity issues compromise the quality unit's ability to evaluate OOS investigations.",
+      "fda_requested": "Independent retrospective review of invalidated OOS results for the last three years, and a remediation plan giving the quality unit authority and resources.",
+      "failure_quote": "You also failed to adequately investigate other out-of-specification results, including the endotoxin failure discussed under the first violation in this warning letter.",
+      "criticism_quote": "In addition, the data integrity issues at your firm significantly compromise your QU’s ability to perform its obligation to assess laboratory data and evaluate OOS investigations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "unidirectional airflow not demonstrated",
+      "what_failed": "Smoke studies showed a lack of unidirectional airflow in the ISO 5 aseptic area, with turbulent airflow at critical areas of an ampoule filling line, including during interventions.",
+      "firm_response": "Committed to repeating smoke studies with third-party oversight and gave historical environmental and sterility data to argue low risk.",
+      "fda_criticism": "No timeline for fixing basic line deficiencies or providing suitable smoke studies, and no indication of considering significant design changes. The historical data is unreliable given the operational deficiencies and data integrity problems.",
+      "fda_requested": "Independent contamination hazard risk assessment, a remediation plan with timelines, and dynamic smoke studies with video after remediation.",
+      "failure_quote": "Smoke studies demonstrated a lack of unidirectional airflow in your ISO 5 aseptic processing operation.",
+      "criticism_quote": "Your response is inadequate as you do not provide a timeline for addressing basic line deficiencies or providing suitable smoke studies."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic interventions",
+      "what_failed": "During interventions on a RABS line, the operator's head and upper body were fully inside the Grade A area and blocked first air over critical operations. A redacted item on the RABS line also disturbed airflow.",
+      "firm_response": "Committed to repeating smoke studies with third-party oversight and cited historical environmental and sterility data as showing low risk.",
+      "fda_criticism": "The low-risk justification is inadequate given the operational deficiencies and data integrity issues. The response did not say whether significant design changes would be considered.",
+      "fda_requested": "Plan for appropriate aseptic practices and cleanroom behavior with supervisory oversight, a retrospective review of aseptic technique effects, and a remediated media fill program summary.",
+      "failure_quote": "Specifically, the operator’s head and upper body were fully inside the Grade A area and blocked first air over critical areas of operation.",
+      "criticism_quote": "This justification is inadequate given the operational deficiencies noted in the inspection as well as data integrity issues that raise concerns about the reliability of all microbiological data at your firm."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "glove monitoring procedures inadequate",
+      "what_failed": "Procedures required sampling only one redacted glove on an ampoule filling line at the end of batch filling. They did not ensure all gloves are tested or specify when.",
+      "firm_response": "Classified the contamination risk from the gloves as low and cited environmental monitoring data as evidence of robust contamination prevention.",
+      "fda_criticism": "The low-risk rationale is inadequate because contamination does not require direct product contact. The environmental monitoring data is questionable due to microbiology lab data integrity issues.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment, and an independent comprehensive review of the environmental monitoring program.",
+      "failure_quote": "Your procedures required sampling from (b)(4) glove on ampoule filling line (b)(4) at the conclusion of batch filling.",
+      "criticism_quote": "Your rationale for this is inadequate, as the product does not need to come into direct contact with the gloves for contamination to occur."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "glove cleaning procedures lacking",
+      "what_failed": "Procedures lacked sufficient instructions on cleaning the gloves, including adequate sporicidal disinfection frequency.",
+      "firm_response": "Responded on cleaning and disinfection deficiencies and rated the contamination risk from the gloves as low.",
+      "fda_criticism": "Response lacks completion timelines for critical assessments and corrective actions, and does not address more frequent or ad-hoc disinfection of gloves during production.",
+      "fda_requested": "CAPA plan for routine management oversight of facilities and equipment, including preventive maintenance, and an independent review of the environmental monitoring program.",
+      "failure_quote": "In addition, your firm lacked sufficient procedures on how to clean (b)(4) gloves, including but not limited to, provisions for adequate sporicidal disinfection frequency.",
+      "criticism_quote": "Your firm’s response to cleaning and disinfection deficiencies is inadequate because it lacks specific completion timelines for critical assessments and corrective actions."
+    }
+  ]
+}

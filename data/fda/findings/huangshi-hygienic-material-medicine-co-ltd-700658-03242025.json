@@ -1,0 +1,39 @@
+{
+  "slug": "huangshi-hygienic-material-medicine-co-ltd-700658-03242025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4970,
+    "output_tokens": 1032
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "release testing not performed",
+      "what_failed": "Identity and strength testing of each active ingredient was not performed before release for a redacted number of batches made for the U.S. market.",
+      "firm_response": "The firm said export products use the same process and formulation as domestic products, so export quality standards follow domestic ones, which do not require identity or quantity testing. It said it will revise its internal standards and procedures to include identity or quantity of active ingredients.",
+      "fda_criticism": "The response is inadequate: both identity and quantity testing are required before release. The firm did not assess the risk of products released to the U.S. without adequate testing, and did not discuss validating or verifying its test methods.",
+      "fda_requested": "List of chemical and microbial specifications and test methods used before batch disposition; action plan and timelines for full chemical and microbiological testing of retain samples of all in-expiry batches distributed to the U.S.; summary of retain sample results, with corrective actions such as customer notification and recall if substandard.",
+      "failure_quote": "Your facility management stated to our investigator that testing for identity and strength of each active ingredient prior to release had not been performed for approximately (b)(4) batches manufactured for the U.S. market.",
+      "criticism_quote": "You fail to assess the risk of drugs products that were released to the U.S. market without adequate testing."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.137(a)",
+        "21 CFR 211.166"
+      ],
+      "failure_type": "unsupported expiration dating",
+      "what_failed": "The firm had no adequate stability program and lacked chemical and microbial data supporting expiry of its OTC products. U.S. expiry dates were based on stability testing of domestic (China) products, whose formulations and components differed from the U.S. products.",
+      "firm_response": "The firm said it contacted distributors of U.S.-marketed products to request samples of each product for stability testing.",
+      "fda_criticism": "The response is inadequate: it gave insufficient information on batches, formulation, analytical method and testing interval for the remaining expiry period. Products without appropriate stability studies lack scientific evidence that they will meet specifications through labeled expiry.",
+      "fda_requested": "A comprehensive assessment and CAPA plan for the stability program, including stability-indicating methods, stability studies in the marketed container-closure system, an ongoing program, reserve sample procedures, and defined attributes per timepoint; procedures; interim measures for products on the U.S. market; and an independent assessment of chemical and microbiological test methods, with a verification or validation plan if needed.",
+      "failure_quote": "You assigned U.S. marketed product expiration dates based on your domestic (China) product stability testing. However, the formulations and components for products intended for the U.S. market differed from your domestic product formulations.",
+      "criticism_quote": "For products without appropriate stability studies, you lack sufficient scientific evidence to support that the drug products will meet established specifications and retain their quality attributes throughout their labeled expiry."
+    }
+  ]
+}

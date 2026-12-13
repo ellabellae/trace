@@ -1,0 +1,193 @@
+{
+  "slug": "mentha-allied-products-private-ltd-700242-04162025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7769,
+    "output_tokens": 4183
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Facility Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "facility sanitation and repair",
+      "what_failed": "Washroom was heavily soiled with no soap, gowning room had dirty lockers, garments and shoes, and visibly soiled cloth gloves that contact API were kept in a desk drawer for operator use.",
+      "firm_response": "Firm reported the gloves are cleaned after use, but had no documentation of the cleaning.",
+      "fda_criticism": "Facility must be kept in good repair and sanitary to avoid product contamination; firm's response lacked supporting documentation and evidence of corrective actions.",
+      "fda_requested": "CAPA plan for routine management oversight of facilities and equipment, and an independent retrospective assessment of cleaning effectiveness.",
+      "failure_quote": "The washroom used by operators was observed to be heavily soiled, and soap for handwashing was not available.",
+      "criticism_quote": "It is essential that your facility is in a good state of repair and sanitary conditions are maintained to avoid product contamination."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Equipment Cleaning and Maintenance",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment cleanliness",
+      "what_failed": "Equipment labeled as cleaned was found with residual product, a fraying rope, significant residue, stored on a dirty surface during manufacture, and units were unclean without cleaning records.",
+      "firm_response": null,
+      "fda_criticism": "Inadequately cleaned and maintained equipment can lead to cross-contamination that could compromise API quality and safety.",
+      "fda_requested": "CAPA plan for oversight of facilities and equipment, and an independent retrospective assessment of cleaning effectiveness covering all equipment.",
+      "failure_quote": "A (b)(4) was labeled as clean and ready to be used; however, it was observed with residual product and a fraying rope inside the (b)(4) .",
+      "criticism_quote": "Inadequately cleaned and maintained manufacturing equipment can lead to potential cross-contamination that could compromise your API’s quality and safety."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Equipment Cleaning and Maintenance",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation inadequate",
+      "what_failed": "Cleaning validation lacked process details, microbial residue sampling was from unspecified 'different places' without rationale, and cleaning was not documented in batch or cleaning records.",
+      "firm_response": null,
+      "fda_criticism": "Inadequately cleaned equipment can lead to cross-contamination that could compromise API quality and safety.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness, including residue identity and inadequacies of cleaning procedures.",
+      "failure_quote": "your cleaning validation lacked details of the cleaning process (e.g., use of solvent or detergent, and description of critical cleaning steps).",
+      "criticism_quote": "Inadequately cleaned and maintained manufacturing equipment can lead to potential cross-contamination that could compromise your API’s quality and safety."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Documentation Practices",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "poor documentation practices",
+      "what_failed": "Torn batch records and chromatogram, uncontrolled and partially completed labeling and clearance forms in an unlocked drawer were found.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit failed to implement adequate controls to ensure data integrity.",
+      "fda_requested": "Assessment and remediation plan for the quality unit, investigation of data inaccuracies, risk assessment, and global CAPA plan.",
+      "failure_quote": "torn batch records, a torn testing chromatogram found in the manufacturing area uncontrolled labeling and clearance forms in the packaging area, and a partially completed labeling and clearance form in an unlocked desk drawer.",
+      "criticism_quote": "Your quality unit (QU) failed to implement adequate controls to ensure the integrity of data generated at your facility."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Documentation Practices",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "non-contemporaneous batch records",
+      "what_failed": "Batch records were initiated after the initial crude stage was completed, and operators backfilled data from uncontrolled sheets that were not retained.",
+      "firm_response": null,
+      "fda_criticism": "CGMP activities must be documented at the time of performance; non-contemporaneous entries raise concerns about validity and integrity of records.",
+      "fda_requested": "Investigation into extent of data inaccuracies and a global CAPA plan ensuring reliability of all data.",
+      "failure_quote": "Your operators’ practice was to backfill data that had previously been recorded on uncontrolled sheets for this initial API processing stage.",
+      "criticism_quote": "Non-contemporaneous documentation on manufacturing records raises concerns about the validity and integrity of your firm’s documentation practices and records."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Electronic Data Controls",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "computerized data backup failure",
+      "what_failed": "Chromatographic data was archived to a second hard drive on the same computer instead of a cloud server as the procedure required; the drive was corrupted, possibly affecting February to September 2024 data.",
+      "firm_response": "Provided a document stating the hard drive was sent to an external contractor for data recovery.",
+      "fda_criticism": "Firm did not thoroughly investigate, did not identify the affected data or evaluate impact on product quality; the quality system does not ensure data accuracy and integrity.",
+      "fda_requested": "Investigation into extent of data inaccuracies, risk assessment of affected drugs, and global CAPA plan.",
+      "failure_quote": "data from the Agilent OpenLab Chromatographic Data System (CDS) was instead being archived (b)(4) to a second hard drive on the same computer.",
+      "criticism_quote": "you did not conduct a thorough investigation into this incident. Additionally, you failed to identify the specific data that may have been affected, including an evaluation of the potential impact on product quality."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming material identity testing",
+      "what_failed": "No identity test was performed on each lot of primary raw material before use; firm relied on supplier COAs without qualifying suppliers.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence that raw materials conform to specifications before release.",
+      "fda_requested": "Comprehensive review of the material system, confirming supplier qualification, expiry/retest dates, and adequacy of incoming material controls.",
+      "failure_quote": "You failed to conduct an identity test on each lot of raw material used in the manufacture of your API.",
+      "criticism_quote": "Without adequate testing, there is no scientific evidence to assure that your raw materials conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification missing",
+      "what_failed": "Suppliers of primary raw material were not qualified despite the vendor qualification procedure requiring it, and COA reliability was not established.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no scientific evidence that raw materials conform to specifications.",
+      "fda_requested": "Review of whether all raw material suppliers are qualified.",
+      "failure_quote": "You did not qualify your suppliers of primary raw material and failed to establish the reliability of each of your suppliers’ COA for raw material specifications and characteristics.",
+      "criticism_quote": "Without adequate testing, there is no scientific evidence to assure that your raw materials conform to appropriate specifications before release."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Inadequate Testing of (b)(4) API",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)",
+        "FD&C Act 501(b)"
+      ],
+      "failure_type": "incomplete USP monograph testing",
+      "what_failed": "API was not tested for certain USP monograph tests, which were absent from the specification, yet lots were distributed to the U.S.",
+      "firm_response": null,
+      "fda_criticism": "Lots were distributed without assurance they meet current USP standards, possibly rendering the API adulterated.",
+      "fda_requested": "Assessment of laboratory practices and a list of test methods and specifications used for lot disposition.",
+      "failure_quote": "As a result, you distributed lots of (b)(4) API to the U.S. market without assurance that they meet the current USP standards.",
+      "criticism_quote": "As a result, you distributed lots of (b)(4) API to the U.S. market without assurance that they meet the current USP standards."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Inadequate Method Verification",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analytical method verification inadequate",
+      "what_failed": "Assay method verification protocol had no precision acceptance limit and used a single determination of each test.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Comprehensive assessment of laboratory practices, methods and documentation with a remediation plan.",
+      "failure_quote": "Your protocol did not include an acceptance limit for the verification of the precision (percent relative standard deviation).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": "Inadequate Stability Method Validation",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "stability method not validated",
+      "what_failed": "No forced degradation studies were done to show the stability testing method is stability-indicating.",
+      "firm_response": null,
+      "fda_criticism": "The method was not shown to be suitable for its intended use.",
+      "fda_requested": "Assessment and CAPA plan for the stability program, including stability-indicating methods.",
+      "failure_quote": "you did not perform forced degradation studies to demonstrate that the method is stability-indicating.",
+      "criticism_quote": "You failed to ensure that the analytical method used for stability testing of (b)(4) USP (b)(4) API is suitable for its intended use."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": "Inadequate Process Validation",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation inadequate",
+      "what_failed": "Process validation lacked rationale for excluding the smallest batch size, a sampling plan per stage, raw material testing requirements, and evaluation of critical process parameters.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate process validation the firm lacks assurance it can reproducibly deliver products meeting specifications.",
+      "fda_requested": "Validation protocols and reports, status of process performance qualification, and program for ongoing state of control.",
+      "failure_quote": "your process validation lacked a scientific rationale for not including the smallest batch size your firm manufactures, a defined sampling plan for each stage, and testing requirements for raw materials used.",
+      "criticism_quote": "Without adequate process validation, your firm lacks basic assurance that you can reproducibly deliver products that meet specifications."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": "Equipment Qualification",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment qualification lacking",
+      "what_failed": "Major equipment lacked qualification, and a qualification for one redacted device omitted testing of metal response, sensitivity, rejection mechanisms and operating conditions; another lacked a comprehensive range of operating parameters.",
+      "firm_response": null,
+      "fda_criticism": "Adequate and complete equipment qualification is critical to ensure process performance.",
+      "fda_requested": "Critical equipment qualification protocols and reports.",
+      "failure_quote": "You lacked qualification for major equipment, such as the (b)(4) tank, (b)(4) machine, and (b)(4) .",
+      "criticism_quote": "Adequate and complete equipment qualification is also critical to ensure process performance."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "macsen-drugs-698202-03052025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 4475,
+    "output_tokens": 1010
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "fire-damaged API lots released",
+      "what_failed": "After a significant fire in December 2022 exposed finished API lots to improper storage conditions, the quality unit released lots identified as impacted by the fire for distribution to the U.S. market.",
+      "firm_response": "Proposed updating its incident and deviation procedure, and recreated worst-case conditions for finished drugs stored in the affected block, concluding there was no product impact.",
+      "fda_criticism": "The response tries to justify that drugs exposed to improper conditions are acceptable. Drugs exposed to extreme temperatures and smoke are adulterated and unsuitable for U.S. distribution. The firm also did not commit to a market action on lots its own report called impacted and degraded.",
+      "fda_requested": "A comprehensive assessment and remediation plan so the quality unit has authority and resources, including revised procedures for unexpected events, quality unit oversight, final lot review before disposition, and investigation oversight. Also an action plan for all fire-impacted API lots in U.S. distribution, including customer notifications and recalls.",
+      "failure_quote": "Although these lots were impacted by the fire, your quality unit (QU) released (b)(4) lots of (b)(4) API and (b)(4) lot of (b)(4) API for distribution to the U.S. market.",
+      "criticism_quote": "Drugs that have been subjected to improper storage conditions, including extremes in temperatures and smoke, are considered adulterated and are not suitable for distribution in the U.S. supply chain."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "stability chamber power failures",
+      "what_failed": "The firm did not demonstrate that API quality attributes stay acceptable through the labeled expiry period. Stability chambers had numerous power failures lasting up to 40 hours over two years, and the firm had no data loggers to record actual conditions during outages.",
+      "firm_response": "Acknowledged the stability program is inadequate, committed to update its stability procedure on power failures, and to study temperature and humidity trends when powered off as part of equipment qualification.",
+      "fda_criticism": "The firm did not provide its study protocol or a risk assessment regarding electrical connection, power supply, power surge and voltage disruption.",
+      "fda_requested": "A comprehensive, independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure system, an ongoing program adding representative batches yearly, defined attributes tested at each timepoint, and all related procedures.",
+      "failure_quote": "You experienced numerous power failures in your stability chambers over the past two years. These failures extended for up to 40 hours.",
+      "criticism_quote": "You do not provide your study protocol or risk assessment “regarding electrical connection, power supply, power surge & voltage disruption.”"
+    }
+  ]
+}

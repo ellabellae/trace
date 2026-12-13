@@ -1,0 +1,104 @@
+{
+  "slug": "darmerica-llc-716152-12082025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 11846,
+    "output_tokens": 2509
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "A. Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier qualification inadequate",
+      "what_failed": "The firm qualified and requalified an API supplier despite inconsistent vendor survey answers about inspection history, and without any investigation of the discrepancy.",
+      "firm_response": "Said its failure to verify the supplier's survey responses is not a failure to qualify all other manufacturers under its SOP.",
+      "fda_criticism": "The firm qualified a supplier that gave inconsistent inspection history answers and imported and distributed its drugs despite apparent non-compliance with the quality agreement.",
+      "fda_requested": "Supplier qualification procedures, a list of manufacturers evaluated in the past three years, a CAPA summary to remediate the vendor qualification program, and evaluation of all manufacturers for reliability.",
+      "failure_quote": "There is no indication that your firm investigated this discrepancy prior to requalifying (b)(4) .",
+      "criticism_quote": "However, your firm qualified a supplier that gave inconsistent responses about its inspectional history and was not equipped to provide stability data for its products as required by your quality agreement."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "A. Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier stability data lacking",
+      "what_failed": "The quality agreement required ongoing stability data, but FDA found the supplier had no stability chambers, samples or data. The firm requalified the supplier anyway.",
+      "firm_response": null,
+      "fda_criticism": "The firm imported and distributed drugs from a supplier that apparently failed the quality agreement terms. Requalifying it without stability data would be another failure of the supplier evaluation system.",
+      "fda_requested": "Supplier qualification procedures, a CAPA summary for the vendor qualification program, and evaluation of all manufacturers for reliability.",
+      "failure_quote": "FDA investigators observed that there were no stability chambers nor stability and reserve samples available.",
+      "criticism_quote": "Your firm then imported and distributed drugs from that supplier despite its apparent failure to comply with the terms of your quality agreement."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "A. Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "complaint investigation not extended",
+      "what_failed": "After two complaints of black chunks in an API lot, the firm returned its remaining stock to the manufacturer but did not contact the other customers who received the lot or investigate further.",
+      "firm_response": "Said the particles were shedding from the manufacturing process, that the supplier called them technically unavoidable and suggested manual removal, and that other customers had no issue.",
+      "fda_criticism": "The claim that other customers had no issue cannot be confirmed because they were not contacted. The supplier's manual-removal proposal shows a lack of CGMP understanding, and the firm accepted it.",
+      "fda_requested": "A comprehensive assessment of the complaint system, including complaints where drugs were returned to the manufacturer and whether customers were contacted. Also a remediation plan for investigations, scope, root cause and CAPA.",
+      "failure_quote": "your QU failed to extend product quality complaint investigations to other lots of APIs potentially associated with the root cause, failure, or deviation.",
+      "criticism_quote": "Your response states that “[a]ll other customers who bought the same product did not have any issue with the product,” but this cannot be confirmed if your firm did not contact those customers to investigate the matter."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "A. Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "supplier recall procedure unclear",
+      "what_failed": "The recall procedure did not clarify how to handle supplier recalls. The firm had no documented evidence that it told downstream customers about a supplier's voluntary recall or violative inspection.",
+      "firm_response": "Submitted an updated recall procedure requiring future client contact to be documented. The quality manager said clients were contacted by phone.",
+      "fda_criticism": "There is no documented evidence that the numerous customers who received the supplier's drugs were contacted.",
+      "fda_requested": "A comprehensive assessment of the complaint system and a notification to customers who received adulterated drugs, with a copy provided.",
+      "failure_quote": "there is no documented evidence that you informed your downstream customers of (b)(4) voluntary recall of drugs from the U.S. market or of the firm’s violative inspection.",
+      "criticism_quote": "there is no documented evidence that you contacted the numerous customers that received drugs manufactured by (b)(4) ."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "A. Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "API released before testing",
+      "what_failed": "An API lot was distributed before the firm's quality unit released it and before the third-party lab's certificate of analysis was reviewed and authorized.",
+      "firm_response": "Said the lot was released and distributed before the lab tests were completed because of patients' need for the medication.",
+      "fda_criticism": "Without adequate testing, the firm cannot show incoming materials meet specifications. A manufacturer must sample, test and examine incoming materials before release.",
+      "fda_requested": "A complete and final review of each lot before the QU disposition decision, plus an assessment and remediation plan for QU authority and oversight.",
+      "failure_quote": "your firm released APIs for distribution prior to your QU completing its review.",
+      "criticism_quote": "This response is inadequate because without adequate testing, you cannot demonstrate that incoming materials conform to appropriate specifications prior to use in the manufacture of your drugs."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Destruction of Incoming Labels",
+      "rules_cited": [],
+      "failure_type": "incoming labels destroyed",
+      "what_failed": "The firm destroyed original manufacturer labels during API receipt.",
+      "firm_response": null,
+      "fda_criticism": "The practice may obscure supply chain information needed during CGMP investigations, complaints or other matters.",
+      "fda_requested": null,
+      "failure_quote": "Our investigators observed your firm destroying original labels during API receipt.",
+      "criticism_quote": "FDA is concerned that this practice may obscure supply chain information that may be necessary during CGMP investigations, complaints, or other matters."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Use of Pre-shipment Samples",
+      "rules_cited": [],
+      "failure_type": "pre-shipment sample testing",
+      "what_failed": "The firm relied on test results from samples sent directly from the API manufacturer to its third-party lab, including a sample received days before the API arrived at the firm.",
+      "firm_response": null,
+      "fda_criticism": "Samples for identity and other quality testing should be taken at the firm's facility from containers after receipt, so they are representative and reflect transport conditions.",
+      "fda_requested": null,
+      "failure_quote": "your firm was inappropriately relying on results of quality testing of pre-shipment samples that were shipped directly from the API manufacturer to your third-party laboratory for analysis.",
+      "criticism_quote": "Samples used for the sake of identity testing and evaluation of other quality attributes are to be taken at your facility from containers after receipt from the API manufacturer to ensure they are representative of the API in question"
+    }
+  ]
+}

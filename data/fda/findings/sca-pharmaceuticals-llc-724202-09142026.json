@@ -1,0 +1,134 @@
+{
+  "slug": "sca-pharmaceuticals-llc-724202-09142026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8012,
+    "output_tokens": 2767
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "ISO 5 certification lacking",
+      "what_failed": "The facility lacked routine, rigorous certification of ISO 5 areas, including airflow visualization studies under dynamic conditions.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your facility lacked routine and rigorous certification of the ISO 5 areas, including airflow visualization studies performed under dynamic conditions.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate contamination investigation",
+      "what_failed": "After microbial contamination was recovered in the ISO 5 aseptic area, the firm did not adequately evaluate product or take appropriate corrective action.",
+      "firm_response": "Firm's investigations and response concluded contamination was most likely due to inadequate material sanitization while calling its sanitization process robust.",
+      "fda_criticism": "The firm did not show the probable root cause had no impact on released portions of the batch, did not show released materials were free of contamination or the same sanitization deficiencies, and initiated no CAPA to improve sanitization.",
+      "fda_requested": null,
+      "failure_quote": "Your firm did not perform adequate product evaluation and take appropriate corrective action after microbial contamination was recovered within the ISO 5 aseptic processing area.",
+      "criticism_quote": "You did not demonstrate that the probable root cause of inadequate material sanitization had no impact on the released portions of the batch associated with microbial excursions in the ISO 5 classified areas during production."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "foreign material in syringes",
+      "what_failed": "Component control did not prevent contamination of product contact surfaces; foreign material was present between the stopper ribs of syringes.",
+      "firm_response": "The firm said units with this defect are rejected, but did not commit to revising the minor defect classification.",
+      "fda_criticism": "The minor-defect rate limit is inappropriate for investigating, trending and correcting this risk; the firm did not show the foreign material stays in non-product-contact areas, and filling can press particles such as cardboard against the inner syringe wall.",
+      "fda_requested": null,
+      "failure_quote": "Your component control is not adequately designed or maintained to prevent contamination of product contact surfaces due to the presence of foreign (unusual) material between the stopper ribs of syringes.",
+      "criticism_quote": "You did not provide adequate documentation to demonstrate that foreign materials are contained within the ribs of the syringe stoppers in non-product-contact area and will not pose contamination risks to the drug product."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "poor aseptic technique",
+      "what_failed": "Compounding technicians disrupted unidirectional airflow by moving quickly, leaning into the hood, blocking first air, working on the hood deck and resting arms on the work surface.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your compounding technicians and aseptic assistants employ poor practices which introduce risk of microbial contamination into the ISO 5 classified critical areas during production of drugs intended to be sterile.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate material disinfection",
+      "what_failed": "Aseptic assistants moved quickly near critical areas and disinfected IV bag ports insufficiently, spraying too quickly or from a distance or missing both sides, after touching ports with gloved hands.",
+      "firm_response": "The firm indicated its material sanitization process is robust, yet concluded contamination was likely due to inadequate sanitization.",
+      "fda_criticism": "The firm did not show that released portions did not share the sanitization deficiencies of the rejected portion and started no CAPA to improve the process.",
+      "fda_requested": null,
+      "failure_quote": "Used disinfectant in a manner insufficient to achieve adequate levels of disinfection of materials, such as the IV bag ports, during transfer into the ISO 5 classified critical areas",
+      "criticism_quote": "You did not demonstrate that the material sanitization process for the released portions of the batches did not include the same deficiencies as the material sanitization for the rejected portion of the batch."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "unrepresentative environmental monitoring",
+      "what_failed": "The active air sampler was placed far right of the hood rather than near where aseptic operations occur, and technicians quickly touched fingertips to plates instead of rolling them during personnel monitoring.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "Your environmental monitoring program lacks adequate routine environmental monitoring that captures data representative of aseptic production conditions.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Adulterated Drug Products (insanitary conditions)",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "deficient airflow visualization studies",
+      "what_failed": "Smoke studies did not show air sweeping over and away from critical areas, and the latest study did not show effects of the maximum number of personnel permitted in the cleanroom.",
+      "firm_response": "The firm said it performed studies in all of its hoods and concluded the hoods are identical and functionally equivalent.",
+      "fda_criticism": "The firm did not clearly show studies were done in all hoods, and equivalence ignores HEPA filter performance variation and hood placement relative to doors and return vents.",
+      "fda_requested": null,
+      "failure_quote": "Your firm failed to perform adequate airflow visualization studies under dynamic conditions to demonstrate unidirectional airflow within the ISO 5 area.",
+      "criticism_quote": "while you concluded that the hoods are identical and therefore functionally equivalent, this approach does not account for potential variations in the HEPA filter performance"
+    },
+    {
+      "violation_number": null,
+      "section_heading": "CGMP violations (501(a)(2)(B))",
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "production videos not retained",
+      "what_failed": "The firm did not retain production video recordings used in investigations; for an excursion investigation it kept only still images, and videos are overwritten after a redacted period.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "your firm does not maintain the production video recordings which are used to determine root causes and corrective actions during investigations.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Corrective Actions",
+      "rules_cited": [],
+      "failure_type": "inadequate visual inspection system",
+      "what_failed": "Particulate defects were classified as major and investigated only above a redacted major defect threshold, so most lots with particles were not investigated.",
+      "firm_response": null,
+      "fda_criticism": "Extrinsic particulates should be critical and intrinsic ones evaluated by size and route; the firm has no adequate system to identify and investigate contaminating particles.",
+      "fda_requested": null,
+      "failure_quote": "your visual inspection system is inadequate because you classify particulate defects as major and therefore only characterize and investigate the observed particles when the defect rate is above the major defect threshold",
+      "criticism_quote": "Therefore, you do not have an adequate system in place to ensure that you identify and appropriately investigate contaminating particles."
+    }
+  ]
+}

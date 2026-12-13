@@ -1,0 +1,114 @@
+{
+  "slug": "bi-coastal-pharma-international-628196-06302022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7338,
+    "output_tokens": 2680
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.198(a)",
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaint not investigated",
+      "what_failed": "After FDA forwarded an adverse reaction complaint about a distributed drug, the firm started no investigation of manufacturing and packaging, did not seek samples or more information from the complainant, and relied only on a review of certificates of analysis.",
+      "firm_response": "Firm said in 2020 that it reviewed all certificates of analysis from its CMO and results were consistent with prior batches. In its inspection response it said it will revise its complaint handling process.",
+      "fda_criticism": "Response did not provide evidence of an investigation into the complaint's product quality impact, including the two batches made since 2018, and lacked a systemic evaluation of complaint investigations. The firm remains responsible for oversight of its CMO even though the CMO is out of business.",
+      "fda_requested": "Independent assessment of the investigation system with an action plan; retrospective review of all records that may constitute complaints for U.S. products; evaluation of processes to ensure CGMP responsibilities are carried out if a CMO closes.",
+      "failure_quote": "During this inspection we observed there was no investigation initiated to evaluate the manufacturing and packaging of Chlordiazepoxide HCl and Clidinium Br in accordance with your established procedure.",
+      "criticism_quote": "You failed to provide evidence of your investigation into the product quality impact of this complaint, including the two batches of Chlordiazepoxide HCl and Clidinium Br, 5 mg/2.5 mg manufactured since 2018."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "inadequate CMO quality oversight",
+      "what_failed": "The firm released a Hydroquinone cream batch from its CMO and distributed it without adequate stability data for the batch and formulation.",
+      "firm_response": "Firm provided its CMO's annual review for Hydroquinone 4% Cream and said it will establish written responsibilities for managing CMOs.",
+      "fda_criticism": "The annual review does not show stability characteristics representative of the batch over shelf life, and the firm gave no interim controls or evaluation of its existing CMO agreements.",
+      "fda_requested": "Retrospective evaluation of all batches in distribution to confirm responsibilities are delineated between firm and CMO; summary of CMO qualification and oversight program.",
+      "failure_quote": "During the inspection you were unable to provide adequate stability data for your batch and formulation.",
+      "criticism_quote": "the review does not provide stability characteristics representative of this batch over its shelf life."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "quality agreement lacks specificity",
+      "what_failed": "The manufacturing and supply agreement with a CMO that makes several creams, cleansers and shampoo does not specify responsibilities for oversight of OOS results, deviations, complaints, and change controls.",
+      "firm_response": "Firm said it will establish written responsibilities for managing its CMOs.",
+      "fda_criticism": "The firm provided no interim controls or evaluation of the adequacy of its existing agreements with each CMO.",
+      "fda_requested": "Retrospective evaluation of all batches in distribution to ensure responsibilities are delineated; summary of CMO qualification and oversight program with roles, names, addresses and registration information.",
+      "failure_quote": "this document lacks specificity in defining responsibilities for documenting and performing various oversight activities related to reviewing OOS results, deviations, complaints, and change controls.",
+      "criticism_quote": "you have not provided details of your interim controls or an evaluation of the adequacy of your existing agreements with each of your CMOs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "batch records not reviewed",
+      "what_failed": "Contrary to its procedure, the firm did not receive or verify executed batch records before releasing batches, and numerous batches were distributed since December 2019 without such review.",
+      "firm_response": null,
+      "fda_criticism": "The firm provided no investigation into the impact of inadequate batch review and release on batches still on the market within expiry.",
+      "fda_requested": "Comprehensive assessment and remediation plan so the QU has authority and resources, including procedure robustness, QU oversight, complete batch review before disposition, and approval of investigations.",
+      "failure_quote": "During the inspection, you stated you do not receive or verify executed batch records unless requested by FDA during inspections.",
+      "criticism_quote": "You failed to provide an investigation into the impact of inadequate batch review and release practices on batches that have been released and remain on the market within their expiry period."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "batch released unsigned review",
+      "what_failed": "A Hydroquinone Gel 4% bulk lot was released for distribution although the required \"Reviewed by\" space on the Certificate of Release was not signed.",
+      "firm_response": null,
+      "fda_criticism": "The firm provided no investigation into the impact of inadequate batch review and release on batches still on the market.",
+      "fda_requested": "Comprehensive assessment and remediation plan for QU authority, including complete batch review before QU disposition.",
+      "failure_quote": "our inspection found that Hydroquinone Gel 4% bulk lot number (b)(4) was released for distribution though the “Reviewed by” space was not signed.",
+      "criticism_quote": "You failed to provide an investigation into the impact of inadequate batch review and release practices on batches that have been released and remain on the market within their expiry period."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "training records unsigned",
+      "what_failed": "Contrary to the training procedure, QU countersignatures were missing on 2020 and 2021 employee training records, including those of QU staff who continued to perform quality duties.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Comprehensive assessment and remediation plan to ensure the QU has authority and resources to function effectively.",
+      "failure_quote": "QU representative signatures were missing on 2020 and 2021 employee training records for various individuals, including QU staff who continued to perform quality duties.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.25(b)"
+      ],
+      "failure_type": "unqualified quality personnel",
+      "what_failed": "The QA manager lacked experience or education in quality assurance, the pharmaceutical industry or sciences, yet oversaw CMOs, certificates of analysis and batch release, and was unaware of CGMP stability testing and process validation requirements.",
+      "firm_response": "Firm said its Vice President & General Manager will help ensure adherence to procedures while it hires a new quality assurance manager.",
+      "fda_criticism": "The firm gave no evidence that the interim individual is qualified to oversee CGMP activities, and no details on how the new QA manager will have appropriate training, education and experience.",
+      "fda_requested": "Comprehensive assessment and CAPA for the training program; summary of current training program; plan to improve training oversight; assessment of the impact of inadequate training on marketed drugs.",
+      "failure_quote": "Does not have previous experience or educational training in quality assurance, the pharmaceutical industry, or the sciences. Nonetheless, he is responsible for overseeing CMOs, certificates of analysis, and batch release;",
+      "criticism_quote": "You failed to provide evidence showing this individual is qualified to provide oversight of CGMP activities."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "simtra-biopharma-solutions-720436-03032026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10077,
+    "output_tokens": 3578
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Cleaning and Disinfection",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "contaminated cleaning water system",
+      "what_failed": "Redacted-system cleaning water fed to ISO 5 lines and RABS through long deadlegs repeatedly yielded microbial recoveries (at least 47, 14 over action limit), including biofilm-forming gram-negative organisms. Investigations pointed to piping design as root cause, but CAPAs did not fix the design.",
+      "firm_response": "Committed to sanitizing the cleaning use point piping, changing components used in ISO 5 cleaning, and describing drying of residual liquid by operators during visual inspection.",
+      "fda_criticism": "Corrective actions do not address the self-identified design flaw in the supply lines that lead to each processing line, and do not holistically address residual liquid after cleaning, which risks product contamination.",
+      "fda_requested": "Comprehensive assessment of the system design, control and maintenance, including deadleg identification, remediation plan with CAPA timeline, and validation report after corrections.",
+      "failure_quote": "Between June 2023 and September 2025, routine testing of (b)(4) cleaning use points in your ISO 5 (b)(4) and RABS resulted in at least 47 microbial recoveries, including 14 that exceeded your action limit.",
+      "criticism_quote": "Your response is inadequate because your corrective actions fail to address the fundamental, self-identified design flaw in your (b)(4) supply lines” that lead to each of your (b)(4) and RABS processing lines for cleaning."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Cleaning and Disinfection",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "residual moisture and EM contamination",
+      "what_failed": "Post-production environmental monitoring in ISO 5 areas and RABS repeatedly recovered gram-negative organisms, with too-numerous-to-count levels on RABS gaskets in late 2023. Investigations tied this to equipment design, maintenance and residual liquid from cleaning, yet the firm relied on personnel to dry moisture rather than fixing the cause.",
+      "firm_response": "Explained its process of drying equipment during visual inspection by operators and committed to disinfection of components in its lines and RABS.",
+      "fda_criticism": "Firm failed to holistically address residual liquid from cleaning across the site; this poses significant risk to barrier system control, including interference with decontamination cycle efficacy, and potential product contamination.",
+      "fda_requested": "Independent retrospective assessment of cleaning effectiveness and residual moisture, a CAPA improving cleaning and disinfection, and a comprehensive review of microbiological hazards in manufacturing operations.",
+      "failure_quote": "You failed to sufficiently address the underlying cause of residual (b)(4) in a timely manner, instead relying on personnel to (b)(4) dry any observed moisture.",
+      "criticism_quote": "The residual (b)(4) issue poses a significant risk to barrier/ (b)(4) system control (e.g., interference with decontamination cycle efficacy) and can potentially lead to drug product contamination."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Integrity Testing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "failed integrity tests tolerated",
+      "what_failed": "The integrity testing procedure allowed items failing pressure decay tests to be retested multiple times before replacement, and retests often occurred days later. Batches were made with items that had failed leak testing, e.g. one failed July 1, 2025 and passed July 19, with at least a redacted number of batches made in between.",
+      "firm_response": "Committed to procedural updates with more quality oversight, no production after invalid or failed tests, and quality review of results. Said inappropriate acceptance criteria programmed in the device caused many failures, that there was no impact on released batches, and that operators relied on visual inspection.",
+      "fda_criticism": "Response calls the reliability of the program into question; visual inspection alone is insufficient and far less sensitive than integrity testing devices.",
+      "fda_requested": "Comprehensive evaluation of the maintenance program, including test frequency, methodology, analysis of failure scenarios, supervisor notification, product impact assessment and CAPA.",
+      "failure_quote": "As a result, you manufactured drug products using (b)(4) that had failed leak testing without confirming their integrity.",
+      "criticism_quote": "Visual inspections, on their own, are insufficient to monitor (b)(4) integrity."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Integrity Testing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "missing raw test data",
+      "what_failed": "The firm could not locate raw integrity testing data for a line during the inspection, and quality assurance relied on forms with transcribed information instead of raw data.",
+      "firm_response": "Committed to implementing quality review of visual and integrity testing results.",
+      "fda_criticism": null,
+      "fda_requested": "Comprehensive evaluation of the maintenance program, including methodology, with CAPA.",
+      "failure_quote": "Instead of reviewing raw (b)(4) testing data, your quality assurance unit relied on forms containing transcribed information.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Integrity Testing",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "no retrospective impact evaluation",
+      "what_failed": "The firm concluded there was no impact from uninvestigated integrity failures but limited its review to examples cited in the inspection, and did not assess equipment management site-wide for other critical equipment affecting aseptic conditions.",
+      "firm_response": "Asserted there had been no impact to released batches or overall sterility assurance at the site.",
+      "fda_criticism": "The firm appears to have limited its review to inspection examples and failed to assess other potentially impacted critical equipment across the site.",
+      "fda_requested": "Product impact assessment, plus CAPA for equipment oversight and a plan for routine operations management oversight of facilities and equipment.",
+      "failure_quote": "However, you appear to have limited your review only to examples cited during the inspection.",
+      "criticism_quote": "Additionally, you failed to assess equipment management across your site to identify other potentially impacted critical equipment that may affect aseptic conditions."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Protective Equipment Materials",
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "shedding fibers in aseptic area",
+      "what_failed": "Loose fibers were seen on and dislodging from protective covers in critical aseptic filling areas and on tubing; unused covers also shed fibers. A replacement material was introduced after a customer particulate complaint without evaluating its particle generation.",
+      "firm_response": "Said seams are the apparent fiber source and appear statically charged; working with supplier; interim controls include training, visual checks, wiping fibers with sterile lint-free wipes, and exchanging equipment.",
+      "fda_criticism": "Retrospective batch review covered only two batches; particles were not characterized; visual inspection as interim control was unsupported; quality indicators not reviewed; failure to evaluate particle generation of replacement material was a quality oversight failure.",
+      "fda_requested": "Risk assessment of shedding material in ISO 5 areas, including interim control adequacy, particle generation and size, detectability, impacted lot investigation, and actions such as notifications and recalls.",
+      "failure_quote": "loose, visible fibers were observed on and dislodging from (b)(4) covers during (b)(4) installation within critical aseptic filling areas.",
+      "criticism_quote": "You limited your retrospective batch review to only the two batches observed to be exposed to loose fibers during the inspection."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Biological Indicator Recoveries",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "decontamination cycle BI failures",
+      "what_failed": "Validation cycles repeatedly showed positive biological indicators (up to 8) in nearly all cycles from 2022 to 2025, yet inappropriate acceptance criteria deemed only two cycles unacceptable. The firm blamed recent failures on a rogue BI lot, ignoring positives with other lots.",
+      "firm_response": "Attributed 2025 validation failures to a rogue BI lot phenomenon; committed to update procedures for failed cycles, reduce allowable BI growth, require investigation of any BI growth, and optimize the cycle.",
+      "fda_criticism": "Response failed to address multiple years of consistent positive BIs across locations; recurrent failures indicate poor cycle robustness requiring investigation.",
+      "fda_requested": "Independent review of decontamination cycle adequacy with CAPA, a program for designing, validating and monitoring each cycle, and a validation program summary.",
+      "failure_quote": "your acceptance criteria were inappropriate in that they allowed routine recovery of multiple BI survivors.",
+      "criticism_quote": "You failed to address multiple years of consistent recoveries of positive BIs across multiple locations within your (b)(4) during previous validation cycles."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate (b)(4) Validation",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate decontamination validation",
+      "what_failed": "Validation did not show reliable decontamination: items were allowed to rest creating occluded surfaces, BI placement locations were not documented or justified, and failed cycles were repeated without investigating each BI growth.",
+      "firm_response": "Committed to assess surface exposure, increase the number of BIs, update procedures for failed cycles, require investigations, and optimize the cycle.",
+      "fda_criticism": "Adding more BIs does not address setup and configuration changes ensuring consistent exposure of all interior surfaces; incomplete exposure compromises decontamination and risks the environment, and residual moisture could further compromise efficacy.",
+      "fda_requested": "Independent review of cycle adequacy with CAPA, procedures ensuring residual moisture is removed before cycles, and a program for validating and monitoring decontamination cycles.",
+      "failure_quote": "You allowed repetition of validation cycles without proper investigation in each instance of observed BI growth.",
+      "criticism_quote": "Furthermore, your commitment to increase the number of BIs in (b)(4) does not address setup and configuration adaptations that can ensure consistent exposure of all interior surfaces to (b)(4) ."
+    }
+  ]
+}

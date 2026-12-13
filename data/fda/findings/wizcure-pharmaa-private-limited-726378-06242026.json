@@ -1,0 +1,192 @@
+{
+  "slug": "wizcure-pharmaa-private-limited-726378-06242026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10598,
+    "output_tokens": 4538
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "falsified microbial plate data",
+      "what_failed": "Plates with visible microbial growth from the ISO 5 aseptic line were discarded and replaced with plates showing no growth under the same identification, misrepresenting environmental conditions.",
+      "firm_response": "Acknowledged the data integrity breaches, suspended manufacturing, started a remediation program and engaged a third-party consultant for investigation and CAPA.",
+      "fda_criticism": "Response does not sufficiently address organizational causes, and gives no evidence the quality unit has the resources and expertise to detect data integrity and sterile operations deviations.",
+      "fda_requested": "Independent assessment of laboratory practices and documentation systems, risk assessment, CAPA for microbiological sample custody and reconciliation, CAPA program assessment, and review of microbial effectiveness testing.",
+      "failure_quote": "Both management and a microbiologist confirmed that the original microbial plates were discarded and replaced with new plates. This false data misrepresented the ISO 5 environmental conditions of your aseptic processing line.",
+      "criticism_quote": "Your response is inadequate. While you acknowledge the systemic nature of your data integrity problems and have initiated an investigation, your response does not sufficiently address organizational causes of the observed data integrity practice."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "required monitoring samples not collected",
+      "what_failed": "Environmental, personnel and other samples required by procedure were frequently not collected, e.g. personnel monitoring contact plates were not collected on November 29, 2025 during production of batches of a solution.",
+      "firm_response": "Acknowledged data integrity breaches and began remediation with a consultant.",
+      "fda_criticism": "Response does not sufficiently address organizational causes or show quality unit resources and expertise.",
+      "fda_requested": "Independent assessment of laboratory and documentation systems with CAPA; microbiological sampling CAPA ensuring custody and reconciliation of samples.",
+      "failure_quote": "you frequently failed to collect environmental monitoring, personnel monitoring, and (b)(4) samples, as required by your procedure.",
+      "criticism_quote": "Your response is inadequate. While you acknowledge the systemic nature of your data integrity problems and have initiated an investigation, your response does not sufficiently address organizational causes of the observed data integrity practice."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "unreliable microbiology data",
+      "what_failed": "Samples were not reliably incubated and microbial counts were not accurately recorded, giving unreliable and incorrect microbiology data including for environmental monitoring, with discrepancies in sample description, identification and reconcilability.",
+      "firm_response": "Acknowledged data integrity breaches and began remediation with a consultant.",
+      "fda_criticism": "Response does not sufficiently address organizational causes or show quality unit resources and expertise.",
+      "fda_requested": "CAPA for microbiological sampling media with full custody and reconciliation, time-stamped photos of plates, and signatures of readers.",
+      "failure_quote": "We found that you failed to reliably incubate samples and record accurate microbial counts.",
+      "criticism_quote": "Your response is inadequate. While you acknowledge the systemic nature of your data integrity problems and have initiated an investigation, your response does not sufficiently address organizational causes of the observed data integrity practice."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "pre-filled laboratory forms",
+      "what_failed": "Laboratory forms were pre-filled with microbial testing information such as sterility results, and tracked plates showed microbial contamination in the ISO 5 environment.",
+      "firm_response": "Acknowledged data integrity breaches and began remediation with a consultant.",
+      "fda_criticism": "Response does not sufficiently address organizational causes or show quality unit resources and expertise.",
+      "fda_requested": "Independent assessment of laboratory practices and documentation systems with detailed CAPA.",
+      "failure_quote": "Our investigators also found laboratory forms were pre-filled with microbial testing information (e.g., sterility and (b)(4) testing results), further demonstrating untrustworthy documentation.",
+      "criticism_quote": "Your response is inadequate. While you acknowledge the systemic nature of your data integrity problems and have initiated an investigation, your response does not sufficiently address organizational causes of the observed data integrity practice."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "no barrier at aseptic line",
+      "what_failed": "The ISO 5 aseptic filling line had no physical barrier separating it from the surrounding ISO 7 room and its personnel.",
+      "firm_response": "Committed to replacing the filling line with a restricted access barrier system and implementing a comprehensive environmental monitoring program.",
+      "fda_criticism": "Response lacks a comprehensive evaluation of aseptic processing facility suitability, including cleanroom design.",
+      "fda_requested": "Independent contamination hazard risk assessment, remediation plan with timelines, review of environmental monitoring program, and oversight CAPA for facilities and equipment.",
+      "failure_quote": "your filling line has no physical barrier separating and protecting your ISO 5 (Grade A) aseptic filling line from the surrounding ISO 7 (Grade B) room and its personnel.",
+      "criticism_quote": "Your response is inadequate. Your response lacks a comprehensive evaluation of aseptic processing facility suitability, including but not limited to cleanroom design."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "unsterilized product-contact equipment",
+      "what_failed": "Several equipment parts in direct contact with drug product, containers and closures were not sterilized.",
+      "firm_response": null,
+      "fda_criticism": "Only sterile equipment should contact the sterile formulation, containers and closures; response lacked a comprehensive facility suitability evaluation.",
+      "fda_requested": "Independent contamination hazard risk assessment and remediation plan covering equipment and facilities.",
+      "failure_quote": "several equipment parts in direct contact with drug product, containers, and closures were not sterilized.",
+      "criticism_quote": "In addition, to ensure sterility, it is imperative that only sterile equipment comes into direct contact with the sterile formulation, containers, and closures."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate aseptic room space",
+      "what_failed": "The aseptic processing room had inadequate space for ergonomics, personnel flow and material flow, and equipment was in poor repair.",
+      "firm_response": "Committed to replacing the filling line with RABS.",
+      "fda_criticism": "Response lacks a comprehensive evaluation of aseptic facility suitability including cleanroom design.",
+      "fda_requested": "Risk assessment of equipment placement, ergonomics, cleanroom space, personnel and material flows, and remediation plan.",
+      "failure_quote": "Your aseptic processing room also had inadequate space to accommodate appropriate ergonomics, personnel flow, and material flow.",
+      "criticism_quote": "Your response is inadequate. Your response lacks a comprehensive evaluation of aseptic processing facility suitability, including but not limited to cleanroom design."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)"
+      ],
+      "failure_type": "inadequate environmental monitoring program",
+      "what_failed": "The firm lacked a meaningful environmental monitoring and personnel monitoring program for the aseptic line.",
+      "firm_response": "Committed to implementing a comprehensive environmental monitoring program.",
+      "fda_criticism": "Aseptic operations must be vigilantly monitored to identify microbial hazards promptly; response lacked a comprehensive facility evaluation.",
+      "fda_requested": "Independent comprehensive review of the environmental monitoring program, including limits, sampling methods, locations, frequencies, trending and investigations.",
+      "failure_quote": "you lacked a meaningful environmental monitoring (e.g., critical surfaces, viable air) and personnel monitoring program for your aseptic processing line.",
+      "criticism_quote": "Aseptic manufacturing processes operations must be performed in specifically defined areas of adequate size and vigilantly monitored to promptly identify microbial hazards before there is a non-sterility consequence."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "unrepresentative media fills",
+      "what_failed": "Media fills were not representative of commercial aseptic operations, and batch records lacked documentation of all personnel present and interventions.",
+      "firm_response": "Acknowledged media fills did not sufficiently document operations and were not representative of aseptic processing conditions.",
+      "fda_criticism": "Response lacks sufficient detail on batch record improvements to document type, quantity and duration of interventions in commercial batches and media fills.",
+      "fda_requested": "Plan for aseptic practices and supervisory oversight, assessment of operations and quality management competencies, and quality unit authority and resources assessment.",
+      "failure_quote": "Your aseptic process simulations (media fills) were not sufficiently representative of commercial aseptic manufacturing operations.",
+      "criticism_quote": "Your response is inadequate. You lack sufficient details regarding batch record improvements to document the type, quantity, and duration of interventions during commercial batch production as well as media fill simulations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "static smoke studies only",
+      "what_failed": "Airflow visualization was done under static, not dynamic, conditions and did not assess interventions into the aseptic line; it addressed areas surrounding the filling room.",
+      "firm_response": null,
+      "fda_criticism": "Smoke studies must evaluate hazards from interventions under dynamic conditions.",
+      "fda_requested": "Critical evaluation of airflow unidirectionality with dynamic smoke studies after remediation, using neutrally buoyant media.",
+      "failure_quote": "the airflow visualization (i.e., smoke studies) was not performed under dynamic conditions to assess the hazards posed by interventions into the aseptic processing line.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic operator gowning deviations",
+      "what_failed": "Operators were seen wearing safety glasses with exposed skin during aseptic production.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Plan to ensure appropriate aseptic practices and cleanroom behavior with supervisory and quality unit oversight.",
+      "failure_quote": "we also observed aseptic operator deviations including, but not limited to, wearing safety glasses with exposed skin during aseptic production.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "rust on filling equipment",
+      "what_failed": "Apparent rust was seen on critical aseptic processing equipment on the filling line.",
+      "firm_response": "Acknowledged rust and deterioration, attributed it to a gap in equipment lifecycle management, and said it assessed and remediated equipment.",
+      "fda_criticism": "Corrective action appears to include limited remediations, and no retrospective risk assessment was done for batches made on equipment in unsuitable condition.",
+      "fda_requested": "Remediation plan for management oversight across the lifecycle, updated SOPs for equipment condition and cleaning validation, and equipment and facility qualification plan.",
+      "failure_quote": "your filling line was observed with apparent rust on the critical aseptic processing equipment, including the (b)(4) .",
+      "criticism_quote": "Also, you did not conduct a retrospective risk assessment for batches that were processed using equipment in unsuitable condition for manufacturing sterile drug products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "stained rusty HEPA filters",
+      "what_failed": "Stains and apparent rust were seen on the HEPA filters and diffuser grids above the filling line.",
+      "firm_response": "Acknowledged rust and deterioration in the filling line and said it assessed and remediated equipment.",
+      "fda_criticism": "Corrective action appears limited, and no retrospective risk assessment was done for batches processed on unsuitable equipment.",
+      "fda_requested": "Remediation plan for oversight, updated SOPs on equipment condition verification, and qualification of equipment and facilities.",
+      "failure_quote": "our investigators observed stains and apparent rust on the HEPA filters and their diffuser grids above the filling line.",
+      "criticism_quote": "Also, you did not conduct a retrospective risk assessment for batches that were processed using equipment in unsuitable condition for manufacturing sterile drug products."
+    }
+  ]
+}

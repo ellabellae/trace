@@ -1,0 +1,206 @@
+{
+  "slug": "dupont-nutrition-usa-inc-627211-12022022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8920,
+    "output_tokens": 4933
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate complaint investigation",
+      "what_failed": "About 50 Avicel conductivity complaints were not adequately investigated; the initial review covered only retest and release data and missed a fouled conductivity probe, which took seven months to find.",
+      "firm_response": "Said it reviewed 24 months of complaint data and saw no significant trends.",
+      "fda_criticism": "The firm's claim contradicts complaint records FDA collected, and it gave no protocol, complaint types, counts or report, nor how the conductivity complaints were handled in the review.",
+      "fda_requested": "An independent assessment of the system for investigating deviations, complaints, OOS results and failures, plus a detailed remediation plan covering investigation competency, scoping, root cause, CAPA effectiveness, quality unit oversight and procedures.",
+      "failure_quote": "You did not adequately evaluate these complaints. You only included retest and release data review in your initial investigation into conductivity complaints for Avicel.",
+      "criticism_quote": "This is contradictory to the customer complaint records FDA collected during the inspection."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "late customer notification of OOS",
+      "what_failed": "Out-of-specification Avicel shipped to customers was not communicated to them for over three months after the investigation opened, and action on affected batches began nine months after the failure was known.",
+      "firm_response": null,
+      "fda_criticism": "Customers were not told of the OOS results in a timely manner and action on affected batches was delayed.",
+      "fda_requested": "An independent assessment of the system for investigating deviations, complaints, OOS results and failures, plus a detailed remediation plan.",
+      "failure_quote": "You did not communicate the OOS results to your customers in a timely manner. It took you more than three months after you opened your investigation to initiate communication with your customers.",
+      "criticism_quote": "You did not communicate the OOS results to your customers in a timely manner."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "Laboratory OOS conductivity results were investigated only by the original analyst with a checklist, supervisory review did not evaluate records and data, the investigation was not expanded to production and other lots, and root cause and CAPA evidence were lacking.",
+      "firm_response": "Said it reviewed laboratory OOS investigations for the past year.",
+      "fda_criticism": "No rationale was given for the one-year period versus the expiry period, the review was not extended to manufacturing investigations, and there was no commitment on handling released excipient tied to deviations or OOS investigations.",
+      "fda_requested": "A retrospective independent review of invalidated OOS results for in-market excipients, and a remediation plan for the OOS investigation system including quality unit oversight, trending, manufacturing root cause investigation and revised procedures.",
+      "failure_quote": "Your laboratory OOS results were only investigated by the original analyst using a checklist. The supervisory review did not include an evaluation of the records and test data.",
+      "criticism_quote": "you did not provide a rationale to support this limited time period versus the standard expiration period of your drugs."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "untimely meter investigation scope",
+      "what_failed": "The firm did not promptly investigate an inaccurate conductivity meter reading; OOS results were identified in November 2020 but the scope of lots tested with the encrusted probe was not determined in a timely manner.",
+      "firm_response": null,
+      "fda_criticism": "The investigation was neither timely nor thorough, and the scope of impacted lots was not expanded promptly.",
+      "fda_requested": "A retrospective review of invalidated OOS results and a remediation plan for the OOS investigation system, including adequate scoping of each investigation and its CAPA.",
+      "failure_quote": "Although you identified OOS results in November 2020, you did not expand your investigation in a timely manner to determine the scope of potentially impacted lots tested using this meter.",
+      "criticism_quote": "You did not perform a timely and thorough investigation into an inaccurate conductivity meter reading."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "elevated ammonium chloride impurity",
+      "what_failed": "The root cause of the conductivity OOS values was elevated ammonium chloride in Avicel, which could lead to impurity formation, possibly nitrosamines, in finished drug products.",
+      "firm_response": null,
+      "fda_criticism": "Elevated ammonium chloride in excipients has the potential to lead to impurity formation in finished drug products, including nitrosamines.",
+      "fda_requested": "A retrospective review of OOS results with manufacturing root cause review, and a remediation plan for OOS investigation systems.",
+      "failure_quote": "You determined the root cause of the conductivity OOS values was related to elevated levels of ammonium chloride in the Avicel.",
+      "criticism_quote": "FDA is concerned as elevated levels of ammonium chloride in excipients has the potential to lead to impurity formation in finished drug products."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "compendial method not verified",
+      "what_failed": "The firm did not adequately verify the compendial conductivity method or evaluate whether changes in sample preparation required more verification; there was no approved protocol, no accuracy evaluation, an unsupported range, an unjustified outlier exclusion, and raw data that disagreed with the report. No verification evidence existed before April 2021.",
+      "firm_response": "Reiterated that it verified the compendial method but gave no adequate supporting information.",
+      "fda_criticism": "The response was inadequate because it did not provide adequate information supporting the verification.",
+      "fda_requested": "An assessment of test method suitability with verification or validation protocols and reports or a plan, improved procedures, a retrospective review of results from unverified methods, an impact assessment for released lots, and a laboratory CAPA plan.",
+      "failure_quote": "You failed to verify the compendial conductivity test method and evaluate if additional verification parameters or validation were required due to changes in sample preparation.",
+      "criticism_quote": "You reiterate that you verified your compendial method but failed to provide adequate information to support this."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "non-compendial method not validated",
+      "what_failed": "The non-compendial conductivity method for in-process and packaging testing was not validated. Correlation with the compendial method was low and showed significantly lower values, yet the firm concluded good correlation and authorized it, possibly releasing Avicel that failed USP conductivity.",
+      "firm_response": "Committed to validate its non-compendial test methods, including conductivity and pH.",
+      "fda_criticism": "The response was inadequate, and the method showed low correlation and significantly lower conductivity values that may have led to release of failing Avicel.",
+      "fda_requested": "Method suitability assessment with validation protocols and reports or a plan and timeline, retrospective review of results from unvalidated methods, and an impact assessment of released lots.",
+      "failure_quote": "Your results showed a low correlation and a significant difference between the methods.",
+      "criticism_quote": "This may have resulted in inaccurately low conductivity results being used to release Avicel that in fact failed USP conductivity requirements."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inappropriate composite sampling",
+      "what_failed": "Certificates of analysis reported composite sample results, and passing composites included individual packaging samples that failed, which may have allowed OOS Avicel to be released. There was no scientific rationale for using compendial methods on composites and non-compendial methods on in-process and packaged samples.",
+      "firm_response": null,
+      "fda_criticism": "Composite sampling may have allowed release of OOS Avicel and is concerning given the inaccurate non-compendial method.",
+      "fda_requested": "Scientific rationale for using compendial methods on composite samples and non-compendial methods on in-process and packaged samples, a retrospective review of results, and an impact assessment of released lots.",
+      "failure_quote": "A review of the data indicated passing composite sample results comprised of samples which included individual failing packaging samples.",
+      "criticism_quote": "The use of composite sampling may have allowed the release of OOS Avicel to the market."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "change control missing",
+      "what_failed": "Conductivity was identified as a critical quality parameter in process performance qualification, yet around 2011 conductivity meters were removed without documented change control.",
+      "firm_response": "Said it evaluated the impact at the time but did not document it, and committed to evaluate other process changes against critical quality parameters.",
+      "fda_criticism": "The firm gave no detailed plan or timeline for implementing its revised change management program.",
+      "fda_requested": "An independent assessment of the change management system, including quality unit approval and effectiveness checks, and a remediation plan for management oversight and process variability across the lifecycle.",
+      "failure_quote": "However, in approximately 2011 you removed the (b)(4) conductivity meters without a documented change control.",
+      "criticism_quote": "However, you did not provide a detailed plan or timeline for implementation of your revised change management program."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "backdated media worksheet",
+      "what_failed": "Laboratory personnel backdated the approval section of an in-house microbiological media preparation worksheet after the media had been used.",
+      "firm_response": "Acknowledged the record was backdated.",
+      "fda_criticism": "The investigation did not assess the extent of the data integrity breach or whether similar events occurred elsewhere in the facility.",
+      "fda_requested": "An independent laboratory assessment and remediation plan, a documentation systems assessment and CAPA, and a data integrity investigation, risk assessment and global CAPA.",
+      "failure_quote": "your laboratory personnel backdated the approval section of an in-house microbiological media preparation worksheet after the media had been used.",
+      "criticism_quote": "your investigation lacked a comprehensive assessment into the extent of the data integrity breach."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unreleased growth media used",
+      "what_failed": "Microbiology laboratory personnel were seen using unreleased microbiological growth media plates during drug testing.",
+      "firm_response": "Stated no other incidents of unapproved media use were found in the microbiology laboratory.",
+      "fda_criticism": "No supporting evidence or review time period was given, and it is unclear whether the evaluation covered the analytical laboratory.",
+      "fda_requested": "An independent laboratory assessment and remediation plan, and a data integrity investigation covering microbiological and analytical data.",
+      "failure_quote": "your microbiology laboratory personnel were observed using unreleased microbiological growth media plates during drug testing.",
+      "criticism_quote": "You did not provide supporting evidence of this review, and you did not describe the time period of your evaluation."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "improper retesting of failures",
+      "what_failed": "Personnel improperly retested pH, conductivity, loss on drying and particle size samples, changing failing results to passing without adequate investigation or justification.",
+      "firm_response": null,
+      "fda_criticism": "The firm gave no investigation or documented evaluation of the unjustified result changes and their impact on distributed excipient.",
+      "fda_requested": "A data integrity investigation of the extent of inaccuracies, and an independent laboratory assessment and remediation plan.",
+      "failure_quote": "We observed failing results changed to passing based on retest results. You were unable to provide adequate investigations or justification associated with the retests.",
+      "criticism_quote": "You did not provide an investigation or documented evaluation into changes in results without justification and their impact on distributed excipient."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incomplete testing records",
+      "what_failed": "Sample testing records lacked sample weight and references to the reagents and instruments used.",
+      "firm_response": "Stated sample weights were documented on paper for the compendial method.",
+      "fda_criticism": "The firm gave no supporting evidence for the claim about paper-recorded weights.",
+      "fda_requested": "A documentation systems assessment and CAPA ensuring attributable, legible, complete, original, accurate, contemporaneous records.",
+      "failure_quote": "Your sample testing records are incomplete because they do not include information about sample weight, and a reference to reagents and instruments used.",
+      "criticism_quote": "You state sample weights for sample preparation were documented on paper for the compendial method. You did not provide supporting evidence."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "data transfer lacks controls",
+      "what_failed": "The firm's planned automatic data transfer had no interim controls to prevent data deletion or modification, and no plan for instruments unable to transfer data.",
+      "firm_response": "Committed to establish and validate automatic data transfer to a redacted system and acknowledged not all instruments can transfer data.",
+      "fda_criticism": "No CAPA plan with interim controls against data and file deletion or modification was provided, nor how instruments that cannot transfer data will be managed.",
+      "fda_requested": "A data integrity investigation, risk assessment and global CAPA plan ensuring reliability and completeness of all data.",
+      "failure_quote": "However, you did not provide a CAPA plan with interim controls to prevent data and file deletion or modification until your (b)(4) is updated or how you will manage instruments that cannot transfer data.",
+      "criticism_quote": "However, you did not provide a CAPA plan with interim controls to prevent data and file deletion or modification until your (b)(4) is updated or how you will manage instruments that cannot transfer data."
+    }
+  ]
+}

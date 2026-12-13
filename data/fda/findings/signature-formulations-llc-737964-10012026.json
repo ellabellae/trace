@@ -1,0 +1,51 @@
+{
+  "slug": "signature-formulations-llc-737964-10012026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5073,
+    "output_tokens": 1157
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Violations of the Federal Food, Drug, and Cosmetic Act",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)",
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "cross-contamination of drug products",
+      "what_failed": "Shared equipment was used for production of different drug products, and FDA testing of procured lots found undeclared redacted contaminants above the limit of quantitation in all lots tested, some at far higher levels.",
+      "firm_response": null,
+      "fda_criticism": "The contaminated products carry potential for serious adverse health consequences, with effects that may not appear for months or years and are not readily detectable by consumers.",
+      "fda_requested": null,
+      "failure_quote": "Analytical testing confirmed the presence of undeclared (b)(4) in your (b)(4) drug products intended for (b)(4) as well as (b)(4) .",
+      "criticism_quote": "These contaminated drug products have the potential for serious adverse health consequences."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Cross Contamination Risks",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "inadequate cross-contamination controls",
+      "what_failed": "The firm manufactured high-risk products in the same environment using shared equipment, without dedicated equipment, HVAC, or separation, and without design and control procedures to prevent hazardous cross contamination. FDA confirmed contamination across all sampled lots.",
+      "firm_response": "The firm verbally committed to halt manufacturing and distribution and to recall the drug products. It was also previously subject to a regulatory meeting and an earlier warning letter on cross-contamination risks.",
+      "fda_criticism": "Contamination across all sampled lots indicates a systemic failure that cannot be resolved through retrospective testing. The contamination is nonuniform and its full extent is unknown, so shared areas and equipment make the products insanitary and adulterated.",
+      "fda_requested": "Provide a complete inventory of the affected drug products and disposition plans, and commit not to manufacture these products on shared equipment or areas used for other products. FDA also advised retaining a qualified consultant to assess facility design and cross-contamination controls.",
+      "failure_quote": "Your firm has not established appropriate design and control procedures to prevent hazardous cross contamination between your drug products.",
+      "criticism_quote": "The confirmed findings across all sampled lots indicate a systemic failure that cannot be resolved through retrospective testing."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Cross Contamination Risks",
+      "rules_cited": [],
+      "failure_type": "ineffective quality system",
+      "what_failed": "The firm lacks an effective quality system, with weak management oversight of production and laboratory operations and a quality unit that lacks proper authority or has not adequately carried out its responsibilities.",
+      "firm_response": null,
+      "fda_criticism": "Findings in this and a prior warning letter show the firm does not operate an effective quality system in accord with CGMP.",
+      "fda_requested": "Executive management should immediately and comprehensively assess global manufacturing operations to ensure systems, processes, and products conform to FDA requirements.",
+      "failure_quote": "we found your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities.",
+      "criticism_quote": "demonstrate that your firm also does not operate an effective quality system in accord with CGMP."
+    }
+  ]
+}

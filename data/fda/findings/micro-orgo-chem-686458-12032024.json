@@ -1,0 +1,164 @@
+{
+  "slug": "micro-orgo-chem-686458-12032024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7978,
+    "output_tokens": 4371
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation missing",
+      "what_failed": "No cleaning validation was done for non-dedicated equipment used for intermediates and APIs for the U.S. market. The firm also could not show rinse and swab samples were collected and tested as its procedure required.",
+      "firm_response": "The firm acknowledged the facility was not kept sanitary and committed to recall all U.S. APIs, start a change control for protocol-based cleaning validation, and train personnel to document cleaning and equipment release.",
+      "fda_criticism": "The response did not include a cleaning validation protocol or a revised equipment maintenance plan to ensure APIs are free from cross-contamination.",
+      "fda_requested": "Improve the cleaning validation program covering worst-case conditions, summarize updated SOPs for cleaning verification and validation, evaluate the cleaning and maintenance program with a CAPA plan, and provide a CAPA for management oversight of facilities and equipment.",
+      "failure_quote": "Your quality assurance personnel stated that your firm has not carried out cleaning validation for non-dedicated manufacturing equipment routinely used for the manufacture of intermediates and APIs for the U.S. market.",
+      "criticism_quote": "Your response is inadequate. You do not provide a cleaning validation protocol and a revised equipment maintenance plan to ensure your APIs are free from cross-contamination."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment dirty, poorly maintained",
+      "what_failed": "Equipment used to manufacture a redacted product appeared dirty and not properly maintained, and equipment was in disrepair, risking cross-contamination.",
+      "firm_response": "The firm acknowledged the facility was not kept sanitary and committed to recall all U.S. APIs, start a change control for protocol-based cleaning validation, and train personnel to document cleaning and equipment release.",
+      "fda_criticism": "The response did not include a cleaning validation protocol or a revised equipment maintenance plan to ensure APIs are free from cross-contamination.",
+      "fda_requested": "Evaluate the facility cleaning and maintenance program with a CAPA plan for routine cleaning and preventive maintenance, and a CAPA for management oversight of facilities and equipment.",
+      "failure_quote": "Furthermore, (b)(4) -03 and other equipment used to manufacture (b)(4) appeared dirty and not appropriately maintained.",
+      "criticism_quote": "Your response is inadequate. You do not provide a cleaning validation protocol and a revised equipment maintenance plan to ensure your APIs are free from cross-contamination."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process performance qualification missing",
+      "what_failed": "The firm could not provide records showing process performance qualification had been done for any of its API manufacturing processes.",
+      "firm_response": "The firm committed to a CAPA to review instrument qualification, qualify all equipment for its new facility, and verify that process methods and specifications are approved before starting operations at the new facility.",
+      "fda_criticism": "The response did not commit to assessing the impact of non-validated processes, equipment, test methods and systems on APIs already distributed to the U.S., and gave no detailed PPQ protocol.",
+      "fda_requested": "Summary of the validation program, a PPQ timeline for each marketed drug, PPQ protocols and equipment/facility qualification procedures, ongoing monitoring program, and an impact assessment for released batches.",
+      "failure_quote": "Your firm could not provide records that process performance qualification (PPQ) had been performed for any of your APIs (e.g., (b)(4) ) manufacturing processes.",
+      "criticism_quote": "Your response is inadequate. You do not commit to performing an assessment of the impact of using non-validated processes, equipment, test methods and systems on APIs already distributed to the United States."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment not qualified",
+      "what_failed": "The firm had not adequately qualified API manufacturing equipment and could not provide records showing it would operate as intended.",
+      "firm_response": "The firm committed to a CAPA to review instrument qualification, qualify all equipment for its new facility, and verify that process methods and specifications are approved before starting operations at the new facility.",
+      "fda_criticism": "The response did not commit to assessing the impact of non-validated equipment and systems on APIs already distributed to the U.S., and gave no detailed protocol.",
+      "fda_requested": "Written procedures and protocols for qualification of equipment and facilities, and a program for equipment and facility qualification.",
+      "failure_quote": "Your firm had not adequately qualified equipment used to manufacture APIs and could not provide records confirming that your API manufacturing equipment would operate as intended.",
+      "criticism_quote": "Your response is inadequate. You do not commit to performing an assessment of the impact of using non-validated processes, equipment, test methods and systems on APIs already distributed to the United States."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test methods not validated",
+      "what_failed": "In-house test methods were not validated and USP methods were not verified, so suitability for intended use was not ensured.",
+      "firm_response": "The firm committed to a CAPA to review instrument qualification, qualify all equipment for its new facility, and verify that process methods and specifications are approved before starting operations at the new facility.",
+      "fda_criticism": "The response did not commit to assessing the impact of non-validated test methods on APIs already distributed to the U.S.",
+      "fda_requested": "An independent retrospective review of results from unverified or unvalidated compendial and non-compendial methods, updated analytical methods, and an independent review of laboratory practices, methods, equipment and analyst competencies with a CAPA plan.",
+      "failure_quote": "Your firm failed to ensure that test methods used were suitable for their intended use as in-house methods were not validated and USP methods were not verified.",
+      "criticism_quote": "Your response is inadequate. You do not commit to performing an assessment of the impact of using non-validated processes, equipment, test methods and systems on APIs already distributed to the United States."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no ongoing stability program",
+      "what_failed": "The firm did not place at least one batch of each API made in 2021, 2022 and 2023 on stability, and had no stability chambers or stability and reserve samples at the facility.",
+      "firm_response": "The firm said stability studies follow its SOP, that stability chambers were recently moved, and that new chambers are under qualification at the new facility.",
+      "fda_criticism": "The firm gave no records that ongoing stability studies are conducted or that reserve samples could be located and tested to ensure expiry and retest dates are valid.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in the marketed container-closure system, annual addition of batches, defined attributes per timepoint, and all related procedures.",
+      "failure_quote": "Your firm failed to place at least one batch of each API manufactured in 2021, 2022, and 2023 on stability. Additionally, there were no stability chambers nor stability and reserve samples available at your facility.",
+      "criticism_quote": "Your response is inadequate. You do not provide any records that ongoing stability studies are conducted and reserve samples could be located and tested to ensure expiry and retest dates are valid."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unlabeled drums, undocumented activities",
+      "what_failed": "Numerous unlabeled drums were in manufacturing areas, and personnel could not say which products or processes they were from, so CGMP activities were not documented when performed.",
+      "firm_response": "The firm acknowledged activities were not recorded when performed and committed to a deviation to amend procedures, training, and a retrospective batch record review.",
+      "fda_criticism": "The response lacked detail on CAPAs, gave no verification of the effectiveness of procedural revisions and training, and did not describe how the retrospective review would be done.",
+      "fda_requested": "A complete assessment of documentation systems with a CAPA plan, a summary of procedural updates and training, and a plan to assess CAPA effectiveness.",
+      "failure_quote": "Our investigator observed numerous unlabeled (b)(4) drums in your manufacturing areas.",
+      "criticism_quote": "Your response is inadequate. You do not provide sufficient detail regarding your corrective actions and preventive actions (CAPAs)."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "original batch records missing",
+      "what_failed": "The firm did not maintain original batch records for APIs; the record for a batch shipped to the U.S. market before the inspection was requested but not available.",
+      "firm_response": "The firm committed to a deviation to amend its procedure, training, and a retrospective review of batch records.",
+      "fda_criticism": "The response lacked detail on CAPAs, gave no verification of effectiveness, and did not describe how the retrospective batch record review would be performed.",
+      "fda_requested": "An independent retrospective review of production records for all batches distributed to the U.S. within expiry, and a summary report of released batches lacking a supporting batch record.",
+      "failure_quote": "In addition, you failed to maintain original batch records for APIs produced at your facility.",
+      "criticism_quote": "You also do not describe how you will perform the retrospective review of batch records."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "change control not followed",
+      "what_failed": "The quality unit did not follow change control to evaluate the use of a different redacted material in a manufacturing process for drugs shipped to the U.S.",
+      "firm_response": "The firm acknowledged specific change controls were not initiated due to a QU oversight, committed to initiate a deviation and to retrain quality personnel.",
+      "fda_criticism": "The firm did not commit to a risk assessment of the QU and did not explain how initiating deviations would remediate QU deficiencies.",
+      "fda_requested": "A comprehensive independent assessment of the change management system, including justification, review, approval by the QU and effectiveness checks.",
+      "failure_quote": "Follow your change control procedure for drugs shipped to the United States.",
+      "criticism_quote": "Your response is inadequate. You fail to commit to performing a risk assessment of your QU."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "annual product reviews missing",
+      "what_failed": "The quality unit did not perform annual product reviews for APIs manufactured from 2020 to 2024.",
+      "firm_response": "The firm acknowledged annual product reviews were not initiated due to a QU oversight, committed to initiate a deviation and retrain quality personnel.",
+      "fda_criticism": "The firm did not commit to a risk assessment of the QU and did not explain how initiating deviations would remediate QU deficiencies.",
+      "fda_requested": "A plan to complete and adequately document product quality reviews at least annually for all APIs, and procedures for handling deviations found in those reviews.",
+      "failure_quote": "Perform annual product reviews for APIs manufactured from 2020 to 2024.",
+      "criticism_quote": "Furthermore, you fail to explain how initiating deviations will adequately remediate your QU deficiencies."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "raw material and deviation records",
+      "what_failed": "The quality unit did not ensure proper documentation for raw material release and critical deviations, including out-of-specification results and laboratory investigations.",
+      "firm_response": "The firm acknowledged deviations were not initiated due to a QU oversight, committed to initiate a deviation and retrain quality personnel.",
+      "fda_criticism": "The firm did not commit to a risk assessment of the QU and did not explain how initiating deviations would remediate QU deficiencies.",
+      "fda_requested": "A comprehensive QU assessment and remediation plan, including oversight and approval of investigations and batch review before disposition.",
+      "failure_quote": "Ensure proper documentation was maintained for raw material release and critical deviations, including out-of-specifications and laboratory investigations.",
+      "criticism_quote": "Furthermore, you fail to explain how initiating deviations will adequately remediate your QU deficiencies."
+    }
+  ]
+}

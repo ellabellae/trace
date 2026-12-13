@@ -1,0 +1,94 @@
+{
+  "slug": "northland-nuclear-medicine-llc-736893-10222026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8513,
+    "output_tokens": 2784
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Investigation of Out-of-Limit Environmental Monitoring Results",
+      "rules_cited": [
+        "21 CFR 212.20(d)"
+      ],
+      "failure_type": "environmental monitoring investigations inadequate",
+      "what_failed": "Over 100 microbial recoveries from ISO 5 areas from March 2024 to April 2026 were not formally identified or investigated; most isolates were logged as resembling previously identified colonies, and only two of about 75 recoveries since December 2024 were sent for identification. No root cause or CAPA was established.",
+      "firm_response": "Committed to ensuring future ISO 5 microbial recoveries are properly identified and documented.",
+      "fda_criticism": "Response lacks a retrospective assessment of unidentified recoveries and trends, does not assess past batch release decisions made without organism identification, and ignores the spore-forming bacteria and fungi in ISO-classified areas.",
+      "fda_requested": "Independent comprehensive review of the EM program, including limits, sampling, trending, investigation of deviations and a CAPA plan; independent assessment of the investigation system; assessment and remediation of quality unit authority and resources.",
+      "failure_quote": "More than 90 ISO 5 isolates were documented as “resembles previously identified Bacillus colonies” or “resembles previously identified colonies” in lieu of formal microbial identification, with no record of which previously identified organism the colony purportedly resembled.",
+      "criticism_quote": "Your response is inadequate because it does not include a retrospective assessment of the unidentified recoveries or an evaluation of adverse trends, does not assess the adequacy of past batch release decisions made in the absence of organism identification"
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Investigation of Out-of-Limit Environmental Monitoring Results",
+      "rules_cited": [
+        "21 CFR 212.20(d)"
+      ],
+      "failure_type": "ISO 7 excursions not investigated",
+      "what_failed": "ISO 7 cleanroom certification results showed microbial recoveries above action limits, including a mold identified as Pseudopithomyces palmicola and Micrococcus and coryneform bacillus, and one recovery not identified because plates arrived with a redacted substance on the lid. No investigations were initiated, and the product review acknowledged ongoing excess CFUs.",
+      "firm_response": "Committed to ensuring future ISO 5 microbial recoveries are properly identified and documented.",
+      "fda_criticism": "Response does not address the documented presence of spore-forming bacteria and fungi in ISO-classified environments or past batch release decisions; FDA states EM should include routine identification of isolates to species or genus level.",
+      "fda_requested": "Independent comprehensive review of the EM program including investigation of deviations and adverse trends, with a CAPA plan; independent assessment of the investigation system.",
+      "failure_quote": "Investigations were not initiated. Further, your (b)(4) product review acknowledges “excess CFUs as an ongoing issue in the (b)(4) cleanroom.”",
+      "criticism_quote": "does not address the documented presence of spore-forming bacteria and fungi in your ISO-classified environments."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Inadequate Investigation and CAPA for Recurring Manufacturing Deficiencies",
+      "rules_cited": [
+        "21 CFR 212.20(d)"
+      ],
+      "failure_type": "low yield CAPA ineffective",
+      "what_failed": "Multiple CAPAs for recurring low yields were closed without effectiveness checks. About a number of batches failing the yield limit were not investigated, and the firm lowered the yield limit instead of finding the root cause; yields kept falling below the revised limit.",
+      "firm_response": "Committed to retrain manufacturing personnel on effectiveness check requirements and to formally complete the incident report form.",
+      "fda_criticism": "No retrospective evaluation of batches, root cause of persistent low yield not addressed, and lowering the yield limit instead of resolving the root cause was not addressed. Training alone does not fix systemic failures in quality unit oversight.",
+      "fda_requested": "Independent assessment of the deviation and failure investigation system, including root cause and CAPA effectiveness; assessment and remediation of quality unit authority and resources.",
+      "failure_quote": "Rather than identifying and correcting the root cause, you lowered the yield limit from (b)(4) % to (b)(4) %.",
+      "criticism_quote": "Your response is inadequate because you have not conducted a retrospective evaluation of the batches manufactured and it fails to address the root cause of the persistent low-yield problem."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Control of Environmental Monitoring Plates",
+      "rules_cited": [
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "EM plates exposed to sporicide",
+      "what_failed": "EM contact plates were stored before and after sampling inside a redacted container holding a significant amount of a sporicidal redacted solution, and the impact on microbial recovery was not assessed.",
+      "firm_response": "Stated personnel stopped spraying EM plates and procedures were updated.",
+      "fda_criticism": "Response does not address reliability of historical EM data, lacks retrospective assessment of affected results, and does not evaluate prior batch release decisions made without reliable EM data.",
+      "fda_requested": "CAPA, overseen by a qualified consultant, for handling microbiological sampling media with full custody and reconciliation of samples.",
+      "failure_quote": "EM plates were stored inside a (b)(4) containing a significant amount of (b)(4) solution before and after sampling. You failed to assess the impact of this practice on microbial recovery.",
+      "criticism_quote": "Your response is inadequate because it does not address the reliability of historical EM data collected using the compromised methodology"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Airflow Visualization Studies (Smoke Studies)",
+      "rules_cited": [
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "inadequate smoke studies",
+      "what_failed": "Smoke studies did not include a dynamic evaluation of LAFW or redacted equipment operations, so they did not demonstrate that unidirectional airflow controls air quality during aseptic manufacturing.",
+      "firm_response": "Committed to include transfer of starting components and materials prior to mock operations going forward.",
+      "fda_criticism": "Response does not address the absence of a validated, dynamic evaluation of actual LAFW operations under representative conditions.",
+      "fda_requested": "Independent evaluation of airflow unidirectionality with dynamic smoke studies after remediation; independent contamination hazard risk assessment and remediation plan.",
+      "failure_quote": "Smoke studies conducted at your facility did not include a dynamic evaluation of LAFW or (b)(4) operations and therefore do not adequately demonstrate that unidirectional airflow effectively controls air quality during aseptic manufacturing.",
+      "criticism_quote": "Your response is inadequate because you do not address the absence of a validated, dynamic evaluation of actual LAFW and (b)(4) operations under representative conditions."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Failure to Adequately Disinfect (b)(4)",
+      "rules_cited": [
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "disinfection procedure missing",
+      "what_failed": "Exterior surfaces of a redacted item were not adequately disinfected before aseptic manufacturing, and no written procedures existed for cleaning and disinfecting its surfaces.",
+      "firm_response": "Said personnel were informed and retrained on proper disinfection procedures.",
+      "fda_criticism": "Response does not establish a written disinfection procedure as a required step in the aseptic process.",
+      "fda_requested": "Independent risk assessment of contamination hazards including disinfection practices and procedures, and a detailed remediation plan with timelines.",
+      "failure_quote": "You failed to adequately disinfect the exterior surfaces of the (b)(4) prior to aseptic manufacturing operations and failed to establish written procedures for the cleaning and disinfection of (b)(4) surfaces.",
+      "criticism_quote": "Your response is inadequate because it does not establish a written disinfection procedure for the (b)(4) as a required step in your aseptic manufacturing process."
+    }
+  ]
+}

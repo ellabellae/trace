@@ -1,0 +1,38 @@
+{
+  "slug": "glicerinas-industriales-sa-de-cv-665472-01162024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5038,
+    "output_tokens": 1023
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incoming identity testing inadequate",
+      "what_failed": "The firm repackages APIs and excipients such as glycerin, which are at high risk of DEG/EG contamination, and did not conduct adequate identity testing to monitor for that risk. It also did not appropriately qualify suppliers before relying on their Certificates of Analysis.",
+      "firm_response": null,
+      "fda_criticism": "Use of DEG- or EG-contaminated ingredients has caused lethal poisonings worldwide. FDA had previously told the firm about identity testing requirements for high-risk components such as glycerin.",
+      "fda_requested": "Provide DEG/EG test results from retains for all high-risk lots within 30 days. Describe how each lot will be tested for identity, strength, quality and purity. Commit to at least one specific identity test on each container of each lot, including USP parts A, B and C for glycerin and propylene glycol. Provide an independent review of the materials system and supplier qualification. Summarize the program for qualifying and overseeing contract testing facilities.",
+      "failure_quote": "You failed to conduct adequate identity testing to monitor for the risk of DEG or EG contamination.",
+      "criticism_quote": "The use of ingredients contaminated with DEG or EG has resulted in various lethal poisoning incidents in humans worldwide."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "particulate contamination not investigated",
+      "what_failed": "The firm did not adequately investigate particulate contamination (colored particles, insects, hair, fibers) in repackaged glycerin, propylene glycol and a redacted drug over about three months. It did not reject the lots, did not find a root cause, delayed CAPA until after FDA cited it, and released the contaminated drugs to customers.",
+      "firm_response": "The firm acknowledged it did not investigate over 100 lots contaminated with particulates. It provided an investigation and CAPA.",
+      "fda_criticism": "The investigation did not assess the safety risk of the contaminated drugs released to customers, including customer notification. The response did not describe how the firm will fix its investigation processes so all OOS results and deviations are fully investigated with CAPA.",
+      "fda_requested": "Provide an independent assessment of the system for investigating deviations, discrepancies, complaints, OOS results and failures. Provide a detailed remediation plan covering investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, quality unit oversight and written procedures.",
+      "failure_quote": "Although your firm observed particulates in your repackaged drug components over a three-month period, you did not reject the lots and failed to fully identify a clear root cause for the contamination source.",
+      "criticism_quote": "Although you provided an investigation and CAPA, your investigation failed to assess the safety risk of contaminated drugs released to your customers, including customer notification."
+    }
+  ]
+}

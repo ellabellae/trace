@@ -1,0 +1,178 @@
+{
+  "slug": "syntec-pharma-corp-612765-07062021",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7917,
+    "output_tokens": 4045
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cross-contamination controls inadequate",
+      "what_failed": "Receipt, storage, weighing, repackaging and relabeling of API occurred in one room with non-dedicated equipment and no appropriate procedures. Lomustine, a cytotoxic agent, was repackaged without a batch record or equipment use log.",
+      "firm_response": "Firm said it would divide the storage area into four sections with separate shelves for cytotoxic compounds, beta-lactam, other potent compounds and other API. It has temporarily ceased repackaging.",
+      "fda_criticism": "Response inadequate: firm did not identify risks of the drugs handled or provide a CAPA plan to prevent cross-contamination and mix-ups.",
+      "fda_requested": "Independent retrospective risk assessment; independent assessment of facilities, equipment, processes and materials; comprehensive segregation plan for beta-lactam and potent compounds.",
+      "failure_quote": "Your functions included receipt, storage, weighing, repackaging, and relabeling of API in the same room using non-dedicated equipment and without appropriate procedures.",
+      "criticism_quote": "You failed to identify the risks associated with the drugs you handled, and to provide an appropriate corrective action and preventive action (CAPA) plan to ensure the remediations necessary to prevent cross-contamination and mix-ups."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "improper API storage temperature",
+      "what_failed": "Lomustine and HCG were stored at room temperature rather than refrigerated as required by manufacturers' certificates of analysis.",
+      "firm_response": "Firm acknowledged storing them at room temperature.",
+      "fda_criticism": "Firm's proposed shelf separation did not provide a CAPA addressing the risks.",
+      "fda_requested": "Independent retrospective risk assessment of distributed API; independent assessment of facilities and processes.",
+      "failure_quote": "you acknowledged that you inappropriately stored Lomustine and human chorionic gonadotrophin (HCG) at room temperature, instead of refrigeration as required by the manufacturers’ certificates of analysis (COA) to prevent degradation.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "incompatible materials stored with API",
+      "what_failed": "Weed killer, engine antifreeze and dry wall repair products were kept in the room with API and packaging components. Personal food and unidentified products in unlabeled bags were kept in the refrigerator with API and chemicals.",
+      "firm_response": null,
+      "fda_criticism": "Drugs were at risk of contamination because the firm failed to design the facility appropriately, establish effective procedures, keep records and implement controls.",
+      "fda_requested": "Independent assessment of facilities, equipment, processes and materials with CAPAs and timelines.",
+      "failure_quote": "you kept weed killer, engine antifreeze coolant, and dry wall repair products in the same room where you stored your API and packaging components.",
+      "criticism_quote": "The drugs distributed by your firm were at risk for contamination and other hazards to drug safety because you failed to appropriately design your facility, establish effective procedures, maintain records of your activities, and implement robust controls."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning procedures and records missing",
+      "what_failed": "No adequate written cleaning procedures existed for non-dedicated equipment used for API, some highly potent. Usage and cleaning of repackaging equipment were not documented after repackaging Lomustine.",
+      "firm_response": "Firm said only small tools were used, visually clean before use, so contamination risk was exceedingly small.",
+      "fda_criticism": "Response inadequate: no compelling evidence that cross-contamination had not occurred; no equipment use logs or records showed when or how cleaning occurred.",
+      "fda_requested": "Independent risk assessment of inadequate cleaning on distributed lots; cleaning validation strategy and protocols; worst-case cleaning validation program; updated SOPs.",
+      "failure_quote": "you failed to document the usage and cleaning of repackaging equipment.",
+      "criticism_quote": "Your response is inadequate because you did not provide compelling evidence to support that cross-contamination has not occurred for your APIs that have been distributed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inappropriate cleaning agent, no validation",
+      "what_failed": "Laundry detergent was used to clean the ventilation hood, utensils and balances. The firm used an inappropriate cleaning agent and performed no cleaning validation.",
+      "firm_response": "Firm said only small tools were visually clean before use and contamination risk was exceedingly small.",
+      "fda_criticism": "Firm did not use an appropriate cleaning agent or conduct cleaning validation studies showing effectiveness; response lacked evidence.",
+      "fda_requested": "Cleaning validation strategy, procedures, protocols and timeline; worst-case cleaning validation program; summary of updated SOPs.",
+      "failure_quote": "You failed to utilize an appropriate cleaning agent and to conduct cleaning validation studies to demonstrate that your cleaning agent and procedures were effective.",
+      "criticism_quote": "You failed to utilize an appropriate cleaning agent and to conduct cleaning validation studies to demonstrate that your cleaning agent and procedures were effective."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no identity testing, COA reliance",
+      "what_failed": "The quality unit did not perform identity tests on API and relied solely on supplier COAs without qualifying suppliers. Oxytocin lots were released and later found super-potent by the customer.",
+      "firm_response": "Firm provided a new procedure for receipt, storage and release and said it would accept or reject materials based on the manufacturer's COA.",
+      "fda_criticism": "Response inadequate: no CAPA for establishing specifications for release and no details of a supplier qualification program.",
+      "fda_requested": "Specifications for incoming lots; description of component testing including at least one identity test; supplier COA reliability validation; contract testing facility oversight program.",
+      "failure_quote": "You did not perform identity tests for your API to ascertain their quality. You relied solely on your supplier’s COA without establishing the reliability of the suppliers’ analyses through appropriate qualification.",
+      "criticism_quote": "Your response is inadequate because you did not provide any CAPA for establishing specifications that will be used to evaluate and release each lot of your incoming API, containers, and closures."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no stability data repackaged API",
+      "what_failed": "No stability data supported retest or expiration dates and storage conditions for API such as lomustine and azelaic acid repackaged into different container-closure systems.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Stability studies with stability-indicating methods and defined attributes per timepoint; independent review of expiration or retest dates.",
+      "failure_quote": "Ensure that there was stability data to support retest or expiration dates, as well as storage conditions, of API (e.g., lomustine; azelaic acid) when you repackaged them into different container-closure systems from their original ones.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no API specifications established",
+      "what_failed": "The quality unit did not establish specifications for the API the firm received.",
+      "firm_response": "Firm said it would accept or reject incoming materials based on whether the manufacturer reports passing its specifications on a COA.",
+      "fda_criticism": "Firm provided no CAPA for establishing specifications to evaluate and release incoming API, containers and closures.",
+      "fda_requested": "Chemical and microbiological quality control specifications for testing and release of each incoming component lot.",
+      "failure_quote": "Establish specifications for the API that you received.",
+      "criticism_quote": "Your response is inadequate because you did not provide any CAPA for establishing specifications that will be used to evaluate and release each lot of your incoming API, containers, and closures."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate receiving and release procedures",
+      "what_failed": "The quality unit did not establish adequate written procedures for API receiving, release and distribution.",
+      "firm_response": "Firm provided a recently established procedure for receipt, storage and release of incoming materials.",
+      "fda_criticism": "Response did not include CAPA for specifications or supplier qualification details.",
+      "fda_requested": "Comprehensive QU assessment and remediation plan; independent review of incoming material controls.",
+      "failure_quote": "Establish adequate written procedures for your API receiving, release, and distribution activities.",
+      "criticism_quote": "You also failed to provide details of your supplier qualification program."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no master or batch records",
+      "what_failed": "Master production instructions were not established and approved, and batch production records were missing for lots such as repacking and relabeling.",
+      "firm_response": "Firm implemented a good documentation practices procedure.",
+      "fda_criticism": "Firm has not established and provided master production instructions for future API manufacturing operations.",
+      "fda_requested": "Master production instructions for future operations and the first five executed batch records if operations resume.",
+      "failure_quote": "Establish and approve master production instructions and have batch production records for every lot of API manufactured (e.g., repacking, relabeling) at your facility.",
+      "criticism_quote": "However, you have not established and provided the master production instructions for future API manufacturing operations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no CAPA or investigation procedures",
+      "what_failed": "The quality unit did not establish adequate procedures for CAPA, change control and investigations such as out-of-specification results, non-conformances and complaints.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Comprehensive QU remediation plan including oversight and approval of investigations.",
+      "failure_quote": "Establish adequate procedures for CAPA, change control, and investigations (e.g., out-of-specification results, non-conformances, complaints).",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Receipt of Adulterated Drugs",
+      "rules_cited": [
+        "FD&C Act 301(c)"
+      ],
+      "failure_type": "received drugs from import-alert suppliers",
+      "what_failed": "The firm imported and distributed Nitrofurantoin, Pimobendan and Estriol from suppliers on import alerts IA 66-40 or IA 99-32, some also subject to CGMP warning letters.",
+      "firm_response": null,
+      "fda_criticism": "The firm is responsible for ensuring distributed drugs are manufactured in compliance with CGMP; receipt of adulterated drugs violates the FD&C Act.",
+      "fda_requested": null,
+      "failure_quote": "We reviewed a list of your suppliers and noted that all drug products from three (3) of your API suppliers were subject to an import alert at the time you imported drugs from these firms.",
+      "criticism_quote": "You are responsible for ensuring that the drugs you distribute are manufactured in compliance with all relevant CGMP requirements for drugs."
+    }
+  ]
+}

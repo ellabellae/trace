@@ -1,0 +1,66 @@
+{
+  "slug": "mmc-healthcare-ltd-684644-09242024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7394,
+    "output_tokens": 1607
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "backdated process validation records",
+      "what_failed": "A tablet process validation report had data added, backdated signatures and replaced pages, and managers admitted taking part in these practices.",
+      "firm_response": "The firm said the team entered back dates unintentionally due to pressure and tension, and provided evidence of training for its validation team.",
+      "fda_criticism": "The response did not fully review how far backdating of CGMP documents extends, did not show a comprehensive assessment of all systems, and showed no effective CAPAs or evidence that the quality unit is exercising its responsibilities.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the quality unit's authority and resources, an independent assessment of the investigation system, an independent assessment of documentation systems with a CAPA plan, and a full data integrity remediation program.",
+      "failure_quote": "your 2021 (b)(4) Tablets “PROCESS VALIDATION” report had data added, backdated signatures, and replaced pages.",
+      "criticism_quote": "Your response is inadequate because you fail to fully review the extent of your practice of backdating CGMP documents."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "backdated validation approval",
+      "what_failed": "A capsule process validation report collected during the inspection had a backdated approval stamp and signatures.",
+      "firm_response": "The firm said the team entered back dates unintentionally due to pressure and tension, and provided evidence of training for its validation team.",
+      "fda_criticism": "The response did not fully review how far backdating extends, did not show a comprehensive assessment of all systems, and showed no effective CAPAs across operations.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the quality unit, an independent assessment of documentation systems with a CAPA plan, and a full data integrity remediation program.",
+      "failure_quote": "Review of the (b)(4) Capsules (b)(4) mg “PROCESS VALIDATION” report collected during the inspection also found a backdated approval stamp and signatures.",
+      "criticism_quote": "There is also no indication that you have implemented appropriate and effective corrective actions and preventive actions (CAPAs) throughout your drug manufacturing operations"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "computer system lacks controls",
+      "what_failed": "The UV-Vis spectrophotometer computer system, used for release testing of batches, lacked an audit trail and defined user access levels needed to ensure electronic data integrity.",
+      "firm_response": "The firm said it would like to update the UV/Vis software to be compliant and provided a quote for new software.",
+      "fda_criticism": "The response lacked a timeframe, security features, user access levels, interim data integrity measures, and the extent of the problem across other CGMP computer systems.",
+      "fda_requested": "A comprehensive independent assessment and CAPA plan for computer system security and integrity, including hardware and software inventories, user privileges, audit trail procedures, a timeline for the UV-Vis software, and interim controls.",
+      "failure_quote": "Your ultraviolet-visible (UV-Vis) spectrophotometer computer system lacked appropriate controls to assure the integrity of electronic test data, such as an audit trail and defined user access levels.",
+      "criticism_quote": "Your response is inadequate because it does not provide sufficient details describing:"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)"
+      ],
+      "failure_type": "unvalidated non-USP test methods",
+      "what_failed": "The firm did not use USP methods for multiple drug products or show equivalency. Its E. coli method only sub-cultured if turbidity was seen, unlike USP, and no method validation data were available.",
+      "firm_response": "The firm revised its test method to align with USP, retrained microbiologists, and retested most batches of one solution within expiry with the revised method, all of which passed.",
+      "fda_criticism": "The firm did not commit to retest all products and batches within expiry, showed no equivalence of its method to USP, and did not evaluate all its test methods for alignment with USP.",
+      "fda_requested": "A comprehensive independent assessment of laboratory practices with a remediation plan, and results of testing reserve samples of all in-expiry batches for microbial quality, with corrective actions for any OOS results.",
+      "failure_quote": "You did not use a United States Pharmacopeia (USP) method to test multiple drug products nor did you show equivalency or superiority for your alternate methods.",
+      "criticism_quote": "You do not commit to retest all products and batches within expiry with the revised method."
+    }
+  ]
+}

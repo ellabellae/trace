@@ -1,0 +1,80 @@
+{
+  "slug": "lgm-pharma-solutions-llc-736085-11022026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7404,
+    "output_tokens": 2066
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS investigations",
+      "what_failed": "OOS assay results at multiple stability timepoints for process validation and commercial batches of a redacted tablet product were attributed to method and raw material variability without comprehensive investigation, root cause identification, or effective CAPA. Commercial batches continued to be released.",
+      "firm_response": "The firm stated that inherent variability of a redacted step of the analytical method may have contributed to the OOS results.",
+      "fda_criticism": "The response gave no data supporting method variability. Method validation should account for inherent variability. No risk assessment of OOS impact on batches still in expiry was provided, and the investigations did not extend to the manufacturing process.",
+      "fda_requested": "An independent assessment of laboratory practices; a retrospective review of invalidated OOS results for products on the market; and a review and remediation plan for the OOS investigation system, including quality unit oversight and revised procedures.",
+      "failure_quote": "Your firm failed to adequately investigate out-of-specification (OOS) assay results obtained at multiple stability testing timepoints of both process validation and commercial batches for (b)(4) tablets.",
+      "criticism_quote": "Your response is inadequate because you did not provide data to support your claim of method variability."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "no market action on OOS",
+      "what_failed": "The firm took no appropriate market action when a confirmed OOS assay result came from a retest of the tablets. The OOS investigation stayed open without scientific justification, and the firm delayed acknowledging the impact on drug still in distribution.",
+      "firm_response": null,
+      "fda_criticism": "The firm did not provide a risk assessment of the quality impact of the OOS results on batches that remain within expiry on the U.S. market.",
+      "fda_requested": "A retrospective independent review of OOS results for products on the market and within expiry, and a remediation plan for the OOS investigation system.",
+      "failure_quote": "In addition, you did not take appropriate market action at the time you obtained a confirmed (b)(4) OOS assay result from a retest of (b)(4) tablets.",
+      "criticism_quote": "In addition, you did not provide a risk assessment of the quality impact of the OOS results on several batches of (b)(4) tablets that you manufactured and remain in expiration in the U.S. market."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation approved despite OOS",
+      "what_failed": "A process performance qualification batch failed specification for an active ingredient. The validation report was approved even though the OOS could not be investigated because the remaining material had been consumed, and no scientific rationale was given for deeming validation acceptable.",
+      "firm_response": "The firm said the root cause of upward trending assay stability results was likely inherent variability of a step of the analytical method, and that no commercial batch had a reportable result outside specification. It said it would evaluate and trend stability and release data.",
+      "fda_criticism": "The response was inadequate because it gave no trended release and stability data for tablets still in expiry on the U.S. market. The firm also had not fully evaluated its manufacturing process, including the analytical method.",
+      "fda_requested": "A remediation plan for management oversight across the lifecycle; a summary of the validation program supporting batches on the market; and a timeline for process performance qualification of each marketed product, with a risk assessment of products distributed before validation.",
+      "failure_quote": "Your process validation report was approved despite the confirmed OOS (b)(4) failure which your report stated could not be adequately investigated because the remaining (b)(4) was consumed by tablet manufacturing.",
+      "criticism_quote": "You did not provide trended drug product release and stability data for the (b)(4) tablets that remain in expiration and on the U.S. market."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "in-process CQA not assessed",
+      "what_failed": "The validation report showed variability in particle size distribution and tablet thickness, with results outside the proposed ranges. The firm did not set appropriate specifications for these in-process critical quality attributes.",
+      "firm_response": "The firm said it would evaluate and trend stability and release data for current batches.",
+      "fda_criticism": "The firm had not fully evaluated its manufacturing process, including establishing appropriate specifications for in-process CQA.",
+      "fda_requested": "A remediation plan that identifies sources of process variability and ensures operations meet appropriate parameters; a summary of the validation program; and a timeline for process performance qualification.",
+      "failure_quote": "You did not establish appropriate specifications for these attributes to ensure your finished drug products are manufactured reliably and reproducibly.",
+      "criticism_quote": "In addition, you have not fully and adequately evaluated your manufacturing process which includes the analytical method and establishing appropriate specifications for in-process CQA."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process not in control",
+      "what_failed": "Several process validation batches had OOS assay results at stability timepoints. The firm concluded there was no quality impact because the batches were not distributed. FDA judged that these results show the process is not in a state of control.",
+      "firm_response": "The firm concluded that the failures had no product quality impact or patient risk because the batches were not distributed to the U.S. market.",
+      "fda_criticism": "The multiple OOS results during PPQ demonstrate a process that is not in a state of control.",
+      "fda_requested": "A data-driven program that identifies sources of process variability and monitors process performance; a validation program summary; and a PPQ timeline with a risk assessment.",
+      "failure_quote": "These multiple OOS results, obtained during PPQ for your (b)(4) tablets, demonstrate a process that is not in a state of control.",
+      "criticism_quote": "These multiple OOS results, obtained during PPQ for your (b)(4) tablets, demonstrate a process that is not in a state of control."
+    }
+  ]
+}

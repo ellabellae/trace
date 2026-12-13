@@ -1,0 +1,52 @@
+{
+  "slug": "aace-pharmaceuticals-inc-701310-05132025",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 5722,
+    "output_tokens": 2245
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "CMO qualified despite deficiencies",
+      "what_failed": "The firm found several CGMP deficiencies at its contract manufacturer in September 2020, including failure to keep raw testing data, but still approved it to make the firm's sterile ophthalmic ointment.",
+      "firm_response": "The firm said it revised its procedures to assess CGMP findings at its CMOs and to require Quality Assurance to evaluate CMO CAPA plans.",
+      "fda_criticism": "The revised procedures do not explain in enough detail how CGMP deficiencies will be assessed. They have no process for disqualifying CMOs or keeping them disqualified across product lines. The firm also did not propose re-evaluating the qualification status of its other CMOs.",
+      "fda_requested": "A thorough evaluation of current CMOs' qualification, with a remediation or discontinuation plan if gaps are found. Improved CMO qualification procedures, including periodic audits and details on how CGMP deficiencies and disqualification will be assessed.",
+      "failure_quote": "For example, our investigators observed that your firm identified several CGMP deficiencies with Brassica in September 2020, such as a failure to maintain raw testing data. Despite identifying these deficiencies, your firm qualified Brassica as an approved CMO.",
+      "criticism_quote": "Your response is inadequate. While you have revised your procedures, you did not provide sufficient details on how you will assess findings that include CGMP deficiencies. Your procedure lacks a process for disqualifying CMOs or maintaining disqualification across product lines."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "CMO requalification inadequate",
+      "what_failed": "In 2023 the firm requalified its contract manufacturer without checking whether its corrective and preventive actions had fixed the deficiencies found earlier.",
+      "firm_response": "The firm said it revised its procedures to assess CGMP findings at its CMOs and to require Quality Assurance to evaluate CMO CAPA plans.",
+      "fda_criticism": "The revised procedures do not explain in enough detail how CGMP deficiencies will be assessed. They have no process for disqualifying CMOs. The firm also did not propose re-evaluating its other CMOs.",
+      "fda_requested": "A thorough evaluation of current CMOs' qualification, with a remediation or discontinuation plan. Improved qualification procedures, including periodic audits and details on how deficiencies and disqualification will be assessed.",
+      "failure_quote": "Furthermore, you requalified Brassica in 2023, without evaluating whether subsequent corrective actions and preventive actions adequately addressed the identified deficiencies.",
+      "criticism_quote": "Your response is inadequate. While you have revised your procedures, you did not provide sufficient details on how you will assess findings that include CGMP deficiencies. Your procedure lacks a process for disqualifying CMOs or maintaining disqualification across product lines."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "product release without supplier oversight",
+      "what_failed": "The quality unit released Lubricant PM Ointment, a product intended to be sterile, for distribution without adequate procedures to ensure that CMO-made product met appropriate quality attributes and was made under CGMP.",
+      "firm_response": "The firm said it will compare data on the certificate of analysis against pre-approved specifications before releasing finished product. It also committed to stop distributing the ointment made by this CMO, whose batches were recalled.",
+      "fda_criticism": "Comparing a CMO's certificate of analysis to specifications does not replace the firm's duty to evaluate, qualify, audit and monitor its contract manufacturers. That qualification should be risk-based and done before product disposition decisions are made.",
+      "fda_requested": "A detailed plan to ensure the firm does not receive or deliver adulterated drugs, including a CMO qualification evaluation and improved qualification and audit procedures. Clarification of whether the firm intends to distribute ophthalmic or sterile drugs in the U.S. If so, notification to FDA and a summary of completed CAPA.",
+      "failure_quote": "Your firm’s quality unit released Lubricant PM Ointment for distribution without adequate procedures to ensure that the ophthalmic drug products produced for your firm met appropriate quality attributes.",
+      "criticism_quote": "Comparing a COA from a CMO to pre-approved specifications does not overcome your responsibility to evaluate, qualify, audit, and monitor your contract manufacturers."
+    }
+  ]
+}

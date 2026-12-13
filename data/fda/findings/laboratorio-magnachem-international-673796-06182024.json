@@ -1,0 +1,52 @@
+{
+  "slug": "laboratorio-magnachem-international-673796-06182024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 13406,
+    "output_tokens": 1424
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS stability investigations",
+      "what_failed": "The firm did not adequately investigate out-of-specification stability results and missing stability intervals. Phenylephrine assay failed at 3 and 6 months for a Broncochem Kids Cold and Flu Syrup batch, and analytical and microbial data were missing at several intervals.",
+      "firm_response": "The firm attributed the OOS results to storage conditions (25°C rather than 30°C) and to stability test methods not validated with updated software. It later initiated a recall of some batches and committed to retrospective retain testing with the updated validated method.",
+      "fda_criticism": "The investigations lacked rigor and scope in determining root causes and impact on other batches and products. The firm identified no CAPA, did no risk assessment for products on the U.S. market and within expiry, and gave no documentation for the missing timepoints.",
+      "fda_requested": "A retrospective independent review of invalidated OOS results, a remediation plan for the OOS investigation system, an action plan for product quality and patient safety risks, a revised test method validation procedure, a list of batches released to the U.S. with results, and retrospective retain testing with the revised validated method.",
+      "failure_quote": "You failed to conduct adequate investigations into out-of-specification (OOS) stability testing results and missing stability intervals for your multiple drug products.",
+      "criticism_quote": "Your investigations lack sufficient rigor and scope in determining root causes and the extent of impact to other batches and products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "unvalidated microbiological test methods",
+      "what_failed": "The firm did not adequately establish microbiological test methods for objectionable organisms, microbial counts, and Burkholderia cepacia complex. It had not performed adequate method validation and USP method verification.",
+      "firm_response": "The firm claimed its method is validated and its testing protocol includes an assessment of Burkholderia.",
+      "fda_criticism": "The firm gave insufficient evidence that its microbiological methods are suitable for their intended use, and showed no retrospective review or risk assessment of products within expiry on the U.S. market. Without validation and verification there is no assurance the methods are suitable.",
+      "fda_requested": "An independent assessment of laboratory practices with a remediation plan, a list of chemical and microbial specifications and methods, retain sample testing of distributed batches within expiry, and water system monitoring and maintenance procedures.",
+      "failure_quote": "You failed to adequately establish microbiological test methods for objectionable microorganisms, microbial counts, and detection of Burkholderia cepacia complex (BCC).",
+      "criticism_quote": "You do not provide sufficient evidence to show that your current microbiological testing methods are suitable for your intended use."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "laboratory data integrity controls",
+      "what_failed": "Laboratory HPLC equipment used for release and stability testing lacked restricted access. There were no unique usernames and passwords, staff had administrator rights to delete or modify files, there was no traceability of changes, and backups were inadequately maintained.",
+      "firm_response": "The firm said it had identified a supplier for managing equipment data, that its HPLC management system was under evaluation by the supplier, and that it has a procedure addressing data integrity concerns.",
+      "fda_criticism": "The response was inadequate because it lacked interim measures to protect patients and ensure drug quality, such as customer notification, recalls, additional testing, added stability batches, and enhanced complaint monitoring.",
+      "fda_requested": "A complete assessment of documentation systems with a CAPA plan, and an independent assessment and CAPA plan for computer system security and integrity, including interim controls.",
+      "failure_quote": "laboratory staff had administrator rights allowing uncontrolled access to delete or modify high performance liquid chromatography (HPLC) files.",
+      "criticism_quote": "You fail to have interim measures describing the actions you have taken or will take to protect patients and to ensure the quality of your drugs"
+    }
+  ]
+}

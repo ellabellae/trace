@@ -1,0 +1,108 @@
+{
+  "slug": "somerset-therapeutics-private-limited-711340-09042025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9269,
+    "output_tokens": 3169
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "media fill investigation inadequate",
+      "what_failed": "The firm did not adequately investigate extensive contamination (B. cereus) in a September 2024 media fill failure; it did not address detectability of tubing defects, risk to the ampoule line, or the sterilization susceptibility of the isolated spore-former for batches made since the last good media fill.",
+      "firm_response": "The firm argued the validated sterilization cycle organisms are more resistant than the B. cereus found, that tank/vessel equipment had been decontaminated before investigation, and acknowledged a B. cereus adverse trend possibly via change rooms, with change-room air monitoring done 'For Information' only.",
+      "fda_criticism": "Response did not plan to evaluate susceptibility of contaminants to the sterilization process, B. cereus can have significant resistance, failure to maintain equipment limited root cause determination, and no systemic EM review or CAPA was proposed.",
+      "fda_requested": "Further media fill failure investigation covering all contributing causes with CAPA; independent microbial contamination risk assessment of distributed and in-expiry batches from the affected lines; a program to assess resistance of spore-forming organisms; independent review and remediation of personnel and environmental monitoring programs; overall investigation system assessment.",
+      "failure_quote": "Your firm did not adequately investigate extensive contamination in a September 2024 media fill failure on the (b)(4) filling line.",
+      "criticism_quote": "Your response did not indicate plans to evaluate the susceptibility of specific contaminating organisms found in media used to simulate drug products and drug products prior to sterilization against your (b)(4) sterilization process in the future."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS impurity investigation inadequate",
+      "what_failed": "The firm did not adequately investigate out-of-specification unspecified impurity results in validation and commercial batches traced to an API lot; the API impurity root cause was not established and risks to other batches from that supplier were not timely assessed.",
+      "firm_response": "The firm provided an extended investigation, worked with the API supplier to identify impurities and set new specifications, but adequate CAPA was completed only after the inspection.",
+      "fda_criticism": "CAPA was completed only after FDA identified the deficiency, and the response lacks provisions for improved ongoing lifecycle oversight of suppliers.",
+      "fda_requested": "Evaluation of the source of the API impurity with CAPA to develop full impurity profiles of supplier APIs; clarification on continued use of API suppliers and the standards required of them.",
+      "failure_quote": "You failed to adequately investigate out-of-specification (OOS) results for “any individual unspecified impurity” during related compound analysis of (b)(4) injection validation batches and an (b)(4) solution commercial batch.",
+      "criticism_quote": "Your response fails to include provisions for improving ongoing lifecycle oversight of suppliers."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "aborted air sampler events",
+      "what_failed": "The firm did not review electronic data from air samplers or ensure timely investigation of numerous aborted air sampling events; at least 16 were found in February 2025, and the samplers retained only 115 entries.",
+      "firm_response": "The firm stated its air samplers now comply with data control requirements and that it evaluated the available electronic data.",
+      "fda_criticism": "The investigation was severely limited by irretrievable data, leaving an uncertain assessment of environmental acceptability for many marketed batches.",
+      "fda_requested": "Comprehensive assessment of air samplers and how data will be retained and reviewed, plus an update on the impact assessment of lost data.",
+      "failure_quote": "You failed to review electronic data from (b)(4) air samplers used for environmental monitoring and ensure a timely and appropriate investigation of numerous aborted air sampler events.",
+      "criticism_quote": "However, the investigation into the aborted air samples was severely limited because of irretrievable data, resulting in an uncertain assessment of the acceptability of the environment for many marketed batches."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)(vi)"
+      ],
+      "failure_type": "tape in ISO 5 area",
+      "what_failed": "Tape was used to secure equipment to the ceiling of the ISO 5 space on a filling line and detached in multiple places during aseptic manufacture of a batch; the tape is insanitary, uncleanable, and may disrupt airflow.",
+      "firm_response": "The firm did smoke studies and surface sampling of the tape's adhesive side, and reported personnel noticed no abnormalities on earlier dates, estimating detachment began February 7-11, 2025.",
+      "fda_criticism": "The firm did not show the equipment was suitable before FDA's observation, did not investigate why the tape detached, did not establish that only one batch was affected, and smoke studies and plates do not justify insanitary surfaces over exposed sterile drug.",
+      "fda_requested": "CAPA plan for routine management oversight of facilities and equipment; amended investigation of the detached tape covering all affected products and batches, root cause and CAPA.",
+      "failure_quote": "On February 11, 2025, we observed that tape was being used to secure (b)(4) to the interior ceiling of the (b)(4) filling line ISO 5 (Grade A) space.",
+      "criticism_quote": "The subsequent smoke studies and use of (b)(4) plates to perform microbiological sampling do not justify the existence of insanitary surfaces over exposed sterile drugs on an aseptic processing line."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Interventions",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic interventions poorly designed",
+      "what_failed": "Interventions through RABS on a filling line were not designed to prevent contamination; personnel entered the ISO 5 area with hands and arms despite the firm labeling them as limited interventions, and poor aseptic behaviors were previously discussed with FDA in 2022.",
+      "firm_response": "The firm committed to modify the stopper bag procedure and equipment design, but did not commit to sufficient review of aseptic line design.",
+      "fda_criticism": "The firm did not commit to sufficient review of aseptic processing line design, including hazards of using RABS to perform interventions.",
+      "fda_requested": "Comprehensive independent contamination hazard risk assessment, remediation plan, reevaluation of interventions in airflow studies and media fills, and training.",
+      "failure_quote": "Some interventions were not adequately designed to prevent the risk of contamination.",
+      "criticism_quote": "You do not commit to sufficient review of aseptic processing line design, including the hazards posed by use of the (b)(4) RABS (b)(4) (e.g., the (b)(4) ) to perform interventions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Material Transfers",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "deficient aseptic material transfers",
+      "what_failed": "A RABS component was left open for extended periods to transfer sterilized stopper bags into the ISO 5 area on a filling line.",
+      "firm_response": "The firm committed to revise the stopper bag addition procedure and modify the design, including an added transfer device.",
+      "fda_criticism": "The modifications are insufficient to address the manual hazards in the process design, and the conditions and maximum duration for opening the barrier were not adequately addressed.",
+      "fda_requested": "Comprehensive risk assessment of contamination hazards including material flows and hold times, and a detailed remediation plan with timelines.",
+      "failure_quote": "FDA observed that one of the (b)(4) RABS (b)(4) was being (b)(4) for extended periods of time to facilitate the transfer of sterilized stopper bags to the ISO 5 area on the (b)(4) filling line.",
+      "criticism_quote": "However, the modifications to equipment and processes are insufficient to fully address the manual hazards associated with your process design."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Airflow Studies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate airflow studies",
+      "what_failed": "Airflow study videos did not allow adequate hazard identification: one omitted removal of vials near the filling machine despite significant activity, and another did not sufficiently visualize smoke near an adjustment intervention.",
+      "firm_response": "The firm supplied a third-party report saying the videos were adequate and stated that containers exposed in the filling zone during an intervention are rejected.",
+      "fda_criticism": "The report does not address sufficiency of airflow visualization at the interventions, and the firm did not address the hazard to empty vials adjacent to the filling zone where airflow was interrupted.",
+      "fda_requested": "New airflow studies with qualified independent third parties and their assessment, third-party training on airflow studies, and reevaluation of interventions in studies and media fills.",
+      "failure_quote": "Airflow studies did not allow for adequate identification and evaluation of aseptic processing hazards.",
+      "criticism_quote": "Although you supplied a third-party report indicating that the videos were adequate, the report does not address the sufficiency of airflow visualization at the point of these interventions."
+    }
+  ]
+}

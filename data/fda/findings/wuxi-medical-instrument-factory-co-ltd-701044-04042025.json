@@ -1,0 +1,81 @@
+{
+  "slug": "wuxi-medical-instrument-factory-co-ltd-701044-04042025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6538,
+    "output_tokens": 2015
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Insanitary Conditions",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(A)"
+      ],
+      "failure_type": "insanitary facility conditions",
+      "what_failed": "The facility was in disrepair and poorly cleaned: dead insects in API transfer tubing, debris in solution going to the filling machine, cracked and leaking tubing, hair and particulates on bulk materials, and dirty, damaged ceilings above uncovered filling machines.",
+      "firm_response": "The firm's December 5, 2024 response said it was not prepared to produce sterilized product and does not produce sterilized product or perform sterility testing. It gave no evidence of corrective actions.",
+      "fda_criticism": "The response was inadequate because it gave no adequate evidence of corrective actions or confidence that the firm can manufacture sterile drugs.",
+      "fda_requested": null,
+      "failure_quote": "FDA investigators observed your facility to be in a state of disrepair, poorly cleaned, and maintained as evidenced by:",
+      "criticism_quote": "Your response is inadequate because you fail to provide adequate evidence of corrective actions taken to bring your operations into compliance with CGMP or confidence that you can manufacture sterile drugs."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "sterilization process not validated",
+      "what_failed": "The firm stopped its prior sterilization method without putting a new sterilization procedure in place. It also had no environmental monitoring procedure and did not ensure proper operator gowning, compromising sterility assurance of products labeled sterile.",
+      "firm_response": "The firm's December 5, 2024 response said it was not prepared to produce sterilized product and does not produce sterilized product or perform sterility testing.",
+      "fda_criticism": "The response was inadequate because it lacked evidence of corrective actions or confidence in the firm's ability to make sterile drugs. FDA stressed the public health risk of distributing a non-sterile product labeled sterile.",
+      "fda_requested": "A comprehensive independent risk assessment of contamination hazards in aseptic processes; a remediation plan with timelines; a plan for aseptic practices and supervisory oversight; a retrospective review of how poor aseptic technique affected sterility; and a robust validated sterilization method achieving an SAL of 10-6.",
+      "failure_quote": "since the previous inspection, your firm discontinued sterilization via (b)(4) without implementing a new sterilization procedure.",
+      "criticism_quote": "Drug manufacturers labeling their product as sterile must recognize the serious public health implications of distributing a non-sterile product, as it poses a significant health risk to patients."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.167(a)"
+      ],
+      "failure_type": "no sterility testing",
+      "what_failed": "The firm made and distributed a product labeled sterile without performing sterility testing.",
+      "firm_response": "The firm's response said it does not carry out sterility testing.",
+      "fda_criticism": "Sterility testing is essential before batch disposition of purportedly sterile drugs. The response was also inadequate overall.",
+      "fda_requested": "A list of chemical and microbial test methods and specifications used to analyze each batch before disposition, with the associated written procedures.",
+      "failure_quote": "You manufactured and distributed an (b)(4) product labeled as \"sterile.\" However, you failed to perform sterility testing.",
+      "criticism_quote": "It is essential that you conduct sterility testing on these and other purportedly sterile drugs prior to batch disposition decisions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.84(d)(1)",
+        "21 CFR 211.84(d)(2)"
+      ],
+      "failure_type": "incoming component testing",
+      "what_failed": "The firm relied only on supplier certificates of analysis for incoming lots, without identity testing or supplier qualification. It also did not test a redacted system for a redacted attribute and microbial limits despite using it in drug production.",
+      "firm_response": null,
+      "fda_criticism": "Without adequate testing there is no assurance that critical components meet specifications before use, raising product quality concerns and potential patient risk.",
+      "fda_requested": "Chemical and microbiological specifications for releasing incoming components; a description of how each lot will be tested for identity, strength, quality and purity, including COA validation and at least one identity test per lot; and a summary of component test results evaluating COA reliability, with the COA validation SOP.",
+      "failure_quote": "Your firm relied solely on certificates of analysis (COAs) for incoming lots of (b)(4) , instead of conducting identity testing and verification for purity, strength, and quality or qualifying your component supplier.",
+      "criticism_quote": "Without adequate testing, there is no assurance that these critical components meet required specifications before use in manufacturing."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The firm assigned an expiration date to its sterile product with only limited stability data, and its procedure did not provide for ongoing stability testing throughout shelf life.",
+      "firm_response": null,
+      "fda_criticism": "Without sufficient data there is no assurance the product keeps its identity, strength, quality, and purity for the full labeled expiration period.",
+      "fda_requested": "A comprehensive independent assessment and CAPA plan for the stability program, covering stability-indicating methods, studies in the marketed container-closure system, an ongoing program adding batches yearly, and defined attributes per timepoint, plus all related procedures.",
+      "failure_quote": "Your firm assigned a (b)(4) expiration date to your sterile (b)(4) despite having only (b)(4) of stability data.",
+      "criticism_quote": "Without sufficient data, there is no assurance that your drug product maintains its identity, strength, quality, and purity for the full labeled expiration period."
+    }
+  ]
+}

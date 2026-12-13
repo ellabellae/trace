@@ -1,0 +1,80 @@
+{
+  "slug": "eugia-pharma-specialities-limited-681905-08152024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7991,
+    "output_tokens": 2194
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "incomplete testing records",
+      "what_failed": "Operators documented testing of all of a redacted item but did not actually test all of them used in sterile injectable manufacturing; this was seen on video for three batches. Leaks and failures were not properly documented, monitoring was inadequate, and one untested item failed integrity testing during the inspection.",
+      "firm_response": null,
+      "fda_criticism": "Integrity of the redacted item is critical to preventing contamination, and the monitoring and maintenance program should identify and eliminate any lacking integrity.",
+      "fda_requested": "Comprehensive investigation into extent of data inaccuracies, risk assessment, and global CAPA/data integrity remediation plan.",
+      "failure_quote": "While you documented testing of all of the (b)(4) , your operators did not test all of the (b)(4) used during manufacturing of sterile injectable drug products.",
+      "criticism_quote": "The monitoring and maintenance program should identify and eliminate any (b)(4) lacking integrity and minimize the possibility of placing a sterile product at risk."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "falsified environmental monitoring records",
+      "what_failed": "Operators falsified environmental monitoring records for ISO 5 and ISO 7 areas of multiple aseptic filling lines, recording samples not collected in the documented location and using particle counts from a different time and place with altered times. The issues involved many production and QA staff over several months.",
+      "firm_response": "The firm said it is revoking the involved employees' access to the aseptic area while it investigates.",
+      "fda_criticism": "The response did not explain how individuals responsible for data integrity lapses would be removed from positions where they can influence CGMP data facility-wide, nor give enough information to ensure data integrity across production and process simulations.",
+      "fda_requested": "Comprehensive investigation into extent of data inaccuracies including interviews and retrospective evaluation, risk assessment, global CAPA plan, and indication of whether responsible individuals can still influence CGMP data.",
+      "failure_quote": "Your operators used non-viable particle counts from a different time and place and altered the time to correspond to the desired results in the batch record.",
+      "criticism_quote": "However, your response did not adequately address how you plan to ensure individuals responsible for data integrity lapses are removed from positions where they can influence CGMP-related data anywhere in your facility."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.188"
+      ],
+      "failure_type": "false equipment cleaning records",
+      "what_failed": "Operators documented in production records for three sterile injectable batches that the stopper bowl and cap bowl were cleaned and sterilized when these activities were not performed. They also documented cleaning activities without following SOPs or performing the operations.",
+      "firm_response": "The firm said production and cleaning activities will be supervised and include video review.",
+      "fda_criticism": "The response did not address whether video retention would be long enough for QA review during batch release under 211.180(a), nor how equipment records would be controlled for accuracy and completeness.",
+      "fda_requested": null,
+      "failure_quote": "operators documented in production records for three batches of sterile injectable drug products that the stopper (b)(4) bowl and cap (b)(4) bowl for your (b)(4) were cleaned and sterilized without performing these activities.",
+      "criticism_quote": "However, your response is inadequate as it does not address how the video retention period will be sufficient for Quality Assurance to review video footage as part of batch release, in accordance with 21 CFR 211.180(a)."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "poor aseptic behavior and interventions",
+      "what_failed": "Operators did not follow procedures for aseptic behavior and interventions on multiple RABS filling lines: they performed interventions when tools were available, touched the filling line with gloved hands, and blocked unidirectional airflow over open vials. Vial clearance after interventions was inadequate, interventions were underreported, and open vials were not removed after glass shards were generated.",
+      "firm_response": "The firm said interventions will be monitored and recorded from inside the aseptic filling area to ensure accurate recording.",
+      "fda_criticism": "The response did not address how operators will follow procedures to reduce the excessive number of manual interventions and ensure adequate clearance of vials impacted by interventions.",
+      "fda_requested": "Plan to ensure appropriate aseptic practices and cleanroom behavior, steps for routine supervisory oversight of all batches, and the frequency of QA oversight during aseptic processing.",
+      "failure_quote": "your operators were observed performing (b)(4) interventions when (b)(4) were available for use, directly contacting the filling line with their gloved hands, and blocking unidirectional airflow over open vials.",
+      "criticism_quote": "Your response is inadequate because it does not adequately address how you will ensure your operators will follow your written procedures to reduce the excessive number of manually intensive interventions performed during manufacturing and ensure adequate clearance of open vials impacted by interventions."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate media fill investigation",
+      "what_failed": "The investigation of a media fill failure with 124 contaminated units blamed vial breakage and spilled media but did not consider the cleaning operators as the likely contamination source. Breakage and spillage recurred at the same location, showing design flaws were not considered, so CAPA was ineffective.",
+      "firm_response": "The firm said it is remediating its investigation system, reinvestigating the media fill failure, and evaluating its surface sampling for environmental monitoring.",
+      "fda_criticism": "The response failed to address how appropriate interventions and vial clearance for glass breakage would be ensured during manufacturing.",
+      "fda_requested": "Independent assessment and remediation plan for the CAPA program, assessment of changes to prevent glass particles in products, and a plan for equipment and component qualification and verification of the filling process to prevent glass breakage.",
+      "failure_quote": "Notably, your investigation did not adequately consider the operators who performed the cleaning as the likely source of the contamination.",
+      "criticism_quote": "Your response is inadequate because you failed to address how you will ensure appropriate interventions and vial clearance for glass breakage during manufacturing."
+    }
+  ]
+}

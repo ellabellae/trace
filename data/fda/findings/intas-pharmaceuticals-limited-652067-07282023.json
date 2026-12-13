@@ -1,0 +1,206 @@
+{
+  "slug": "intas-pharmaceuticals-limited-652067-07282023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 12658,
+    "output_tokens": 5074
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "destroyed original CGMP records",
+      "what_failed": "Bags of torn and discarded original CGMP documents (EMS checklists, Karl Fischer reports, titration curves, balance slips) were found in scrap areas and on a truck outside the facility.",
+      "firm_response": "Committed to work with a qualified consultant on a baseline assessment of data integrity and governance controls and a remediation plan.",
+      "fda_criticism": "Response did not fully evaluate the scope and product quality impact, and did not address management's failure to oversee documentation and prevent data integrity lapses.",
+      "fda_requested": "Comprehensive QA assessment and remediation plan; independent computer system assessment and CAPA; data integrity investigation, risk assessment and global CAPA.",
+      "failure_quote": "Our investigators observed plastic bags filled with torn and discarded original CGMP documents in your quality control (QC) scrap area under a stairwell, in your general parenteral scrap room, and on a truck outside your facility.",
+      "criticism_quote": "Your response is inadequate in that it did not fully evaluate the scope of this deficiency and the impact to product quality."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "deliberate destruction of records",
+      "what_failed": "An analyst destroyed balance slips by pouring acetic acid in a trash bin and reportedly destroyed KF titration curves and printouts; the investigation started six days after the report to lab management.",
+      "firm_response": "Committed to work with a qualified consultant on a baseline data integrity assessment and remediation plan.",
+      "fda_criticism": "Response did not fully evaluate the scope and product quality impact, and did not address management's failure to oversee documentation.",
+      "fda_requested": "Data integrity investigation including interviews, retrospective evaluation, risk assessment and global CAPA.",
+      "failure_quote": "An analyst destroyed CGMP records by pouring acetic acid in a trash bin containing analytical balance slips for testing the standardization of (b)(4) .",
+      "criticism_quote": "You did not adequately address the major failure of laboratory, operations, and quality assurance management to conduct proper oversight over documentation and prevent data integrity lapses."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "unreported repeat sample testing",
+      "what_failed": "An analyst repeatedly weighed the same amitriptyline tablet samples, did not report all results, discarded balance printouts, and instrument time stamps did not match LIMS records.",
+      "firm_response": "Committed to work with a qualified consultant on a baseline data integrity assessment and remediation plan.",
+      "fda_criticism": "Response did not fully evaluate the scope and product quality impact of the deficiency.",
+      "fda_requested": "Data integrity investigation, risk assessment of affected drugs, and retrospective review.",
+      "failure_quote": "The analyst stated to our investigator that he did not report all the test results, further stating that in some instances balance printouts were discarded in the trash.",
+      "criticism_quote": "Your response is inadequate in that it did not fully evaluate the scope of this deficiency and the impact to product quality."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "electronic batch record alteration",
+      "what_failed": "Electronic batch records allowed manual entries to be changed before saving; an employee altered a recorded operation time and QA did not review audit trails during batch record review.",
+      "firm_response": "Referenced its Data Integrity SOP on permitted changes and audit trails, and committed to a consultant-led baseline assessment.",
+      "fda_criticism": "Procedures were established, but firm did not explain management's failure to oversee computer system data integrity or QA's failure to use its authority.",
+      "fda_requested": "Independent assessment and CAPA plan for computer system security and integrity, including audit trail procedures.",
+      "failure_quote": "Your electronic batch records allowed changes to be made to manual entries prior to saving.",
+      "criticism_quote": "Although you established procedures, you did not explain the critical failure of laboratory and operations management in not providing adequate oversight of data integrity of computer systems."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "unapproved manual chromatogram integration",
+      "what_failed": "Analysts manually reprocessed chromatograms adding integration events not approved by QC management, and no procedures governed when or how this could be done or reviewed.",
+      "firm_response": "Referenced its Data Integrity SOP and committed to consultant-led baseline assessment.",
+      "fda_criticism": "Firm did not explain management oversight failures for computer systems data integrity or QA's failure to exercise its authority.",
+      "fda_requested": "Independent assessment and CAPA plan for computer system security and integrity.",
+      "failure_quote": "Analysts manually reprocessed chromatograms by adding integration events that were not approved by QC management.",
+      "criticism_quote": "You also did not address the failure of the QA department to fully exercise its authority and responsibilities to ensure integrity of all data related to manufacturing and quality."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "KF electronic data not saved",
+      "what_failed": "Destroyed KF paper printouts were found in trash; the KF instrument can store electronic data but this capability was not used.",
+      "firm_response": "Referenced its Data Integrity SOP and committed to consultant-led baseline assessment.",
+      "fda_criticism": "Firm did not explain management's failure to oversee data integrity of computer systems.",
+      "fda_requested": "Independent assessment and CAPA plan for computer system security, including interim and long-term data retention measures.",
+      "failure_quote": "The KF instrument used for water content testing and assay testing is capable of storing electronic data; however, this capacity was not utilized, and you did not save this data electronically.",
+      "criticism_quote": "Although you established procedures, you did not explain the critical failure of laboratory and operations management in not providing adequate oversight of data integrity of computer systems."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "unclosed equipment assessment CAPAs",
+      "what_failed": "A 2018 equipment assessment identified gaps in access controls, audit trails, data saving and clock alteration, but CAPA closure was not documented and no similar QC lab assessment was done.",
+      "firm_response": "Referenced its Data Integrity SOP and committed to consultant-led baseline assessment.",
+      "fda_criticism": "Firm did not explain management oversight failures or QA's failure to ensure integrity of all data.",
+      "fda_requested": "Independent assessment and CAPA plan for computer system security and integrity.",
+      "failure_quote": "You had not documented closures of these corrective action and preventive action (CAPA) measures to support data integrity in your computerized systems.",
+      "criticism_quote": "You also did not address the failure of the QA department to fully exercise its authority and responsibilities to ensure integrity of all data related to manufacturing and quality."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "OOS results invalidated",
+      "what_failed": "Multiple OOS results were invalidated without adequate scientific justification and retested with passing results; the QA-approved investigation did not explain why other samples from the same analysis were unaffected by the suspected contamination.",
+      "firm_response": "Acknowledged need to enhance laboratory investigation, CAPA and effectiveness check processes and that trending lacks systematic tools.",
+      "fda_criticism": "Response did not explain how systems to identify and address adverse laboratory trends would be implemented or give an overall strategy for improving laboratory investigations.",
+      "fda_requested": "Retrospective independent review of all invalidated OOS results for the last three years; independent assessment of investigation system.",
+      "failure_quote": "You invalidated multiple out-of-specification (OOS) results for (b)(4) USP without adequate scientific justification.",
+      "criticism_quote": "Your response did not adequately address how you will implement systems to identify and address adverse laboratory incident trends, or provide an overall management strategy for improving all phases of your laboratory investigations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "aborted chromatographic sequences",
+      "what_failed": "Hundreds of chromatographic sequences were aborted between January 2020 and November 2022, and the firm lacked trending and CAPA systems to identify recurring issues.",
+      "firm_response": "Acknowledged need to enhance laboratory investigation and CAPA processes and that trending procedures lack systematic tools.",
+      "fda_criticism": "Response did not explain how systems to identify adverse laboratory trends would be implemented or provide an overall strategy for laboratory investigations.",
+      "fda_requested": "Independent assessment and remediation of investigation system, including trending and CAPA effectiveness.",
+      "failure_quote": "You aborted hundreds of chromatographic sequences in your QC laboratories between January 2020 to November 2022.",
+      "criticism_quote": "Your response did not adequately address how you will implement systems to identify and address adverse laboratory incident trends, or provide an overall management strategy for improving all phases of your laboratory investigations."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "inaccurate environmental monitoring counts",
+      "what_failed": "Colony counts were not accurate; an analyst counted two merged colonies as one CFU for a carboplatin batch despite procedure, and the identification instrument later found two species.",
+      "firm_response": "Acknowledged colonies were counted inaccurately, opened EM investigations, committed to a third-party consultant, provided microbiologist training and revised SOPs.",
+      "fda_criticism": "Firm did not provide the opened investigations or updates, and did not commit to a retrospective review and risk assessment of personnel and environmental monitoring data.",
+      "fda_requested": "Complete assessment of documentation systems with ALCOA CAPA plan; independent assessment of investigation system.",
+      "failure_quote": "Your analyst undercounted carboplatin injection batch EM data by recording two merged colonies as one CFU, despite your procedure stating, “If merged colonies are observed, count it as a separate colony.”",
+      "criticism_quote": "You did not provide the opened investigations or updates to the investigations regarding the EM data or missing laboratory data. You did not commit to a retrospective review and risk assessment of personnel and environmental monitoring data."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "missing laboratory raw data",
+      "what_failed": "Raw data printouts were missing from laboratory records and could not be reconciled for an injection process validation batch; the instrument lacked audit trail so unreported data could not be detected in QA review.",
+      "firm_response": "Investigated the missing printouts but could not determine root cause; committed to improve SOPs on reconciling reported results with raw data.",
+      "fda_criticism": "Firm did not provide investigation updates and did not commit to investigate the impact of missing laboratory data on process validation batches.",
+      "fda_requested": "Complete assessment of documentation systems with ALCOA CAPA plan; independent assessment of investigation system.",
+      "failure_quote": "Because the (b)(4) instrument lacked audit trail capabilities, unreported raw data could not be detected during the QA review process.",
+      "criticism_quote": "You did not commit to investigate the impact of missing laboratory data on the process validation batches."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "manual integration controls lacking",
+      "what_failed": "Analysts entered manual integration events that yielded passing results without adequate controls or justification; the procedure did not say when manual integration is appropriate or require supervisory approval and review.",
+      "firm_response": "Acknowledged the observation, said it misunderstood expectations, committed to software upgrades and a third-party baseline audit of QC laboratories.",
+      "fda_criticism": "Firm did not commit to a retrospective review of manual integration data, gave no audit scope details, and did not address QA oversight of the QC laboratory.",
+      "fda_requested": "Independent assessment of laboratory practices, methods and equipment; remediation plan for OOS investigation systems and revised procedures.",
+      "failure_quote": "Our inspection team identified examples of your analysts entering manual integration events that yielded passing results without adequate procedural controls or justification.",
+      "criticism_quote": "You did not commit to performing a retrospective review of all chromatographic data associated with manual integration."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate process validation",
+      "what_failed": "Process validation for an injection product did not evaluate inter- and intra-batch variability; a failed fourth validation batch with high OOS impurity was omitted from the validation report and addendum, and a commercial batch was later rejected for the same impurity.",
+      "firm_response": "Acknowledged the validation program does not evaluate variability, committed to revise it and to review equipment qualification.",
+      "fda_criticism": "Response did not address omission of the failed fourth batch from the QA-approved report and did not evaluate other process validation studies that may be similarly deficient.",
+      "fda_requested": "Independent assessment of the validation program, including PPQ sampling, ongoing monitoring and CAPA.",
+      "failure_quote": "This OOS and failure of the fourth process validation batch was not referenced or discussed in the validation summary report or addendum.",
+      "criticism_quote": "Your response did not address the omission of the failed fourth process validation batch for the (b)(4) impurity in the approved QA validation report and addendum."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(e)"
+      ],
+      "failure_type": "test methods not validated",
+      "what_failed": "Multiple in-house and compendial test methods, including for raw materials, had not been validated or verified for intended use.",
+      "firm_response": "Acknowledged materials must be tested with validated or verified methods and committed to review method validation, verification and tech transfer procedures.",
+      "fda_criticism": "Without evaluating method validity, the firm lacks assurance that lab data reflects product quality.",
+      "fda_requested": "Independent assessment of all test methods for specificity, validation or verification, and stability-indicating capability, including contract labs.",
+      "failure_quote": "You provided a list of multiple in-house methods and compendial methods which have not been validated or verified, including for raw materials such as (b)(4) .",
+      "criticism_quote": "Without evaluating the validity of methods, you lack the basic assurance that your laboratory data accurately reflects drug product quality."
+    }
+  ]
+}

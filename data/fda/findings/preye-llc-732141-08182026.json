@@ -1,0 +1,53 @@
+{
+  "slug": "preye-llc-732141-08182026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6036,
+    "output_tokens": 1333
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)(10)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "inadequate aseptic processing facility",
+      "what_failed": "Sterile drug products were manually filled in a small, non-certified, non-qualified flow hood on a desk in an unclassified office without HEPA filtration, lacking facilities, equipment and controls to protect against microbial contamination.",
+      "firm_response": "On March 22, 2026, the firm committed to cease manufacturing and distribution of PReye Vitamin SEE for the U.S. market, and on May 18, 2026 it issued a voluntary recall due to lack of sterility testing.",
+      "fda_criticism": "The facility, equipment and process must be designed and executed to prevent contamination risks to sterile drug products; the products were filled under unsuitable aseptic conditions.",
+      "fda_requested": "If operations resume, notify FDA beforehand, resolve all deficiencies, engage a qualified consultant under 21 CFR 211.34 for a six-system audit, and provide a summary of remediations/CAPA.",
+      "failure_quote": "These operations were performed in a non-certified, non-qualified flow hood within an unclassified office space that lacked a high-efficiency particulate air (HEPA) filtration system.",
+      "criticism_quote": "Your manufacturing facility, equipment, and process must be designed, and operations must be executed, to prevent contamination risks to sterile drug products (e.g., (b)(4) drug products)."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "no quality unit",
+      "what_failed": "The firm lacked a quality unit function and written procedures defining its responsibilities, and had not established basic procedures such as complaint review, supplier qualification, release testing, change management, cleaning, disinfection and deviation handling.",
+      "firm_response": "On March 22, 2026, the firm committed to cease manufacturing and distribution of PReye Vitamin SEE for the U.S. market, and on May 18, 2026 it issued a voluntary recall due to lack of sterility testing.",
+      "fda_criticism": "An adequate quality unit overseeing all manufacturing operations is necessary to consistently ensure drug quality; the firm failed to implement fundamental procedures and practices.",
+      "fda_requested": "If operations resume, notify FDA beforehand, engage a qualified consultant under 21 CFR 211.34 for a six-system audit, and provide a summary of remediations/CAPA.",
+      "failure_quote": "Your firm lacked a quality unit (QU) function and associated written procedures defining QU responsibilities and controls.",
+      "criticism_quote": "An adequate QU overseeing all manufacturing operations is necessary to consistently ensure drug quality."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22"
+      ],
+      "failure_type": "no batch numbers traceability",
+      "what_failed": "The firm did not issue batch numbers for any sterile drug products manufactured since 2024, so the ophthalmic products lack traceability.",
+      "firm_response": "On May 18, 2026, the firm issued a voluntary recall of PReye Vitamin SEE due to lack of sterility testing.",
+      "fda_criticism": "The firm failed to implement fundamental procedures and practices to ensure the safety, identity, strength, quality, and purity of its drug products.",
+      "fda_requested": "If operations resume, notify FDA beforehand, engage a qualified consultant under 21 CFR 211.34 for a six-system audit, and provide a summary of remediations/CAPA.",
+      "failure_quote": "your ophthalmic drug products lack traceability because you did not issue batch numbers for all sterile drug products manufactured since 2024.",
+      "criticism_quote": "You failed to implement fundamental procedures and practices to ensure the safety, identity, strength, quality, and purity of your drug products."
+    }
+  ]
+}

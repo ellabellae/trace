@@ -1,0 +1,48 @@
+{
+  "slug": "velocity-pharma-llc-676434-07172024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5295,
+    "output_tokens": 1056
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Inspection of Velocity Pharma LLC",
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate CMO supplier qualification",
+      "what_failed": "The firm lacked adequate procedures to ensure ophthalmic products made by its CMOs met quality attributes, and lacked supplier qualification procedures to ensure CMO products were made in CGMP compliance before U.S. distribution.",
+      "firm_response": null,
+      "fda_criticism": "The firm received and delivered into interstate commerce ophthalmic drug products from its CMOs that were found adulterated, despite being responsible for ensuring drugs it delivers are not adulterated.",
+      "fda_requested": "Provide a detailed plan to prevent receiving or delivering adulterated drugs, including a full evaluation of the supplier and CMO qualification program, a plan for periodic audits, and an evaluation of current suppliers and CMOs.",
+      "failure_quote": "You also failed to have adequate supplier qualification procedures to ensure that the drug products received from Kilitch and (b)(4) were manufactured in compliance with CGMP prior to being distributed in the United States.",
+      "criticism_quote": "You received and delivered into interstate commerce ophthalmic drug products that were found to be adulterated under sections 501(a)(2)(A) and 501(a)(2)(B) of the FD&C Act, which is a violation of sections 301(a) and 301(c) of the FD&C Act."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Inadequate Distribution Records",
+      "rules_cited": [],
+      "failure_type": "deficient distribution records",
+      "what_failed": "Distribution records provided during inspection were missing addresses, batch numbers, and quantities shipped.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": null,
+      "failure_quote": "you provided distribution records that were missing addresses, batch numbers, and quantities shipped from your facility.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Recall Delay",
+      "rules_cited": [],
+      "failure_type": "delayed recall of adulterated products",
+      "what_failed": "After FDA told the firm and its CMO on a teleconference that the CMO's products were adulterated, the firm made no commitment to market action and failed to remove adulterated products, including its own-label products, from the market; FDA issued its own public notice.",
+      "firm_response": "Neither the firm nor Kilitch committed to market action during the call; Kilitch insisted product testing was adequate to overcome the CGMP deficiencies.",
+      "fda_criticism": "FDA disagreed that testing overcame the CGMP deficiencies, and noted that retailers acted immediately after notice while the firm did not.",
+      "fda_requested": null,
+      "failure_quote": "As a distributor of Kilitch Healthcare India Limited products in the U.S. market, you failed to take action to remove adulterated products from the market, including your own-label Velocity Pharma products.",
+      "criticism_quote": "This is in sharp contrast to the retailers who took immediate action after notice from FDA that their products are adulterated."
+    }
+  ]
+}

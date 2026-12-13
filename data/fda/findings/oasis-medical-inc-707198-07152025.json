@@ -1,0 +1,166 @@
+{
+  "slug": "oasis-medical-inc-707198-07152025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9409,
+    "output_tokens": 4059
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "excessive defects, uncontrolled process",
+      "what_failed": "The sterile ophthalmic manufacturing process lacked control and produced many defective units, mainly visible particulates. A substantial portion of batches were rejected, yet batches with very high defect levels were still distributed.",
+      "firm_response": "Response did not address process capability or the overreliance on visual inspection, and made no commitment to investigate root causes of the particulates.",
+      "fda_criticism": "Response fails to address lack of process capability and overreliance on visual inspection. It has no commitment to investigate root causes, no interim steps to stop making batches with a low-capability process, and no commitment to address potentially contaminated product in distribution.",
+      "fda_requested": "Retrospective review of the redacted program, investigations and CAPA on batches released despite many rejects, retain sample examination, a batch list with reject data, a remediation plan for process oversight, and PPQ timelines.",
+      "failure_quote": "Your process lacked adequate control and is prone to producing an excessive number of defective units.",
+      "criticism_quote": "You do not commit to thoroughly investigate the root causes of the visible particulates and excessive occurrence of these critical defects."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate visual inspection program",
+      "what_failed": "The firm lacked an adequate visual inspection program for its ophthalmic drugs. Defects were not classified by severity (critical, major, minor), and no limit on the number of defects allowed was set.",
+      "firm_response": "The response contained no commitment to comprehensively reassess the visual inspection program.",
+      "fda_criticism": "Response lacks a commitment to perform a comprehensive reassessment of the visual inspection program.",
+      "fda_requested": "A comprehensive, independent assessment and remediation plan for visual inspection systems, with dates and periodic independent reassessment.",
+      "failure_quote": "There was no classification as to the severity of the defects (i.e., critical, major, minor) or limit for the number of defects allowed, if any.",
+      "criticism_quote": "Regarding the visual inspection program, your response lacks a commitment to perform a comprehensive reassessment of this program."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate process requalification",
+      "what_failed": "The most recent requalification study of a redacted cycle, done in 2023, inadequately considered changes since earlier qualifications and the original validation. It did not assess equipment maintenance or changes to drug product components.",
+      "firm_response": null,
+      "fda_criticism": "Process qualification studies must show that a state of control has been established, and ongoing oversight is needed to keep a stable operation.",
+      "fda_requested": "A detailed retrospective review of the redacted program, including changes to product, container closure and packaging and equipment maintenance. Also a validation program summary and timelines for further PPQ studies.",
+      "failure_quote": "The 2023 requalification did not include an assessment of (b)(4) maintenance or changes to the drug product components.",
+      "criticism_quote": "Process qualification studies determine whether an initial state of control has been established."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "hold times not validated",
+      "what_failed": "The maximum duration of hold steps in the manufacturing process, such as extensive holds before a redacted step, has not been validated.",
+      "firm_response": "The response acknowledged that hold steps have not been validated but did not commit to validating all in-process hold times or give a completion date.",
+      "fda_criticism": "The response does not commit to validating all in-process hold times or include a date by which the studies will be completed.",
+      "fda_requested": "A summary of the validation program and PPQ timelines for remediated processes.",
+      "failure_quote": "The maximum duration of the hold steps in your manufacturing process (e.g., extensive hold times prior to (b)(4) ) has not been validated.",
+      "criticism_quote": "But you do not commit to validating all in-process hold times and include a date by which these studies will be completed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Sterility Failure",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "sterility failure investigation inadequate",
+      "what_failed": "The firm attributed a sterility failure of the syringe and cap in VISCO SHIELD lot V0724N to laboratory contamination, although the contract lab found no lab error. The conflict was not resolved, the investigation was not extended, and the batch was dispositioned USE AS IS for the U.S. market.",
+      "firm_response": "The firm said it would create a procedure for external laboratory OOS investigations.",
+      "fda_criticism": "The investigation did not consider conditions that led to the failure or identify root causes for effective CAPA. It did not address a possible breach of package integrity.",
+      "fda_requested": "Disposition status of lot V0724N, with release and distribution dates. Also an independent assessment of the investigation system, the CAPA program and OOS systems.",
+      "failure_quote": "You failed to resolve the conflicting root cause conclusions and did not extend your investigation to other potential sources of contamination or ensure it was of appropriate scope.",
+      "criticism_quote": "However, your investigation failed to consider conditions that led to the sterility failure or determine potential root causes to ensure effective CAPAs were promptly initiated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Bioburden OOS",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "bioburden OOS investigation inadequate",
+      "what_failed": "Pre-sterilization bioburden results for VISCO SHIELD lot V0724G exceeded specifications: 570 CFU/sample for aerobic plate count and 334 CFU/sample for yeast and mold. The firm did not adequately investigate them.",
+      "firm_response": "The firm responded with an investigation of the bioburden OOS.",
+      "fda_criticism": "The investigation did not consider conditions that led to the OOS, did not identify the microbes or the resistance of spore-formers, and did not address production root causes. Without conclusive evidence of lab error, manufacturing causes must be investigated.",
+      "fda_requested": "An independent assessment of the investigation system, a CAPA program assessment, a review of invalidated OOS results, and remediation of OOS systems.",
+      "failure_quote": "One sample exceeded the specification for the aerobic plate count test with a result of 570 CFU/sample and another sample exceeded the specification for the yeast and mold count test with a result of 334 CFU/sample.",
+      "criticism_quote": "You do not identify the microbes recovered or determine resistance of any spore-forming microbes that may have been present."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Product Testing",
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "finished product testing inadequate",
+      "what_failed": "Release testing of ophthalmic batches lacked adequate analytical testing for identity or assay of the active ingredient, hydroxypropyl methylcellulose.",
+      "firm_response": "The firm committed to updating its finished product specifications but referenced an internally developed non-specific assay method without adequate documentation or scientific justification.",
+      "fda_criticism": "The response is inadequate because the in-house method lacks justification, while a USP method using a reference standard and spectrophotometry is available.",
+      "fda_requested": "Method validation protocol, report and data for the Hypromellose assay. Also an independent laboratory assessment, a list of specifications and retain sample testing plans.",
+      "failure_quote": "Your finished product testing for release of ophthalmic drug product batches did not include adequate analytical testing to determine the identification or assay of the active ingredient, hydroxypropyl methylcellulose (Hypromellose).",
+      "criticism_quote": "However, you reference an internally-developed, non-specific method for assay (strength) without providing adequate documentation and scientific justification to support its use."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Stability Program",
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability assay method inadequate",
+      "what_failed": "The stability program had no adequate assay for the active ingredient, Hypromellose, and used an in-house loss-on-drying method instead of the USP assay without justification.",
+      "firm_response": null,
+      "fda_criticism": "Without sufficient release and stability testing, defective drug products that may pose a risk to consumers are unlikely to be detected.",
+      "fda_requested": "Method validation data for the Hypromellose assay, and an independent assessment and CAPA plan for the stability program, including stability-indicating methods.",
+      "failure_quote": "In place of the USP assay, your firm used an in-house method based on loss-on-drying without scientific justification.",
+      "criticism_quote": "Without sufficient release and ongoing stability testing, defective drug products that may pose a risk to consumers are unlikely to be detected."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Stability Program",
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "stability procedure not followed",
+      "what_failed": "The firm did not follow its procedure to place one commercial batch per product on stability each year. The 2023 batch entered late, 2024 testing was not started, and a similar pattern was noted in 2018.",
+      "firm_response": "The firm cited stability studies from 2013 and 2016 batches to justify reduced testing intervals.",
+      "fda_criticism": "The response is inadequate: it gives no root cause or adequate CAPA for failing to follow its own stability procedure.",
+      "fda_requested": "An independent assessment and CAPA plan for the stability program, with an ongoing program adding representative batches each year, and all related procedures.",
+      "failure_quote": "Your 2023 batch was delayed in its entry to your stability program and your 2024 testing was not initiated.",
+      "criticism_quote": "You fail to provide a root cause or an adequate CAPA to address the failure to follow your own stability procedure."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "annual reviews not conducted",
+      "what_failed": "The quality unit did not conduct annual product reviews since 2018, an issue cited in a previous inspection, and did not conduct annual reserve sample examinations for the past 2 years.",
+      "firm_response": "The firm committed to addressing the observations but gave little detail on systemic remediation of the quality unit and system.",
+      "fda_criticism": "The response lacks detail on systemic remediations needed for the quality unit and quality system.",
+      "fda_requested": "A comprehensive assessment and remediation plan to give the QU authority and resources, including procedures, batch review and investigation oversight, plus a description of top management support.",
+      "failure_quote": "For example, you had not conducted annual product reviews since 2018, which was cited as an observation in a previous inspection.",
+      "criticism_quote": "Although you commit to addressing the observations we identified, your response lacks detail on systemic remediations needed for your QU and your quality system."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "contract service oversight insufficient",
+      "what_failed": "The quality unit's ongoing oversight of critical contract services performed on the firm's behalf, including laboratory services, was insufficient.",
+      "firm_response": null,
+      "fda_criticism": "Inspectional findings indicate the QU is not conducting appropriate oversight of drug CGMP operations.",
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the QU has authority and resources, with QU oversight throughout operations.",
+      "failure_quote": "Regarding external functions performed on your behalf, your ongoing oversight of critical contract services was insufficient.",
+      "criticism_quote": "Our inspectional findings indicate that your QU is not conducting appropriate oversight of drug CGMP operations."
+    }
+  ]
+}

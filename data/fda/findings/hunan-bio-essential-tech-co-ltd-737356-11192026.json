@@ -1,0 +1,38 @@
+{
+  "slug": "hunan-bio-essential-tech-co-ltd-737356-11192026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 5891,
+    "output_tokens": 1055
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "no endotoxin specification",
+      "what_failed": "A non-sterile API intended for sterile compounding was not tested for bacterial endotoxins except on customer request, and its certificate of analysis and release specifications contain no endotoxin specification.",
+      "firm_response": "The firm stated that endotoxin testing is performed only upon customer request.",
+      "fda_criticism": "An API intended for sterile finished dosage forms lacks an endotoxin specification, so specifications are not appropriate for the intended use.",
+      "fda_requested": "An independent assessment of manufacturing design and control for microbiological hazards; an endotoxin testing and CAPA plan; a risk assessment with actions such as retain testing, customer notification and recall; investigations of lots with potential contamination; and appropriate microbiological lot release specifications.",
+      "failure_quote": "You failed to adequately test your API for bacterial endotoxins. In response to our request for additional information, you stated that endotoxin testing is performed only upon customer request.",
+      "criticism_quote": "your certificate of analysis and release specifications for your (b)(4) API do not include a specification for bacterial endotoxins, despite it being intended for use in the manufacture of sterile finished dosage forms."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "water system not monitored",
+      "what_failed": "Water used in manufacturing steps of a non-sterile API for sterile products was not evaluated for bacterial endotoxins, and was tested only at the main distribution outlet for a limited set of microbial attributes.",
+      "firm_response": "The firm said it did not conduct endotoxin monitoring of the water system and only tested at the main distribution outlet for total bacterial count, mold and yeast, coliforms, Salmonella, and Staphylococcus aureus.",
+      "fda_criticism": "The response is inadequate because endotoxin testing is limited to the main distribution outlet and no risk assessment was given for products released without microbial controls. The water system does not appear adequately qualified to ensure all control points are evaluated and monitored.",
+      "fda_requested": "A risk assessment of the water deficiencies on lots in distribution with actions; a commitment to monitor endotoxin with limits, methods, frequency, diagrams and sampling points; scientific justification for endotoxin limits; an independent water system assessment with CAPA; assessment of other endotoxin sources; a monitoring procedure; action/alert limits; a control and maintenance procedure; and six months of water test results.",
+      "failure_quote": "Your firm failed to ensure that the (b)(4) water you used in the (b)(4) manufacturing steps of your API was suitable for its intended use. For example, your (b)(4) water system has not been evaluated for bacterial endotoxins.",
+      "criticism_quote": "Your response remains inadequate because it limits testing for bacterial endotoxins to the “main distribution outlet” and provides no risk assessment of the products released without appropriate microbial controls in place."
+    }
+  ]
+}

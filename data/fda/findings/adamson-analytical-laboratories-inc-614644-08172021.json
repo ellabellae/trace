@@ -1,0 +1,94 @@
+{
+  "slug": "adamson-analytical-laboratories-inc-614644-08172021",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 5968,
+    "output_tokens": 3347
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "inadequate computer access controls",
+      "what_failed": "Analysts running drug tests had administrative privileges on the GC data acquisition software. These privileges let them delete data sequences, change or delete methods, and turn audit trails on and off, so nothing prevented deletion or alteration of raw data.",
+      "firm_response": "The firm committed to changing analyst privileges to remove Administrator rights from employees who perform analyses.",
+      "fda_criticism": "The firm's own supporting documentation showed it had not put the promised controls in place, and users still had improper administrative privileges. This is a repeat of a violation cited in the 2016 warning letter, which shows that executive oversight of laboratory operations remains inadequate.",
+      "fda_requested": "Documentation verifying configuration changes for the two GC systems' employee-specific privileges. A list of all software configurations (equipment software and LIMS), all user privileges and oversight roles, user roles by staff level, and how administrative privileges will be fully segregated from QU laboratory personnel.",
+      "failure_quote": "During the inspection, our investigators observed that laboratory personnel performing drug analyses had administrative privileges to the (b)(4) operating software for the GC equipment.",
+      "criticism_quote": "However, the supporting documentation provided in additional correspondence demonstrates that you did not implement the appropriate controls to which you had committed. Specifically, the users continue to have improper administrative privileges."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "audit trails not enabled",
+      "what_failed": "From at least April 2018 until February 2021, the HPLC and GC instruments ran without an activated audit trail. Injection type, date and time, analyst identity, and reasons for actions were not recorded.",
+      "firm_response": "The firm committed to performing (b)(4) reviews of only a subset of audit trails for future laboratory analyses.",
+      "fda_criticism": "Reviewing only a subset of audit trails is inadequate, because data review, including audit trail data, is required before batch release. This is also a repeat violation from the 2016 warning letter.",
+      "fda_requested": "A list of all laboratory instruments and software showing which have activated audit trails. An action plan with timelines for interim controls, for enabling audit trails, and for procedures to review audit trails before results are released. An investigation into why audit trails were not enabled and the impact on data generated.",
+      "failure_quote": "from at least April 2018, until February 2021, the high performance liquid chromatography (HPLC) and GC instruments were found to be operating in the absence of an activated audit trail",
+      "criticism_quote": "Your response is inadequate because 21 CFR 211.22 requires data review prior to batch release including audit trail data."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "unvalidated electronic worksheets",
+      "what_failed": "Electronic worksheets used for microbial challenge efficacy testing used unvalidated cell formulas. These produced erroneous results such as negative log reductions and percent reductions for S. aureus and P. aeruginosa.",
+      "firm_response": null,
+      "fda_criticism": "The unvalidated calculations call into question the validity of all data generated from these spreadsheets.",
+      "fda_requested": null,
+      "failure_quote": "Microbial worksheets reviewed were found to use unvalidated cell formulas resulting in erroneous data generation such as negative log reductions and percent reductions",
+      "criticism_quote": "These unvalidated calculations call into question the validity of the data generated from these spreadsheets."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "change control lacking QU oversight",
+      "what_failed": "Electronic worksheets for tracking and monitoring standards and reagents were implemented without QU documentation, assessment, or approval.",
+      "firm_response": "The firm committed to updating its change control form (PAR A-0037) and its written change control procedure for laboratory operations.",
+      "fda_criticism": "FDA could not assess the response because the firm did not provide PAR A-0037 or the updated SOP. The firm also did not commit to a retrospective review of past changes and their impact on CGMP analyses.",
+      "fda_requested": "A comprehensive, independent assessment of the change management system, including procedures ensuring changes are justified, reviewed, and approved by QA, and provisions for determining change effectiveness.",
+      "failure_quote": "Implementation of electronic worksheets for tracking and monitoring standards and reagents",
+      "criticism_quote": "We could not determine the adequacy of your response because you did not provide copies of PAR A-0037 and the updated Standard Operating Procedure for our review."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "change control lacking QU oversight",
+      "what_failed": "Microbial testing worksheets were changed to come pre-populated with analyst identification, without QU oversight.",
+      "firm_response": "The firm committed to updating its change control form (PAR A-0037) and its written change control procedure for laboratory operations.",
+      "fda_criticism": "FDA could not assess the response because the firm did not provide PAR A-0037 or the updated SOP. The firm also did not commit to a retrospective review of past changes and their impact on CGMP analyses.",
+      "fda_requested": "A comprehensive, independent assessment of the change management system, including procedures ensuring changes are justified, reviewed, and approved by QA, and provisions for determining change effectiveness.",
+      "failure_quote": "Changes to microbial testing worksheets pre-populated with analyst identification",
+      "criticism_quote": "We could not determine the adequacy of your response because you did not provide copies of PAR A-0037 and the updated Standard Operating Procedure for our review."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "change control lacking QU oversight",
+      "what_failed": "Instrument software audit trails were activated on February 16, 2021, without any governing procedures or change control.",
+      "firm_response": "The firm committed to updating its change control form (PAR A-0037) and its written change control procedure for laboratory operations.",
+      "fda_criticism": "FDA could not assess the response because the firm did not provide PAR A-0037 or the updated SOP. The firm also did not commit to a retrospective review of past changes and their impact on CGMP analyses.",
+      "fda_requested": "A comprehensive, independent assessment of the change management system, including procedures ensuring changes are justified, reviewed, and approved by QA, and provisions for determining change effectiveness.",
+      "failure_quote": "Activation of instrument software audit trails on February 16, 2021, without any governing procedures or change control.",
+      "criticism_quote": "We could not determine the adequacy of your response because you did not provide copies of PAR A-0037 and the updated Standard Operating Procedure for our review."
+    }
+  ]
+}

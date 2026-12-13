@@ -1,0 +1,52 @@
+{
+  "slug": "viatris-inc-690897-12192024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7841,
+    "output_tokens": 1534
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)"
+      ],
+      "failure_type": "component testing data integrity",
+      "what_failed": "Four worksheets reported passing identification test results for a redacted component, but biometric access records showed the analysts were not at the facility during testing, yet they documented the testing and results as if they had performed them.",
+      "firm_response": "The firm confirmed that certain Packaging Material Laboratory test data were unreliable and that attendance records did not support analyst presence. It committed to a Data Integrity Remediation Plan with a Data Integrity Lead, suspended testing in the lab, started reserve sample testing, and removed several quality and laboratory managers after expanded investigations.",
+      "fda_criticism": "The response is inadequate: it lacks detail on the extent of the data integrity issues and the thoroughness of the CAPAs is unclear. The firm knew of the issues in January 2024 but did not adequately investigate or begin holistic corrective action until after the later FDA inspection.",
+      "fda_requested": "A complete assessment of documentation systems with a CAPA plan; a comprehensive investigation of the extent of data inaccuracies, including review of drugs distributed to the US; a current risk assessment of patient impact; and a management strategy with a global CAPA plan.",
+      "failure_quote": "Biometric access records documented that the responsible analysts were not physically present at the facility during testing. Despite their absence, they documented both the testing process and results as if they had conducted the analyses.",
+      "criticism_quote": "Your response is inadequate. It fails to provide sufficient details regarding the extent of the identified data integrity issues, and the thoroughness of your proposed corrective and preventive actions (CAPAs) is unclear."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate OOS investigation",
+      "what_failed": "Tablet batches had OOS and OOT dissolution results at stability timepoints. The analyst, after consulting a supervisor, aborted the HPLC sample sequence without adequate justification, and the root cause was not substantiated.",
+      "firm_response": "The firm acknowledged inadequate laboratory investigations and data handling practices and committed to an extended evaluation of laboratory practices and controls across the lab.",
+      "fda_criticism": "The response is inadequate: the OOS investigation conclusions lack the rigor and scope to identify root causes, assess the extent of deviations and evaluate product impact, and the firm repeatedly accepted conclusions despite insufficient justification.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results for US products over 3 years; a review and remediation plan for the OOS investigation system; an independent assessment of the overall investigation system; a CAPA program assessment; and an independent assessment of laboratory practices.",
+      "failure_quote": "The analyst, after consulting their supervisor, aborted the HPLC sample set sequence without providing adequate justification.",
+      "criticism_quote": "The conclusions of your OOS investigations lack the necessary rigor and scope to thoroughly identify root causes, assess the extent of deviations, and evaluate their impact on drug products."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "invalidated OOT result unsupported",
+      "what_failed": "OOT assay results were invalidated and an anomalous content uniformity result for a capsule batch was dismissed on retest, blamed on HPLC column leakage. The equipment audit trail did not record such an error, and the retest used different samples and equipment.",
+      "firm_response": "The firm acknowledged inadequate laboratory investigations and data handling practices and committed to an extended evaluation of laboratory practices and controls across the lab.",
+      "fda_criticism": "The response is inadequate: the OOS investigation conclusions lack the rigor and scope to identify root causes, assess the extent of deviations and evaluate product impact, and the firm repeatedly accepted conclusions despite insufficient justification.",
+      "fda_requested": "A retrospective independent review of all invalidated OOS results for US products over 3 years; a review and remediation plan for the OOS investigation system; an independent assessment of the overall investigation system; a CAPA program assessment; and an independent assessment of laboratory practices.",
+      "failure_quote": "However, the equipment's audit trail did not document such an error, and you conducted retesting using different samples and equipment.",
+      "criticism_quote": "You repeatedly accepted these conclusions, despite insufficient justification."
+    }
+  ]
+}

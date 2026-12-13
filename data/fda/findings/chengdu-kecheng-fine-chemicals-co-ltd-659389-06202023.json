@@ -1,0 +1,25 @@
+{
+  "slug": "chengdu-kecheng-fine-chemicals-co-ltd-659389-06202023",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 3256,
+    "output_tokens": 462
+  },
+  "findings": [
+    {
+      "violation_number": null,
+      "section_heading": "Refusal of section 704(a)(4) records request",
+      "rules_cited": [
+        "FD&C Act 301(e)",
+        "FD&C Act 704(a)(4)"
+      ],
+      "failure_type": "records request refused",
+      "what_failed": "The firm did not respond to FDA's repeated requests for records and information under section 704(a)(4), even though it kept shipping API to the U.S. FDA therefore had no way to assess the quality assurance of its drugs.",
+      "firm_response": "During a phone call the firm said it was not shipping products to the U.S. and would deregister as a drug establishment. It did not provide the records, and shipments continued as recently as January 2023.",
+      "fda_criticism": "Refusing to permit access to or copying of records required by section 704(a) is a prohibited act. Because the firm did not respond, FDA has no indication of the level of quality assurance for drugs listed as made at the facility.",
+      "fda_requested": "FDA asked for a written response within 15 working days and invited the firm to provide information or request an FDA inspection.",
+      "failure_quote": "You failed to respond to these attempted communications or otherwise provide the requested records or other information.",
+      "criticism_quote": "Because your API firm failed to respond to the section 704(a)(4) records requests and associated communication attempts, we have no indication of the level of quality assurance for drugs listed as manufactured at your facility."
+    }
+  ]
+}

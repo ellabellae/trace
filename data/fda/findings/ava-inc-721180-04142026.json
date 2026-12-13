@@ -1,0 +1,149 @@
+{
+  "slug": "ava-inc-721180-04142026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 9689,
+    "output_tokens": 3806
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.68(b)"
+      ],
+      "failure_type": "inadequate computer system access controls",
+      "what_failed": "Laboratory equipment used for release testing had a shared username and password on the HPLC, analysts held administrator rights to modify and delete data, and deleted GC sequences (including system suitability and stability) were found in the recycle bin.",
+      "firm_response": "Firm said an employee violated procedure by deleting sequence files, that a software update let users bypass access restrictions, that it disabled automatic updates, and that it implemented security parameters for electronic data files.",
+      "fda_criticism": "Response lacked detail on management oversight to ensure corrective actions are effective and lacked a comprehensive assessment of all electronic and paper-based documentation systems.",
+      "fda_requested": "Independent assessment of documentation systems with a CAPA plan, and a comprehensive independent assessment of laboratory computer system security and integrity with CAPA, user privileges, audit trail and data governance review, and interim controls.",
+      "failure_quote": "your firm utilized a common username and password to access high performance liquid chromatography (HPLC) equipment used for impurity testing of drug products. Additionally, analysts had administrator privileges to modify and delete data.",
+      "criticism_quote": "You do not provide adequate details of management oversight to ensure effectiveness of the corrective actions implemented."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "incomplete laboratory records FTIR",
+      "what_failed": "The FTIR audit trail showed no activity from September 23 to 30, 2025, although testing records and the daily usage log showed drug testing on it in that period, and the analyst said the FTIR system frequently crashes.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "Assessment of documentation systems with a CAPA plan, and a plan to prevent manipulation and enhance control of all CGMP records, with an independent gap analysis.",
+      "failure_quote": "The audit trail for the Fourier Transform Infrared (FTIR) spectroscopy equipment showed no activity from September 23 to 30, 2025.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "HPLC trial injections unreported",
+      "what_failed": "Analyst performed trial injections at an HPLC location, then repeated the injection and reported the more favorable result; the notebook had no sample preparation details for the first injection, and the procedure had dropped trial injections in 2022.",
+      "firm_response": "Firm said trial injections verified system condition, the operator did not record them or inform supervisor or QA, and it provided data integrity training and a written general data integrity procedure.",
+      "fda_criticism": "Corrective actions did not address the trial injection practice; all data from analysis of product samples must be retained and reviewed; trial injections were reported when passing and disregarded when unfavorable; system suitability capability was not addressed.",
+      "fda_requested": "Assessment of documentation systems with detailed CAPA, and a plan to prevent manipulation and control CGMP records with independent gap analysis.",
+      "failure_quote": "Both results were within your acceptable specification range. However, the more favorable result was reported.",
+      "criticism_quote": "The injection of trial samples is not acceptable, in part, because all data from analysis of product samples must be retained and reviewed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.194(a)"
+      ],
+      "failure_type": "GC trial injections OOS unreported",
+      "what_failed": "Analyst obtained OOS results on GC trial injections of an in-process sample, repeated at another location to get a passing result, and reported only the favorable one; OOS results were not reported or investigated and no sample preparation records existed. The GC procedure itself required trial injections not processed as raw data.",
+      "firm_response": "Firm said trial injections verified system condition, the operator did not record them or inform supervisor or QA, and it provided data integrity training and a written general data integrity procedure.",
+      "fda_criticism": "Systematic trial injections show a fundamental lack of data integrity oversight, enable undocumented analytical work and justifying unfavorable results, and the response did not adequately address the practice.",
+      "fda_requested": "Assessment of documentation systems with detailed CAPA, and a plan to prevent manipulation and control CGMP records with independent gap analysis.",
+      "failure_quote": "The favorable result was reported, and out-of-specification (OOS) results from the trial injections were not reported or investigated.",
+      "criticism_quote": "Your systematic use of trial injections indicates a fundamental lack of oversight of data integrity in your laboratory."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "unsound trial injection practice",
+      "what_failed": "Quality unit allowed analysts to frequently conduct trial injections, a practice that is not scientifically sound.",
+      "firm_response": null,
+      "fda_criticism": "Response lacked a sufficient comprehensive evaluation of the quality unit's capabilities to fulfill all required functions.",
+      "fda_requested": "Comprehensive assessment and remediation plan for the QU, and independent assessment of laboratory practices, procedures, methods, equipment, documentation and analyst competencies with a remediation plan.",
+      "failure_quote": "Analysts frequently conducted trial injections. This practice is not scientifically sound.",
+      "criticism_quote": "You lack a sufficient comprehensive evaluation of your quality unit’s capabilities to fulfill all required quality related functions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS investigations not performed",
+      "what_failed": "Quality unit failed to investigate OOS results obtained during trial injections.",
+      "firm_response": null,
+      "fda_criticism": "Response lacked a sufficient comprehensive evaluation of the quality unit's capabilities to fulfill all required functions.",
+      "fda_requested": "Retrospective independent review of invalidated OOS results for the last three years, and a review and remediation plan for OOS investigation systems.",
+      "failure_quote": "Your QU failed to perform investigations into OOS results obtained during trial injections.",
+      "criticism_quote": "You lack a sufficient comprehensive evaluation of your quality unit’s capabilities to fulfill all required quality related functions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)",
+        "21 CFR 211.160(a)"
+      ],
+      "failure_type": "no audit trail review procedure",
+      "what_failed": "Quality unit did not establish a written procedure to review audit trails and raw analytical data from instruments to ensure data reliability for batch release.",
+      "firm_response": null,
+      "fda_criticism": "Response lacked a sufficient comprehensive evaluation of the quality unit's capabilities to fulfill all required functions.",
+      "fda_requested": "Comprehensive assessment and remediation plan for the QU, including provisions for QU oversight and complete batch review before disposition.",
+      "failure_quote": "Your QU failed to establish a written procedure to review audit trails and raw analytical data captured by analytical instruments to ensure data reliability for batch release",
+      "criticism_quote": "You lack a sufficient comprehensive evaluation of your quality unit’s capabilities to fulfill all required quality related functions."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Finished Drug CGMP Violations",
+      "rules_cited": [
+        "21 CFR 211.22(a)"
+      ],
+      "failure_type": "QA approval by QC",
+      "what_failed": "Contrary to the firm's procedure requiring QA independent of QC, the quality control unit has performed finished product quality assurance approval since at least 2023.",
+      "firm_response": "Firm said QC signed final approval likely due to a temporary period of high turnover, and acknowledged entry errors or missing entries.",
+      "fda_criticism": "Response lacked a sufficient comprehensive evaluation of the quality unit's capabilities to fulfill all required functions.",
+      "fda_requested": "Comprehensive assessment and remediation plan to ensure the QU has authority and resources, including complete batch review before disposition.",
+      "failure_quote": "However, your quality control unit has performed the finished product quality assurance approval function since at least 2023.",
+      "criticism_quote": "You lack a sufficient comprehensive evaluation of your quality unit’s capabilities to fulfill all required quality related functions."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "API CGMP Deviation",
+      "rules_cited": [],
+      "failure_type": "API trial injections unsaved",
+      "what_failed": "QC staff ran API analysis at an HPLC location designated for trial injections; those chromatograms were not saved in the analytical system or batch record, and the activity log showed many entries of instrument running sample from that location between October 2023 and October 2025.",
+      "firm_response": "Firm said test/trial injections were performed as needed to verify HPLC conditioning without documentation, that procedures now outline data integrity expectations and audit trail review, and that trial injection instructions were removed.",
+      "fda_criticism": "Response did not address how unstable equipment will be handled by the deviation system, how stability is restored via system suitability, lacked a retrospective review of data integrity scope and impact.",
+      "fda_requested": "Independent review of all trial injections in the last five years for API and finished drugs, including initial and released results, market status, OOS investigations, and investigation and CAPA for the trial injection practice.",
+      "failure_quote": "chromatograms from trial injections were not saved in the analytical testing system or as part of your official batch record, creating opportunities to compromise the integrity of analytical data used for making batch release decisions.",
+      "criticism_quote": "You lack an adequate retrospective review to determine the scope and impact of your data integrity issues throughout your facility."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "API CGMP Deviation",
+      "rules_cited": [],
+      "failure_type": "API FTIR audit trail gap",
+      "what_failed": "The FTIR audit trail showed no activity from September 23 to 30, 2025, although testing records and usage log showed API testing in that period, and the analyst said the FTIR frequently crashes.",
+      "firm_response": "Firm said procedures now outline data integrity expectations including controlling and reviewing audit trails.",
+      "fda_criticism": "Response did not adequately address how unstable equipment will be handled by the deviation system, and gave no sufficient impact analysis of past FTIR crashes.",
+      "fda_requested": "Independent review of trial injections and results for API and finished drug, and comprehensive data integrity investigation, risk assessment and global CAPA.",
+      "failure_quote": "the audit trail for the FTIR spectroscopy equipment showed no activity from September 23 to 30, 2025.",
+      "criticism_quote": "You also fail to provide a sufficient impact analysis of your past FTIR crashes."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "slug": "3d-imaging-drug-design-and-development-llc-716213-12042025",
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 8074,
+    "output_tokens": 4932
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Facility Suitability",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "aseptic connections in open area",
+      "what_failed": "An operator made aseptic connections for sterile injectable PET drugs on an open benchtop, without adequate aseptic environmental conditions.",
+      "firm_response": "The firm stated it made facility and equipment repairs, including removing rust and replacing chipped lead shielding in the hot cell.",
+      "fda_criticism": "The response did not evaluate the facility, process, and equipment for potential routes of contamination. It also did not address how the firm will protect product from the environment during aseptic connections.",
+      "fda_requested": "A comprehensive independent contamination-hazard risk assessment covering human interactions, equipment placement, air quality, facility layout, and personnel and material flows; a remediation plan with timelines; and updated procedures showing aseptic connections will be done in an appropriate environment such as an ISO aseptic workstation.",
+      "failure_quote": "For example, our investigator observed your operator making aseptic connections in an open benchtop area, without adequate aseptic environmental conditions.",
+      "criticism_quote": "Your response is inadequate because you do not evaluate your facility, process, and equipment for potential routes of contamination or address how you will improve your process to ensure that your product is properly protected from the environment during aseptic connections."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Facility Suitability",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "equipment poor state of repair",
+      "what_failed": "The hot cell used to make FDG had rust on the manipulator arms and visible residue on surfaces near where finished product is filtered into sterile vials.",
+      "firm_response": "The firm stated it made facility and equipment repairs, including removing rust and replacing chipped lead shielding in the hot cell.",
+      "fda_criticism": "The response did not evaluate the facility, process, and equipment for potential routes of contamination.",
+      "fda_requested": "A comprehensive independent contamination-hazard risk assessment of aseptic processes, equipment, and facilities, and a detailed remediation plan with timelines.",
+      "failure_quote": "was in a poor state of repair, with rust on the manipulator arms and with visible residue on surfaces near where the finished product is filtered into sterile vials.",
+      "criticism_quote": "Your response is inadequate because you do not evaluate your facility, process, and equipment for potential routes of contamination or address how you will improve your process to ensure that your product is properly protected from the environment during aseptic connections."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "environmental monitoring missing",
+      "what_failed": "The hot cell where FDG drug product is filtered into final product vials was not included in environmental monitoring.",
+      "firm_response": "The firm said it lacked an understanding of where environmental monitoring should occur. It said it would update its EM to include a location adjacent to the sterile closure.",
+      "fda_criticism": "The response did not address how the firm will determine the appropriate EM sampling locations and frequency.",
+      "fda_requested": "An independent assessment of the EM program covering limits, sampling locations and frequencies, deviation investigations, and trend analysis, plus a comprehensive CAPA plan.",
+      "failure_quote": "where the FDG drug product is filtered into the final product vials, is not monitored.",
+      "criticism_quote": "Your response is inadequate because you do not address how you will determine the appropriate sampling location and frequency for EM."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 212.30(a)",
+        "21 CFR 212.30(b)"
+      ],
+      "failure_type": "inappropriate EM action levels",
+      "what_failed": "The EM procedure set alert and action levels too high. Hot cell surface samples did not trigger an investigation unless a redacted number or more CFU was recovered from a single sample.",
+      "firm_response": null,
+      "fda_criticism": "The high action levels allow an unacceptable risk of contamination to the product.",
+      "fda_requested": "Action levels for ISO surfaces, air, and operator gloves; revised procedures describing the response to contamination in critical environments; and an independent EM program assessment covering appropriate limits.",
+      "failure_quote": "your procedure does not require an investigation unless (b)(4) or more colony-forming units are recovered from a single sample.",
+      "criticism_quote": "Your high action levels allow for an unacceptable risk of contamination to your product."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.50"
+      ],
+      "failure_type": "inadequate aseptic gowning",
+      "what_failed": "During manufacture of an FDG lot, operators had exposed skin and hair. Their arms were exposed while setting up production on an open benchtop and while leaning into the hot cell to set up product filling into sterile vials.",
+      "firm_response": null,
+      "fda_criticism": "The response did not comprehensively address how the firm will ensure its gowning program is adequate, including whether appropriate gowning will be used.",
+      "fda_requested": "A remediation plan assuring ongoing management oversight of manufacturing, and a comprehensive assessment of the gowning program, including how adequate gowning will be established.",
+      "failure_quote": "The operators’ skin on their arms was exposed while they were setting up production in an open benchtop area of the room",
+      "criticism_quote": "Your response is also inadequate because you do not comprehensively address how you will ensure that your gowning program is adequate, including whether appropriate gowning will be used."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.50"
+      ],
+      "failure_type": "inadequate aseptic gowning",
+      "what_failed": "Another operator reached into the ISO laminar flow hood with exposed skin on the arms and face while performing sterility testing for FDG lots.",
+      "firm_response": null,
+      "fda_criticism": "The response did not comprehensively address how the firm will ensure its gowning program is adequate, including whether appropriate gowning will be used.",
+      "fda_requested": "A comprehensive assessment of the gowning program, including how adequate gowning will be established.",
+      "failure_quote": "another operator was observed reaching into the ISO (b)(4) laminar flow hood with exposed skin on the operator’s arms and face while performing sterility testing for FDG lots",
+      "criticism_quote": "Your response is also inadequate because you do not comprehensively address how you will ensure that your gowning program is adequate, including whether appropriate gowning will be used."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.50"
+      ],
+      "failure_type": "operator media fill requalification lapsed",
+      "what_failed": "Two operators were not requalified annually by media fill. One had not been requalified since April 2021 but manufactured FDG as recently as June 2025.",
+      "firm_response": "The firm removed the two operators from production and initiated a media fill.",
+      "fda_criticism": "The response did not provide a retrospective assessment of the potential impact on drug products manufactured from 2021 to the present.",
+      "fda_requested": "The report and results of the media fill initiated June 16, 2025, and any later media fills; and a comprehensive assessment of the media fill procedure, including how operators will be requalified annually.",
+      "failure_quote": "one of your operators had not been requalified to perform PET drug manufacturing using process simulations (media fills) since April 2021. However, the operator manufactured FDG as recently as June 2025.",
+      "criticism_quote": "However, your response is inadequate because you do not provide a retrospective assessment of the potential impact to drug products manufactured from 2021 to present."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.60"
+      ],
+      "failure_type": "poor sterility testing technique",
+      "what_failed": "An operator performed sterility testing with poor aseptic technique, including opening sterile components outside the ISO laminar flow hood before use.",
+      "firm_response": "The firm stated it updated its sterility testing procedure.",
+      "fda_criticism": "The response lacked information on how the firm will ensure its procedures are detailed enough for operators to follow and that sterility testing is adequately performed.",
+      "fda_requested": "A comprehensive assessment of laboratory practices and analyst competencies with a remediation plan; an assessment of the sterility testing program, including material flow and EM; a review of the sterility testing procedure against USP <71>; and the latest static and dynamic smoke studies for the laminar flow hood.",
+      "failure_quote": "our investigator observed your operator performing sterility testing using poor aseptic technique, including opening sterile components outside of the ISO (b)(4) laminar flow hood before use.",
+      "criticism_quote": "However, your response is inadequate because it lacks information about how you will ensure that your procedures are sufficiently detailed for operators to follow and how you will ensure that sterility testing is adequately performed."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 212.60"
+      ],
+      "failure_type": "sterility test reading practice",
+      "what_failed": "A chemist vigorously shook sterility test sample tubes before reading results. This may mask turbidity, colonies, or other evidence of microbial growth.",
+      "firm_response": "The firm stated it updated its sterility testing procedure.",
+      "fda_criticism": "The response lacked information on how the firm will ensure its procedures are detailed enough for operators to follow and that sterility testing is adequately performed.",
+      "fda_requested": "A comprehensive assessment of laboratory practices, procedures, and analyst competencies with a remediation plan, and a review of the sterility testing procedure against USP <71>.",
+      "failure_quote": "Also, our investigator observed your chemist vigorously shaking the sterility test sample tubes before reading the results.",
+      "criticism_quote": "However, your response is inadequate because it lacks information about how you will ensure that your procedures are sufficiently detailed for operators to follow and how you will ensure that sterility testing is adequately performed."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "ucsf-radiopharmaceutical-facility-719568-04132026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7808,
+    "output_tokens": 2604
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "sterility failure investigation inadequate",
+      "what_failed": "Investigations into an April 2023 sterility test failure (Bacillus species) concluded operator contamination during sampling and invalidated the result based on an assumption that the organism should have grown in both media. Manufacturing causes such as deficient aseptic practices were not thoroughly evaluated despite repeated spore-former recoveries.",
+      "firm_response": "The firm said the sterility failures were false positives with root causes described in each report, and that it updated sample labeling and identification procedures to prevent early discarding of samples.",
+      "fda_criticism": "No compelling evidence the failures were due to laboratory contamination. Requiring growth in both media to confirm a positive ignores each medium's unique sensitivities. The response lacked improvements for investigating future positives, including manufacturing root causes, and lacked review of the sterility test method to minimize false positives.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the investigation system, and an independent retrospective review of all invalidated sterility results over three years, including production review where lab root cause is inconclusive and improvements to the sterility method.",
+      "failure_quote": "You invalidated the sterility test result based on your flawed assumption that the organism also should have grown in the (b)(4) tube.",
+      "criticism_quote": "It is not appropriate to require growth in both media to establish a positive sterility failure for a sterile drug product batch."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "sterility samples discarded early",
+      "what_failed": "Analysts discarded sterility samples for at least two batches before the 14-day incubation required by USP <71>. The investigation assumed late growth was unlikely and ignored that slow-growing or injured organisms may appear late.",
+      "firm_response": "The firm said it updated its sample labeling and identification procedures to prevent discarding sterility samples before the required incubation period.",
+      "fda_criticism": "The investigation failed to note that slow growing or injured microorganisms may become detectable at the end of the incubation period.",
+      "fda_requested": "A comprehensive assessment and remediation plan for the investigation system, and an independent retrospective review of invalidated sterility results with improvements to the sterility test method.",
+      "failure_quote": "your firm failed to note that slow growing or injured microorganisms may become detectable at the end of the incubation period.",
+      "criticism_quote": "your firm failed to note that slow growing or injured microorganisms may become detectable at the end of the incubation period."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "adverse EM trends not investigated",
+      "what_failed": "In 2025, multiple environmental monitoring results exceeded the action limit but the quality unit did not open investigations into the adverse trends as SOP Q043 required.",
+      "firm_response": "The firm acknowledged it failed to follow its procedures for environmental trending investigations and said it would perform retrospective investigations, create a new procedure for sterility failures and OOL investigations, and hire a Document Control Manager.",
+      "fda_criticism": "The response lacks a comprehensive CAPA plan for systemic deficiencies in the investigation program and lacks an analysis of the quality assurance oversight failures that allowed them to persist.",
+      "fda_requested": "All EM and personnel monitoring data since June 2023 with isolate identification, a revised EM SOP for ISO 5 monitoring with isolate identification and limits, and a comprehensive QU assessment and remediation plan.",
+      "failure_quote": "in 2025, multiple EM results fell outside your action limit, but you failed to launch investigations to evaluate the adverse trends.",
+      "criticism_quote": "Your response is inadequate because it fails to propose a comprehensive CAPA plan to address systemic deficiencies in your investigation program."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "investigations not timely completed",
+      "what_failed": "Investigations were not completed within the timeframe required by procedure; numerous remained open for over a year and two stayed open for over 1000 days.",
+      "firm_response": "The firm said it would perform retrospective investigations, create a new procedure for sterility failures and OOL investigations, and hire a Document Control Manager to oversee quality-related activities.",
+      "fda_criticism": "The response lacks a comprehensive CAPA plan for systemic investigation deficiencies and an analysis of quality assurance oversight failures.",
+      "fda_requested": "A comprehensive assessment and remediation plan to ensure the QU has authority and resources, including oversight and approval of investigations.",
+      "failure_quote": "our review found systemic failures to meet this timeframe. Numerous investigations remained open for more than a year. For example, two investigations remained open for over 1000 days.",
+      "criticism_quote": "Furthermore, it lacks an analysis of the quality assurance oversight failures that allowed these deficiencies to occur and persist."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "contact plating after disinfection",
+      "what_failed": "A technician performed contact plating of the ISO 7 area immediately after surface disinfection, likely inhibiting microbial growth on the media and producing false negative results.",
+      "firm_response": "The firm explained contact plating establishes cleaning efficacy before production and that air settle plates are used during production. It committed to updating disinfection procedures to let disinfectants dry before contact plating.",
+      "fda_criticism": "The firm gave no evidence it comprehensively evaluated disinfection efficacy in response to spore-former recoveries, nor assessed how insufficient EM data affects trend identification and sterility failure root causes.",
+      "fda_requested": "An independent assessment of the EM program, a CAPA plan for the cleaning and disinfection program, and a CAPA plan for operations management oversight of facilities and equipment.",
+      "failure_quote": "investigators observed your technician performing contact plating of the ISO 7 area of the (b)(4) immediately after disinfection of surfaces with (b)(4) , a practice which is likely to inhibit microbial growth on the sampling media and produce false negative results.",
+      "criticism_quote": "you did not provide evidence that you comprehensively evaluated efficacy of disinfection procedures"
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR (b)(4)"
+      ],
+      "failure_type": "no ISO 5 environmental monitoring",
+      "what_failed": "The firm lacked environmental monitoring of the ISO 5 area where aseptic manipulations of sterile drug products occur.",
+      "firm_response": "The firm committed to performing EM of the ISO 5 area where quality control and sterility samples are withdrawn from the finished product vial.",
+      "fda_criticism": "The firm did not assess how the lack of sufficient EM data in the ISO 5 and ISO 7 areas affects identifying environmental trends in root cause determination of sterility failures.",
+      "fda_requested": "An independent assessment of the EM program including limits, sampling locations and frequencies (including ISO 5), deviation investigation, trend analysis and a CAPA plan.",
+      "failure_quote": "you lacked EM of the ISO 5 area of the (b)(4) where aseptic manipulations of sterile (b)(4) drug products occur",
+      "criticism_quote": "Furthermore, you did not provide an assessment of how the lack of sufficient EM data within the (b)(4) ISO 5 and ISO 7 areas impacts the ability to meaningfully identify environmental trends"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "incell-corporation-llc-679023-12122024",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6118,
+    "output_tokens": 959
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic process not validated",
+      "what_failed": "The aseptic processes used to make the product, which purports to be sterile, have not been validated (e.g., by media fill simulations) since manufacturing began in February 2020.",
+      "firm_response": "In its October 18, 2023 response, the firm said it has no plans to perform aseptic processing validation, citing sterility testing with no failures and monitoring of customer complaints.",
+      "fda_criticism": "Sterility testing and complaint monitoring do not justify skipping validation; sterility tests are limited by small sample size, so all aseptic and sterilization processes must be validated.",
+      "fda_requested": null,
+      "failure_quote": "the aseptic processes used to manufacture your product have not been validated (e.g., by performing media fill simulations) since your firm’s manufacturing operations for the subject product began in February 2020.",
+      "criticism_quote": "Sterility tests are limited in their ability to detect contamination because of the small sample size typically used."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "no identity testing specification",
+      "what_failed": "The finished product specification has no requirement for identity testing, so specifications are not scientifically sound to assure the product meets standards of identity.",
+      "firm_response": "The firm said specific markers are not routinely in the release protocol, though it has done extensive studies on amniotic fluid composition, and it has not used those results for routine release or stability testing.",
+      "fda_criticism": "No documentation of proposed release and stability tests based on the studies was provided, and the firm described no actions for violative product on the market within expiry.",
+      "fda_requested": null,
+      "failure_quote": "Your specification for finished product testing does not include a requirement to perform identity testing.",
+      "criticism_quote": "Documentation related to proposed release and stability tests using these results have not been provided for review."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.166(a)"
+      ],
+      "failure_type": "no stability data for expiry",
+      "what_failed": "The certificate of analysis and the instructions for use give expiration dates for the product that are not supported by stability data.",
+      "firm_response": "The firm said it intends to conduct stability studies (details redacted).",
+      "fda_criticism": "No documentation of the studies was provided and FDA was not notified they were done; the firm described no actions for product on the market within the unsubstantiated expiry. A data-supported expiration date is needed.",
+      "fda_requested": null,
+      "failure_quote": "You therefore assigned (b)(4) expiration dates to your product without supporting data regarding the stability characteristics of the product.",
+      "criticism_quote": "A suitable expiration date, supported with data, is needed to ensure product quality over the shelf life of the product."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "indiana-chem-port-618173-02022022",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8332,
+    "output_tokens": 2898
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment condition and disrepair",
+      "what_failed": "Rust-like residues were found on product-contact surfaces of equipment labeled clean, and equipment was in disrepair (tape on paddles, improvised attachments, holes in equipment).",
+      "firm_response": "Firm said the rust-like residue cannot be rust.",
+      "fda_criticism": "Firm did not identify the source of the brownish residue and did not address the poor condition and disrepair of equipment, which raises the risk of foreign material contaminating API intended for a sterile injectable.",
+      "fda_requested": "A CAPA plan for routine operations management oversight of facilities and equipment (repairs, preventive maintenance, upgrades, management review), and a plan ensuring equipment is of appropriate design, size and location so product contact surfaces do not alter quality.",
+      "failure_quote": "Rust-like residues were observed on product contact surfaces of your equipment labeled as clean, including (b)(4) vessels and hoses.",
+      "criticism_quote": "Your response does not adequately address the poor condition and state of disrepair of your equipment which increases the risk of foreign material contaminating your (b)(4) API."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "equipment qualification procedure missing",
+      "what_failed": "The firm had no procedure to qualify manufacturing and QC laboratory equipment and made and tested API in unqualified equipment.",
+      "firm_response": null,
+      "fda_criticism": null,
+      "fda_requested": "A plan ensuring equipment is of appropriate design, adequate size and suitably located, with CAPAs ensuring product contact surfaces do not alter quality.",
+      "failure_quote": "Further, you lacked a procedure to qualify your manufacturing and quality control laboratory equipment.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The manufacturing process for an API was not validated because batches are made to customer order, and process changes (e.g., water and other amounts added) were made without justification or change control.",
+      "firm_response": "Firm stated it had not validated the process because batches are manufactured by customer orders.",
+      "fda_criticism": "Inadequate process validation can leave process variables poorly understood or drift undetected, raising the risk of quality defects; successful process qualification is necessary before commercial distribution.",
+      "fda_requested": "Remediation plan for management oversight across the lifecycle, validation program summary and procedures, timeline for process performance qualification, protocols, in-process monitoring and sampling assessment, updated master batch record, and independent risk assessment of distributed API affected by process changes.",
+      "failure_quote": "You failed to validate the manufacturing process for (b)(4) API. You stated you have not validated the manufacturing process for (b)(4) API because the batches are manufactured by customer orders.",
+      "criticism_quote": "Failure to implement adequate process validation practices can result in insufficient understanding of process variables or failure to detect a drift in capability, which increases the risk of drug quality defects."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation and procedures missing",
+      "what_failed": "Cleaning process for non-dedicated equipment was not validated as required by the Validation Master Plan, no written cleaning procedures were provided, and operators cleaned without a procedure.",
+      "firm_response": null,
+      "fda_criticism": "The firm lacks assurance that equipment is adequately cleaned to prevent cross-contamination from other products.",
+      "fda_requested": "Improved cleaning validation program addressing worst cases, change management steps for new equipment/products, updated SOPs, independent retrospective assessment of cleaning effectiveness and cross-contamination, and a CAPA plan.",
+      "failure_quote": "Equipment operators stated they cleaned equipment without following a procedure. You lack assurance that your equipment is adequately cleaned to prevent cross-contamination from other products.",
+      "criticism_quote": "You lack assurance that your equipment is adequately cleaned to prevent cross-contamination from other products."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate stability program",
+      "what_failed": "The firm lacked stability protocols and set the API retest date from reserve samples of one 2016 batch stored in a room not humidity controlled; the batch record was destroyed while the batch remained in U.S. distribution.",
+      "firm_response": null,
+      "fda_criticism": "The firm lacked adequate scientific data to assure the API maintains quality attributes throughout its shelf-life and storage conditions, which could affect customers' drug products.",
+      "fda_requested": "Independent assessment and CAPA plan for the stability program, including stability-indicating methods, studies in marketed container-closure, ongoing annual batch program, defined attributes per timepoint, and all related procedures.",
+      "failure_quote": "You established the current, (b)(4) retest date for (b)(4) API by testing reserve samples from one batch (batch (b)(4) ). This batch was manufactured in 2016 and stored in the reserve sample room which is not controlled for humidity.",
+      "criticism_quote": "You lacked adequate scientific data to assure that your (b)(4) API will maintain its quality attributes throughout its purported shelf-life and storage conditions."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "logbook pages torn out",
+      "what_failed": "A batch manufacturing production logbook was found with pages torn out, showing poor documentation practices that the quality unit failed to prevent.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit lacked adequate responsibilities and authorities to assure reliable operations, and the quality system does not ensure data accuracy and integrity.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, documentation systems assessment with CAPA, data integrity investigation, risk assessment, and global CAPA strategy.",
+      "failure_quote": "A Batch Manufacturing Production logbook was found with pages torn out",
+      "criticism_quote": "Your quality unit (QU) lacked adequate responsibilities and authorities to assure reliable operations."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "uncontrolled batch records",
+      "what_failed": "Numerous signed, partially completed batch records lacking the Controlled Copy stamp were found in the unofficial R&D laboratory.",
+      "firm_response": null,
+      "fda_criticism": "The quality unit lacked adequate responsibilities and authorities to assure reliable operations, and the quality system does not ensure data accuracy and integrity.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, documentation systems assessment with CAPA, data integrity investigation, risk assessment, and global CAPA strategy.",
+      "failure_quote": "Numerous signed and partially completed batch records which lacked the “Controlled Copy” stamp were found in the unofficial R&D laboratory",
+      "criticism_quote": "Your quality system does not adequately ensure the accuracy and integrity of data to support the safety, effectiveness, and quality of the drugs you manufacture."
+    },
+    {
+      "violation_number": 5,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "batch record destroyed prematurely",
+      "what_failed": "The batch record and retain sample for an API batch still in U.S. distribution were destroyed.",
+      "firm_response": null,
+      "fda_criticism": "The firm is responsible for establishing and following record retention procedures for API within its retest period.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, documentation systems assessment with CAPA to retain complete original records.",
+      "failure_quote": "Destruction of (b)(4) API batch record for batch (b)(4) that contained manufacturing and analysis records, despite this batch remaining in U.S. distribution. You also destroyed the batch retain sample.",
+      "criticism_quote": "You are responsible for establishing and following appropriate record retention procedures for your API that remains within retest period."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "jubilant-hollisterstier-general-partnership-723537-05282026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7894,
+    "output_tokens": 2325
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "aseptic design and smoke studies",
+      "what_failed": "Smoke studies showed operators extending their upper body, torso or forearm into the ISO 5 area during interventions, disrupting airflow and risking contamination. Other smoke studies were deficient, including one concluding airflow was excellent despite inadequate smoke at the critical site.",
+      "firm_response": "Said a quality unit at another Jubilant site, with third-party consultants, would assess the smoke studies, identify the highest-risk interventions and re-execute studies as needed.",
+      "fda_criticism": "Response lacked detail on re-executing smoke studies and on third-party oversight, and did not address the risk from insufficient smoke studies, including inadequate identification of hazards from manual activities and intervention ergonomics.",
+      "fda_requested": "Independent risk assessment of all contamination hazards in aseptic processes, equipment and facilities; a remediation plan with timelines and barrier system design; a plan to assure adherence to aseptic practices; and an operations management oversight CAPA plan.",
+      "failure_quote": "During a smoke study simulating an aseptic intervention of the (b)(4) line, an operator extended their upper body over the conveyor.",
+      "criticism_quote": "You do not provide sufficient detail on the re-execution of smoke studies, nor do you ensure sufficient third party oversight responsibilities."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "media fill intervention durations",
+      "what_failed": "Media fills did not simulate the maximum duration of interventions seen in commercial filling; a commercial intervention was far longer than the simulated one. Similar deficiencies were cited in February 2023 and June 2024 inspections.",
+      "firm_response": "Noted that an external technical reference did not require simulating maximum intervention durations, and said media fills would incorporate the longest commercial intervention durations, with a CAPA due June 30, 2026.",
+      "fda_criticism": "Lengthy interventions pose high contamination risk and must be included for accurate simulation. The response did not address the discrepancy between simulated and actual durations, provided no revised procedures, and did not address discrepancies in deviation PR 256484.",
+      "fda_requested": "Independent risk assessment and remediation plan covering aseptic processes, plus a plan to assure adherence to aseptic practices and written procedures.",
+      "failure_quote": "Your aseptic process simulations (media fills) failed to demonstrate the maximum duration of (b)(4) interventions observed during commercial aseptic filling operations.",
+      "criticism_quote": "You do not adequately address the significant discrepancy between your simulated and actual intervention durations."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "discoloration in aseptic filling line",
+      "what_failed": "Discoloration was observed on multiple surfaces below the HEPA filters and inside a filling line where sterile drug products are exposed.",
+      "firm_response": "Acknowledged the discoloration and opened a deviation. Attributed the root cause to missing inspection criteria for light fixtures and claimed no product impact based on environmental monitoring, media fills and sterility results. A walkthrough of the Sterile Production Department was done but no details were provided.",
+      "fda_criticism": "The firm did not explain the cause of the discoloration and blamed a procedural gap. Its impact assessment of distributed batches did not review visible particulate inspection data for rejected units containing such particles.",
+      "fda_requested": "Deviation and CAPA reports on the discoloration on light fixtures, steps taken to ensure environmental suitability after fixture replacement, and the results of the walkthrough assessment.",
+      "failure_quote": "During our inspection, we also observed (b)(4) discoloration on multiple (b)(4) surfaces below the HEPA filters and inside the (b)(4) filling line where (b)(4) sterile drug products are exposed.",
+      "criticism_quote": "You do not explain the cause of the (b)(4) discoloration, and you attribute the failure to a procedural gap."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "environmental excursions not investigated",
+      "what_failed": "Multiple action-level environmental monitoring excursions in ISO 5 and 7 areas from January to June 2025, including 83 CFU on an operator's neck, were not investigated, and a trend investigation of mold on personnel was not opened until August 27, 2025.",
+      "firm_response": "Said two former microbiology supervisors wrongly advised that non-product-related excursions needed no investigation. The firm rejected batches and extended its shutdown until remediation of gowning, behavior and monitoring is verified.",
+      "fda_criticism": "The response did not adequately address the quality unit's responsibility to ensure procedures are followed and excursions are properly investigated.",
+      "fda_requested": "Independent assessment and remediation plan for the investigation system and CAPA program, updated deviation and CAPA reports, and effectiveness checks for the adverse trend in mold recoveries.",
+      "failure_quote": "Your firm failed to investigate multiple action-level environmental monitoring excursions that occurred between January and June 2025 in the ISO 5 and 7 areas.",
+      "criticism_quote": "However, your response does not adequately address the responsibility of your quality unit to ensure procedures are followed and environmental monitoring excursions are appropriately investigated."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "untimely particulate investigation",
+      "what_failed": "The investigation into visible particulate contamination of batches, opened June 4, 2025, was still in progress on November 3, 2025, and more batches were made on the same line without a definitive root cause.",
+      "firm_response": "Said the investigation was ongoing, the application holder was notified, and corrective actions were taken: a new quality operations position, more personnel for the deviation backlog, training, TrackWise for all deviations, and an inventory block on the implicated stopper lot.",
+      "fda_criticism": "The response did not confirm whether the investigation is complete or provide an updated report with final root cause analysis and all actions taken.",
+      "fda_requested": "Independent assessment and remediation of the investigation and CAPA systems, updated deviation and CAPA reports, and a drug product impact assessment of the particulate contamination and investigation.",
+      "failure_quote": "You opened the investigation on June 4, 2025, and the status of the investigation on November 3, 2025, five months later, was still in progress.",
+      "criticism_quote": "Your response does not confirm whether the particulate investigation is complete, nor does it provide an updated investigation report including your final root cause analysis and all associated actions taken by your firm."
+    }
+  ]
+}

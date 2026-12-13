@@ -1,0 +1,52 @@
+{
+  "slug": "cdymax-india-pharma-private-limited-715022-11132025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6327,
+    "output_tokens": 1476
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate OOS investigations",
+      "what_failed": "About 1,500 laboratory incidents since 2023 involving OOS results and other analytical events were investigated inadequately, often without thorough root cause analysis or CAPAs. Many were not handled as OOS per the firm's own procedures, and incidents without a conclusive lab cause lacked manufacturing investigations.",
+      "firm_response": "The firm provided updated procedures and a risk assessment concluding the laboratory incidents posed no patient risk and had no impact on product quality.",
+      "fda_criticism": "The response was inconsistent, and lacked evidence that systems were remediated to evaluate whether suspected laboratory causes are valid and to investigate manufacturing causes where laboratory error was not clearly established.",
+      "fda_requested": "Independent assessment and remediation plan for the investigation system and CAPA program; retrospective four-year review of all laboratory incidents and OOS results, including production review where lab root cause is inconclusive; remediation plan for OOS investigation systems.",
+      "failure_quote": "Since 2023, your firm has experienced approximately 1,500 laboratory incidents involving OOS results and other significant analytical events (e.g., equipment failures).",
+      "criticism_quote": "Your response lacked evidence that your firm has remediated your systems to better evaluate whether suspected laboratory causes are valid and investigate potential manufacturing causes where laboratory errors have not been clearly established."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "OOS results invalidated by retesting",
+      "what_failed": "A stability sample of a redacted crude API failed for an unknown peak in two preparations and four retests. After a third test with fresh preparations passed, all earlier results were invalidated. The investigation did not identify the contaminant, its origin or cause, and no manufacturing investigation was done. The corrective action of refresher training contradicted the finding that the analyst was already qualified.",
+      "firm_response": "The firm's response said none of the batches were released by repeating analysis with a new sample preparation, yet its data tables were headed as justification for repeat analysis using new sample preparation.",
+      "fda_criticism": "The investigation lacked scientific and thorough root cause analysis. Without a definitive laboratory error, a manufacturing investigation was required. The refresher training CAPA contradicted the finding that the analyst was qualified. The batch remains in U.S. distribution.",
+      "fda_requested": "Retrospective review of laboratory incidents and OOS results, with manufacturing review where lab root cause is inconclusive; remediation of OOS investigation systems including investigation of potential manufacturing causes whenever a laboratory cause is not conclusive.",
+      "failure_quote": "Subsequently, you performed a third test with fresh sample preparations and after receiving passing results, your firm invalidated all earlier test results.",
+      "criticism_quote": "Because you did not determine a definitive laboratory error, your investigation should have included a manufacturing investigation."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "test methods not validated",
+      "what_failed": "The firm tests raw materials, starting materials and finished APIs with in-house methods but did not validate multiple methods, or verify compendial methods.",
+      "firm_response": "The firm committed to validating and/or verifying its test methods and provided a completed validation for a starting material method, but the report lacked adequate data on robustness, precision, suitability and other parameters.",
+      "fda_criticism": "Test methods must be validated to show they are suitable for their intended use, or verified to show at least equivalence with USP compendial methods; the example validation report lacked adequate data.",
+      "fda_requested": "Independent assessment and remediation plan for laboratory systems; component specifications; description of component lot testing including COA reliability validation; summary of component test results and the COA validation SOP.",
+      "failure_quote": "However, your firm failed to validate (or verify if compendial testing is used) multiple test methods that you use.",
+      "criticism_quote": "Test methods must be validated to show they are suitable for their intended use or verified to show at least equivalence with United States Pharmacopeia (USP) compendial methods."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "cosmetic-manufacturers-pty-ltd-719225-02062026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8079,
+    "output_tokens": 2737
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.165(a)"
+      ],
+      "failure_type": "incomplete batch release testing",
+      "what_failed": "Drug products were not tested for all critical quality attributes before release: no identity and strength testing of the active ingredient, no particulate and foreign matter testing, and no preservative content evaluation for one product.",
+      "firm_response": "Committed to validate an assay method, implement assay testing for future batch release, and retrospectively test reserve samples.",
+      "fda_criticism": "The firm did not commit to reevaluate its batch release criteria to identify all critical quality attributes and establish appropriate release criteria.",
+      "fda_requested": "Assessment of laboratory systems, updated chemical and microbial specifications with justification, a plan for testing reserve samples of all U.S. batches within expiry, and a summary of results with corrective actions.",
+      "failure_quote": "You did not ensure drug products manufactured at your facility were evaluated for all critical quality attributes.",
+      "criticism_quote": "However, you do not commit to reevaluate your batch release criteria to identify all critical quality attributes and establish appropriate batch release criteria."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.160(b)"
+      ],
+      "failure_type": "inadequate water testing specifications",
+      "what_failed": "A redacted material used in formulation and equipment cleaning was not tested for all significant quality attributes, and test method suitability was not established, including whether formulations inhibit microbial growth during bioburden testing.",
+      "firm_response": "Committed to implement testing of samples, revalidate the water system over a redacted period, and conduct bioburden suitability studies on bulk samples. The firm said its procedures are based on local regulatory requirements.",
+      "fda_criticism": "The firm relies on local requirements despite making products for the U.S. market. It gave no scientific justification for its limited validation period or sampling schedules, and did not explain how the bioburden suitability studies would be performed or commit to share them with FDA.",
+      "fda_requested": "Assessment of specifications against U.S. requirements, a system monitoring procedure, action/alert limits, an ongoing control program procedure, the growth inhibition study protocol and methods, and a protocol and report supporting detectability of Burkholderia cepacia.",
+      "failure_quote": "You did not test samples of (b)(4) for all significant quality attributes, including (b)(4) .",
+      "criticism_quote": "It is incumbent upon your firm to ensure it complies with all applicable U.S. statutory and regulatory requirements prior to distributing drug products to the U.S. market."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate process validation sampling",
+      "what_failed": "Process validation of bulk solutions used unjustified sampling from a single location in the vessel and did not test active ingredient concentration in each product, despite the risk of non-uniform distribution.",
+      "firm_response": "Committed to draft and execute revised validation protocols for each U.S. product and to hire a third-party expert to train the head of quality on validation.",
+      "fda_criticism": "The firm did not justify its sampling location versus more scientifically sound methods and did not commit to documenting how the training would align validation with U.S. requirements.",
+      "fda_requested": "Summary of the validation program and lifecycle monitoring, a timeline for process performance qualification with a risk assessment of products distributed without validation, protocols and equipment qualification procedures, and an independent assessment of the environmental monitoring program with a CAPA plan.",
+      "failure_quote": "Your manufacturing process validation was inadequate for (b)(4) bulk solutions. Your sampling methodologies lacked scientific justification",
+      "criticism_quote": "You do not include justification for the methodology of sampling from the “ (b)(4) ” versus other sampling methods that provide a more scientifically sound approach."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "validation criterion failure accepted",
+      "what_failed": "The 2023 process validation report for a bulk solution failed the pre-established content coefficient of variation criterion, yet the report accepted the result with no further action.",
+      "firm_response": null,
+      "fda_criticism": "The validation was accepted despite failing its own pre-established acceptance criterion, and the firm's response did not show a scientifically sound validation approach.",
+      "fda_requested": "Process performance protocols with explanations for each parameter and acceptance criterion, and a timeline for appropriate process performance qualification of each marketed product.",
+      "failure_quote": "The validation report states, “For the purposes of this validation exercise, this result will be accepted, and no further action is required.”",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "inadequate environmental controls",
+      "what_failed": "Drugs were not shown to be manufactured in areas with adequate environmental controls; the passive air monitoring action level and the filling area classification did not reflect the product exposure hazard.",
+      "firm_response": null,
+      "fda_criticism": "Filling with substantial product exposure should occur in grade A with at least grade C background, and appropriate microbial levels should be set for these zones.",
+      "fda_requested": "An independent assessment of the environmental monitoring program, including limits, sampling locations and frequencies, deviation investigations, trend analysis, and a comprehensive CAPA plan.",
+      "failure_quote": "you do not ensure (b)(4) drugs are manufactured in areas with adequate environmental controls.",
+      "criticism_quote": "If the product exposure poses substantial hazard (e.g., filling operation in which containers are (b)(4) or are exposed for more than a (b)(4) before closing), then the product should be filled in grade A with at least a grade C background."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "inadequate equipment qualification",
+      "what_failed": "The filler machine was qualified using a limited approach with inadequate scientific justification, did not address larger batch size products, and failed the fill weight CV criterion for one product and bottle size.",
+      "firm_response": "Committed to requalify the filler using a maximum batch size by about October 2026.",
+      "fda_criticism": "The firm did not commit to reassess the protocol design and acceptance criteria, nor to interim actions ensuring products made on the machine meet quality attributes.",
+      "fda_requested": "A plan to ensure each piece of equipment is appropriately qualified, with explanations for each use of the redacted approach in lieu of evaluating elements separately.",
+      "failure_quote": "You qualified the (b)(4) filler machine for the filling of (b)(4) in (b)(4) mL bottles following an inadequate product (b)(4) approach.",
+      "criticism_quote": "You commit to requalify your (b)(4) filler machine using a “maximum batch size [of] (b)(4) ” by approximately October 2026 but do not commit to reassess your protocol design"
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.63"
+      ],
+      "failure_type": "inadequate cleaning validation",
+      "what_failed": "Cleaning validation was not designed to show reproducibility (swab locations differed between qualification runs) and did not justify using one tank in place of the tank used for the drug products.",
+      "firm_response": "Committed to revise the cleaning validation procedure to verify the cleaning process consistently renders surfaces clean.",
+      "fda_criticism": "The firm did not commit to justify its redacted methodologies or to revalidate its cleaning process.",
+      "fda_requested": "Improvements to the cleaning validation program covering worst-case conditions, change management steps and updated SOPs, a date by which cleaning will be validated, and interim controls ensuring equipment is clean.",
+      "failure_quote": "The cleaning validation protocol was not designed to demonstrate reproducibility of the cleaning process.",
+      "criticism_quote": "However, you do not commit to adequately justify your various (b)(4) methodologies and to revalidate your cleaning process."
+    }
+  ]
+}

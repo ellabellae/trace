@@ -1,0 +1,64 @@
+{
+  "slug": "granules-india-limited-697115-02262025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 6586,
+    "output_tokens": 2079
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.67(b)"
+      ],
+      "failure_type": "equipment cleaning inadequate",
+      "what_failed": "Multiple ducts of non-dedicated redacted equipment were heavily contaminated. Swabs taken after the HEPA filters found residues from earlier products and too numerous to count microbial contamination, and no documented cleaning procedures existed for duct sections between the HEPA filter and the cleaning unit.",
+      "firm_response": "The firm provided an impact assessment, limited reserve sample testing, and assurance of low microbiological risk. It identified potential root causes and proposed CAPAs. It judged the risk low using retrospective MACO calculations, although reserve samples confirmed cross-contamination.",
+      "fda_criticism": "Cross-contamination is not uniform, so limited reserve sample testing cannot show products are contaminant-free. MACO does not apply where cleaning was not performed or exposure is inconsistent. The batch size denominators did not match the bowl sizes, and the MACO limits were not adequately justified.",
+      "fda_requested": "An independent retrospective assessment of cleaning effectiveness, including residue identity, other equipment and possible release of cross-contaminated product. A CAPA plan for the cleaning program. Improved cleaning validation addressing worst-case conditions, with limits that account for recovery. Updated SOPs. A holistic review of cleaning procedures and validation for all equipment.",
+      "failure_quote": "Swab samples collected from the (b)(4) ducts by your firm during the inspection, specifically from areas after the (b)(4) μ high efficiency particulate air (HEPA) filters, detected residues from multiple previously manufactured drug products and too numerous to count (TNTC) microbial contamination.",
+      "criticism_quote": "Cross-contamination is not uniform, and testing of limited reserve samples alone cannot ensure products are contaminant-free."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.58"
+      ],
+      "failure_type": "building maintenance, bird contamination",
+      "what_failed": "Bird droppings and feathers were found in the air handling unit area, on air purification units, ducts, a tank, and on floors around equipment. This raised concern about contamination of air supplied to critical manufacturing equipment.",
+      "firm_response": "The firm explained that birds entered through gaps in the exterior walls where the AHUs are located. It described immediate actions to identify and block entry points with nets, and it cleaned the area.",
+      "fda_criticism": "The firm did not perform a thorough root cause analysis or assess similar vulnerabilities elsewhere. Photos of the netting suggest smaller animals such as insects can still enter the AHU area.",
+      "fda_requested": "A CAPA plan and timeline for routine, vigilant management oversight of facilities, including prompt detection of contamination issues, effective repairs, preventive maintenance, technological upgrades and management review.",
+      "failure_quote": "Bird droppings and feathers were observed during the inspection in the AHU area, specifically on the air purification units, (b)(4) ducts, a (b)(4) tank, a cleaning (b)(4) , and on the floors surrounding multiple (b)(4) inside your drug manufacturing facility.",
+      "criticism_quote": "While you address the entry of birds and cleaned the area, you fail to perform a thorough root cause analysis or assess similar vulnerabilities elsewhere."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.68(a)"
+      ],
+      "failure_type": "AHU filter maintenance inadequate",
+      "what_failed": "The firm did not adequately inspect and maintain its AHUs. The HEPA filter integrity procedure did not define the quality unit's role in verifying critical AHU components during preventive maintenance, so filter replacement was not monitored and possible filter failures, air leakage and contamination went unaddressed.",
+      "firm_response": "The firm noted that the original equipment manufacturer confirmed damage to the filters, which potentially increased pressure differentials. It proposed monitoring pressure differentials to decide when to clean or replace filters.",
+      "fda_criticism": "The firm acknowledged the damage and proposed periodic pressure differential monitoring, but did not address the root cause or assess the airflow and cross-contamination risks found during the inspection.",
+      "fda_requested": "A CAPA plan for routine, vigilant management oversight of equipment, including prompt detection of performance issues, effective repairs, preventive maintenance, upgrades and management review, with actions taken across the company network.",
+      "failure_quote": "You failed to adequately inspect and maintain your AHUs to ensure air filters would be effective at preventing contamination.",
+      "criticism_quote": "While you acknowledge damage to the (b)(4) and propose periodic pressure differential monitoring, you fail to address the root cause or assess risks to airflow and cross-contamination identified during this inspection."
+    },
+    {
+      "violation_number": null,
+      "section_heading": "Concerns with CGMP records",
+      "rules_cited": [],
+      "failure_type": "torn CGMP records discarded",
+      "what_failed": "A large amount of torn CGMP records, including analytical balance printouts and worksheets with manufacturing and testing data, was found in at least 15 plastic waste bags.",
+      "firm_response": "The firm provided documentation asserting product quality was not affected. It identified root causes including unclear good documentation and data integrity practices, inadequate SOP provisions for attaching defective printouts, employee misinterpretation of procedures, and inadequate controls over raw data sheets for packaging materials.",
+      "fda_criticism": "The quality system does not adequately ensure the accuracy and integrity of data supporting the safety, effectiveness and quality of the drugs.",
+      "fda_requested": null,
+      "failure_quote": "A large amount of torn CGMP records were discovered in at least 15 plastic waste bags during the inspection, including analytical balance printouts and worksheets containing manufacturing and testing data.",
+      "criticism_quote": "Your quality system does not adequately ensure the accuracy and integrity of data to support the safety, effectiveness, and quality of the drugs you manufacture."
+    }
+  ]
+}

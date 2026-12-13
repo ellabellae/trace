@@ -1,0 +1,181 @@
+{
+  "slug": "jabil-inc-731037-08272026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10235,
+    "output_tokens": 4693
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Sterility Failure",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "sterility failure investigation inadequate",
+      "what_failed": "A sterility test failure (fungus recovered in a redacted medium) was closed with an 'undetermined' root cause without examining all possible routes of fungal migration, and lacked adequate CAPA.",
+      "firm_response": "Firm said it would strengthen investigation requirements, perform a retrospective review of investigations, and review its contamination control strategy, but did not specifically address the sterility failure investigation.",
+      "fda_criticism": "Root cause of 'undetermined' was inadequate; investigation did not examine personnel/material flow, HVAC, or disinfection hazards, and the response did not address this investigation.",
+      "fda_requested": "Independent assessment and remediation of the investigation system and CAPA program; independent contamination hazard risk assessment of aseptic processes with remediation plan; independent review of the EM program.",
+      "failure_quote": "Your investigation’s root cause finding of “undetermined” was inadequate.",
+      "criticism_quote": "However, your response does not specifically address the sterility failure investigation."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring (EM) Action Level Excursions",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "mold excursion investigation inadequate",
+      "what_failed": "On March 20, 2024, Chaetomium globosum was recovered below a vial machine after filling; the investigation did not evaluate root causes such as introduction during filling, and the product was released.",
+      "firm_response": "Firm committed to revise procedures for routine trend analysis and strengthen investigations, and argued product impact conclusions were appropriate given no sterility failures, adverse EM trends or complaints.",
+      "fda_criticism": "Response fails to sufficiently address contamination sources and does not show investigational capabilities are remediated to identify root causes.",
+      "fda_requested": "Independent assessment of the investigation system and CAPA program; contamination hazard risk assessment and remediation plan; independent EM program review.",
+      "failure_quote": "Your investigation was inadequate as it did not adequately evaluate potential root causes, including whether the mold was introduced during filling operations. You released the product without sufficient investigation.",
+      "criticism_quote": "Your firm has not demonstrated that you have remediated your investigational capabilities to ensure scientifically rigorous investigations to effectively identify root causes so that appropriate CAPA can be implemented."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring (EM) Action Level Excursions",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "mold excursion investigation inadequate",
+      "what_failed": "On May 16, 2025, mold was recovered at two locations on a filling line; the firm blamed a power failure, yet surface monitoring recovered another mold after power was restored, and the investigation lacked sufficient CAPA.",
+      "firm_response": "Firm committed to revise procedures for routine trend analysis and strengthen investigations, and argued product impact conclusions were appropriate.",
+      "fda_criticism": "Response fails to sufficiently address contamination sources and does not show investigations can identify root causes for appropriate CAPA.",
+      "fda_requested": "Independent assessment of the investigation system and CAPA program; contamination hazard risk assessment and remediation plan; independent EM program review.",
+      "failure_quote": "You attributed the mold recovery to a power failure that occurred during filling. Notably, surface monitoring below the (b)(4) also recovered Mycosphaerella africana after the power was restored. The investigation lacked sufficient CAPA.",
+      "criticism_quote": "Your firm has not demonstrated that you have remediated your investigational capabilities to ensure scientifically rigorous investigations to effectively identify root causes so that appropriate CAPA can be implemented."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring (EM) Action Level Excursions",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "mold excursion investigation inadequate",
+      "what_failed": "On June 4, 2025, Chaetomium was recovered from a vial machine in the Grade A area; the batch was rejected but likely root causes were not investigated, the investigation wrongly stated no prior mold hits on the line, and it lacked CAPA.",
+      "firm_response": "Firm committed to revise procedures for routine trend analysis and strengthen investigations, and argued product impact conclusions were appropriate.",
+      "fda_criticism": "Investigation contradicted history (same mold recovered in March 2024 on the same line); response fails to address contamination sources.",
+      "fda_requested": "Independent assessment of the investigation system and CAPA program; contamination hazard risk assessment and remediation plan; independent EM program review.",
+      "failure_quote": "however the same mold, Chaetomium globosum , had been recovered, on March 20, 2024, on the same line. The investigation lacked CAPA.",
+      "criticism_quote": "Your firm has not demonstrated that you have remediated your investigational capabilities to ensure scientifically rigorous investigations to effectively identify root causes so that appropriate CAPA can be implemented."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Environmental Monitoring (EM) Action Level Excursions",
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "fungal trend not evaluated",
+      "what_failed": "Fungal recoveries in the aseptic suites and cleanrooms increased significantly since 2023; investigations were closed without robust CAPA and the ongoing adverse fungal trend was not adequately evaluated.",
+      "firm_response": "Firm committed to revise procedures for routine trend analysis and strengthen investigations.",
+      "fda_criticism": "Response is inadequate because it relies on lack of sterility failures and adverse trends rather than addressing contamination sources; procedural updates and training alone do not fix systemic failures that went undetected by QU oversight.",
+      "fda_requested": "Independent assessment of investigation and CAPA systems including trend analysis; contamination hazard risk assessment and remediation plan; independent EM program review including trend analysis.",
+      "failure_quote": "Your firm has closed investigations without implementing robust CAPA.",
+      "criticism_quote": "Procedural updates and training alone do not address the systemic failures that allowed deficient investigations to persist undetected by quality unit (QU) oversight."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)",
+        "21 CFR 211.188"
+      ],
+      "failure_type": "interventions not documented",
+      "what_failed": "Operators failed to document most aseptic interventions in batch records; one February 6, 2026 record listed 12 interventions when about 200 occurred, omitting critical ones such as removing vials from the filling zone.",
+      "firm_response": "Firm said the QU will verify intervention documentation in batch records.",
+      "fda_criticism": "Response lacks detail on how interventions in aseptic process simulations will be captured, simulated and verified; incomplete records compromise batch review and investigations.",
+      "fda_requested": "Assessment and remediation plan giving the QU authority and resources, including batch review and oversight.",
+      "failure_quote": "However, records indicated approximately 200 interventions were conducted.",
+      "criticism_quote": "Your response is inadequate because you fail to provide sufficient details on how interventions in your aseptic process simulations will be captured, simulated, and verified."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)",
+        "21 CFR 211.42(c)(10)(v)"
+      ],
+      "failure_type": "disinfectant efficacy studies inadequate",
+      "what_failed": "Environmental isolates were not adequately evaluated for inclusion in disinfectant efficacy studies, so studies did not represent the full spectrum of facility microbes.",
+      "firm_response": "Firm said it will establish a procedure to periodically evaluate disinfectant efficacy.",
+      "fda_criticism": "Response does not describe QU oversight of disinfection practices or identify the environmental isolates to be challenged.",
+      "fda_requested": "CAPA plan based on retrospective assessment of the disinfection program, with remediations and timelines.",
+      "failure_quote": "You failed to adequately evaluate your environmental isolates for inclusion in your disinfectant efficacy studies.",
+      "criticism_quote": "You also do not describe the QU's oversight of the disinfection practices or identify the environmental isolates to be challenged in the disinfection efficacy studies."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.22(d)",
+        "21 CFR 211.100(a)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "No process validation study was performed after a new production step was implemented for a sterile drug product, and no stability data were provided in the response.",
+      "firm_response": null,
+      "fda_criticism": "Reproducible manufacturing processes were not ensured; no validation after process change.",
+      "fda_requested": "Summary of validation program; timeline for process performance qualification; risk assessment for distributed product; complaint review before and after the new step; change management description.",
+      "failure_quote": "You did not perform a process validation study after implementing a new production step nor provide stability data within your response.",
+      "criticism_quote": null
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Airflow Visualization (AFV) Smoke Study Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "smoke study not performed",
+      "what_failed": "No airflow visualization smoke studies were performed after a RABS unit was modified by removing a component and remounting a particle probe; validation decided studies were unnecessary despite engineers proposing them.",
+      "firm_response": "Firm said it will re-execute AFV studies, develop a standard AFV protocol template, and revise the change control procedure.",
+      "fda_criticism": "Response does not explain how satisfactory smoke studies will be ensured in the future; thorough smoke studies are essential to evaluate interventions and design modifications.",
+      "fda_requested": "Independent evaluation of airflow unidirectionality with dynamic smoke studies done after remediation using neutrally buoyant media.",
+      "failure_quote": "Our investigators determined you did not perform AFV smoke studies after modifying your (b)(4) Restricted Access Barrier Systems ( (b)(4) RABS) unit",
+      "criticism_quote": "Your response is inadequate because you do not explain how you will ensure satisfactory conduct of smoke studies in the future."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Airflow Visualization (AFV) Smoke Study Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate smoke visualization",
+      "what_failed": "During two interventions (spillage cleaning at the filling station and an adjustment), smoke was inadequate to visualize unidirectional airflow, leaving airflow adequacy unclear; the lines also involve excessive interventions for RABS.",
+      "firm_response": "Firm said it will re-execute AFV studies, develop a standard AFV protocol template, and revise the change control procedure.",
+      "fda_criticism": "Response does not explain how future smoke studies will be satisfactory; the design and excessive interventions do not meet minimum RABS standards.",
+      "fda_requested": "Independent evaluation of airflow unidirectionality with dynamic smoke studies using neutrally buoyant media after remediation.",
+      "failure_quote": "It is not clear whether airflow is adequate to protect the aseptic processing line.",
+      "criticism_quote": "their design and operation involve an excessive number of interventions and do not meet the minimum standards of a restricted access barrier system."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Inadequate Environmental Monitoring",
+      "rules_cited": [
+        "21 CFR 211.113(b)"
+      ],
+      "failure_type": "inadequate environmental monitoring technique",
+      "what_failed": "Surface swabbing technique and locations were insufficient: swabbing omitted a required location and the analyst did not swab the maximum accessible area.",
+      "firm_response": "Firm said procedures will be updated and a retrospective EM review performed; its review of EM data since 2024 found no adverse trends.",
+      "fda_criticism": "Data quality was compromised by insufficient technique and locations, so the no-trend conclusion is unreliable.",
+      "fda_requested": "Independent comprehensive EM program review covering limits, sampling methods, locations, frequencies, trending and CAPA.",
+      "failure_quote": "Additionally, the analyst did not swab the maximum accessible area of the (b)(4) of each (b)(4) .",
+      "criticism_quote": "Your response is inadequate because the quality of the data was compromised by insufficient technique and locations."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": "Facility Maintenance Deficiencies",
+      "rules_cited": [
+        "21 CFR 211.58"
+      ],
+      "failure_type": "facility not maintained",
+      "what_failed": "Classified areas had peeling paint on walls and plastic debris on floors in the Grade C hallway and a product transfer room.",
+      "firm_response": "Firm committed to post-cleaning visual inspection, cleaning verification in logs, and facility repair; its impact evaluation called the debris non-viable particulates.",
+      "fda_criticism": "No basis was given for asserting paint debris cannot harbor microorganisms, and the cause of paint peeling and any link to mold in classified areas was not evaluated.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment with independent consultant oversight, preventive maintenance and upgrades.",
+      "failure_quote": "Our inspection noted peeling paint on the walls and plastic debris on the floors within your Grade C hallway and product transfer room (b)(4) in Suite (b)(4) .",
+      "criticism_quote": "However, you do not explain the basis for the assertion that paint debris could not harbor microorganisms."
+    }
+  ]
+}

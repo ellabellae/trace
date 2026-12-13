@@ -1,0 +1,96 @@
+{
+  "slug": "liebel-flarsheim-company-llc-711508-10172025",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7714,
+    "output_tokens": 2847
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "bioburden excursions inadequately investigated",
+      "what_failed": "At least 40 in-process bioburden results since 2022 exceeded action limits, including too-numerous-to-count results, with gram-negative organisms. Investigations were inadequate, citing undetermined root cause or unsupported personnel/environment causes, and deferred root cause studies to CAPAs running through 2026.",
+      "firm_response": "Firm said it would assign a CAPA with effectiveness check to each failure and that implicated batches are not at risk because of terminal sterilization.",
+      "fda_criticism": "Response inadequate: investigations failed, and the risk assessment minimizes patient impact by relying on the sterilization process without considering factors affecting its effectiveness. Environmental conditions must be controlled even for terminally sterilized products.",
+      "fda_requested": "Independent assessment of the investigation system, assessment of manufacturing design and microbiological hazards, risk assessment on distributing potentially contaminated products, completed investigations of batches with objectionable contamination or OOS microbiological results, microbiological release specifications, test methods, and retain sample testing results including identification of lots with TNTC bioburden.",
+      "failure_quote": "Since 2022, despite (b)(4) steps, at least 40 (b)(4) test results exceeded your firm’s microbial action-level limits, including results of “too numerous to count” (TNTC).",
+      "criticism_quote": "Your response is inadequate. You failed to adequately investigate these excursions, and your risk assessment minimizes the potential impact to patients."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "OOS endotoxin invalidated without root cause",
+      "what_failed": "An OOS endotoxin result was invalidated after retesting with new dilutions passed. The investigation blamed accidental cross-contamination of the dilution but did not identify the source, and the corrective action of analyst training contradicted the finding that the analyst and procedure were not the cause.",
+      "firm_response": "Firm said its investigation process followed internal procedures and regulations, and that the products are acceptable based on passing confirmatory testing.",
+      "fda_criticism": "Response inadequate: sterility and endotoxin testing have limitations and should not be the sole basis for batch release; any such failure needs a comprehensive investigation into cause and extent and prompt review of terminal sterilization qualification.",
+      "fda_requested": "Retrospective independent review of all invalidated OOS results, an independent assessment of the investigation system with an action plan, and retain sample testing for sterility and endotoxin.",
+      "failure_quote": "The investigation concluded that “accidental cross-contamination of initial dilution” caused the OOS but failed to identify the contamination source.",
+      "criticism_quote": "While sterility and endotoxin testing are critical final quality controls for drug products that purport to be sterile, they should not be the sole basis for batch release."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "confirmed OOS results excluded",
+      "what_failed": "For two lots, initial retesting confirmed OOS endotoxin results, but the firm excluded the confirmatory results as not performed per procedure. The investigations found no analyst, laboratory, or procedural root cause, yet the initial OOS results were invalidated after retesting new dilutions passed.",
+      "firm_response": "Firm said its investigation process followed internal procedures and regulations, and that the products are acceptable based on passing confirmatory testing.",
+      "fda_criticism": "Response inadequate: final sterility and endotoxin tests have limitations such as small samples and may miss sporadic contamination; over-reliance on them can mask problems like inadequate sterilization validation.",
+      "fda_requested": "Retrospective independent review of all invalidated OOS results, including review of production where no laboratory root cause is found, plus an independent assessment of the investigation system.",
+      "failure_quote": "Initial retesting confirmed the OOS results, but your firm excluded these confirmatory results, claiming the retesting was not performed per procedure.",
+      "criticism_quote": "Over-reliance on final testing can mask problems such as inadequate terminal sterilization validation or inconsistent sterilization cycle execution for extended periods."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate endotoxin root cause analysis",
+      "what_failed": "For an endotoxin OOS lot whose bioburden sample had TNTC results, the firm named materials as the most probable cause without testing materials to recreate the failure, did not evaluate other lots tested in the same timeframe, and implemented no adequate corrective actions. The batches with OOS endotoxin were released for U.S. distribution.",
+      "firm_response": "Firm said its investigations followed procedures and the products are acceptable based on passing confirmatory testing.",
+      "fda_criticism": "Investigation lacked thorough root cause analysis, did not confirm the conclusion by testing the suspected source, did not assess impact on other lots, and lacked corrective actions to prevent recurrence. Reliance on final testing is inadequate.",
+      "fda_requested": "Independent assessment of the investigation system with a remediation action plan, completed investigations into all batches with OOS microbiological results, and retain sample testing with corrective actions for any OOS.",
+      "failure_quote": "For example, your investigation did not confirm your conclusion by testing the suspected source of contamination (materials) to attempt to recreate the endotoxin testing failure.",
+      "criticism_quote": "However, your investigation is inadequate and lacked thorough root cause analysis."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "cleanroom disrepair",
+      "what_failed": "Cleanrooms, including the ISO 5 filling line and ISO 7 weigh and formulation rooms, were poorly designed and maintained, with excessive caulking and tape repairing gaps around HEPA filters and vents, and rust on equipment. Environmental monitoring since 2019 showed excessive microbial contamination, especially in the ISO 5 filling line cleanrooms, still ongoing at the 2025 inspection.",
+      "firm_response": "Firm committed to cleanroom reconstruction with QA verification of cleanability by August 2026.",
+      "fda_criticism": "Response inadequate: the proposed timeline is unacceptable and an accelerated corrective response is required.",
+      "fda_requested": "CAPA plan for operations management oversight of facilities and equipment, a remediation plan with timelines addressing the contamination hazards risk assessment, and a risk assessment of lots in U.S. distribution.",
+      "failure_quote": "excessive caulking and tape were used to repair gaps around ceiling HEPA filters, air vents, and (b)(4) . Rust was observed on various pieces of equipment.",
+      "criticism_quote": "The proposed timelines are unacceptable to adequately address these violations, and an accelerated corrective response is required."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.42(c)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "water system disrepair",
+      "what_failed": "A redacted system that produces material used to treat filling equipment and as a drug component was in significant disrepair, with peeling insulation, rust, corrosion, leaks and pooling, including a leak collecting in a bucket. Isolates implicated this system as a potential contamination source.",
+      "firm_response": "Firm committed to replacing major components of the system by April 2027.",
+      "fda_criticism": "Response inadequate: the timeline is unacceptable and the firm did not describe interim measures to keep the current system intact and producing appropriate quality output until replacement.",
+      "fda_requested": "Independent assessment of the system's design, control and maintenance, a remediation plan for a suitable system with ongoing monitoring, and a risk assessment of its effects on lots in U.S. distribution.",
+      "failure_quote": "For example, peeling insulation, excessive rust, and corrosion was observed on the (b)(4) system.",
+      "criticism_quote": "You also do not discuss interim measures you will take to ensure your current (b)(4) system remains integral and is capable of producing (b)(4) of appropriate quality until replacement is complete."
+    }
+  ]
+}

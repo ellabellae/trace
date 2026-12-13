@@ -1,0 +1,128 @@
+{
+  "slug": "rohto-pharmaceutical-co-ltd-733215-10142026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 17884,
+    "output_tokens": 3430
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": "Falsified Environmental Monitoring Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)",
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "falsified surface monitoring records",
+      "what_failed": "Required post-batch surface sampling was not performed or only partly performed; unexposed plates were submitted to the lab and records showed sampling had been done.",
+      "firm_response": "Acknowledged EM, PM and cleaning records were falsified, suspended US production and notified its distributor, suspended involved staff, engaged a third party, but relied on historical EM data for product impact assessment.",
+      "fda_criticism": "Falsified EM data cannot be used for trending, so the impact assessment is unsupportable, and the response did not acknowledge the systemic scope of the breaches.",
+      "fda_requested": "Independent assessment of laboratory practices; CAPA for microbiological sampling media custody and reconciliation; documentation systems assessment and CAPA; CAPA program review; data integrity investigation and remediation.",
+      "failure_quote": "Your firm acknowledged repeatedly submitting unexposed plates to the laboratory and confirmed that you did not perform the actual sampling. In other instances, only partial sampling was performed.",
+      "criticism_quote": "Your response is inadequate. Falsified EM data cannot be used for trending analysis. Therefore, your initial product impact assessment is not supportable as it relies on EM data confirmed to be unreliable."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Falsified Environmental Monitoring Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)",
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "falsified personnel monitoring records",
+      "what_failed": "Personnel monitoring samples were not collected for production and engineering staff in the aseptic room; unexposed plates were submitted and records showed sampling was done.",
+      "firm_response": "Acknowledged EM, PM and cleaning records were falsified, suspended US production and involved staff, and engaged a third party.",
+      "fda_criticism": "The response relied on unreliable EM data and did not acknowledge the potential scope of the systemic data integrity breaches.",
+      "fda_requested": "CAPA for microbiological sampling media handling with full custody and reconciliation; independent laboratory and documentation assessments; data integrity investigation.",
+      "failure_quote": "personnel monitoring samples were not collected for production and engineering personnel who worked in the aseptic processing room.",
+      "criticism_quote": "Furthermore, you have not sufficiently acknowledged the potential scope of the systemic data integrity breaches, which extended well beyond procedural gaps or individual misconduct."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Falsified Environmental Monitoring Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)",
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "active air sampling falsified",
+      "what_failed": "Active air samples for one batch were taken at incorrect locations but documented as taken at the required locations.",
+      "firm_response": "Acknowledged the EM records were falsified and said it suspended the personnel involved.",
+      "fda_criticism": "These falsification practices undermine confidence in microbiology data, and the firm lacked reliable data showing environmental control to support US batch release.",
+      "fda_requested": "CAPA for microbiological sampling with unique labeling, signatures, time-stamped plate photos and QA oversight; data integrity investigation.",
+      "failure_quote": "in a separate instance, active air samples for a batch were collected at incorrect locations but falsely documented as having been collected at the required locations.",
+      "criticism_quote": "These falsification practices fundamentally undermine any confidence in your microbiology data."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": "Falsified Cleaning Records",
+      "rules_cited": [
+        "21 CFR 211.194(a)",
+        "21 CFR 211.67(a)"
+      ],
+      "failure_type": "falsified cleaning records",
+      "what_failed": "Cleaning records showed ISO 5 surface cleaning and room decontamination on four dates in 2026, but no evidence it was done; management confirmed the records were false.",
+      "firm_response": "Acknowledged the cleaning records were falsified and cited root causes of no independent QA oversight and insufficient real-time supervision of cleaning.",
+      "fda_criticism": "Widespread falsification across many staff, record types and a long period went unchecked, showing systemic quality failure and senior management failing to ensure record integrity.",
+      "fda_requested": "Assessment and CAPA for the cleaning and disinfection program with independent verification and QA oversight; documentation CAPA; data integrity remediation.",
+      "failure_quote": "Although cleaning records documented that these activities were completed on January 23, January 30, March 10, and March 21, 2026, our inspection found no evidence that the cleaning activities were performed.",
+      "criticism_quote": "Widespread falsification across many staff members, multiple record types, and over an extended period of time went unchecked, reflecting a systemic quality failure"
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Poor Aseptic Practices and Cleanroom Behavior",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "poor aseptic practices",
+      "what_failed": "Across batches, operators and dates, aseptic practices were poor: open sterile bottles were returned to supply, redacted items contacted open bottles and surfaces in undocumented interventions, and opened sterile packaging bags were stored in ISO 7 and reused. Interventions were undocumented, decontamination was infrequent and gowning was deficient.",
+      "firm_response": "Said operator practices did not consistently follow procedures, will remediate operator and supervisor qualification, and will engage third-party experts. Also committed to qualified smoke studies and to decontaminating the entire ISO 5 zone.",
+      "fda_criticism": "The response does not adequately address the scope and root cause of the poor aseptic practices observed.",
+      "fda_requested": "Independent contamination hazard risk assessment; remediation plan with timelines; plan for adherence to aseptic practices and supervisory oversight; CAPA for facilities and equipment oversight; QU authority and resources assessment.",
+      "failure_quote": "A gowned operator stood inside the ISO 5 area near the (b)(4) , picking up exposed open sterile bottles with (b)(4) and reintroducing them into the bottle supply rather than rejecting them.",
+      "criticism_quote": "Your response is inadequate because it does not adequately address the scope and root cause of the poor aseptic practices observed."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": "Inadequate Equipment Design",
+      "rules_cited": [
+        "21 CFR 211.113(b)",
+        "21 CFR 211.63"
+      ],
+      "failure_type": "obstructed unidirectional airflow",
+      "what_failed": "Equipment design deficiencies and lack of unidirectional airflow: a redacted item's position obstructed airflow to sterile packaging components, leaving them with inadequate ISO 5 protection.",
+      "firm_response": "Acknowledged deficiencies in its smoke studies, committed to neutrally buoyant smoke agent for future studies, and to corrective actions including possible design modifications.",
+      "fda_criticism": "The response does not adequately address scope and root cause of the observed aseptic deficiencies; the design and execution flaws indicate insufficient control of aseptic processing to assure sterility.",
+      "fda_requested": "Critical evaluation of airflow unidirectionality with dynamic smoke studies using neutrally buoyant media after remediation; contamination hazard risk assessment covering equipment suitability and air quality; remediation plan including design changes.",
+      "failure_quote": "the position of the (b)(4) obstructed unidirectional airflow to the sterile (b)(4) in the (b)(4) , leading to inadequate ISO 5 protection of sterile (b)(4) packaging components.",
+      "criticism_quote": "These significant deviations in aseptic processes and disinfection are a further indication of insufficient control of aseptic processing operations to assure drug product sterility."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "inadequate visual inspection investigations",
+      "what_failed": "Two batches exceeded the total reject limit in 100% visual inspection; only a subset was re-inspected, particles were not characterized, and both batches were released to the US without determining whether particles were intrinsic, extrinsic or inherent.",
+      "firm_response": "Acknowledged the investigations were inadequate; external FTIR analysis could not determine particle composition or source; found a statistical correlation with a container supplier but no analytical confirmation.",
+      "fda_criticism": "Particle identification and sources remained inconclusive, and the response did not address releasing batches despite significant adverse quality defect trends.",
+      "fda_requested": "Independent assessment and remediation of the investigation system; assessment and remediation plan for the visual inspection program.",
+      "failure_quote": "Your firm failed to adequately investigate out-of-limit 100% visual inspection findings for two batches of sterile ophthalmic drug products that exceeded the (b)(4) % total reject limit.",
+      "criticism_quote": "Your response also did not address your decision to release batches despite your significant adverse quality defect trends."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "21 CFR 211.192"
+      ],
+      "failure_type": "complaints not investigated",
+      "what_failed": "Many consumer complaints since 2019 (leakage, burning, redness, blurry vision, floating matter) were recorded with 'no need' or 'NA' for corrective action.",
+      "firm_response": null,
+      "fda_criticism": "FDA noted the substantial complaint volume alongside inadequate investigations and release of batches despite adverse quality defect trends.",
+      "fda_requested": "Independent assessment of the system for investigating deviations, complaints, OOS and failures with a remediation plan; visual inspection program remediation using complaint data.",
+      "failure_quote": "Your firm recorded \"no need\" or “NA” for corrective action for those customer complaints.",
+      "criticism_quote": "Your response also did not address your decision to release batches despite your significant adverse quality defect trends."
+    }
+  ]
+}

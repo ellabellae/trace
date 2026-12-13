@@ -1,0 +1,108 @@
+{
+  "slug": "harbin-jixianglong-biotech-co-ltd-723330-05012026",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 10337,
+    "output_tokens": 2879
+  },
+  "findings": [
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unqualified supplier relabeling, traceability",
+      "what_failed": "The firm bought semaglutide API from a supplier not on its approved list, repackaged and relabeled it without documentation or a quality-unit procedure, named itself as manufacturer, and changed manufacturing and retest dates without supporting data, then distributed it to the U.S.",
+      "firm_response": "The firm said high U.S. demand led it to occasionally buy product externally for resale, acknowledged lacking release procedures and batch records, and committed to stop selling externally procured products. It recalled the two batches on February 19, 2026.",
+      "fda_criticism": "The response is inadequate because the firm did not address actions for the two semaglutide batches already distributed in the U.S. FDA also worried that naming the firm as manufacturer may have circumvented Import Alert 66-80 safeguards.",
+      "fda_requested": "A risk assessment of repackaged APIs missing documentation and customer notification; a CAPA plan for the supplier qualification program; a QU authority and resources assessment and remediation plan.",
+      "failure_quote": "You repackaged and relabeled this batch without documentation and created a new labeled batch number, CP-030-20250711.",
+      "criticism_quote": "Your response is inadequate. Although you commit to prohibiting the sale of externally procured products moving forward, you failed to address actions to be taken on the two distributed semaglutide API batches in the U.S market."
+    },
+    {
+      "violation_number": 1,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "unsupported retest date, stability",
+      "what_failed": "The firm released and distributed batches of tirzepatide API to the U.S. before stability studies were completed and without adequate scientific justification for the tentative retest date.",
+      "firm_response": null,
+      "fda_criticism": "The firm lacked an adequate written scientific justification supporting the tentative expiration date applied before distribution.",
+      "fda_requested": "Stability report and data supporting the claimed retest date for all APIs intended for the U.S. market.",
+      "failure_quote": "Your firm did not have an adequate written scientific justification to support the tentative expiration date applied to these lots before distribution.",
+      "criticism_quote": "Your firm did not have an adequate written scientific justification to support the tentative expiration date applied to these lots before distribution."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "process validation missing",
+      "what_failed": "The firm manufactured and distributed two semaglutide API batches to the U.S. without conducting any process validation.",
+      "firm_response": "The firm acknowledged it had not initiated process validation for repackaged and relabeled semaglutide and concluded, by comparing critical process parameters with planned validation lots, that release was low risk.",
+      "fda_criticism": "The risk assessment lacked sound scientific testing data, no complete validation protocol was provided, and the CAPAs lacked effectiveness metrics.",
+      "fda_requested": "Process validation protocols and reports for all APIs shipped to or intended for the U.S.; an assessment of each API process to identify and control sources of variability.",
+      "failure_quote": "you manufactured and distributed two batches of semaglutide API to the U.S. market despite having conducted no process validation.",
+      "criticism_quote": "Your response is inadequate. Your risk assessment lacks sound scientific testing data to conclude low impact of using non-validated processes on APIs already distributed to the United States."
+    },
+    {
+      "violation_number": 2,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "cleaning validation deficient",
+      "what_failed": "Cleaning validation for peptide API equipment set no maximum allowed carryover limit, gave no justification for swab locations, and had no swab test results, contrary to the firm's own cleaning procedure.",
+      "firm_response": "The firm committed to draft and run a new cleaning validation protocol in the next production campaign, including chemical residue testing.",
+      "fda_criticism": "The response is inadequate because it gave no systemic CAPA for the misalignment between the cleaning procedure and the cleaning validation study.",
+      "fda_requested": "A comprehensive, independent retrospective assessment of cleaning effectiveness and cross-contamination hazards across all multi-product equipment.",
+      "failure_quote": "you did not establish a maximum allowed carryover limit in your cleaning validation study for the equipment used to manufacture peptide APIs, including semaglutide and tirzepatide.",
+      "criticism_quote": "Your response is inadequate because you did not provide a systemic CAPA for the deficiencies related to the misalignment between your cleaning procedure requirements and your cleaning validation study."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "analytical method validation missing",
+      "what_failed": "The firm shipped tirzepatide API lots to the U.S. without completing validation of HPLC assay, related substances, aggregates and amino acid ratio methods in 2024, and without verifying the endotoxin method in 2025.",
+      "firm_response": "The firm acknowledged the products are in development and that full method validation is incomplete, and said it would add an 'Only for R&D use purpose' statement to certificates of analysis.",
+      "fda_criticism": "The response is inadequate because it set no limits on quantities released for R&D use, and the shipped quantities are inconsistent with R&D amounts.",
+      "fda_requested": "A laboratory practices assessment and remediation plan; analytical validation protocols and reports; microbiological release specifications; a risk assessment of microbial contamination; retain sample testing results.",
+      "failure_quote": "in 2024 your firm shipped (b)(4) lots of tirzepatide API (about (b)(4) total weight) to the U.S. market without completing analytical method validation",
+      "criticism_quote": "Based on your invoice and shipping documents, the quantity of API drugs (as much as (b)(4) ) shipped into the U.S. is inconsistent with quantities typically used for research and development purposes."
+    },
+    {
+      "violation_number": 3,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "inadequate method validation data",
+      "what_failed": "The tirzepatide related-substances method validation showed poor resolution, overlapping peaks and no structural identification of specified impurities, and the microbial limit test validation data were inconsistent, with duplicated and missing organism data.",
+      "firm_response": null,
+      "fda_criticism": "FDA is concerned the validation for the related substance test is not adequate and the microbial limit validation data are inconsistent.",
+      "fda_requested": "Analytical validation protocols and reports for release testing of all APIs shipped to or intended for the U.S. market.",
+      "failure_quote": "Your microbial limit enumeration test (R-VTP-TP-04-001-2025) validation data includes inconsistencies.",
+      "criticism_quote": "FDA is also concerned that your analytical method validation for tirzepatide API, specifically for related substance test (R-VTP-TP-11-009-024), is not adequate."
+    },
+    {
+      "violation_number": 4,
+      "section_heading": null,
+      "rules_cited": [
+        "FD&C Act 501(a)(2)(B)"
+      ],
+      "failure_type": "water system microbial control",
+      "what_failed": "Water used in manufacturing steps of non-sterile APIs intended for sterile injectables was not evaluated for objectionable organisms, not tested for endotoxin, and manually transported water was not sampled or tested for microbes.",
+      "firm_response": "The firm acknowledged failing to assess objectionable microorganisms and committed to a microbial identification strategy and adding E. coli testing to water monitoring and API specifications.",
+      "fda_criticism": "The response is inadequate because it did not include monitoring of additional objectionable organisms required by the USP monograph.",
+      "fda_requested": "Endotoxin monitoring commitment with limits, methods, frequency and system diagrams; assessment of other endotoxin sources; water monitoring procedure; action/alert limits; control program; six months of water test results.",
+      "failure_quote": "There is no indication that your (b)(4) water was tested for endotoxin during manufacturing processing.",
+      "criticism_quote": "Your response is inadequate. You did not include monitoring of additional objectional organisms as required by the United States Pharmacopeia (USP) monograph for (b)(4) water."
+    }
+  ]
+}
