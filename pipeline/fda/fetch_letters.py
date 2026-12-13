@@ -39,8 +39,9 @@ LETTERS = DATA / "letters"
 KINDS = DATA / "letter_kinds.jsonl"
 
 # Kinds of manufacturer left out of the library. Trace is for prescription drug,
-# biologics and ingredient manufacturing; consumer products are not relevant precedent.
-OUT_OF_SCOPE = {"otc_consumer"}
+# biologics and ingredient manufacturing; consumer products and contract testing
+# labs are not relevant precedent.
+OUT_OF_SCOPE = {"otc_consumer", "testing_lab"}
 
 BASE = "https://www.fda.gov"
 FEED = BASE + "/datatables/views/ajax"
