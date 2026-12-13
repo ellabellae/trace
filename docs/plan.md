@@ -25,7 +25,7 @@ Design rule: Trace must not add work. It may ask the investigator for something 
 | Affected batches | Computed by lookup across batch records. No AI. |
 | Challenge | Two steps: retrieve the most similar precedents, then have Claude compare the draft against only those. A challenge with no precedent behind it is dropped. Runs live. |
 | Learning | No separate feature. Section 4 shows, for each similar past deviation, the CAPA applied and whether the failure recurred afterwards. Every keep, dismiss and answer is written to an action log. |
-| Real data | FDA drug CGMP warning letters since 2021 to prescription, biologic, ingredient, sterile over-the-counter and compounding manufacturers (about 170 to 200 of 537). Consumer-product letters are excluded. Plus the FY2025 inspection observations spreadsheet. |
+| Real data | FDA drug CGMP warning letters since 2021 to prescription, biologic, ingredient, sterile over-the-counter and compounding manufacturers (198 of 537). Consumer-product and contract testing lab letters are excluded. Plus the FY2025 inspection observations spreadsheet. |
 | Site data | Fully simulated, six sources, labelled "simulated" in the app. |
 | Source systems | Each source is read through its own connector and every record shows its source system and record number there. Tiles say "simulated connection". Real product names where known. |
 | Email | Not a source and not an output. Trace does not draft emails. |
@@ -74,7 +74,7 @@ The data contract above is what lets these run in parallel.
 
 1. Fetch the letter list from fda.gov's table feed and each letter page, slowly, once. Re-running fetches only new letters.
 2. Set aside 20 letters as held out.
-3. Extract findings: agents take about 20 letters each with identical written instructions and output format.
+3. Extract findings: `pipeline/fda/extract_findings.py` sends each letter to the Claude API once with identical written instructions and a fixed output format (about $0.12 a letter).
 4. One script checks every quote against its letter and rejects failures for redoing.
 5. Load the inspection observations spreadsheet.
 6. Compute embeddings and load everything.
