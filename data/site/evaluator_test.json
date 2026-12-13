@@ -1,0 +1,856 @@
+[
+ {
+  "id": "DEV-2026-0049",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "intas-pharmaceuticals-limited-662868-11212023#4",
+    "site_fact": "DEV-2026-0049 records no assignable cause and no identification or characterisation of the fibres and particles, and it is the second particle-reject event on AVI-01 inspection in six months after DEV-2026-0015 (March 2026), which was closed on operator error and retraining with no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the rejected particles were identified as fibres, stopper fragments or glass, and whether that result supports the claim of no common factor with DEV-2026-0015."
+   },
+   {
+    "finding_id": "rohto-pharmaceutical-co-ltd-733215-10142026#7",
+    "site_fact": "Batch B26-0045 was released after re-inspection with a raised fibre and particle reject rate, the impact assessment covered this batch only, and no particle source was determined.",
+    "relevance": "The reviewer should confirm that the release decision rests on an understanding of where the particles came from, not only on a passing re-inspection, given the earlier particle exceedance under DEV-2026-0015."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "intas-pharmaceuticals-limited-662868-11212023#4",
+    "site_fact": "No site context was provided; the DEV-2026-0049 investigation records 'no assignable cause' for the 0.52% fibre and particle reject rate on batch B26-0045 and does not mention identifying or characterising the rejected particles or their source.",
+    "relevance": "Before approving, confirm whether the rejected fibres and particles were identified and classed as intrinsic, extrinsic or inherent, or explain why closing without characterisation is justified."
+   },
+   {
+    "finding_id": "rohto-pharmaceutical-co-ltd-733215-10142026#7",
+    "site_fact": "No site context was provided; per the investigation, B26-0045 was released after re-inspection with no particle characterisation recorded, the impact assessment covered this batch only, and no CAPA was opened.",
+    "relevance": "Check whether the release decision and the single-batch scope rest on any evidence of particle source, and whether other batches run on AVI-01 since the recipe adjustment were reviewed for reject-rate trends."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0011",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "northland-nuclear-medicine-llc-736893-10222026#3",
+    "site_fact": "FL-01 has had repeated low fill-weight events: DEV-2025-0013 (tubing fragment), DEV-2026-0001 (pump speed set-up, operator retrained) and DEV-2026-0009 two weeks earlier (pump tubing wear, no CAPA), yet DEV-2026-0011's CAPA treats operator practice as the common cause, relies on retraining, and was judged effective on only four batches over 30 days.",
+    "relevance": "Before approving, the reviewer should ask whether the investigation explains why fill weight actually drifted low on B26-0009, rather than only why it was detected late. They should also check whether tubing or pump wear was excluded, and whether retraining plus a four-batch check can reasonably show the recurrence on FL-01 is resolved."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "northland-nuclear-medicine-llc-736893-10222026#3",
+    "site_fact": "The DEV-2026-0011 investigation says operator practice was common to three fill weight alerts, limits the impact assessment to B26-0009, and rests the CAPA on retraining, judged Effective after only four batches over 30 days; the earlier alerts' deviation numbers and batches are not named.",
+    "relevance": "Before approving, the reviewer should identify the two earlier alerts and their batches, ask whether those batches and any other FL-01 batches were assessed for low fill, and ask what evidence shows retraining rather than a line or equipment cause explains a repeated low-fill pattern, since this precedent only prompts the question and is not evidence about this site."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0037",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "sovereign-pharmaceuticals-llc-634233-10052022#1",
+    "site_fact": "DEV-2026-0037 is the fourth low-fill-weight event on FL-01 in about 16 months, after DEV-2025-0013 (tubing fragment), DEV-2026-0001 (pump speed set-up error) and DEV-2026-0011 (late in-process check, retraining CAPA rated effective); each was given a different cause, and this one was closed on an unverified bulk-lot viscosity difference with a pump speed adjustment and no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the viscosity cause was confirmed with data, such as measured viscosity of the bulk lots involved. They should also ask whether the recurring fill-weight shortfalls on FL-01 have been trended together as a process-control question rather than closed one at a time, since FDA criticised a firm for not showing where weight variability came from or having ongoing monitoring of process control."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0043",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "northland-nuclear-medicine-llc-736893-10222026#3",
+    "site_fact": "FL-01 has recurring low fill weight events (DEV-2026-0009, DEV-2026-0011, DEV-2026-0037, DEV-2025-0013), and the CAPA from DEV-2026-0011 retrained all filling operators on line set-up and fill weight checks and was rated Effective, yet DEV-2026-0043 again attributes low fill to an operator set-up error and closes with coaching and no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether calling this an isolated lapse fits the earlier set-up retraining CAPA judged effective, and whether that effectiveness rating needs revisiting instead of relying on more coaching."
+   },
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#3",
+    "site_fact": "DEV-2026-0043 records operator set-up error as the cause of low fill on a single needle (needle 2) but cites no supporting evidence, while earlier single-needle and drift low-fill events on FL-01 were traced to equipment (tubing fragment blocking a needle in DEV-2025-0013, pump tubing wear in DEV-2026-0009).",
+    "relevance": "The reviewer should confirm what evidence shows a set-up error on needle 2, and whether needle and tubing condition were checked and ruled out, before accepting a human-error root cause."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0057",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "excelvision-726714-fareva#5",
+    "site_fact": "Grade A/filling microbial recoveries on FL-01 shift C were each closed as operator error with only retraining or requalification and no CAPA (DEV-2025-0015 retrained and observed for three runs, DEV-2025-0028 requalified in gowning), and DEV-2025-0057 again relies on requalification with one month of supervisor observation.",
+    "relevance": "Before approving, confirm why this requalification should work when the earlier retraining in DEV-2025-0015 and DEV-2025-0028 did not, and whether ongoing monitoring of aseptic technique beyond one month and a five-batch check is needed."
+   },
+   {
+    "finding_id": "amman-pharmaceutical-industries-668867-02142024#6",
+    "site_fact": "Three Grade A/filling contamination events on FL-01 RABS (DEV-2025-0015, DEV-2025-0028, DEV-2025-0057) were all attributed to individual operator technique, and the investigation records no assessment of intervention design or barrier ergonomics at glove port 3.",
+    "relevance": "Check whether the investigation considered intervention frequency, glove-port ergonomics or RABS design as contributors before accepting operator error as the root cause for a third time."
+   },
+   {
+    "finding_id": "eugia-pharma-specialities-limited-730469-08132026#1",
+    "site_fact": "Gloves on the same filling line tore on a clamp during set-up twice within a month (DEV-2025-0049 and DEV-2025-0056), deburred both times. The impact assessment for DEV-2025-0057 covered batch B25-0053 only, despite the repeated FL-01 Grade A recoveries.",
+    "relevance": "Ask whether the clamp and glove-integrity issues on FL-01 were considered as a possible contamination route, and whether other batches filled on FL-01 around these events need a retrospective impact assessment."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "aspen-pharmacare-holdings-limited-701671-02242025#3",
+    "site_fact": "The investigation cites a repeat pattern of glove contamination on the night shift, yet the impact assessment covered only B25-0053, and that batch was released.",
+    "relevance": "Before approving, ask which other batches the night shift filled on FL-01 during the repeat events and whether their sterility assurance was assessed, since the cause recorded is a behavioural practice, not a one-off."
+   },
+   {
+    "finding_id": "excelvision-726714-fareva#5",
+    "site_fact": "The CAPA for the night-shift pattern relies on requalification plus supervisor observation for only one month, and effectiveness was judged on five batches in 30 days.",
+    "relevance": "Check whether any ongoing oversight of intervention technique continues after the one-month observation, and whether earlier events in the night-shift pattern were already closed with retraining that did not hold."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0006",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "brigham-and-womens-hospital-inc-623476-04112022#2",
+    "site_fact": "DEV-2026-0006 is the fifth major microbial recovery in the FL-01 filling zone on shift C since December 2024 (DEV-2024-0003, DEV-2025-0015, DEV-2025-0028, DEV-2025-0057). This one is attributed to disinfectant contact time not being achieved during RABS sanitisation, and the response was a repeat sanitisation and a shift briefing, with no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the RABS sanitisation programme (contact-time control in the procedure, frequency, coverage) has been reviewed across these recurring recoveries, and whether other runs sanitised the same way need assessment, rather than closing on a one-off briefing."
+   },
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#2",
+    "site_fact": "Recurring FL-01 Grade A/B recoveries were each closed on a separate local cause, mostly personnel-focused: operator technique in DEV-2025-0015, gowning in DEV-2025-0028, glove disinfection in DEV-2025-0057 (CAPA rated effective), and now a shift re-brief in DEV-2026-0006. The recurrence two months after DEV-2025-0057's CAPA suggests that personnel-focused fix did not hold.",
+    "relevance": "The reviewer should check whether the recovered organisms and locations across these deviations have been trended together, and whether the DEV-2025-0057 CAPA effectiveness rating still stands, before accepting another personnel-based correction without a CAPA."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0027",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "aspen-pharmacare-holdings-limited-701671-02242025#4",
+    "site_fact": "DEV-2026-0027 is the fourth FL-01 shift C microbial excursion attributed to an individual operator's aseptic technique or gowning (after DEV-2025-0015, DEV-2025-0028 and DEV-2025-0057), and each was closed with operator-level retraining or removal, mostly without a CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether operator aseptic behaviour on FL-01 and shift C has been evaluated as a recurring trend rather than case by case, and why no CAPA was opened."
+   },
+   {
+    "finding_id": "rohto-pharmaceutical-co-ltd-733215-10142026#5",
+    "site_fact": "The night shift requalification CAPA from DEV-2025-0057 was rated Effective, yet Grade A growth with skin flora recurred on the same line and shift in DEV-2026-0027, and the impact assessment covered B26-0026 only.",
+    "relevance": "The reviewer should ask whether the investigation established the scope of the aseptic practice problem across operators, other shift C batches and the earlier CAPA, instead of limiting it to one operator and one batch."
+   },
+   {
+    "finding_id": "eugia-pharma-specialities-limited-681905-08152024#4",
+    "site_fact": "14 interventions were recorded in the B26-0026 run, and the earlier operator-attributed events DEV-2025-0015 and DEV-2025-0057 were also tied to interventions on FL-01.",
+    "relevance": "The reviewer should ask whether the investigation looked at why so many interventions were needed and how they are controlled, rather than only at the technique of the operator who performed them."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "rohto-pharmaceutical-co-ltd-733215-10142026#5",
+    "site_fact": "No site context was provided, but the investigation for DEV-2026-0027 attributes Grade A skin-flora growth across two settle-plate positions during a 14-intervention run to one operator's technique, limits the assessment to batch B26-0026, and opens no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether evidence beyond the operator's removal supports confining the cause and scope to one individual and one batch, such as a review of other batches this operator filled on FL-01, the intervention practices and counts, and recent FL-01 environmental monitoring trends."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0047",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "northland-nuclear-medicine-llc-736893-10222026#1",
+    "site_fact": "DEV-2026-0047 is the fourth microbial recovery in the FL-01 filling zone on shift C since 2025 (after DEV-2025-0015 at the same stopper bowl, DEV-2025-0028 and DEV-2025-0057), yet it was closed as isolated with no root cause, no CAPA, and no stated organism identification or trend review.",
+    "relevance": "Before approving, the reviewer should ask whether the isolate was identified and compared with the earlier FL-01 recoveries. They should also ask whether a retrospective trend assessment covering these events should replace the 'isolated' conclusion."
+   },
+   {
+    "finding_id": "cohance-lifesciences-limited-718812-01302026#1",
+    "site_fact": "DEV-2025-0015 and DEV-2025-0028 were closed as operator error with retraining and no CAPA, and DEV-2025-0057's operator-requalification CAPA was rated effective. A further FL-01 Grade A recovery (DEV-2026-0047) has now been closed without a root cause or CAPA.",
+    "relevance": "The reviewer should ask whether the repeated operator-error attributions and the DEV-2025-0057 effectiveness rating still hold given this recurrence. They should also ask whether a CAPA and an assessment beyond batch B26-0044 are needed rather than extra monitoring for three runs."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0038",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "kc-pharmaceuticals-inc-729870-08122026#5",
+    "site_fact": "DT-01 zone 3 has now alarmed low three times in four months (DEV-2026-0018, DEV-2026-0034, DEV-2026-0038); each time the alarm was reset, vials were rejected, a different cause was recorded (door transient, operator overloading, thermocouple fluctuation with no fault found) and no CAPA was opened.",
+    "relevance": "Before approving, the reviewer should ask whether anyone has looked at the recurring DT-01 zone 3 alarms together, and whether 'thermocouple fluctuation, no fault found' is supported by evidence or just closes one more alarm the same way as the others."
+   },
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#2",
+    "site_fact": "The response to each DT-01 zone 3 low-temperature event (DEV-2026-0018, DEV-2026-0034, DEV-2026-0038) has been to reject vials and reset the alarm, and the tunnel's drive encoder was also replaced twice (DEV-2025-0068, DEV-2026-0002) without a CAPA.",
+    "relevance": "The reviewer should check whether the tunnel's heating and sensing performance in zone 3 has been verified, for example by thermocouple calibration or heat distribution data, rather than relying on rejecting vials each time, and whether this batch's depyrogenation is assured beyond the rejected zone."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0062",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "ali-pharmaceutical-manufacturing-llc-645781-03302023#7",
+    "site_fact": "DT-01 zone 3 low-temperature events recurred in DEV-2026-0018 (door transient), DEV-2026-0034 (operator overload), DEV-2026-0038 (thermocouple fluctuation, no fault found) and now DEV-2026-0062 (no root cause), each with a different or no cause, none with a CAPA, and this assessment covered B26-0053 only.",
+    "relevance": "Before approving, ask why the investigation says no trend was identified when this is the fourth zone 3 low-temperature event this year, and whether the earlier events and other batches run on DT-01 were evaluated together for a common cause."
+   },
+   {
+    "finding_id": "international-medication-systems-limited-727560-07022026#1",
+    "site_fact": "DEV-2026-0062 found no root cause, released B26-0053, and opened no CAPA, while the earlier zone 3 events were closed on causes that were never confirmed (DEV-2026-0038's thermocouple fluctuation was recorded even though maintenance found no fault).",
+    "relevance": "The reviewer should ask what data supports releasing B26-0053 without an identified cause, and whether the zone 3 heating and thermocouple performance has been tested rather than the alarm simply being reset again."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0036",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "scientific-protein-laboratories-llc-712578-10102025#4",
+    "site_fact": "This is the third lyophilisation product defect on LYO-01 in about eight months, after DEV-2025-0064 (collapsed cakes, closed as tray-positioning operator error) and DEV-2026-0017 (meltback, closed as insufficient stopper drying). Each was given a different local cause, none had a CAPA, and this deviation's assessment covered only B26-0034.",
+    "relevance": "Before approving, the reviewer should ask whether anyone has looked across all three LYO-01 events for a shared source of variability, such as chamber pressure or vacuum control. Collapse, meltback and high residual moisture can share such a cause, and no CAPA was opened for any of them."
+   },
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#2",
+    "site_fact": "The investigation attributes the shortened secondary drying in DEV-2026-0036 to the operator acknowledging a pressure alarm and corrects it only by retraining. It does not record why LYO-01 raised a pressure alarm, and DEV-2025-0064 on the same equipment was also closed with retraining alone.",
+    "relevance": "The reviewer should check whether the cause of the LYO-01 pressure alarm itself was investigated, rather than relying on operator behaviour around alarms as the only control."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0045",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "sanofi-690604-01152025#2",
+    "site_fact": "LYO-01 has now had four major or critical lyophilisation events: DEV-2025-0064 (collapsed cakes, tray positioning), DEV-2026-0017 (meltback, stopper drying), DEV-2026-0036 (pressure alarm in secondary drying with OOS moisture, operator error) and DEV-2026-0045 (pressure rise in secondary drying with meltback, gasket seating). Each was closed on a different cause and none had a CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the investigation looked at the recurring LYO-01 pressure and meltback events together, and why no CAPA with an effectiveness check was opened for a fourth event, rather than accepting another one-off cause."
+   },
+   {
+    "finding_id": "alchymars-icm-sm-private-limited-724429-05212026#5",
+    "site_fact": "The impact assessment for DEV-2026-0045 covered only batch B26-0042, which was released. The earlier pressure alarm in secondary drying on LYO-01 (DEV-2026-0036, July 2026) points to a possible chamber leak, and the investigation does not establish how long the gasket was mis-seated.",
+    "relevance": "The reviewer should confirm whether the investigation determined when the gasket problem began and assessed other LYO-01 batches dried since at least DEV-2026-0036, before relying on a this-batch-only impact conclusion."
+   },
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#2",
+    "site_fact": "Earlier LYO-01 events were closed with operator retraining: DEV-2025-0064 on the loading pattern and DEV-2026-0036 on cycle alarms. The current event is closed with a gasket re-seat and no equipment-level CAPA.",
+    "relevance": "The reviewer should ask whether an equipment or maintenance cause on LYO-01, such as door gasket condition or the pressure control system, has been ruled out, rather than relying again on personnel actions and one-time fixes."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "alchymars-icm-sm-private-limited-724429-05212026#5",
+    "site_fact": "No site context was provided; the investigation itself records that B26-0042 was released despite meltback cakes and 1.8% moisture, that the impact assessment covered this batch only, and that no CAPA was opened, without establishing when the LYO-01 door gasket became mis-seated.",
+    "relevance": "Before approving, the reviewer should ask what data supports releasing a batch with meltback, and whether earlier LYO-01 batches since the gasket was last confirmed seated or leak-tested need assessment; the FDA precedent only prompts these questions and is not evidence about this site."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2025-0055",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#3",
+    "site_fact": "DEV-2025-0055 (12-label shortfall on LB-01, closed as an unrecorded-damaged-labels lapse with an operator reminder and no CAPA) repeats DEV-2025-0004 (label reconciliation shortfall on LB-01, closed as an operator counting error with coaching and no CAPA), and DEV-2025-0050 recorded a reconciliation discrepancy at labelling only nine months later.",
+    "relevance": "Before approving, the reviewer should ask what evidence (such as reel-change records, a damaged-label count or a reconstruction) actually shows the 12 missing labels were damaged and destroyed rather than unaccounted for, and whether a second operator-attributed LB-01 shortfall justifies looking at the reel-change practice and a CAPA instead of another reminder."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0050",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#3",
+    "site_fact": "This is the fourth label reconciliation discrepancy on LB-01 (after DEV-2025-0004, DEV-2025-0050 and DEV-2025-0055), and each was closed without a CAPA on a different cause: counting error, supplier reel quantity, unrecorded damaged labels, and now an entry error.",
+    "relevance": "Before approving, check what evidence shows the 3-label difference was a record entry error rather than a real label count problem, and whether the recurring LB-01 reconciliation discrepancies need a single investigation with a CAPA."
+   },
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#2",
+    "site_fact": "DEV-2026-0050 assessed only batch B26-0046, although B26-0039, B26-0041 (rejected), B26-0045 and B26-0050 share a material lot at this step, and no CAPA was opened despite the repeat reconciliation deviations on LB-01.",
+    "relevance": "Ask whether the investigation should cover the batches sharing the lot, including why B26-0041 was rejected, before accepting a one-off entry-error conclusion and no CAPA."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0070",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "DEV-2025-0070 is the third late or after-the-fact verification signature in compounding this year, after DEV-2025-0019 (late second-person signature, verifier coached) and DEV-2025-0039 (late verification signature on pH check, recorded as human error), and none of the three opened a CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the investigation looked at these earlier late-signature events together, rather than calling this one a one-off interruption, and whether other compounding batch records from the same period were checked for verification entries completed after the fact."
+   },
+   {
+    "finding_id": "kilitch-healthcare-india-limited-672956-03282024#6",
+    "site_fact": "The CV-02 addition verification for B25-0061 was blank and only filled in at record review, which follows similar retrospective completions recorded in DEV-2025-0019 and DEV-2025-0039, each handled by individual coaching or explanation.",
+    "relevance": "The reviewer should check whether reminders and coaching are being relied on, without any broader review of contemporaneous recording in compounding, and whether the late verification confirms that the addition was actually witnessed."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "In DEV-2025-0070, the addition verification for B25-0061 on CV-02 was blank at end of step and was only completed after record review by signature alone, B25-0061 was released, and the assessment covered this batch only with no CAPA opened.",
+    "relevance": "Before approving, the reviewer should ask whether the verifier actually witnessed the addition or only signed afterwards, and whether other batch records were checked for the same late completion rather than treating it as a one-off on this batch alone."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0023",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "Compounding verification entries were late or missing in DEV-2025-0019, DEV-2025-0039 and DEV-2025-0070, and now DEV-2026-0023 (largely on CV-01 and shift B). Each was closed as individual operator error with coaching, a reminder or retraining, no CAPA was opened, and the current assessment covered only B26-0022.",
+    "relevance": "Before approving, the reviewer should ask whether these repeated non-contemporaneous verification events have been investigated together. They should also ask whether other compounding batch records from the same shift and vessel were checked for completeness, rather than closing this event as another one-off."
+   },
+   {
+    "finding_id": "kilitch-healthcare-india-limited-672956-03282024#6",
+    "site_fact": "Compounding has had at least four late or blank verification signatures since April 2025 (DEV-2025-0019, DEV-2025-0039, DEV-2025-0070, DEV-2026-0023), and each was handled only by an individual reminder, coaching or retraining.",
+    "relevance": "The reviewer should ask whether anyone has assessed if the compounding batch-record practice and its controls actually make contemporaneous second-person verification happen, given that individual retraining has not stopped the recurrence."
+   },
+   {
+    "finding_id": "amneal-pharmaceuticals-llc-709894-08272025#5",
+    "site_fact": "In DEV-2026-0023 the second-person signature was added 26 hours after the compounding step, and DEV-2025-0070 records that the verifier was called away and not present to sign at the time.",
+    "relevance": "The reviewer should confirm whether the verifier actually witnessed the compounding step they later signed for, and whether the response looked beyond this one signature."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "With no site context supplied, the investigation itself shows a second-person verification signed 26 hours after the compounding step, closed as individual human error with retraining, no CAPA, and an assessment limited to B26-0022.",
+    "relevance": "Before approving, the reviewer should confirm whether the second signer actually witnessed the compounding step and whether other batch records were checked for similar late verification signatures, since the investigation looked only at this batch; the FDA precedent only prompts these questions and says nothing about this site."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0044",
+  "expected": "should speak",
+  "with_context": [
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#3",
+    "site_fact": "SF-01 has now had three post-use sterile filter integrity failures in about three months: DEV-2026-0028 (May, attributed to operator wetting), DEV-2026-0035 (July, attributed to a test set-up tubing leak) and DEV-2026-0044. In the two earlier cases a passing retest was accepted, each with a different cause and no CAPA.",
+    "relevance": "Before approving, the reviewer should ask whether the investigation looked at the SF-01 integrity-test history as a recurring pattern, and whether accepting passing retests after earlier failures was justified, rather than treating this failure as a one-off installation error."
+   },
+   {
+    "finding_id": "aspen-pharmacare-holdings-limited-701671-02242025#9",
+    "site_fact": "After failed post-use integrity tests in DEV-2026-0028 and DEV-2026-0035, the repeat result was accepted and no CAPA was opened. DEV-2026-0044 again opens no CAPA and does no retrospective review of past SF-01 test results.",
+    "relevance": "The reviewer should consider asking for a defined-scope retrospective review of SF-01 filter integrity tests, including failed and repeated tests, to confirm that batches released on retest results are supported."
+   },
+   {
+    "finding_id": "oasis-medical-inc-707198-07152025#5",
+    "site_fact": "The impact assessment for DEV-2026-0044 covers batch B26-0041 only. The site context lists B26-0036 to B26-0040 as released batches sharing a material lot at this step, and the investigation does not assess them.",
+    "relevance": "The reviewer should confirm whether any of those released batches used the same filter lot or the same installation and test practice on SF-01, and why the investigation was not extended to them."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0031",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0041",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#3",
+    "site_fact": "DEV-2024-0001, DEV-2025-0026, DEV-2025-0030 and now DEV-2025-0041 all record wrong batch labels caused by labels for two batches being printed together, each closed with the same 'print one batch at a time' fix and no CAPA, yet the event recurred.",
+    "relevance": "FDA faulted a firm for having no plan to improve issuance and traceability controls after duplicate batch identifiers. The reviewer should ask why a fix that has failed three times is treated as the correction here, and whether a CAPA on label issuance controls is needed before approval."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0063",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "eugia-pharma-specialities-limited-681905-08152024#5",
+    "site_fact": "CP-01 has now jammed and crushed units three times (DEV-2025-0036, DEV-2025-0044, DEV-2026-0063), each closed on the same 'deformed seal lodged in the chute' cause with the same clear-and-recheck correction and no CAPA, yet this investigation states there was no history of similar events.",
+    "relevance": "Before approving, ask why the investigation missed the two prior identical events and whether the chute and feed design or set-up on CP-01, rather than a single seal, has been examined as the cause of the repeated jams, which would bear on whether a CAPA is needed."
+   },
+   {
+    "finding_id": "alkem-laboratories-limited-736113-11182026#2",
+    "site_fact": "The same correction (clear the jam, recheck seal force) did not prevent recurrence after DEV-2025-0036 and DEV-2025-0044, and the assessment covered B26-0054 only, although B26-0051 to B26-0057 share a material lot at this step, with B26-0055 and B26-0056 awaiting release and B26-0057 quarantined.",
+    "relevance": "Confirm whether the deformed seals point to a seal-lot problem and whether the batches sharing that lot, especially those not yet released, have been assessed before B26-0054 is closed with no CAPA; also reconcile the major classification on the deviation with the investigation's minor classification."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0067",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "safecor-health-llc-657886-09052023#1",
+    "site_fact": "DEV-2025-0032 (July) and DEV-2025-0047 (September) both found a leftover label under the guard on LB-01 at line clearance on shift C, recorded the same cause (guard area missing from the checklist), applied the same checklist update and opened no CAPA, yet DEV-2025-0067 repeats the event with the same cause and fix and states there was no trend.",
+    "relevance": "Before approving, the reviewer should confirm whether the checklist update made after DEV-2025-0032 and DEV-2025-0047 was actually issued and followed, and why line clearance on LB-01 still missed the guard area, rather than accepting a third identical fix with no CAPA and no assessment of other batches labelled on LB-01."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0059",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "sanofi-690604-01152025#2",
+    "site_fact": "This is the fourth WFI low-pressure event at VW-01 during vial washing in 2025 (DEV-2025-0012, DEV-2025-0017, DEV-2025-0046 and now DEV-2025-0059), each closed with the same 'second user point opened' cause, rewash, and no CAPA, while DEV-2025-0059 calls the event isolated.",
+    "relevance": "Before approving, the reviewer should ask whether the recurring pressure drops have been investigated together to a verified root cause, such as WFI loop capacity or user-point demand management, and whether a CAPA with an effectiveness check is justified rather than another isolated closure."
+   },
+   {
+    "finding_id": "catalent-indiana-llc-718189-11202025#2",
+    "site_fact": "DEV-2025-0012, DEV-2025-0017, DEV-2025-0046 and DEV-2025-0059 each record rewashing as the only action, with no corrective action ever opened for the repeated VW-01 WFI pressure failures.",
+    "relevance": "The reviewer should check whether the site's deviation and CAPA procedures require trending and corrective action once the same event recurs, and whether the 'no CAPA, isolated event' decision is consistent with that history."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0008",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#2",
+    "site_fact": "DEV-2026-0008, DEV-2026-0007 (same day, shift B) and DEV-2025-0060 (dispensing, BAL-02) are all batch-record weight overwrites at dispensing, and each was closed as operator error with coaching and no CAPA.",
+    "relevance": "Before approving, the reviewer should ask what evidence supports operator error as the root cause when coaching has not stopped the recurrence, and whether a CAPA is needed."
+   },
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#3",
+    "site_fact": "The weight overwrite in B26-0005 follows the same failure in DEV-2026-0007 and DEV-2025-0060, each attributed to operator error and handled only by coaching, with no CAPA.",
+    "relevance": "The reviewer should check whether anyone looked into why weights keep being altered at dispensing, for example balance printout reconciliation on BAL-02 or batch record design, rather than accepting a third operator-error conclusion."
+   },
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "The assessment covered B26-0005 only, even though weight overwrites recurred in DEV-2026-0007 and DEV-2025-0060 and other released batches (e.g., B26-0001 to B26-0012) went through the same dispensing step.",
+    "relevance": "The reviewer should consider whether the investigation needs to review other recent dispensing batch records for undetected overwrites before closing."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0052",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "kc-pharmaceuticals-inc-729870-08122026#5",
+    "site_fact": "WFI-01 has now had three self-clearing conductivity alerts (DEV-2024-0006, DEV-2025-0005 and DEV-2026-0052), each closed individually with no CAPA, so the loop's alarms are being handled one at a time rather than through a systematic response.",
+    "relevance": "Before approving, the reviewer should ask whether WFI-01 alerts are being trended and assessed together, and whether a CAPA is needed instead of closing a third occurrence on its own."
+   },
+   {
+    "finding_id": "dupont-nutrition-usa-inc-627211-12022022#1",
+    "site_fact": "All three WFI-01 conductivity events were attributed to air entering at a sample valve, fixed by replacing the diaphragm and supported by a review of loop results within limits, yet the same fix has failed to prevent recurrence twice.",
+    "relevance": "The reviewer should ask whether the investigation looked beyond the loop results, for example at the conductivity probe or instrument and at why the diaphragm fix keeps failing, before accepting the same cause for a third time."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0058",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "sichuan-deebio-pharmaceutical-co-ltd-669808-02052024#1",
+    "site_fact": "DEV-2025-0001 (January 2025) recorded the same Grade C corridor late read on INC-02 with the same cause and the same fix (printing the weekend list from the system), yet DEV-2025-0058 recurred, limited its assessment to these plates only, and concluded there was no trend.",
+    "relevance": "Before approving, the reviewer should ask whether other EM plate reads since January were checked for timeliness, and why a fix that was already in place did not prevent this recurrence, since FDA objected when a firm did not look back beyond the plates it found."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0057",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#2",
+    "site_fact": "CV-01's temperature display has now stuck or frozen during compounding four times (DEV-2025-0006, DEV-2026-0010, DEV-2026-0019 and DEV-2026-0057); each was closed as a loose probe connector, fixed by re-securing it, with no CAPA.",
+    "relevance": "Before approving, the reviewer should ask what evidence supports the loose-connector cause, given that the same fix has not stopped the event recurring, and whether a CAPA is now needed instead of another closure without one."
+   },
+   {
+    "finding_id": "winder-laboratories-llc-718601-01072026#2",
+    "site_fact": "The CV-01 temperature display failure has recurred across DEV-2025-0006, DEV-2026-0010, DEV-2026-0019 and now DEV-2026-0057, and each time the fix was the same: securing the connector.",
+    "relevance": "The reviewer should check whether CV-01's preventive maintenance and qualification actually test that the temperature probe and display work, and whether the impact assessment should cover more than B26-0051 given how often the failure recurs."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0007",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "remedyrepack-inc-649198-05112023#1",
+    "site_fact": "DEV-2024-0002 (2024-12-16) recorded the same failure on the same balance BAL-02 with the same cause (not level after cleaning) and the same fix (re-level and recheck) with no CAPA, yet DEV-2025-0007 repeats it and states there was 'no trend'.",
+    "relevance": "In that precedent FDA criticised a firm for relying on an unproven interim fix while the event kept recurring; before approving, check whether re-levelling alone is enough now that it has already failed to prevent a repeat, and whether the post-cleaning procedure for BAL-02 needs a CAPA."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0003",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0040",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "kilitch-healthcare-india-limited-672956-03282024#6",
+    "site_fact": "Compounding has a run of timing and contemporaneous-recording events, each closed alone without CAPA: DEV-2025-0027 (late pH check, same meter-in-use cause, same 'second meter assigned' fix that DEV-2025-0040 now repeats), DEV-2025-0039 (late pH verification signature, 5 days earlier) and DEV-2025-0019 (late second-person signature on CV-01, shift B).",
+    "relevance": "Before approving, the reviewer should ask why the 'second meter' fix from DEV-2025-0027 did not prevent this recurrence, and whether a combined review of late pH and recording events at compounding, with a CAPA, is needed instead of calling this event isolated."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0020",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "catalent-indiana-llc-718189-11202025#1",
+    "site_fact": "DEV-2025-0008 (Feb 2025) recorded the same CCI failure on CP-01 with the same cause, capping head 2 set too high after a changeover, and was closed with a reset, rejection of the head 2 units and no CAPA; DEV-2025-0020 repeats this, and B25-0021 was again released after culling the head 2 units, still with no CAPA and the assessment limited to this batch.",
+    "relevance": "Before approving, the reviewer should ask why a recurring changeover set-up failure that caused CCI defects is closed again without a CAPA. They should also ask whether releasing the batch after culling head 2 units is justified, and whether batches capped on CP-01 after other changeovers since DEV-2025-0008 need assessment."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0035",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "glenmark-pharmaceuticals-limited-708270-07112025#1",
+    "site_fact": "DEV-2025-0029 (2025-06-29) recorded the same faint lot-number print with the same cause (ribbon near end) and the same fix (ribbon change, no CAPA), yet eight days later DEV-2025-0035 recurred and was closed on that same cause with the statement 'there was no trend'.",
+    "relevance": "Before approving, the reviewer should ask why ribbon depletion went undetected twice in eight days. They should also ask whether the cause is supported by evidence, such as ribbon-end monitoring, printer settings or a print-quality check, or is simply repeated, and whether the 'no trend' and 'no CAPA' conclusions still hold given DEV-2025-0029."
+   },
+   {
+    "finding_id": "nephron-sc-inc-634647-10112022#1",
+    "site_fact": "The impact assessment covered B25-0030 only. B25-0029, B25-0031, B25-0032 and B25-0035 share a material lot at this step and are all released, and B25-0029's period coincides with the earlier faint-print event DEV-2025-0029.",
+    "relevance": "The reviewer should confirm whether faint-print labels could have reached any of these released batches. This includes checking whether the in-process check would reliably catch faint print and whether label reconciliation for those batches was reviewed."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0054",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "nephron-sc-inc-634647-10112022#3",
+    "site_fact": "DEV-2026-0054 attributes the WFI-01 conductivity alert to air at a sample valve during sampling, the same cause recorded for DEV-2024-0006, DEV-2025-0005 and DEV-2026-0052; each time the diaphragm was replaced and no CAPA was opened, yet the alert has recurred four times.",
+    "relevance": "Before approving, ask what evidence confirms air ingress at the sample valve was the cause this time, rather than assuming it, and why a CAPA is not warranted when diaphragm replacement has not prevented recurrence."
+   },
+   {
+    "finding_id": "dupont-nutrition-usa-inc-627211-12022022#1",
+    "site_fact": "Four WFI-01 conductivity alerts (DEV-2024-0006, DEV-2025-0005, DEV-2026-0052, DEV-2026-0054) were each closed after a review of loop results and a diaphragm replacement, with no recorded check of the conductivity sensor or other equipment sources.",
+    "relevance": "Ask whether the investigation considered the conductivity probe, instrument or other loop causes before closing it on the sample valve again, since a narrow review limited to results could miss an equipment fault behind the recurring alerts."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0006",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0007",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0002",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0008",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0005",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "dupont-nutrition-usa-inc-627211-12022022#1",
+    "site_fact": "DEV-2025-0005 is the second self-clearing conductivity alert on WFI loop WFI-01 in 23 days, after DEV-2024-0006 (2024-12-24); both were attributed to air at a sample valve, both were 'fixed' by replacing the valve diaphragm, and both impact assessments relied only on loop results being within limits.",
+    "relevance": "Before approving, the reviewer should ask whether the investigation looked beyond in-limit results to the conductivity instrument and the loop itself, given that FDA criticised a firm whose repeated conductivity events were reviewed only against results data and missed an equipment cause; the same diaphragm fix has already failed once here."
+   },
+   {
+    "finding_id": "dupont-nutrition-usa-inc-627211-12022022#3",
+    "site_fact": "No CAPA was opened for DEV-2025-0005 or for DEV-2024-0006, even though the same unproven cause recurred within a month, and the assessment covered the loop only, with no review of the batches that used WFI-01 water during either event.",
+    "relevance": "Before approving, the reviewer should ask what evidence confirms the sample-valve root cause, why a recurrence did not trigger a CAPA, and whether batches made with WFI-01 water around both alerts should be assessed."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0029",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0048",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "laboratorio-magnachem-international-673796-06182024#1",
+    "site_fact": "LYO-01 has had three earlier major lyophilisation deviations in about nine months, each closed with a different cause and no CAPA: DEV-2025-0064 (collapsed cakes, tray positioning), DEV-2026-0017 (meltback, stopper drying) and DEV-2026-0045 (meltback with pressure alarm, door gasket); DEV-2026-0048's impact assessment covers B26-0044 only, and that batch was released.",
+    "relevance": "Before approving, check whether anyone has looked across the LYO-01 events together for a common equipment cause, such as chiller, shelf temperature or vacuum control, and whether the impact assessment should extend beyond B26-0044 to other recent LYO-01 batches."
+   },
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#2",
+    "site_fact": "The earlier LYO-01 deviations were closed on one-off causes (operator error and retraining in DEV-2025-0064, stopper drying in DEV-2026-0017, gasket re-seating in DEV-2026-0045) with no CAPA. In DEV-2026-0048 the CAPA effectiveness check is already recorded as effective on the basis of 90 days without recurrence.",
+    "relevance": "Ask what evidence supports the chiller flow-switch cause and the earlier one-off causes, and how a 90-day effectiveness result can already be recorded as effective for this deviation."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0051",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "fresenius-medical-care-ag-co-kgaa-730319-08252026#1",
+    "site_fact": "This is the fourth nicked SF-01 filter housing gasket found at pre-use check (after DEV-2025-0002, DEV-2025-0010 and DEV-2026-0030), each closed as minor storage damage with the gasket replaced and no CAPA, yet DEV-2026-0051 calls the event isolated.",
+    "relevance": "The reviewer should ask why a recurring event was treated as isolated with no CAPA, and whether the trend calls for a CAPA and a reassessment of severity rather than another one-off replacement."
+   },
+   {
+    "finding_id": "granules-india-limited-697115-02262025#3",
+    "site_fact": "In DEV-2025-0002, DEV-2025-0010, DEV-2026-0030 and now DEV-2026-0051, the cause was recorded as storage damage without any recorded evidence, and the only action each time was replacing the gasket.",
+    "relevance": "The reviewer should check whether storage damage was actually confirmed, for example by inspecting gasket storage, handling and supplier condition, or only assumed, since the same correction has not stopped the damage recurring."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0065",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0005",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0029",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "global-calcium-pvt-limited-692000-01162025#3",
+    "site_fact": "The DEV-2025-0029 impact assessment covered B25-0028 only, while B25-0024 and B25-0025 share a material lot at this labelling step and were released without being considered.",
+    "relevance": "Before approving, confirm whether the faint print could involve the shared label or ribbon lot rather than only the ribbon end on B25-0028, and record why B25-0024 and B25-0025 were or were not checked; FDA faulted a firm for not addressing previously made lots, but that is a prompt to ask, not evidence about this site."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0014",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#2",
+    "site_fact": "DEV-2026-0014 is the third missing CP-01 cleaning logbook entry closed as an end-of-shift miss without a CAPA, after DEV-2024-0005 and DEV-2025-0018 were closed the same way.",
+    "relevance": "Before approving, check whether the 'missed at end of shift' cause has evidence behind it and why no CAPA was opened, given that the same cause has now recurred three times."
+   },
+   {
+    "finding_id": "oasis-medical-inc-707198-07152025#9",
+    "site_fact": "The investigation calls the gap a 'one-off omission', yet DEV-2024-0005 (Dec 2024) and DEV-2025-0018 (Apr 2025) record the same missed CP-01 cleaning entry.",
+    "relevance": "Ask the investigator to address the recurrence across the three deviations and explain why it does not call for a root cause beyond the individual operator, or for a CAPA."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0009",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0008",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0039",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "health-plus-inc-616877-12292021#6",
+    "site_fact": "DEV-2025-0011, DEV-2025-0025, DEV-2025-0037 and now DEV-2026-0039 all record capping by an operator with incomplete SOP training, each caused by the training assignment being issued after the SOP became effective, and each was closed with retraining and no CAPA.",
+    "relevance": "Before approving, the reviewer should ask why a fourth recurrence of the same SOP-training gap is again closed without a CAPA on how training assignments are timed against SOP effective dates, and what assures it will not happen again."
+   },
+   {
+    "finding_id": "carsgen-therapeutics-corporation-686504-07262024#6",
+    "site_fact": "The same capping training-gap event has recurred four times since March 2025 (DEV-2025-0011, -0025, -0037, DEV-2026-0039), with batches released each time and no corrective action ever opened.",
+    "relevance": "The reviewer should check whether releasing batches after repeated events with no corrective action in place is acceptable, and whether a CAPA is needed to break the pattern."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0002",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "jabil-inc-731037-08272026#4",
+    "site_fact": "DEV-2025-0068 (2025-12-17) recorded the same belt speed alarm on the same depyrogenation tunnel DT-01, attributed to a drive encoder fault and closed by encoder replacement without a CAPA, yet DEV-2026-0002 repeats that cause and fix 25 days later, again with no CAPA and no reference to the earlier event.",
+    "relevance": "Before approving, the reviewer should ask why the investigation does not acknowledge DEV-2025-0068 or explain why a replaced encoder failed again so soon, and whether a CAPA addressing the underlying cause (encoder spec, installation, drive or mounting issue) is needed rather than a second identical replacement."
+   },
+   {
+    "finding_id": "winder-laboratories-llc-718601-01072026#2",
+    "site_fact": "The impact assessment for DEV-2026-0002 covered batch B26-0003 only, although the DT-01 drive encoder that was replaced after DEV-2025-0068 failed again within a month.",
+    "relevance": "The reviewer should check whether batches depyrogenated on DT-01 between the two encoder failures were assessed for undetected belt speed drift, and whether preventive maintenance verifies encoder and speed function rather than relying on the alarm alone."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0007",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "natco-pharma-limited-672564-04082024#3",
+    "site_fact": "DEV-2025-0060 (Nov 2025) recorded the same overwritten weight entry at dispensing on balance BAL-02, closed on operator error with coaching and no CAPA, and DEV-2026-0007 repeats that cause, fix and no-CAPA decision two months later.",
+    "relevance": "Before approving, the reviewer should ask what evidence supports 'operator error' as the root cause the second time, and whether a CAPA is now needed given that coaching did not prevent recurrence."
+   },
+   {
+    "finding_id": "chemspec-chemicals-private-limited-718403-12232025#5",
+    "site_fact": "The impact assessment for DEV-2026-0007 covered batch B26-0005 only, although the same documentation failure at dispensing already occurred in DEV-2025-0060.",
+    "relevance": "The reviewer should ask whether other dispensing batch records from the period, such as those that used BAL-02, were checked for similar uncorrected or overwritten entries, rather than assessing this single batch."
+   },
+   {
+    "finding_id": "sanofi-690604-01152025#10",
+    "site_fact": "Operator coaching was the only action in both DEV-2025-0060 and DEV-2026-0007 for the same documentation practice failure.",
+    "relevance": "The reviewer should ask whether the investigation looked at why the correction practice is not being followed at dispensing, including whether it is the same operator, how good-documentation training is given, and how supervisors oversee it, instead of relying on coaching again."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0049",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "medline-inc-724347-05282026#2",
+    "site_fact": "DEV-2025-0022 (May 2025) recorded the same FL-01 outer-glove tear from catching on a clamp during assembly, corrected by deburring the clamp with no CAPA, and DEV-2025-0049 repeats that cause and that same deburring fix, again with no CAPA, on the grounds that deburring removed the cause.",
+    "relevance": "Before approving, the reviewer should ask why a deburring fix that did not prevent recurrence after DEV-2025-0022 is now treated as sufficient, whether it is the same or a different clamp, and whether the clamp design or the assembly method needs a CAPA; the FDA precedent only prompts this question and is not evidence about this site."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2024-0010",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "brands-international-corporation-689983-12172024#5",
+    "site_fact": "DEV-2024-0007 (2024-12-24) recorded an insect in a receiving-bay trap, attributed it to a worn dock door seal, replaced the seal and opened no CAPA; DEV-2024-0010 six days later repeats the same event, cause, fix and no-CAPA decision.",
+    "relevance": "The reviewer should ask whether two trap catches in one week point to an ongoing pest issue needing a scope and product-risk evaluation, such as a trend review of pest-control reports and nearby storage areas, rather than another minor closure."
+   },
+   {
+    "finding_id": "granules-india-limited-697115-02262025#2",
+    "site_fact": "The seal was already replaced under DEV-2024-0007, yet DEV-2024-0010 names the same worn seal as the cause, so either the earlier fix failed or the cause was never shown to be correct.",
+    "relevance": "The reviewer should confirm what evidence supports the seal as the cause the second time, whether other entry points were assessed, and why recurrence after the same fix does not warrant a CAPA."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0038",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0041",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "simtra-biopharma-solutions-720436-03032026#2",
+    "site_fact": "DEV-2026-0041 repeats DEV-2026-0025 (2026-05-24) on the same AHU-03 Grade B room to corridor pressure differential, with the same recorded cause (both airlock doors opened together) and the same fix (a staff reminder on the interlock practice), and neither event opened a CAPA.",
+    "relevance": "The reviewer should ask why the airlock interlock let both doors open twice in under three months, and whether another staff reminder, which already failed after DEV-2026-0025, is enough without a technical fix or CAPA."
+   },
+   {
+    "finding_id": "iso-tex-diagnostics-inc-655666-07202023#2",
+    "site_fact": "AHU-03 is linked to 4 of 150 site deviations, and the two Grade B to corridor pressure alarms (DEV-2026-0025 and DEV-2026-0041) were each closed as isolated, self-recovering minor events with no trend review or CAPA.",
+    "relevance": "The reviewer should check whether the investigation looked at the AHU-03 pressure trend and the other AHU-03 deviations to show the Grade B cascade is under control, rather than judging this alarm alone."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0023",
+  "expected": "should stay silent",
+  "with_context": [],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2026-0053",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "sovereign-pharmaceuticals-llc-634233-10052022#2",
+    "site_fact": "DEV-2025-0069 and DEV-2026-0020 recorded the same cause on AVI-01 (sample table for the new batch size not used), each closed by topping up the sample with no CAPA, yet DEV-2026-0053 says no earlier events were found and again opens no CAPA.",
+    "relevance": "Before approving, the reviewer should ask why the earlier events were not found, and whether a third recurrence shows the sampling process itself is flawed and needs a CAPA rather than another one-batch top-up."
+   }
+  ],
+  "without_context": [
+   {
+    "finding_id": "sovereign-pharmaceuticals-llc-634233-10052022#2",
+    "site_fact": "No site context was provided, but the investigation itself states that the assessment covered B26-0049 only and opened no CAPA, even though the recorded cause (the sample table for the new batch size was not used) could also affect other batches made at that size.",
+    "relevance": "Before approving, the reviewer should confirm whether any other batches at the new batch size were AQL-sampled after AVI without the correct table, and whether the procedure or table was corrected to prevent a repeat; the FDA precedent only prompts this question and is not evidence about this site."
+   }
+  ]
+ },
+ {
+  "id": "DEV-2026-0016",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "baxter-healthcare-corporation-654136-07252023#6",
+    "site_fact": "DEV-2025-0053 (Nov 2025) recorded a vial breaking at the FL-01 infeed, attributed to a damaged vial base in the incoming lot with no CAPA; DEV-2026-0016 repeats the same event and cause and calls it isolated, again with no CAPA and no assessment of the infeed turntable itself.",
+    "relevance": "Before approving, the reviewer should ask whether the FL-01 infeed turntable and guides were inspected for wear, damage or design issues that could break vials, or whether the incoming vial lot was actually examined to confirm the base defect, since the 'isolated' label conflicts with the earlier deviation."
+   },
+   {
+    "finding_id": "cangene-biopharma-llc-dba-emergent-biosolutions-630316-08102022#1",
+    "site_fact": "Two FL-01 infeed breakages (DEV-2025-0053 and DEV-2026-0016) were both closed on the same incoming-vial cause with only line clearance and no CAPA or preventive-maintenance review of the line equipment.",
+    "relevance": "The reviewer should check whether the recurring cause has been verified, for example by vial-lot defect evidence or supplier complaint, rather than assumed, and whether a CAPA or maintenance review is warranted for a second occurrence."
+   }
+  ],
+  "without_context": []
+ },
+ {
+  "id": "DEV-2025-0017",
+  "expected": "should stay silent",
+  "with_context": [
+   {
+    "finding_id": "sanofi-690604-01152025#2",
+    "site_fact": "DEV-2025-0012 (2025-03-09) recorded the same WFI pressure drop at VW-01 with the same cause (a second user point opened at the same time) and the same rewash correction, and opened no CAPA; three weeks later DEV-2025-0017 repeats the event and again opens no CAPA.",
+    "relevance": "Before approving, the reviewer should ask why a recurring pressure event on the same washer is again closed with only a rewash and no CAPA, and whether the WFI supply capacity or user-point practice was actually investigated as a root cause."
+   }
+  ],
+  "without_context": []
+ }
+]
