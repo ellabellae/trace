@@ -6,7 +6,7 @@ import { gapActions, logAction } from "@/lib/action-log";
 import { gatherEvidence } from "@/lib/gather";
 import { canWrite } from "@/lib/rules";
 import { currentSeat, SEAT_COOKIE } from "@/lib/seat";
-import { getSite, updateDeviation } from "@/lib/site";
+import { getSite, saveSectionText } from "@/lib/site";
 import type { SectionKey } from "@/lib/site/types";
 
 export async function switchSeat(formData: FormData) {
@@ -20,7 +20,7 @@ export async function switchSeat(formData: FormData) {
 // directly, so the page hiding a button is not a permission.
 
 
-const WRITABLE: SectionKey[] = ["root_cause_correction", "capa_decision"];
+const WRITABLE: SectionKey[] = ["root_cause_and_correction", "capa_decision"];
 
 async function writer(deviationId: string) {
   const [{ seat, person }, site] = await Promise.all([currentSeat(), getSite()]);
@@ -37,12 +37,10 @@ export async function saveSection(_: SaveState, formData: FormData): Promise<Sav
   const section = String(formData.get("section")) as SectionKey;
   const text = String(formData.get("text") ?? "").trim();
   if (!WRITABLE.includes(section)) throw new Error("Trace fills this section");
-  const { seat, person } = await writer(deviationId);
-  await updateDeviation(deviationId, (d) => {
-    d.sections[section] = text || null;
-    // Writing is what starts an investigation; there is no separate button.
-    if (d.state === "open" && text) d.state = "investigating";
-  });
+  const { seat, person, deviation } = await writer(deviationId);
+  // Writing is what starts an investigation; there is no separate button.
+  const starts = deviation.state === "Open" && text !== "";
+  await saveSectionText(deviationId, section, text || null, starts ? "Investigating" : undefined);
   await logAction({ seat, personId: person.id, action: "section_saved", deviationId, target: section });
   revalidatePath(`/deviations/${deviationId}`);
   revalidatePath("/");
@@ -64,7 +62,7 @@ async function actOnGap(formData: FormData, action: "request_raised" | "gap_reco
     target: gapKey,
     detail: {
       what: gap.what,
-      owner: gap.owner ? `${gap.owner.name}, ${gap.owner.role}` : gap.ownerRole,
+      owner: gap.owner ? `${gap.owner.name}, ${gap.owner.role}` : "not identified",
       ...(action === "request_raised" ? { request: String(formData.get("request") ?? gap.request).trim() || gap.request } : {}),
     },
   });

@@ -4,8 +4,8 @@ import { findPrecedents, searchableLibrary, type Precedent } from "@/lib/precede
 const SHOWN = 4;
 
 // What FDA has criticised at other firms in events like this one.
-export async function PrecedentsPanel({ text }: { text: string }) {
-  const [precedents, library] = await Promise.all([findPrecedents(text), searchableLibrary()]);
+export async function PrecedentsPanel({ text, deviationId }: { text: string; deviationId: string }) {
+  const [precedents, library] = await Promise.all([findPrecedents({ text, deviationId }), searchableLibrary()]);
   const first = precedents.slice(0, SHOWN);
   const rest = precedents.slice(SHOWN);
   return (
@@ -16,7 +16,7 @@ export async function PrecedentsPanel({ text }: { text: string }) {
         this investigation. It is never evidence about this site.
       </p>
       {precedents.length === 0 ? (
-        <p className="mt-4">No finding in the library shares enough wording with this deviation.</p>
+        <p className="mt-4">No finding in the library is close to this deviation.</p>
       ) : (
         <>
           <ul className="mt-4 space-y-5">
@@ -39,9 +39,8 @@ export async function PrecedentsPanel({ text }: { text: string }) {
         </>
       )}
       <p className="mt-5 border-t border-line pt-3 text-xs text-muted">
-        Matched by keyword search over {library.findings.toLocaleString("en-GB")} findings from {library.letters} warning
-        letters. Embedding search is not connected yet.
-        Letters set aside as test cases are not searched.
+        Matched by keyword and embedding search over {library.findings.toLocaleString("en-GB")} findings from{" "}
+        {library.letters} warning letters, combined by rank. Letters set aside as test cases are not searched.
       </p>
     </section>
   );
@@ -52,12 +51,18 @@ function PrecedentItem({ precedent: p }: { precedent: Precedent }) {
     <li>
       <p className="font-medium leading-snug">{p.firm}</p>
       <p className="text-xs text-muted">
-        Warning letter{p.issueDate ? `, ${formatDate(p.issueDate.toISOString())}` : ""}
+        Warning letter{p.issueDate ? `, ${formatDate(p.issueDate)}` : ""}
         {p.rulesCited.length ? `. Cites ${p.rulesCited.join(", ")}` : ""}
       </p>
       <p className="mt-1.5 text-xs">
         <span className="rounded bg-accent-soft px-1.5 py-0.5 text-accent">Why it matched</span>{" "}
-        Shares {plural(p.matchedWords.length, "word")} with this deviation: {p.matchedWords.join(", ")}.
+        {[
+          p.similarity !== null ? `Close in meaning to this deviation (similarity ${p.similarity.toFixed(2)})` : null,
+          p.matchedWords.length ? `Shares ${plural(p.matchedWords.length, "word")}: ${p.matchedWords.join(", ")}` : null,
+        ]
+          .filter(Boolean)
+          .join(". ")}
+        .
       </p>
       <p className="mt-2 text-sm">{p.whatFailed}</p>
       <blockquote className="mt-2 border-l-2 border-ink/70 pl-3 text-sm">

@@ -1,19 +1,19 @@
 import { CLOCK_DAYS, type Clock } from "@/lib/rules";
-import { CLASSIFICATION_LABEL, STATE_LABEL } from "@/lib/format";
+import { CLASSIFICATION_LABEL } from "@/lib/format";
 import type { Classification, DeviationState } from "@/lib/site/types";
 
 const STATE_STYLE: Record<DeviationState, string> = {
-  open: "bg-surface text-ink border-ink/30",
-  investigating: "bg-accent-soft text-accent border-accent/20",
-  challenged: "bg-warn-soft text-warn border-warn/20",
-  awaiting_qa_approval: "bg-ink text-surface border-ink",
-  closed: "bg-paper text-muted border-line",
+  Open: "bg-surface text-ink border-ink/30",
+  Investigating: "bg-accent-soft text-accent border-accent/20",
+  Challenged: "bg-warn-soft text-warn border-warn/20",
+  "Awaiting QA approval": "bg-ink text-surface border-ink",
+  Closed: "bg-paper text-muted border-line",
 };
 
 export function StatePill({ state }: { state: DeviationState }) {
   return (
     <span className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${STATE_STYLE[state]}`}>
-      {STATE_LABEL[state]}
+      {state}
     </span>
   );
 }

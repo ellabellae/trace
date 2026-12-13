@@ -1,6 +1,6 @@
-// The simulated site, shaped to the data contract in docs/plan.md.
-// Field names here are this app's reading of that contract. When the real
-// tables land, only src/lib/site/index.ts should need to change.
+// The simulated site, as loaded in Supabase by pipeline/site/load_site.py.
+// These types follow db/schema_site.sql column for column. Dates arrive as
+// text: "2026-12-11" for a date, "2026-12-11T20:50:00" for a time.
 
 export type Department = "operations" | "quality";
 
@@ -10,14 +10,18 @@ export type Person = {
   role: string;
   department: Department;
   shift: string;
+  training: { sop: string; completed_on: string }[];
 };
 
 export type MaintenanceWorkOrder = {
   id: string;
-  date: string; // ISO date
-  type: string; // calibration, preventive maintenance, repair, part replacement
-  technician_id: string;
+  equipment_id: string;
+  date: string;
+  type: string; // Preventive, Corrective, Calibration
+  technician: string | null;
   description: string;
+  status: string; // Completed, Open
+  completed_on: string | null;
 };
 
 export type Equipment = {
@@ -25,7 +29,7 @@ export type Equipment = {
   name: string;
   type: string;
   area: string;
-  logbook: MaintenanceWorkOrder[];
+  logbook: MaintenanceWorkOrder[]; // its maintenance work orders, oldest first
 };
 
 export type Sop = {
@@ -35,33 +39,42 @@ export type Sop = {
 };
 
 export type Reading = {
-  name: string;
+  parameter: string;
   value: number;
   unit: string;
-  low?: number;
-  high?: number;
+  low: number | null;
+  high: number | null;
+  in_spec: boolean;
 };
 
 export type BatchStep = {
-  step: string;
-  equipment_id: string;
-  operator_id: string;
-  sop_id: string;
-  materials: { name: string; lot: string }[];
-  readings: Reading[];
-  start: string; // ISO date-time
+  step: string; // short key, e.g. "filling"
+  name: string; // e.g. "Aseptic filling and stoppering"
+  sop: string;
+  equipment: string;
+  operator: string;
+  start: string;
   end: string;
-  signed_by: string | null; // person id, or null when the signature is missing
+  readings: Reading[];
+  verified_by: string | null; // second-person verification
+  verified_at: string | null;
 };
 
 export type BatchRecord = {
   id: string;
   product: string;
-  start_date: string;
-  end_date: string;
-  steps: BatchStep[];
-  yield_pct: number;
-  required_tests: string[];
+  process_order: string;
+  started_at: string;
+  ended_at: string;
+  status: string; // Released, Rejected, Quarantined, Awaiting release
+  released_on: string | null;
+  document: {
+    steps: BatchStep[];
+    materials: { lot: string; step: string; material: string; supplier: string }[];
+    yield: { percent: number; low: number; high: number };
+    signatures: { date: string; person: string; meaning: string }[];
+    batch_size_units: number;
+  };
 };
 
 export type LabResult = {
@@ -69,63 +82,67 @@ export type LabResult = {
   batch_id: string;
   test: string;
   value: string;
-  limit: string;
-  pass: boolean;
-  analyst_id: string;
-  date: string;
+  unit: string | null;
+  limit_text: string | null;
+  passed: boolean;
+  analyst: string | null;
+  tested_on: string;
+  note: string | null;
 };
 
-export type DeviationState =
-  | "open"
-  | "investigating"
-  | "challenged"
-  | "awaiting_qa_approval"
-  | "closed";
+export const STATES = ["Open", "Investigating", "Challenged", "Awaiting QA approval", "Closed"] as const;
+export type DeviationState = (typeof STATES)[number];
 
 export type Classification = "minor" | "major" | "critical";
 
-export type SectionKey =
-  | "event_containment"
-  | "impact_classification"
-  | "root_cause_correction"
-  | "occurred_before"
-  | "capa_decision";
+export const SECTION_KEYS = [
+  "event_and_containment",
+  "impact_and_classification",
+  "root_cause_and_correction",
+  "occurred_before",
+  "capa_decision",
+] as const;
+export type SectionKey = (typeof SECTION_KEYS)[number];
 
 export type Capa = {
   id: string;
-  description: string;
-  effectiveness_check: { date: string; result: string } | null;
+  action: string;
+  opened_on: string;
+  effectiveness_check: { plan: string; result: string | null; performed_on: string | null } | null;
 };
 
 export type Deviation = {
   id: string;
-  raised_on: string;
-  raised_by: string;
-  batch_id: string;
-  equipment_id: string;
+  raised_at: string;
+  raised_by: string | null;
+  batch_id: string | null; // some deviations are raised against equipment only
+  step: string | null;
+  equipment_id: string | null;
   description: string;
-  classification: Classification | null; // set by the QA approver
+  classification: Classification | null;
   state: DeviationState;
-  sections: Record<SectionKey, string | null>;
+  stated_root_cause_category: string | null;
+  sections: Partial<Record<SectionKey, string | null>>;
   capa: Capa | null;
-  owner_id: string; // the investigator who writes the investigation
-  approver_id: string | null;
-  closed_on: string | null;
+  owner: string | null; // the investigator who writes the investigation
+  approver: string | null;
+  closed_at: string | null;
 };
 
-// Derived from batch_records by the loader, never generated.
+// Derived from batch records by the loader, never generated.
 export type BatchUsage = {
   batch_id: string;
   step: string;
-  equipment_id: string;
-  operator_id: string;
+  equipment_id: string | null;
+  operator: string | null;
   material_lot: string | null;
-  start: string;
-  end: string;
+  material: string | null;
+  supplier: string | null;
+  started_at: string;
+  ended_at: string;
 };
 
 export type Site = {
-  placeholder: boolean; // true while the app runs on the hand-made fixture
   people: Person[];
   equipment: Equipment[];
   sops: Sop[];
