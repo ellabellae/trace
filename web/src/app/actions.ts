@@ -8,14 +8,12 @@ import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
 import { assess } from "@/lib/queue";
-import { nextStepsFor } from "@/lib/next-steps";
-import { allLinks, relatedFor } from "@/lib/related";
+import { allLinks } from "@/lib/related";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
-import { governingSection } from "@/lib/sop";
 import { returnedByQa } from "@/lib/stages";
 
 // --- Sign-in --------------------------------------------------------------
@@ -92,23 +90,6 @@ export async function saveCause(formData: FormData) {
     target: deviationId,
     detail: { cause_type: causeType },
   });
-  refresh(deviationId);
-}
-
-// Recommended action: the operator asks what to check next. Claude suggests
-// steps from the SOP, the earlier related deviations and the gathered records.
-export async function recommendAction(formData: FormData) {
-  const deviationId = String(formData.get("deviation_id"));
-  const { session, site, deviation } = await worker(deviationId);
-  const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
-  const [section, related] = await Promise.all([governingSection(deviationId, productSop), relatedFor(site, deviation)]);
-  const result = await nextStepsFor(site, deviation, section, related);
-  const mark = { by: session.person.id, at: new Date().toISOString() };
-  const recommended = result.ok ? { ...mark, covered: result.covered, steps: result.steps } : { ...mark, covered: true, steps: [], error: result.error };
-  // Read again: the call takes a few seconds and the stages may have moved on.
-  const fresh = (await getSite()).deviations.find((d) => d.id === deviationId);
-  await saveStages(deviationId, { ...fresh?.steps, recommended });
-  if (result.ok) await logAction({ seat: session.role, personId: session.person.id, action: "recommended_action", deviationId, target: deviationId, detail: { steps: String(result.steps.length), covered: String(result.covered) } });
   refresh(deviationId);
 }
 

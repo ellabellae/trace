@@ -152,24 +152,20 @@ export function RecordMap({ centre, nodes }: { centre: Centre; nodes: MapNode[] 
           {node.records.length === 0 && node.warnings.length === 0 && <p className="mt-2 text-sm text-muted">Trace found no record in {node.system} linked to this deviation.</p>}
           <ul className="mt-2 divide-y divide-line">
             {node.records.map((r) => (
-              <li key={r.recordNumber} className="py-1.5">
-                <details>
-                  <summary className="flex flex-wrap items-baseline gap-x-3 text-sm">
-                    <Link href={r.href} className="font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                      {r.recordNumber}
-                    </Link>
-                    <span className="font-medium">{r.title}</span>
-                    <span className="text-muted">{r.why}</span>
-                  </summary>
-                  <dl className="mt-2 space-y-1 pl-4 text-sm">
-                    {r.lines.map((l) => (
-                      <div key={l.label} className="flex gap-3">
-                        <dt className="w-40 shrink-0 text-muted">{l.label}</dt>
-                        <dd className={l.flag ? "font-medium text-warn" : ""}>{l.value}</dd>
-                      </div>
+              <li key={r.recordNumber}>
+                <Link href={r.href} className="flex flex-wrap items-baseline gap-x-3 rounded px-1 py-2 text-sm hover:bg-paper">
+                  <span className="font-mono text-xs font-medium text-accent">{r.recordNumber}</span>
+                  <span className="font-medium">{r.title}</span>
+                  <span className="text-muted">{r.why}</span>
+                  {r.lines
+                    .filter((l) => l.flag)
+                    .map((l) => (
+                      <span key={l.label} className="font-medium text-warn">
+                        {l.label}: {l.value}
+                      </span>
                     ))}
-                  </dl>
-                </details>
+                  <span className="ml-auto text-xs font-medium text-accent">Open</span>
+                </Link>
               </li>
             ))}
           </ul>

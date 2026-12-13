@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, recommendAction, returnInvestigation, saveCause } from "@/app/actions";
+import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
@@ -29,7 +29,7 @@ import { governingSection } from "@/lib/sop";
 import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 180; // the FDA check and Recommended action run from this page
+export const maxDuration = 180; // the FDA check runs from this page
 
 // A section sits on the page: a thin divider above it, no box.
 const CARD = "border-t border-line pt-4";
@@ -64,7 +64,6 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const needsBatches = needsOtherBatches(causeType);
   const toConfirm = batchesForCause(affected, causeType);
   const assessed = investigated && Boolean(stages.assessed);
-  const recommended = deviation.steps?.recommended ?? null;
 
   const points: Point[] = [
     { key: "raised", label: "Raised", done: true, who: name(deviation.raised_by), when: formatDate(deviation.raised_at) },
@@ -217,38 +216,6 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               <p className="mt-1 text-sm text-muted">None found</p>
             )}
           </section>
-          {mayWork && (
-            <section className="rounded-md bg-accent-soft p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-semibold">Recommended action</h2>
-                <form action={recommendAction}>
-                  <input type="hidden" name="deviation_id" value={id} />
-                  <SubmitButton kind={recommended ? "plain" : "primary"}>{recommended ? "Ask again" : "Recommend"}</SubmitButton>
-                </form>
-              </div>
-              {recommended?.error && <p className="mt-2 text-sm font-medium text-warn">{recommended.error}</p>}
-              {recommended && !recommended.error && (
-                <>
-                  {!recommended.covered && <p className="mt-2 text-sm font-medium text-warn">The SOPs and records do not cover this deviation</p>}
-                  {recommended.steps.length === 0 ? (
-                    recommended.covered && <p className="mt-2 text-sm text-muted">None found</p>
-                  ) : (
-                    <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
-                      {recommended.steps.map((s, i) => (
-                        <li key={i}>
-                          {s.text}{" "}
-                          <Link href={s.href} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                            {s.source}
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  <p className="mt-3 text-xs text-muted">Written by Claude from the linked records</p>
-                </>
-              )}
-            </section>
-          )}
         </aside>
       </div>
 
