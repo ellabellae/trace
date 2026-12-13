@@ -6,7 +6,7 @@ import type { Deviation, Site } from "./site/types";
 // Related deviations. The search is the database function related_deviations
 // (db/retrieval.sql): by records, by keyword and by meaning, merged by rank
 // position. The app adds one thing: which results count as "the same problem
-// again", for the recurrence count and the CAPA tab's groups.
+// again", for the recurrence count.
 
 export type Link = {
   id: string;
@@ -96,34 +96,4 @@ function tellingReasons(reasons: string[]): string[] {
   const text = reasons.filter((r) => r.startsWith("Similar description") || r.startsWith("Shared words"));
   const records = reasons.filter((r) => !text.includes(r)).slice(0, 3);
   return [...records, ...text].map((r) => r.replace(/ — \d+ of \d+ deviations$/, ""));
-}
-
-// Groups of deviations that look like one recurring problem: connected by
-// strong links that hold in both directions.
-export function recurringGroups(site: Site, links: Map<string, Link[]>): Deviation[][] {
-  const strong = new Map<string, Set<string>>();
-  for (const [id, list] of links) strong.set(id, new Set(list.filter(isStrong).map((l) => l.id)));
-  const neighbours = (id: string) => [...(strong.get(id) ?? [])].filter((other) => strong.get(other)?.has(id));
-  const byId = new Map(site.deviations.map((d) => [d.id, d]));
-  const seen = new Set<string>();
-  const groups: Deviation[][] = [];
-  for (const start of site.deviations) {
-    if (seen.has(start.id)) continue;
-    const members: string[] = [];
-    const stack = [start.id];
-    seen.add(start.id);
-    while (stack.length) {
-      const id = stack.pop()!;
-      members.push(id);
-      for (const n of neighbours(id)) {
-        if (seen.has(n)) continue;
-        seen.add(n);
-        stack.push(n);
-      }
-    }
-    if (members.length > 1) {
-      groups.push(members.flatMap((id) => byId.get(id) ?? []).sort((a, b) => a.raised_at.localeCompare(b.raised_at)));
-    }
-  }
-  return groups;
 }

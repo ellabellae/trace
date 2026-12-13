@@ -1,55 +1,45 @@
 import "server-only";
 import { db } from "./db";
 
+// Challenges are raised by the evaluator for the QA reviewer. 'open': one of
+// the reviewer's checks. 'sent': the reviewer returned the investigation with
+// it attached, so the operator sees it. Other statuses are from earlier
+// designs and are not shown.
 export type Challenge = {
   id: number;
   deviation_id: string;
-  section: string; // the step it is about (older rows: a section key)
   finding_id: string;
   text: string; // the gap, then what would answer it
-  answer: string | null;
-  answer_type: "evidence" | "disagreement" | null;
-  status: "open" | "answered" | "collapsed"; // collapsed: from the earlier design, not shown
+  status: "open" | "sent";
   created_at: Date;
 };
 
 export async function challengesFor(deviationId: string): Promise<Challenge[]> {
   return db()<Challenge[]>`
-    select id::int, deviation_id, section, finding_id, text, answer, answer_type, status, created_at
-    from challenges where deviation_id = ${deviationId} and status <> 'collapsed'
+    select id::int, deviation_id, finding_id, text, status, created_at
+    from challenges where deviation_id = ${deviationId} and status in ('open', 'sent')
     order by id`;
 }
 
-// A new run replaces the challenges nobody has answered and keeps the rest.
-export async function replaceUnanswered(
-  deviationId: string,
-  fresh: { section: string; finding_id: string; text: string }[],
-): Promise<void> {
-  const sql = db();
-  await sql.begin(async (tx) => {
-    await tx`delete from challenges where deviation_id = ${deviationId} and answer is null`;
-    const kept = await tx<{ finding_id: string }[]>`select finding_id from challenges where deviation_id = ${deviationId}`;
-    const answered = new Set(kept.map((k) => k.finding_id));
-    for (const c of fresh.filter((c) => !answered.has(c.finding_id))) {
+// A new run replaces the challenges that were never sent to the operator.
+export async function replaceOpen(deviationId: string, fresh: { finding_id: string; text: string }[]): Promise<void> {
+  await db().begin(async (tx) => {
+    await tx`delete from challenges where deviation_id = ${deviationId} and status = 'open'`;
+    for (const c of fresh) {
       await tx`
         insert into challenges (deviation_id, section, finding_id, text, status)
-        values (${deviationId}, ${c.section}, ${c.finding_id}, ${c.text}, 'open')`;
+        values (${deviationId}, 'investigation', ${c.finding_id}, ${c.text}, 'open')`;
     }
   });
 }
 
-export async function answerChallenge(id: number, deviationId: string, answer: string, type: "evidence" | "disagreement") {
-  await db()`
-    update challenges set answer = ${answer}, answer_type = ${type}, status = 'answered'
-    where id = ${id} and deviation_id = ${deviationId}`;
-}
-
-// The gate: an investigation can go to QA approval once every challenge has
-// an answer. A High priority deviation must also have been through the
-// Evaluator; for the others it runs on request.
-export function gateBlock(mustRun: boolean, hasRun: boolean, challenges: Challenge[]): string | null {
-  if (mustRun && !hasRun) return "This deviation is High priority, so the Evaluator must run before QA approval.";
-  const open = challenges.filter((c) => c.status === "open").length;
-  if (open) return `${open} ${open === 1 ? "challenge needs" : "challenges need"} evidence or a recorded disagreement.`;
-  return null;
+// On a return: the challenges the reviewer ticked go to the operator, the rest are dropped.
+export async function sendChallenges(deviationId: string, ids: number[]): Promise<number[]> {
+  return db().begin(async (tx) => {
+    const sent = await tx<{ id: number }[]>`
+      update challenges set status = 'sent'
+      where deviation_id = ${deviationId} and status = 'open' and id = any(${ids}::bigint[]) returning id::int`;
+    await tx`delete from challenges where deviation_id = ${deviationId} and status = 'open'`;
+    return sent.map((r) => r.id);
+  });
 }

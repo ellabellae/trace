@@ -2,53 +2,43 @@
 // no imports at run time, so they can be tested directly with `npm test`.
 import type { Deviation, Person } from "./site/types";
 
-// What a person does in Trace follows from their job at the site. People
-// with any other job (operators, analysts, technicians) are named in records
-// but do not use Trace.
-export type Role = "investigator" | "qa" | "manager";
+// Two roles. "Operator" is the label on screen for the investigator: the
+// person who works a deviation. The role follows from the person's job at
+// the site; people with any other job are named in records but do not sign in.
+export type Role = "investigator" | "qa";
 
 export const ROLE_LABEL: Record<Role, string> = {
-  investigator: "Investigator",
-  qa: "QA approver",
-  manager: "Manager",
+  investigator: "Operator",
+  qa: "QA reviewer",
 };
 
 const ROLE_FOR_JOB: Record<string, Role> = {
   "Operations engineer": "investigator",
   "QA specialist": "qa",
-  // The simulated site has no manager job. Shift supervisors are the people
-  // who run the line, so they stand in as the managers who decide on CAPAs.
-  "Shift supervisor": "manager",
 };
 
 export const roleOf = (person: Pick<Person, "role">): Role | null => ROLE_FOR_JOB[person.role] ?? null;
 
 const open = (d: Pick<Deviation, "state">) => d.state !== "Awaiting QA approval" && d.state !== "Closed";
 
-// Investigators and QA approvers can take a deviation nobody owns.
+// An operator can take a deviation nobody owns.
 export function canAssign(deviation: Deviation, person: Person): boolean {
-  const role = roleOf(person);
-  return !deviation.owner && open(deviation) && (role === "investigator" || role === "qa");
+  return !deviation.owner && open(deviation) && roleOf(person) === "investigator";
 }
 
-// Only its owner works the steps of an investigation, and only until it is
-// sent for QA approval.
+// Only its owner works a deviation, and only until it is with QA.
 export function canWork(deviation: Deviation, person: Person): boolean {
-  const role = roleOf(person);
-  return person.id === deviation.owner && open(deviation) && (role === "investigator" || role === "qa");
+  return person.id === deviation.owner && open(deviation) && roleOf(person) === "investigator";
 }
 
 // The owner of an investigation can never approve it. Approval also needs a
-// QA approver and an investigation that has been sent for approval.
+// QA reviewer and an investigation that is awaiting QA approval.
 export function approvalBlock(deviation: Deviation, person: Person): string | null {
   if (person.id === deviation.owner) return "You own this investigation, so you cannot approve it.";
-  if (roleOf(person) !== "qa") return "Only a QA approver can approve or return an investigation.";
-  if (deviation.state !== "Awaiting QA approval") return "This investigation has not been sent for QA approval.";
+  if (roleOf(person) !== "qa") return "Only a QA reviewer can approve or return an investigation.";
+  if (deviation.state !== "Awaiting QA approval") return "This investigation is not awaiting QA approval.";
   return null;
 }
-
-// Investigators recommend a CAPA; managers decide.
-export const canDecideCapa = (person: Person): boolean => roleOf(person) === "manager";
 
 export const CLOCK_DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;

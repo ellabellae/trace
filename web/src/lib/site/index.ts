@@ -10,7 +10,7 @@ import type {
   LabResult,
   MaintenanceWorkOrder,
   Person,
-  Steps,
+  Stages,
   Site,
   Sop,
 } from "./types";
@@ -80,15 +80,10 @@ export async function updateDeviation(
     where id = ${id}`;
 }
 
-// Writes the five steps whole, and the CAPA recommendation when given.
-export async function saveSteps(id: string, steps: Steps, capa?: { recommended: boolean; reason: string | null }) {
+// Writes the stages whole.
+export async function saveStages(id: string, stages: Stages) {
   const sql = db();
-  await sql`
-    update deviations
-    set steps = ${sql.json(steps)},
-        capa_recommended = coalesce(${capa?.recommended ?? null}, capa_recommended),
-        capa_reason = ${capa ? capa.reason : sql`capa_reason`}
-    where id = ${id}`;
+  await sql`update deviations set steps = ${sql.json(stages)} where id = ${id}`;
 }
 
 // "Today" for the 30-day clock. The site was generated to end on

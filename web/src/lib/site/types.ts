@@ -111,19 +111,15 @@ export type Capa = {
   effectiveness_check: { plan: string; result: string | null; performed_on: string | null } | null;
 };
 
-// The five steps of working a deviation (docs/plan.md). Written by the app
-// into deviations.steps.
-export const STEP_KEYS = ["contain", "cause", "other_batches", "correction", "qa_approval"] as const;
-export type StepKey = (typeof STEP_KEYS)[number];
-export type StepStatus = "Not started" | "In progress" | "Done";
-export type Step = {
-  owner: string | null; // people.id
-  status: StepStatus;
-  note: string | null;
-  at: string | null; // when it was last saved, ISO
-  cause_type?: string | null; // step "cause" only: person, equipment, material, procedure...
+// How far a deviation has got: Raised, Assessed, Investigated, QA approved
+// (docs/plan.md). Raised and QA approved are in the deviation's own columns;
+// the app writes the rest into deviations.steps.
+export type Stages = {
+  assessed?: { by: string; at: string; flagged: string[] }; // the other batches confirmed; flagged: batch ids
+  investigated?: { by: string; at: string; text: string }; // the operator's cause and correction
+  returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
+  approved?: { by: string; at: string };
 };
-export type Steps = Record<StepKey, Step>;
 
 export type Deviation = {
   id: string;
@@ -142,9 +138,7 @@ export type Deviation = {
   owner: string | null; // the investigator who writes the investigation
   approver: string | null;
   closed_at: string | null;
-  steps: Partial<Steps> | null; // null until someone works a step in Trace
-  capa_recommended: boolean;
-  capa_reason: string | null;
+  steps: (Stages & Record<string, unknown>) | null; // null until someone works it in Trace
 };
 
 // Derived from batch records by the loader, never generated.

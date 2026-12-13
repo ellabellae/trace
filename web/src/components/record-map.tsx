@@ -19,16 +19,13 @@ export function RecordMap({ centre, nodes }: { centre: Centre; nodes: MapNode[] 
   const node = nodes.find((n) => n.key === open);
   return (
     <section className="rounded-xl border border-line bg-surface p-5">
-      <div className="flex flex-wrap items-baseline gap-x-3">
-        <h2 className="text-base font-semibold">Record map</h2>
-        <p className="text-sm text-muted">Linked records by source system. Click a node to open its records.</p>
-      </div>
+      <h2 className="text-base font-semibold">Record map</h2>
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-sm border-2 border-accent bg-accent-soft" aria-hidden /> Where the deviation was detected
+          <span className="inline-block h-3 w-3 rounded-sm border-2 border-accent bg-accent-soft" aria-hidden /> Detected here
         </span>
         <span className="flex items-center gap-1.5">
-          <WarningMark /> Something missing or out of range
+          <WarningMark /> Missing or out of range
         </span>
         <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-[11px]">simulated connections</span>
       </div>

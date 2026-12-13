@@ -1,8 +1,15 @@
-export default function NoDeviationOpen() {
-  return (
-    <div className="rounded-xl border border-dashed border-line px-6 py-16 text-center text-muted">
-      <p className="text-base text-ink">Choose a deviation from the queue.</p>
-      <p className="mt-1 text-sm">It opens with its linked records, the five steps, and how similar deviations were handled before.</p>
-    </div>
-  );
+import { redirect } from "next/navigation";
+import { queueFor } from "@/lib/queue";
+import { allLinks } from "@/lib/related";
+import { requireSession } from "@/lib/session";
+import { getSite } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+// The tab opens on the deviation at the top of the queue.
+export default async function Deviations() {
+  const [, site, links] = await Promise.all([requireSession(), getSite(), allLinks()]);
+  const first = queueFor(site, links)[0];
+  if (first) redirect(`/deviations/${first.d.id}`);
+  return <p className="rounded-xl border border-dashed border-line px-6 py-16 text-center text-muted">No open deviations</p>;
 }

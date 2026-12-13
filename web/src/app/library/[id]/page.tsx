@@ -1,36 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusPill } from "@/components/badges";
-import { ChallengeItem } from "@/components/evaluator-panel";
+import { ChallengeCard } from "@/components/challenge-card";
 import { PrintButton } from "@/components/print-button";
+import { ProgressLine } from "@/components/progress-line";
 import { historyFor } from "@/lib/action-log";
 import { challengesFor } from "@/lib/challenge-store";
-import { CLASSIFICATION_LABEL, formatDate, formatDateTime } from "@/lib/format";
+import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
 import { gatherEvidence, SOURCES, SOURCE_ORDER } from "@/lib/gather";
 import { precedentsById } from "@/lib/precedents";
 import { clockFor } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite, siteToday } from "@/lib/site";
-import { STEP_KEYS } from "@/lib/site/types";
-import { STEP_TITLE, statusOf, stepsFor } from "@/lib/steps";
+import { stagesFor, statusOf } from "@/lib/stages";
+import { timelineFor } from "@/lib/timeline";
 
 export const dynamic = "force-dynamic";
-
-const ACTION_WORDS: Record<string, string> = {
-  assigned_to_self: "Assigned the deviation to themselves",
-  step_saved: "Saved step",
-  step_completed: "Completed step",
-  capa_recommended: "Recommended a CAPA",
-  evaluator_run: "Ran the Evaluator",
-  challenge_run: "Ran the Evaluator",
-  challenge_answered_with_evidence: "Answered a challenge with evidence",
-  challenge_answered_with_disagreement: "Recorded a disagreement with a challenge",
-  sent_for_qa_approval: "Sent for QA approval",
-  submitted_for_qa_approval: "Sent for QA approval",
-  investigation_approved: "Approved the investigation",
-  investigation_returned: "Returned the investigation",
-  section_saved: "Saved a section",
-};
 
 // One deviation as a single printable record.
 export default async function LibraryRecord({ params }: { params: Promise<{ id: string }> }) {
@@ -39,15 +24,17 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
   if (!deviation) notFound();
   const [challenges, history] = await Promise.all([challengesFor(id), historyFor(id)]);
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
-  const steps = stepsFor(deviation);
+  const stages = stagesFor(deviation);
   const evidence = gatherEvidence(site, deviation);
   const clock = clockFor(deviation, siteToday());
-  const name = (pid: string | null) => site.people.find((p) => p.id === pid)?.name ?? pid ?? "Not recorded";
+  const name = (pid: string | null) => site.people.find((p) => p.id === pid)?.name ?? pid;
   const status = statusOf(deviation);
   const equipment = site.equipment.find((e) => e.id === deviation.equipment_id);
+  const timeline = timelineFor(deviation, history);
+  const returns = timeline.filter((e) => e.kind === "returned");
 
   return (
-    <article className="mx-auto max-w-4xl">
+    <article className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link href="/library" className="text-sm text-muted underline-offset-2 hover:underline">
           Library
@@ -55,7 +42,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         <div className="flex items-center gap-3">
           {status !== "Closed" && (
             <Link href={`/deviations/${id}`} className="text-sm text-accent underline-offset-2 hover:underline">
-              Open in the Deviations tab
+              Open in Deviations
             </Link>
           )}
           <PrintButton />
@@ -66,19 +53,17 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         <p className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-sm">{deviation.id}</span>
           <StatusPill status={status} />
-          <span className="text-sm text-muted">Deviation record, simulated site</span>
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">{deviation.title ?? deviation.id}</h1>
-        <p className="mt-2">{deviation.description}</p>
         <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2">
           {(
             [
-              ["Raised", `${formatDateTime(deviation.raised_at)}${deviation.raised_by ? ` by ${name(deviation.raised_by)}` : ""}`],
+              ["Raised", `${formatDateTime(deviation.raised_at)}${name(deviation.raised_by) ? ` by ${name(deviation.raised_by)}` : ""}`],
               ["Classification", deviation.classification ? CLASSIFICATION_LABEL[deviation.classification] : "Not classified"],
-              ["Batch", deviation.batch_id ?? "None: raised against equipment"],
-              ["Equipment", equipment ? `${equipment.name} (${equipment.id})` : "Not recorded"],
-              ["Owner", name(deviation.owner)],
-              ["Closed", deviation.closed_at ? `${formatDate(deviation.closed_at)}, ${clock.closedInDays} days after it was raised` : "Not closed"],
+              ["Batch", deviation.batch_id ?? "None"],
+              ["Equipment", equipment ? `${equipment.name} (${equipment.id})` : "None"],
+              ["Owner", name(deviation.owner) ?? "None"],
+              ["Closed", deviation.closed_at ? `${formatDate(deviation.closed_at)}, ${plural(clock.closedInDays ?? 0, "day")}` : "Not closed"],
             ] as const
           ).map(([label, value]) => (
             <div key={label} className="flex gap-3">
@@ -89,63 +74,66 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         </dl>
       </header>
 
-      <section className="mt-5">
-        <h2 className="text-base font-semibold">The five steps</h2>
-        {!deviation.steps && <p className="text-xs text-muted">This deviation predates the steps. They are read from the sections the site recorded at the time.</p>}
-        <ol className="mt-2 divide-y divide-line border-y border-line">
-          {STEP_KEYS.map((k, i) => {
-            const s = steps[k];
-            const who = s.owner ? name(s.owner) : k === "qa_approval" ? "No QA approver yet" : "No owner";
-            return (
-              <li key={k} className="grid break-inside-avoid gap-x-6 gap-y-1 py-3 sm:grid-cols-[13rem_minmax(0,1fr)]">
-                <div>
-                  <p className="font-medium">
-                    {i + 1}. {STEP_TITLE[k]}
-                  </p>
-                  <p className="text-sm text-muted">
-                    {s.status}
-                    {s.at ? `, ${formatDate(s.at.length > 10 ? new Date(s.at) : s.at)}` : ""}
-                  </p>
-                  <p className="text-sm text-muted">{who}</p>
-                </div>
-                <div className="text-sm">
-                  {k === "qa_approval" ? (
-                    s.status === "Done" ? (
-                      <p>
-                        <span className="font-medium">Signed off by {name(s.owner)}</span>, who did not own the investigation.{s.note ? ` ${s.note}` : ""}
-                      </p>
-                    ) : (
-                      <p className="text-muted">{s.note ?? "Not signed off."}</p>
-                    )
-                  ) : (
-                    <>
-                      <p className="whitespace-pre-wrap">{s.note ?? <span className="text-muted">Nothing recorded.</span>}</p>
-                      {k === "cause" && s.cause_type && <p className="mt-1 text-muted">Cause type: {s.cause_type}</p>}
-                      {k === "correction" && deviation.capa && (
-                        <p className="mt-1">
-                          <span className="font-medium">{deviation.capa.id}</span>, opened {formatDate(deviation.capa.opened_on)}: {deviation.capa.action}. Effectiveness check:{" "}
-                          {deviation.capa.effectiveness_check
-                            ? `${deviation.capa.effectiveness_check.plan} Result: ${deviation.capa.effectiveness_check.result ?? "not recorded"}.`
-                            : "none planned."}
-                        </p>
-                      )}
-                      {k === "correction" && deviation.capa_recommended && (
-                        <p className="mt-1">
-                          <span className="font-medium">CAPA recommended by the investigator.</span> {deviation.capa_reason}
-                        </p>
-                      )}
-                    </>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+      <section className="mt-6 break-inside-avoid">
+        <ProgressLine
+          label="Timeline"
+          points={timeline.map((e, i) => ({
+            key: `${e.kind}${i}`,
+            label: e.label,
+            done: e.done,
+            tone: e.kind === "returned" ? "returned" : undefined,
+            who: e.kind === "capa" ? e.note : e.kind === "returned" && e.challenges?.length ? `${name(e.by)} · ${plural(e.challenges.length, "challenge")}` : name(e.by),
+            when: e.done && e.at ? formatDate(e.at) : null,
+          }))}
+        />
       </section>
 
-      <section className="mt-5">
+      {returns.map((r, i) => {
+        const sent = challenges.filter((c) => r.challenges?.includes(c.id));
+        return (
+          <section key={i} className="mt-5 break-inside-avoid border-l-2 border-warn pl-4">
+            <h2 className="text-sm font-semibold text-warn">
+              ↩ Returned by QA
+              <span className="ml-3 font-normal text-muted">{[name(r.by), r.at && formatDate(r.at)].filter(Boolean).join(" · ")}</span>
+            </h2>
+            {r.note && <p className="mt-1 whitespace-pre-wrap text-sm">{r.note}</p>}
+            {sent.length > 0 && (
+              <ul className="mt-2 space-y-3">
+                {sent.map((c) => (
+                  <ChallengeCard key={c.id} challenge={c} precedent={precedents.get(c.finding_id)} />
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+
+      <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
+        {(
+          [
+            ["Description", deviation.description],
+            ["Immediate action", stages.immediateAction],
+            ["Other batches", stages.assessed ? (stages.assessed.note ?? (stages.assessed.flagged.length ? `Flagged: ${stages.assessed.flagged.join(", ")}` : "Confirmed, none flagged")) : null],
+            ["Cause and correction", stages.investigated?.text ?? null],
+            [
+              "CAPA",
+              deviation.capa
+                ? `${deviation.capa.id}, opened ${formatDate(deviation.capa.opened_on)}: ${deviation.capa.action}. Effectiveness check: ${
+                    deviation.capa.effectiveness_check ? `${deviation.capa.effectiveness_check.plan} Result: ${deviation.capa.effectiveness_check.result ?? "not recorded"}.` : "none planned."
+                  }`
+                : null,
+            ],
+          ] as const
+        ).map(([label, value]) => (
+          <div key={label} className="grid break-inside-avoid gap-x-6 gap-y-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <dt className="font-medium">{label}</dt>
+            <dd className="whitespace-pre-wrap">{value ?? <span className="text-muted">None</span>}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className="mt-6">
         <h2 className="text-base font-semibold">Linked documents</h2>
-        <p className="text-xs text-muted">By source system and record number. Simulated connections.</p>
         <table className="mt-2 w-full text-left text-sm">
           <thead className="border-b border-line text-xs text-muted">
             <tr>
@@ -190,49 +178,6 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
           </ul>
         )}
       </section>
-
-      <section className="mt-5">
-        <h2 className="text-base font-semibold">Challenges from the Evaluator</h2>
-        {challenges.length === 0 ? (
-          <p className="text-sm text-muted">None raised on this investigation.</p>
-        ) : (
-          <ul className="mt-2 space-y-3">
-            {challenges.map((c) => (
-              <ChallengeItem key={c.id} challenge={c} precedent={precedents.get(c.finding_id)} canAct={false} />
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="mt-5 break-inside-avoid">
-        <h2 className="text-base font-semibold">QA sign-off</h2>
-        {deviation.approver && status === "Closed" ? (
-          <p className="text-sm">
-            Approved by <span className="font-medium">{name(deviation.approver)}</span>
-            {deviation.closed_at ? ` on ${formatDate(deviation.closed_at)}` : ""}. The owner of the investigation was {name(deviation.owner)}.
-          </p>
-        ) : (
-          <p className="text-sm text-muted">Not yet approved.</p>
-        )}
-      </section>
-
-      {history.length > 0 && (
-        <section className="mt-5">
-          <h2 className="text-base font-semibold">What was done in Trace</h2>
-          <ol className="mt-1 text-sm">
-            {history.map((h) => (
-              <li key={h.id} className="flex gap-3 py-0.5">
-                <span className="w-28 shrink-0 text-muted">{formatDate(h.at)}</span>
-                <span>
-                  {name(h.person_id)}: {ACTION_WORDS[h.action] ?? h.action}
-                  {(h.action === "step_saved" || h.action === "step_completed") && h.target ? ` “${STEP_TITLE[h.target as keyof typeof STEP_TITLE] ?? h.target}”` : ""}
-                  {h.detail.reason ? `: ${h.detail.reason}` : ""}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
     </article>
   );
 }

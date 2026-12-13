@@ -25,3 +25,13 @@ export function assess(site: Site, deviation: Deviation, links: Map<string, Link
   });
   return { clock, affected, recurrence, priority };
 }
+
+const ORDER = { High: 0, Medium: 1, Low: 2 };
+
+// The queue: every open deviation, by priority, then by time left.
+export function queueFor(site: Site, links: Map<string, Link[]>): ({ d: Deviation } & Assessment)[] {
+  return site.deviations
+    .filter((d) => d.state !== "Closed")
+    .map((d) => ({ d, ...assess(site, d, links) }))
+    .sort((a, b) => ORDER[a.priority.level] - ORDER[b.priority.level] || a.clock.daysLeft - b.clock.daysLeft || a.d.id.localeCompare(b.d.id));
+}
