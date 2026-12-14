@@ -116,7 +116,8 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
 
           {mayReview ? (
             <section className={CARD}>
-              <h2 className="text-base font-semibold">QA review</h2>
+              {stages.investigated && <CauseAndCorrection investigated={stages.investigated} />}
+              <h2 className="mt-5 border-t border-line pt-4 text-base font-semibold">QA review</h2>
               <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
             </section>
           ) : mayWork ? (
@@ -216,19 +217,18 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               <p className="mt-1 text-sm text-muted">None found</p>
             )}
           </section>
+          {/* The QA reviewer has the same list, with more columns, in check 2. */}
+          {!mayReview && (
+            <section className={CARD}>
+              <h2 className={LABEL}>Prior related deviations</h2>
+              <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
+                <OtherDeviations related={related} />
+              </Suspense>
+            </section>
+          )}
         </aside>
       </div>
 
-      <details className="border-t border-line">
-        <summary className="py-3 text-base font-semibold">
-          Prior related deviations
-        </summary>
-        <div className="pb-4">
-          <Suspense fallback={<p className="text-sm text-muted">Searching…</p>}>
-            <OtherDeviations related={related} />
-          </Suspense>
-        </div>
-      </details>
     </div>
   );
 }
@@ -471,31 +471,58 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
 
 async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
   const found = await related;
-  if (found.length === 0) return <p className="text-sm text-muted">None found</p>;
+  if (found.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
+  // The same problem before (a shared record and a similar description), then
+  // the weaker matches, folded.
+  const same = found.filter((f) => f.strong);
+  const similar = found.filter((f) => !f.strong);
+  const causes = [...new Set(same.map((f) => f.deviation.stated_root_cause_category ?? "No cause recorded"))];
+  const capas = same.filter((f) => f.deviation.capa).length;
   return (
-    <ul className="divide-y divide-line">
-      {found.map(({ deviation: d, reasons }) => {
+    <>
+      {same.length > 0 && (
+        <p className="mt-1 text-sm font-medium">
+          {[
+            same.length === 1 ? "Once before" : `${same.length} times before`,
+            same.length > 1 && (causes.length === 1 ? `${causes[0]} each time` : `${causes.length} different causes`),
+            capas === 0 ? "no CAPA" : `${capas} with a CAPA`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      )}
+      <PastList items={same} />
+      {similar.length > 0 &&
+        (same.length === 0 ? (
+          <PastList items={similar} />
+        ) : (
+          <details className="mt-2">
+            <summary className="text-xs font-medium text-muted">{similar.length} less similar</summary>
+            <PastList items={similar} />
+          </details>
+        ))}
+    </>
+  );
+}
+
+// One earlier deviation per entry: what it was, the cause recorded, what was done.
+function PastList({ items }: { items: Related[] }) {
+  return (
+    <ul className="mt-2 divide-y divide-line">
+      {items.map(({ deviation: d, reasons }) => {
         const s = stagesFor(d);
         return (
-          <li key={d.id} className="py-2 first:pt-0 last:pb-0">
-            <p className="flex flex-wrap items-baseline gap-x-3">
+          <li key={d.id} className="py-2 text-sm first:pt-0 last:pb-0" title={reasons.join(" · ")}>
+            <p className="flex flex-wrap items-baseline gap-x-2">
               <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
                 {d.id}
               </Link>
-              <span className="font-medium">{d.title}</span>
-              <span className="text-sm text-muted">{formatDate(d.raised_at)}</span>
+              <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
             </p>
-            <dl className="mt-1.5 grid gap-x-6 gap-y-1 text-sm md:grid-cols-[9rem_minmax(0,1fr)]">
-              <dt className="text-muted">Linked by</dt>
-              <dd>{reasons.join(" · ")}</dd>
-              <dt className="text-muted">Cause recorded</dt>
-              <dd>
-                {d.stated_root_cause_category ? <span className="font-medium">{d.stated_root_cause_category}. </span> : null}
-                {s.cause ?? "None"}
-              </dd>
-              <dt className="text-muted">What was done</dt>
-              <dd>{s.correction ?? "None"}</dd>
-            </dl>
+            <p className="mt-0.5">
+              {d.stated_root_cause_category ? <span className="font-medium">{d.stated_root_cause_category}. </span> : null}
+              {s.correction ?? s.cause ?? "Nothing recorded"}
+            </p>
           </li>
         );
       })}
