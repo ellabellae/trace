@@ -322,3 +322,71 @@ create table if not exists retrieval_scores (
 alter table retrieval_scores enable row level security;
 drop policy if exists "read retrieval scores" on retrieval_scores;
 create policy "read retrieval scores" on retrieval_scores for select using (true);
+
+-- Everything the Trace call reads for one deviation, as text: this deviation, the earlier
+-- deviations in its problem group with the cause each investigation recorded, one row per
+-- batch (material suppliers, who ran this deviation's step and when, every reading), and
+-- the calibration and corrective work orders. Only records dated up to the day the
+-- deviation was raised. The app and pipeline/site/trace_test.py both send exactly this,
+-- with prompts/trace.md. Returns null when there are fewer than two earlier deviations.
+create or replace function trace_context(q_id text)
+returns text language sql stable as $$
+  with me as (select * from deviations where id = q_id),
+  earlier as (select d.* from deviations d
+               where d.id in (select unnest(earlier_ids) from cause_pattern(q_id))),
+  affected as (select batch_id from me union select batch_id from earlier),
+  b as (select r.* from batch_records r, me where r.started_at <= me.raised_at),
+  mats as (select distinct regexp_replace(m->>'material', ',.*', '') as name
+             from b, jsonb_array_elements(b.document->'materials') m),
+  params as (select distinct r->>'parameter' as name
+               from b, jsonb_array_elements(b.document->'steps') s, jsonb_array_elements(s->'readings') r),
+  header as (
+    select 'batch | product | start | deviations raised on this batch | '
+        || (select string_agg(name || ' supplier', ' | ' order by name) from mats)
+        || coalesce((select format(' | %1$s equipment | %1$s operator | %1$s shift | %1$s start | %1$s end | %1$s verified at', step)
+                       from me where step is not null), '')
+        || ' | ' || (select string_agg(name, ' | ' order by name) from params) as line),
+  batch_rows as (
+    select b.started_at,
+           case when b.id in (select batch_id from affected) then 'AFFECTED ' else '' end || b.id
+        || ' | ' || b.product || ' | ' || to_char(b.started_at, 'YYYY-MM-DD')
+        || ' | ' || coalesce((select string_agg(d.id || ' ' || coalesce(d.title, ''), '; ' order by d.id)
+                                from deviations d, me
+                               where d.batch_id = b.id and d.raised_at <= me.raised_at), '-')
+        || ' | ' || (select string_agg(coalesce(
+                              (select m->>'supplier' from jsonb_array_elements(b.document->'materials') m
+                                where regexp_replace(m->>'material', ',.*', '') = mats.name limit 1), '-'),
+                            ' | ' order by mats.name) from mats)
+        || coalesce((select ' | ' || coalesce(
+                              (select format('%s | %s | %s | %s | %s | %s', s->>'equipment', s->>'operator',
+                                        case when extract(hour from (s->>'start')::timestamp) between 6 and 13 then 'A'
+                                             when extract(hour from (s->>'start')::timestamp) between 14 and 21 then 'B' else 'C' end,
+                                        substr(s->>'start', 6), substr(s->>'end', 6), coalesce(substr(s->>'verified_at', 6), '-'))
+                                 from jsonb_array_elements(b.document->'steps') s where s->>'step' = me.step limit 1),
+                              '- | - | - | - | - | -')
+                       from me where me.step is not null), '')
+        || ' | ' || (select string_agg(coalesce(
+                              (select (r->>'value') || case when (r->>'in_spec')::boolean then '' else '!' end
+                                 from jsonb_array_elements(b.document->'steps') s, jsonb_array_elements(s->'readings') r
+                                where r->>'parameter' = params.name limit 1), '-'),
+                            ' | ' order by params.name) from params) as line
+      from b)
+  select case when (select count(*) from earlier) < 2 then null else
+       (select format(E'THIS DEVIATION %s, raised %s, batch %s, step %s, equipment %s\n%s',
+                      id, to_char(raised_at, 'YYYY-MM-DD'), coalesce(batch_id, 'none'), coalesce(step, 'none'),
+                      coalesce(equipment_id, 'none'), description) from me)
+    || E'\n\nEARLIER DEVIATIONS OF THE SAME KIND\n'
+    || (select string_agg(format(E'%s, raised %s, batch %s\n  What happened: %s\n  Cause recorded (%s): %s\n  Looked back: %s',
+                                 id, to_char(raised_at, 'YYYY-MM-DD'), coalesce(batch_id, 'none'), description,
+                                 coalesce(stated_root_cause_category, 'not recorded'),
+                                 coalesce(sections->>'root_cause_and_correction', 'not recorded'),
+                                 coalesce(sections->>'occurred_before', 'not recorded')), E'\n' order by raised_at) from earlier)
+    || E'\n\nALL BATCHES, oldest first, one row each. AFFECTED marks the batches of this deviation and the earlier ones. '
+    || E'A reading followed by ! was outside its limit. Shifts: A 06:00-14:00, B 14:00-22:00, C 22:00-06:00.\n'
+    || (select line from header) || E'\n'
+    || (select string_agg(line, E'\n' order by started_at) from batch_rows)
+    || E'\n\nWORK ORDERS, calibration and corrective (routine preventive maintenance left out)\n'
+    || coalesce((select string_agg(format('%s %s %s [%s]: %s', w.date, w.equipment_id, w.type, w.status, w.description), E'\n' order by w.date)
+                   from work_orders w, me where w.date <= me.raised_at::date and w.type <> 'Preventive'), 'none')
+  end;
+$$;
