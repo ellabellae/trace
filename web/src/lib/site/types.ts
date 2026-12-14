@@ -131,6 +131,8 @@ export type Stages = {
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   // What the Trace call found across the earlier occurrences, with who ran it. Kept until the demo reset.
   trace?: TraceResult & { by: string; at: string };
+  // Deviations the operator added to this one's problem group from Trace, with the group each had before, so the demo reset can put them back.
+  grouped?: { id: string; from: string | null }[];
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).
   // covered is false when the site's SOPs and records do not cover the deviation.
@@ -138,7 +140,10 @@ export type Stages = {
 };
 
 // The Trace call's answer (prompts/trace.md): a lead to check, never a confirmed cause.
-export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string };
+// column names one column of the batch table to draw; filed_separately lists
+// deviations of the same kind raised outside the group. Results saved before
+// those two fields existed have neither.
+export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string; column?: string; filed_separately?: string[] };
 
 // One suggested step and the single source it rests on.
 export type NextStep = { text: string; source: string; href: string };
@@ -161,6 +166,7 @@ export type Deviation = {
   approver: string | null;
   closed_at: string | null;
   steps: (Stages & Record<string, unknown>) | null; // null until someone works it in Trace
+  problem_group?: string | null; // the recurring problem it belongs to (db/retrieval.sql); none for a one-off
 };
 
 // Derived from batch records by the loader, never generated.

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { logAction } from "@/lib/action-log";
 import { sendChallenges } from "@/lib/challenge-store";
+import { db } from "@/lib/db";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { isCauseType } from "@/lib/cause";
 import { assess } from "@/lib/queue";
@@ -122,6 +123,26 @@ async function reviewer(deviationId: string) {
   const block = approvalBlock(loaded.deviation, loaded.session.person);
   if (block) throw new Error(block);
   return loaded;
+}
+
+// From Trace: a deviation of the same kind that was filed on its own joins
+// this deviation's problem group. The group it had before is kept on this
+// deviation, so the demo reset can put it back.
+export async function addToGroup(formData: FormData) {
+  const deviationId = String(formData.get("deviation_id"));
+  const otherId = String(formData.get("other_id"));
+  const { session, site, deviation } = await worker(deviationId);
+  const other = site.deviations.find((d) => d.id === otherId);
+  if (!other || !deviation.problem_group || !(deviation.steps?.trace?.filed_separately ?? []).includes(otherId)) throw new Error("Trace did not offer that deviation");
+  if (other.problem_group === deviation.problem_group) return;
+  const sql = db();
+  const grouped = [...(deviation.steps?.grouped ?? []), { id: otherId, from: other.problem_group ?? null }];
+  await sql.begin(async (tx) => {
+    await tx`update deviations set problem_group = ${deviation.problem_group!} where id = ${otherId}`;
+    await tx`update deviations set steps = coalesce(steps, '{}'::jsonb) || ${tx.json({ grouped })} where id = ${deviationId}`;
+  });
+  await logAction({ seat: session.role, personId: session.person.id, action: "added_to_group", deviationId, target: otherId, detail: { group: deviation.problem_group } });
+  refresh(deviationId);
 }
 
 // The reviewer's one call: approve, return, or approve and escalate.

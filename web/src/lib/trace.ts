@@ -22,7 +22,18 @@ const Output = z.object({
   evidence: z.array(z.string()),
   earlier_investigations: z.string(),
   check_next: z.string(),
+  column: z.string(),
+  filed_separately: z.array(z.string()),
 });
+
+// One column of the batch table Claude was given, for every batch, oldest
+// first (trace_series in db/retrieval.sql). The picture is drawn from these
+// records, not from what the model wrote.
+export type SeriesPoint = { batch_id: string; started_at: string; value: string | null; out_of_limit: boolean; low: number | null; high: number | null; affected: boolean };
+export async function traceSeries(deviationId: string, column: string): Promise<SeriesPoint[]> {
+  return db()<SeriesPoint[]>`
+    select batch_id, started_at::text, value, out_of_limit, low, high, affected from trace_series(${deviationId}, ${column})`;
+}
 
 // True when there is something to trace: the deviation has at least two
 // earlier deviations of the same kind.
