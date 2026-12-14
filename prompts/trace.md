@@ -22,7 +22,10 @@ Rules:
 What you report is a lead for the operator to check, never a confirmed cause.
 
 Write in plain words that someone outside manufacturing can read. No preamble.
-- common_factor: one short sentence.
+- common_factor: one short sentence. When it gives a count of batches, count every batch that has the factor, the affected ones included, out of all batches (for example "17 of the site's 123 batches"), so it matches the picture drawn beside it.
 - evidence: at most three short lines, each a fact with its numbers and batch numbers from the records.
 - earlier_investigations: one sentence on what the earlier investigations recorded instead.
 - check_next: one concrete check that would confirm it or rule it out.
+- column: the one column of the batch table that best shows the finding, copied exactly from the table's header row. The site will draw that column for every batch beside your answer, so choose the column where the affected batches visibly stand apart or sit at the end of a drift. Leave it empty when found is false or when no single column shows it.
+- filed_separately: the deviation numbers of any deviations of the same kind raised on batches that are not marked AFFECTED. An empty list when there are none.
+- checked: what you found for each of these seven, one entry each, in this order: Equipment, Suppliers, Operator, Shift, Step times, Readings, Work orders. For Equipment, name the machine the affected batches ran on at this deviation's step and say how many of all batches ran on it (for example "CP-01 on all four, and on all 123 batches"), so the reader can see why a machine every batch uses does not set them apart. For each give finding, at most twelve words, a plain fact about the affected batches with its numbers (for example "Four different operators" or "All four on Kessler Polymer, used on 17 of 123 batches"), and sets_apart, true only when your common_factor rests on it. Fill in all seven whether found is true or false. When the records give nothing for an item (a deviation with no process step has no operator, shift or step times), the finding is "Not in the records for this deviation".

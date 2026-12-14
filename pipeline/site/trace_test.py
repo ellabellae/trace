@@ -42,8 +42,14 @@ OUT = SITE / "trace_test.json"
 SCHEMA = {"type": "object", "properties": {
     "found": {"type": "boolean"}, "common_factor": {"type": "string"},
     "evidence": {"type": "array", "items": {"type": "string"}},
-    "earlier_investigations": {"type": "string"}, "check_next": {"type": "string"}},
-    "required": ["found", "common_factor", "evidence", "earlier_investigations", "check_next"], "additionalProperties": False}
+    "earlier_investigations": {"type": "string"}, "check_next": {"type": "string"},
+    "column": {"type": "string"}, "filed_separately": {"type": "array", "items": {"type": "string"}},
+    "checked": {"type": "array", "items": {"type": "object", "properties": {
+        "factor": {"type": "string", "enum": ["Equipment", "Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"]},
+        "finding": {"type": "string"}, "sets_apart": {"type": "boolean"}},
+        "required": ["factor", "finding", "sets_apart"], "additionalProperties": False}}},
+    "required": ["found", "common_factor", "evidence", "earlier_investigations", "check_next", "column", "filed_separately", "checked"],
+    "additionalProperties": False}
 # The answer must contain one of these words to count as naming the planted cause.
 KEYWORDS = {"R1": ("kessler",), "R2": ("calibrat",), "R3": ("intervention",), "R4": ("zone 3",), "R5": ("leak",),
             "R6": ("splice",), "R7": ("shift change", "handover"), "R8": ("norvane",)}
@@ -61,7 +67,11 @@ def trace(client: anthropic.Anthropic, cur: psycopg.Cursor, dev_id: str) -> dict
         messages=[{"role": "user", "content": context}])
     answer = json.loads(next(b.text for b in r.content if b.type == "text"))
     cost = r.usage.input_tokens / 1e6 * PRICE[0] + r.usage.output_tokens / 1e6 * PRICE[1]
-    return {"id": dev_id, **answer, "seconds": round(time.time() - started), "cost": round(cost, 3)}
+    drawable = None
+    if answer["column"]:
+        cur.execute("select count(value) from trace_series(%s, %s)", (dev_id, answer["column"]))
+        drawable = cur.fetchone()[0] > 0      # the column name matches the records, so the app can draw it
+    return {"id": dev_id, **answer, "column_drawable": drawable, "seconds": round(time.time() - started), "cost": round(cost, 3)}
 
 
 def main() -> None:
@@ -83,6 +93,9 @@ def main() -> None:
             print(f"\n{dev_id} {res.get('planted', 'not planted')}: found={res.get('found')} "
                   f"named={res.get('named_planted_cause', '-')} {res.get('seconds')}s ${res.get('cost')}")
             print("  " + res.get("common_factor", res.get("skipped", "")))
+            print(f"  column: {res.get('column')!r} drawable={res.get('column_drawable')}  filed separately: {res.get('filed_separately')}")
+            for c in res.get("checked", []):
+                print(f"   [{'x' if c['sets_apart'] else ' '}] {c['factor']}: {c['finding']}")
             for line in res.get("evidence", []):
                 print("   - " + line)
             print("  earlier: " + res.get("earlier_investigations", ""))
