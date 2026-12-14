@@ -110,6 +110,17 @@ export async function confirmBatches(formData: FormData) {
   refresh(deviationId);
 }
 
+// Edit: the owner takes a submitted investigation back from QA to change it.
+// What they wrote stays in the form; submitting sends it to QA again.
+export async function editInvestigation(formData: FormData) {
+  const deviationId = String(formData.get("deviation_id"));
+  const { session, deviation } = await load(deviationId);
+  if (deviation.state !== "Awaiting QA approval" || deviation.owner !== session.person.id) throw new Error("Only the owner can edit a submitted investigation");
+  await updateDeviation(deviationId, { state: "Investigating" });
+  await logAction({ seat: session.role, personId: session.person.id, action: "submission_withdrawn", deviationId, target: deviationId });
+  refresh(deviationId);
+}
+
 async function reviewer(deviationId: string) {
   const loaded = await load(deviationId);
   const block = approvalBlock(loaded.deviation, loaded.session.person);

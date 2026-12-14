@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
+import { approveInvestigation, confirmBatches, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PRIORITY_STYLE, PriorityPill, StatusPill } from "@/components/badges";
 import type { Priority } from "@/lib/priority";
 import { CauseForm } from "@/components/cause-form";
@@ -13,7 +13,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { batchesForCause, causeLabel, needsOtherBatches } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
 import { hasEvaluation } from "@/lib/evaluator";
-import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural } from "@/lib/format";
+import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural, siteTime } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
 import { patternLine, type CausePattern } from "@/lib/pattern";
 import { precedentsById } from "@/lib/precedents";
@@ -22,7 +22,7 @@ import { recordMap } from "@/lib/record-map";
 import { allLinks, relatedFor, type Related } from "@/lib/related";
 import type { Review } from "@/lib/review";
 import { reviewData } from "@/lib/review-data";
-import { approvalBlock, canWork } from "@/lib/rules";
+import { approvalBlock, canWork, CLOCK_DAYS } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
 import type { Deviation } from "@/lib/site/types";
@@ -64,20 +64,16 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const causeType = investigated ? (stages.investigated?.causeType ?? null) : null;
   const needsBatches = needsOtherBatches(causeType);
   const toConfirm = batchesForCause(affected, causeType);
-  const assessed = investigated && Boolean(stages.assessed);
 
+  // Investigated ticks once the investigation is with QA; the last point shows the date the 30 days end.
+  const submitted = deviation.state === "Awaiting QA approval";
+  const due = new Date(siteTime(deviation.raised_at.slice(0, 10)).getTime() + CLOCK_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const points: Point[] = [
     { key: "raised", label: "Raised", done: true, who: name(deviation.raised_by), when: formatDate(deviation.raised_at) },
-    { key: "investigated", label: "Investigated", done: investigated, who: investigated ? name(stages.investigated!.by) : null, when: investigated ? moment(stages.investigated!.at) : null },
-    {
-      key: "assessed",
-      label: "Other batches",
-      done: assessed,
-      who: assessed && !(causeType && !needsBatches) ? name(stages.assessed!.by) : null,
-      when: assessed ? (causeType && !needsBatches ? "Not needed" : moment(stages.assessed!.at)) : null,
-    },
-    { key: "approved", label: "QA approved", done: false },
+    { key: "investigated", label: "Investigated", done: submitted, who: submitted ? name(stages.investigated?.by ?? null) : null, when: submitted ? moment(stages.investigated?.at ?? null) : null },
+    { key: "approved", label: "QA approved", done: false, when: `Due ${formatDate(due)}` },
   ];
+  const mayEdit = submitted && session.person.id === deviation.owner;
 
   return (
     <div className="space-y-5">
@@ -174,6 +170,14 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           ) : stages.investigated ? (
             <section className={CARD}>
               <CauseAndCorrection investigated={stages.investigated} />
+              {mayEdit && (
+                <form action={editInvestigation} className="mt-3">
+                  <input type="hidden" name="deviation_id" value={id} />
+                  <button type="submit" className="rounded border border-line bg-surface px-3 py-1 text-sm font-medium hover:bg-paper">
+                    Edit
+                  </button>
+                </form>
+              )}
               {deviation.capa && (
                 <p className="mt-1 text-sm">
                   <span className="font-medium">{deviation.capa.id} opened</span> · {deviation.capa.action}

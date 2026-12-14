@@ -1,6 +1,7 @@
 import { assignToMe } from "@/app/actions";
 import { PriorityPill, StatusPill } from "@/components/badges";
 import { QueueLink } from "@/components/nav-tabs";
+import { QueueGroup } from "@/components/queue-group";
 import { queueFor } from "@/lib/queue";
 import { allLinks } from "@/lib/related";
 import { canAssign, roleOf } from "@/lib/rules";
@@ -21,9 +22,9 @@ export default async function DeviationsLayout({ children }: { children: React.R
   const qa = roleOf(person) === "qa";
   const yours = (r: (typeof rows)[number]) => (qa ? r.d.state === "Awaiting QA approval" : r.mine);
   const groups = [
-    { label: qa ? "For QA review" : "Assigned to you", others: qa, rows: rows.filter(yours) },
-    { label: "Unassigned", others: false, rows: rows.filter((r) => !yours(r) && !r.d.owner) },
-    { label: "Assigned to others", others: true, rows: rows.filter((r) => !yours(r) && r.d.owner) },
+    { label: qa ? "For QA review" : "Assigned to you", first: true, others: qa, rows: rows.filter(yours) },
+    { label: "Unassigned", first: false, others: false, rows: rows.filter((r) => !yours(r) && !r.d.owner) },
+    { label: "Assigned to others", first: false, others: true, rows: rows.filter((r) => !yours(r) && r.d.owner) },
   ].filter((g) => g.rows.length > 0);
 
   return (
@@ -34,11 +35,8 @@ export default async function DeviationsLayout({ children }: { children: React.R
             Open deviations <span className="font-normal text-muted">{rows.length}</span>
           </h1>
         </div>
-        {groups.map((g) => (
-          <section key={g.label} aria-label={g.label}>
-            <h2 className="flex items-baseline justify-between border-b border-line bg-paper px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
-              {g.label} <span className="font-normal tabular-nums">{g.rows.length}</span>
-            </h2>
+        {groups.map((g, i) => (
+          <QueueGroup key={g.label} label={g.label} count={g.rows.length} ids={g.rows.map((r) => r.d.id)} collapsible={i > 0 || !g.first}>
             <ul className="divide-y divide-line border-b border-line">
               {g.rows.map(({ d, priority }) => {
                 const status = statusOf(d);
@@ -70,7 +68,7 @@ export default async function DeviationsLayout({ children }: { children: React.R
                 );
               })}
             </ul>
-          </section>
+          </QueueGroup>
         ))}
       </aside>
       <div className="min-w-0">{children}</div>
