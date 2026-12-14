@@ -14,6 +14,7 @@ import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { canTrace, ensureTrace, traceEarlier, traceRecords } from "@/lib/trace";
+import { resetDemo } from "@/lib/reset";
 import { getSite, mergeStages, openCapa, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site } from "@/lib/site/types";
 
@@ -232,4 +233,13 @@ async function returnInvestigation(formData: FormData) {
     detail: { challenges: sent.join(", "), ...(note ? { reason: note } : {}) },
   });
   refresh(deviationId);
+}
+
+// The "Reset demo" button in the header: every open deviation back to its
+// starting point (lib/reset.ts). Anyone signed in can press it; it is a demo.
+export async function resetDemoAction() {
+  await requireSession();
+  await resetDemo();
+  revalidatePath("/", "layout");
+  redirect("/deviations");
 }
