@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
+import { approveInvestigation, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, saveCause, saveDraft } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
@@ -56,6 +56,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const related = relatedFor(site, deviation);
 
   const mayWork = canWork(deviation, session.person);
+  const draft = deviation.steps?.draft ?? null; // the operator's unsubmitted text; never shown to QA
   const mayReview = !approvalBlock(deviation, session.person);
   const qa = mayReview ? await reviewData(site, deviation, affected) : null;
   const lastReturn = stages.returns.at(-1) ?? null;
@@ -181,7 +182,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {mayWork ? (
             <>
               <section className={CARD}>
-                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} cause={stages.investigated?.cause ?? stages.investigated?.text ?? ""} correction={stages.investigated?.correction ?? ""} causeType={stages.investigated?.causeType ?? null} />
+                <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} saveDraft={saveDraft} deviationId={id} cause={draft?.cause ?? stages.investigated?.cause ?? stages.investigated?.text ?? ""} correction={draft?.correction ?? stages.investigated?.correction ?? ""} causeType={draft ? draft.causeType : (stages.investigated?.causeType ?? null)} />
               </section>
             </>
           ) : stages.investigated ? (
@@ -372,20 +373,29 @@ function ReviewChecks({ id, review, pattern }: { id: string; review: Review; pat
 // button; a finding can be ticked to go back with a return.
 async function FdaCase({ id }: { id: string }) {
   if (!(await hasEvaluation(id))) return <FdaCheck action={checkFdaFindings} deviationId={id} />;
-  const challenges = (await challengesFor(id)).filter((c) => c.status === "open");
+  const challenges = await challengesFor(id);
   if (challenges.length === 0) return <p className="mt-1 text-sm text-muted">No related FDA findings</p>;
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
+  const card = (c: (typeof challenges)[number]) => (
+    <ChallengeCard
+      key={c.id}
+      challenge={c}
+      precedent={precedents.get(c.finding_id)}
+      control={<input form="return" type="checkbox" name="challenge" value={c.id} aria-label="Attach to the return" className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]" />}
+    />
+  );
+  // One case shows; any others wait behind "Show N more".
+  const [first, ...more] = challenges;
   return (
-    <ul className="mt-2 space-y-3 text-sm">
-      {challenges.map((c) => (
-        <ChallengeCard
-          key={c.id}
-          challenge={c}
-          precedent={precedents.get(c.finding_id)}
-          control={<input form="return" type="checkbox" name="challenge" value={c.id} aria-label="Attach to the return" className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]" />}
-        />
-      ))}
-    </ul>
+    <>
+      <ul className="mt-2">{card(first)}</ul>
+      {more.length > 0 && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-xs font-medium text-accent">Show {more.length} more</summary>
+          <ul className="mt-2 space-y-3">{more.map(card)}</ul>
+        </details>
+      )}
+    </>
   );
 }
 
@@ -394,7 +404,7 @@ async function FdaCase({ id }: { id: string }) {
 // complete (Decision). The decision is first: every deviation needs one.
 async function QaDecision({ deviation }: { deviation: Deviation }) {
   const id = deviation.id;
-  const findings = (await hasEvaluation(id)) ? (await challengesFor(id)).filter((c) => c.status === "open").length : 0;
+  const findings = (await hasEvaluation(id)) ? (await challengesFor(id)).length : 0;
   const FIELD = "mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink";
   return (
     <>

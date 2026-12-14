@@ -126,6 +126,8 @@ export type Stages = {
   // The operator's cause and correction, written separately. text holds the
   // two together, as records written before the split have it.
   investigated?: { by: string; at: string; text: string; cause?: string; correction?: string; causeType?: CauseType };
+  // What the operator has typed and not yet submitted, saved as they go. QA never sees it.
+  draft?: { cause: string; correction: string; causeType: CauseType | null; at: string };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).

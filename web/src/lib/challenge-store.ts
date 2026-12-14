@@ -3,7 +3,7 @@ import { db } from "./db";
 
 // Challenges are raised by the evaluator for the QA reviewer. 'open': one of
 // the reviewer's checks. 'sent': the reviewer returned the investigation with
-// it attached, so the operator sees it. Other statuses are from earlier
+// it attached, so the operator sees it; the reviewer still sees both. Other statuses are from earlier
 // designs and are not shown.
 export type Challenge = {
   id: number;
@@ -33,13 +33,12 @@ export async function replaceOpen(deviationId: string, fresh: { finding_id: stri
   });
 }
 
-// On a return: the challenges the reviewer ticked go to the operator, the rest are dropped.
+// On a return: the findings the reviewer ticked go to the operator. The
+// others stay with the deviation: the FDA check's result is kept until the
+// demo is reset.
 export async function sendChallenges(deviationId: string, ids: number[]): Promise<number[]> {
-  return db().begin(async (tx) => {
-    const sent = await tx<{ id: number }[]>`
-      update challenges set status = 'sent'
-      where deviation_id = ${deviationId} and status = 'open' and id = any(${ids}::bigint[]) returning id::int`;
-    await tx`delete from challenges where deviation_id = ${deviationId} and status = 'open'`;
-    return sent.map((r) => r.id);
-  });
+  const sent = await db()<{ id: number }[]>`
+    update challenges set status = 'sent'
+    where deviation_id = ${deviationId} and status in ('open', 'sent') and id = any(${ids}::bigint[]) returning id::int`;
+  return sent.map((r) => r.id);
 }

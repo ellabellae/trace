@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { logAction } from "@/lib/action-log";
-import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
+import { sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { isCauseType } from "@/lib/cause";
 import { assess } from "@/lib/queue";
@@ -62,6 +62,22 @@ export async function assignToMe(formData: FormData) {
   refresh(deviationId);
 }
 
+// The operator's draft, saved as they type. It is not a submission: the state
+// does not change and nothing is logged. Returns true once stored.
+export async function saveDraft(formData: FormData): Promise<boolean> {
+  const deviationId = String(formData.get("deviation_id"));
+  const causeType = String(formData.get("cause_type") ?? "");
+  const { deviation } = await worker(deviationId);
+  const draft = {
+    cause: String(formData.get("cause") ?? ""),
+    correction: String(formData.get("correction") ?? ""),
+    causeType: isCauseType(causeType) ? causeType : null,
+    at: new Date().toISOString(),
+  };
+  await saveStages(deviationId, { ...deviation.steps, draft });
+  return true;
+}
+
 // Investigated: the operator's cause and correction, with the type of cause.
 // Saving it sends the investigation to QA.
 export async function saveCause(formData: FormData) {
@@ -75,8 +91,8 @@ export async function saveCause(formData: FormData) {
   const at = new Date().toISOString();
   const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, cause, correction, causeType } };
   delete steps.assessed; // the operator no longer lists other batches; QA sees them in the review
+  delete steps.draft; // submitted
   await saveStages(deviationId, steps);
-  await replaceOpen(deviationId, []); // the FDA check's result belonged to the earlier submission
   await updateDeviation(deviationId, { state: "Awaiting QA approval" });
   await logAction({
     seat: session.role,
@@ -144,7 +160,8 @@ export async function openCapaForDeviation(formData: FormData) {
   refresh(deviationId);
 }
 
-// Return: the challenges the reviewer ticked go back to the operator, with a note if any.
+// Return: the findings the reviewer ticked go back to the operator, with a note if any.
+// The FDA check's result stays on the deviation either way.
 export async function returnInvestigation(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
   const note = String(formData.get("note") ?? "").trim() || null;

@@ -161,11 +161,10 @@ export async function evaluate(site: Site, deviation: Deviation, review: Review)
 // presses at once share one run.
 const running = globalThis as unknown as { traceEvaluations?: Map<string, Promise<string | null>> };
 
+// True once the FDA check has run for the deviation. The result is kept for
+// every later visit and every reviewer; only the demo reset clears it.
 export async function hasEvaluation(deviationId: string): Promise<boolean> {
-  const history = await historyFor(deviationId);
-  const submitted = history.findLast((h) => h.action === "investigated" || h.action === "sent_for_qa_approval");
-  const run = history.findLast((h) => h.action === "evaluator_run");
-  return Boolean(run && (!submitted || run.id > submitted.id));
+  return (await historyFor(deviationId)).some((h) => h.action === "evaluator_run");
 }
 
 // Resolves to an error message, or null when the challenges are stored.
