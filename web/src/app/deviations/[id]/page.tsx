@@ -203,16 +203,17 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {map}
         </div>
 
-        <aside className="space-y-5">
-          {sop}
-          {(
+        <aside aria-label="Context" className="rounded-md bg-paper px-4 pb-4 pt-3">
+          <h2 className="text-base font-semibold">Context</h2>
+          <div className="mt-3 space-y-4">
+            {sop}
             <section className={CARD}>
-              <h2 className={LABEL}>Prior related deviations</h2>
+              <h3 className={LABEL}>Prior related deviations</h3>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
                 <OtherDeviations related={related} />
               </Suspense>
             </section>
-          )}
+          </div>
         </aside>
       </div>
       )}
