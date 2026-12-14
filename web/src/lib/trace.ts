@@ -35,6 +35,26 @@ export async function traceSeries(deviationId: string, column: string): Promise<
     select batch_id, started_at::text, value, out_of_limit, low, high, affected from trace_series(${deviationId}, ${column})`;
 }
 
+// What a Trace run reads, counted from the same records the model is given:
+// the earlier deviations of the group, every batch made up to the day the
+// deviation was raised (and how many of them had this problem), and the
+// calibration and corrective work orders up to that day.
+export type TraceCounts = { earlier: number; batches: number; work_orders: number; affected: number };
+export async function traceEarlier(deviationId: string): Promise<number> {
+  const [row] = await db()<{ n: number }[]>`select coalesce(cardinality(earlier_ids), 0)::int as n from cause_pattern(${deviationId})`;
+  return row?.n ?? 0;
+}
+export async function traceRecords(deviationId: string): Promise<{ batches: number; work_orders: number; affected: number }> {
+  const sql = db();
+  const [[batches], [orders]] = await Promise.all([
+    sql<{ n: number; affected: number }[]>`select count(*)::int as n, (count(*) filter (where affected))::int as affected from trace_series(${deviationId}, 'product')`,
+    sql<{ n: number }[]>`
+      select count(*)::int as n from work_orders w, deviations d
+      where d.id = ${deviationId} and w.date <= d.raised_at::date and w.type <> 'Preventive'`,
+  ]);
+  return { batches: batches.n, work_orders: orders.n, affected: batches.affected };
+}
+
 // True when there is something to trace: the deviation has at least two
 // earlier deviations of the same kind.
 export async function canTrace(deviationId: string): Promise<boolean> {
@@ -92,7 +112,8 @@ export function ensureTrace(deviationId: string, by: { id: string; role: Role })
     if (!answer.ok) return answer.error;
     // Merged into the stages, not written whole: the operator's draft may
     // have been saved while Claude was reading.
-    const trace = { ...answer.result, by: by.id, at: new Date().toISOString() };
+    const [earlier, records] = await Promise.all([traceEarlier(deviationId), traceRecords(deviationId)]);
+    const trace = { ...answer.result, counts: { earlier, ...records }, by: by.id, at: new Date().toISOString() };
     await sql`update deviations set steps = coalesce(steps, '{}'::jsonb) || ${sql.json({ trace })} where id = ${deviationId}`;
     await logAction({ seat: by.role, personId: by.id, action: "trace_run", deviationId, target: deviationId, detail: { found: String(answer.result.found) } });
     return null;

@@ -130,7 +130,8 @@ export type Stages = {
   draft?: { cause: string; correction: string; causeType: CauseType | null; at: string };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   // What the Trace call found across the earlier occurrences, with who ran it. Kept until the demo reset.
-  trace?: TraceResult & { by: string; at: string };
+  // counts are what the run read, saved with the result so they do not change later.
+  trace?: TraceResult & { by: string; at: string; counts?: { earlier: number; batches: number; work_orders: number; affected: number } };
   // Deviations the operator added to this one's problem group from Trace, with the group each had before, so the demo reset can put them back.
   grouped?: { id: string; from: string | null }[];
   approved?: { by: string; at: string };

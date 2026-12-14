@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SubmitButton } from "./submit-button";
+import { TraceSteps } from "./trace-steps";
 import { UseAsCause } from "./use-as-cause";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
 
@@ -23,34 +25,79 @@ function withLinks(text: string, id: string, site: Site) {
   });
 }
 
-// What the Trace call found, in the side panel: the "In common" sentence,
-// the operator's "Use as cause", and behind "Show details" what to check
-// next and the evidence. The diagram of it sits above the record map
-// (trace-diagram.tsx). useAsCause is the operator's alone.
-export function TraceResult({ site, deviation, trace, useAsCause }: { site: Site; deviation: Deviation; trace: NonNullable<Stages["trace"]>; useAsCause: boolean }) {
-  if (!trace.found) return <p className="mt-1 text-sm text-muted">Nothing in the records sets these batches apart.</p>;
+// A saved Trace result: the three steps, ticked, with what the run read, then
+// what it found. Found: the "In common" sentence, and behind "Show details"
+// what to check next, the evidence, and deviations of the same kind filed on
+// their own. The two actions are the operator's: copying the sentence into
+// the Cause field, and adding a deviation filed separately to this group.
+export function TraceResult({
+  site,
+  deviation,
+  trace,
+  grouped,
+  addToGroup,
+}: {
+  site: Site;
+  deviation: Deviation;
+  trace: NonNullable<Stages["trace"]>;
+  grouped: string[]; // the earlier deviations already in this one's group
+  addToGroup?: (formData: FormData) => Promise<void>; // given only to the operator working the investigation
+}) {
   const id = deviation.id;
+  const counts = trace.counts;
+  const steps = <TraceSteps states={["done", "done", "done"]} earlier={counts?.earlier} records={counts} />;
+  if (!trace.found)
+    return (
+      <>
+        {steps}
+        <p className="mt-2 text-sm">{counts ? `No common factor found in the ${counts.affected} batches with this problem.` : "No common factor found in the batches with this problem."}</p>
+      </>
+    );
   const evidence = trace.evidence.slice(0, 3);
+  // Filed separately: only deviations that exist and are not already in the group.
+  const separate = (trace.filed_separately ?? []).flatMap((other) => site.deviations.find((d) => d.id === other && d.id !== id && !grouped.includes(d.id)) ?? []);
   return (
-    <div className="space-y-2.5 text-sm">
-      <p className="mt-1 text-[15px] font-semibold leading-snug">{withLinks(trace.common_factor, id, site)}</p>
-      {useAsCause && <UseAsCause text={trace.common_factor} />}
-      <details>
-        <summary className="cursor-pointer text-xs font-medium text-accent">Show details</summary>
-        <div className="mt-2 space-y-2.5">
-          <div>
-            <p className={LABEL}>Check next</p>
-            <p className="mt-0.5">{withLinks(trace.check_next, id, site)}</p>
+    <>
+      {steps}
+      <div className="mt-2 space-y-2.5 text-sm">
+        <p className="text-[15px] font-semibold leading-snug">{withLinks(trace.common_factor, id, site)}</p>
+        {addToGroup && <UseAsCause text={trace.common_factor} />}
+        <details>
+          <summary className="cursor-pointer text-xs font-medium text-accent">Show details</summary>
+          <div className="mt-2 space-y-2.5">
+            <div>
+              <p className={LABEL}>Check next</p>
+              <p className="mt-0.5">{withLinks(trace.check_next, id, site)}</p>
+            </div>
+            {evidence.length > 0 && (
+              <ul className="space-y-1 text-muted">
+                {evidence.map((line) => (
+                  <li key={line}>{withLinks(line, id, site)}</li>
+                ))}
+              </ul>
+            )}
+            {separate.length > 0 && (
+              <ul className="divide-y divide-line">
+                {separate.map((d) => (
+                  <li key={d.id} className="flex items-baseline gap-x-3 py-1">
+                    <Link href={deviationHref(d)} className={ID}>
+                      {d.id}
+                    </Link>
+                    <span className="min-w-0 flex-1">{d.title}</span>
+                    {addToGroup && (
+                      <form action={addToGroup}>
+                        <input type="hidden" name="deviation_id" value={id} />
+                        <input type="hidden" name="other_id" value={d.id} />
+                        <SubmitButton kind="plain">Add to this group</SubmitButton>
+                      </form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          {evidence.length > 0 && (
-            <ul className="space-y-1 text-muted">
-              {evidence.map((line) => (
-                <li key={line}>{withLinks(line, id, site)}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </details>
-    </div>
+        </details>
+      </div>
+    </>
   );
 }

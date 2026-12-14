@@ -13,7 +13,7 @@ import { earlierForOpen } from "@/lib/pattern-store";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
-import { ensureTrace } from "@/lib/trace";
+import { canTrace, ensureTrace, traceEarlier, traceRecords } from "@/lib/trace";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
 
@@ -183,12 +183,31 @@ export async function checkFdaFindings(_previous: string | null, formData: FormD
 
 // Trace: reads the site's records for what the earlier occurrences share. It
 // changes nothing in the investigation, so anyone signed in can run it on an
-// open deviation; it runs once and the result is kept. Returns an error
-// message, or null.
-export async function runTrace(_previous: string | null, formData: FormData): Promise<string | null> {
-  const deviationId = String(formData.get("deviation_id"));
-  const { session, deviation } = await load(deviationId);
-  if (deviation.state === "Closed") throw new Error("This deviation is closed");
+// open deviation; it runs once and the result is kept. The run is three
+// calls, so the screen can tick each step when its own work has returned.
+async function traceable(deviationId: string) {
+  const loaded = await load(deviationId);
+  if (loaded.deviation.state === "Closed") throw new Error("This deviation is closed");
+  return loaded;
+}
+
+// Step 1: the earlier related deviations. Returns how many.
+export async function traceStepEarlier(deviationId: string): Promise<number> {
+  await traceable(deviationId);
+  return traceEarlier(deviationId);
+}
+
+// Step 2: the records the model will be given (trace_context). Returns what was read.
+export async function traceStepRecords(deviationId: string): Promise<{ batches: number; work_orders: number }> {
+  await traceable(deviationId);
+  if (!(await canTrace(deviationId))) throw new Error("This deviation has not occurred often enough to trace");
+  const { batches, work_orders } = await traceRecords(deviationId);
+  return { batches, work_orders };
+}
+
+// Step 3: Claude reads them; the result is saved. Returns an error message, or null.
+export async function traceStepAsk(deviationId: string): Promise<string | null> {
+  const { session } = await traceable(deviationId);
   const error = await ensureTrace(deviationId, { id: session.person.id, role: session.role });
   if (!error) refresh(deviationId);
   return error;
