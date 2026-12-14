@@ -8,7 +8,7 @@ import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
 import { isCauseType } from "@/lib/cause";
 import { assess } from "@/lib/queue";
-import { allLinks } from "@/lib/related";
+import { earlierForOpen } from "@/lib/pattern-store";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
@@ -123,8 +123,7 @@ export async function approveInvestigation(formData: FormData) {
 export async function checkFdaFindings(_previous: string | null, formData: FormData): Promise<string | null> {
   const deviationId = String(formData.get("deviation_id"));
   const { site, deviation } = await reviewer(deviationId);
-  const links = await allLinks();
-  const { review } = await reviewData(site, deviation, assess(site, deviation, links).affected);
+  const { review } = await reviewData(site, deviation, assess(site, deviation, await earlierForOpen()).affected);
   const error = await ensureEvaluation(site, deviation, review);
   if (!error) refresh(deviationId);
   return error;

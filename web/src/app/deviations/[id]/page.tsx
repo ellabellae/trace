@@ -14,11 +14,12 @@ import { challengesFor } from "@/lib/challenge-store";
 import { hasEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural, siteTime } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
-import { patternLine, type CausePattern } from "@/lib/pattern";
+import { patternLine, timesBeforeLine, type CausePattern } from "@/lib/pattern";
+import { causePattern, earlierForOpen } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
-import { allLinks, relatedFor, type Related } from "@/lib/related";
+import { relatedFor, type Related } from "@/lib/related";
 import type { Review } from "@/lib/review";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork, CLOCK_DAYS } from "@/lib/rules";
@@ -43,8 +44,10 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   if (deviation.state === "Closed") redirect(`/library/${id}`); // a closed deviation lives in the Library
 
   const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
-  const [links, section] = await Promise.all([allLinks(), governingSection(id, productSop)]);
-  const { clock, affected, priority } = assess(site, deviation, links);
+  // A deviation with no process step (storage, utilities, the lab) has no SOP
+  // at this site, so none is looked up and no SOP block is shown.
+  const [earlier, section, pattern] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id)]);
+  const { clock, affected, priority } = assess(site, deviation, earlier);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
   const status = statusOf(deviation);
@@ -68,7 +71,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   ];
   const mayEdit = submitted && session.person.id === deviation.owner;
 
-  const sop = (
+  const sop = !deviation.step ? null : (
     <section className={CARD}>
             <h2 className={LABEL}>SOP</h2>
             {section ? (
@@ -210,7 +213,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               <h3 className={LABEL}>Prior related deviations</h3>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
-                <OtherDeviations related={related} />
+                <OtherDeviations related={related} pattern={pattern} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
               </Suspense>
             </section>
           </div>
@@ -435,28 +438,16 @@ async function QaDecision({ deviation }: { deviation: Deviation }) {
 
 // --- Prior related deviations: the cause recorded and what was done ---
 
-async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
-  const found = await related;
-  if (found.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
-  // The same problem before (a shared record and a similar description), then
-  // the weaker matches, folded.
-  const same = found.filter((f) => f.strong);
-  const similar = found.filter((f) => !f.strong);
-  const causes = [...new Set(same.map((f) => f.deviation.stated_root_cause_category ?? "No cause recorded"))];
-  const capas = same.filter((f) => f.deviation.capa).length;
+// The headline and the list under it come from cause_pattern, the same source
+// as the QA review's "Occurred before", so the count equals the rows listed.
+// Whatever else the search found sits under "N less similar".
+async function OtherDeviations({ related, pattern, past }: { related: Promise<Related[]>; pattern: CausePattern | null; past: Deviation[] }) {
+  const same = [...past].sort((a, b) => b.raised_at.localeCompare(a.raised_at)).map((deviation) => ({ deviation, reasons: [] as string[] }));
+  const similar = (await related).filter((f) => !same.some((x) => x.deviation.id === f.deviation.id));
+  if (same.length === 0 && similar.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
   return (
     <>
-      {same.length > 0 && (
-        <p className="mt-1 text-sm font-medium">
-          {[
-            same.length === 1 ? "Once before" : `${same.length} times before`,
-            same.length > 1 && (causes.length === 1 ? `${causes[0]} each time` : `${causes.length} different causes`),
-            capas === 0 ? "no escalation" : `${capas} escalated`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
+      {same.length > 0 && <p className="mt-1 text-sm font-medium">{timesBeforeLine(pattern)}</p>}
       <PastList items={same} />
       {similar.length > 0 &&
         (same.length === 0 ? (
@@ -472,7 +463,7 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
 }
 
 // One earlier deviation per entry: what it was, the cause recorded, what was done.
-function PastList({ items }: { items: Related[] }) {
+function PastList({ items }: { items: Pick<Related, "deviation" | "reasons">[] }) {
   return (
     <ul className="mt-2 divide-y divide-line">
       {items.map(({ deviation: d, reasons }) => {

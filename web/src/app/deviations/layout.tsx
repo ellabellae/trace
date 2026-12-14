@@ -3,7 +3,7 @@ import { PriorityPill, StatusPill } from "@/components/badges";
 import { QueueLink } from "@/components/nav-tabs";
 import { QueueGroup } from "@/components/queue-group";
 import { queueFor } from "@/lib/queue";
-import { allLinks } from "@/lib/related";
+import { earlierForOpen } from "@/lib/pattern-store";
 import { canAssign, roleOf } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
 // The queue on the left of the Deviations tab: every open deviation, the
 // grouped as assigned to you, unassigned and assigned to others, then by priority and time left on the 30-day clock.
 export default async function DeviationsLayout({ children }: { children: React.ReactNode }) {
-  const [{ person }, site, links] = await Promise.all([requireSession(), getSite(), allLinks()]);
+  const [{ person }, site, earlier] = await Promise.all([requireSession(), getSite(), earlierForOpen()]);
   const name = (id: string | null) => site.people.find((p) => p.id === id)?.name ?? null;
-  const rows = queueFor(site, links, person.id);
+  const rows = queueFor(site, earlier, person.id);
   // Three groups, so whose turn it is reads from the heading, not from each row.
   // A QA reviewer's own work is every deviation awaiting QA approval: any reviewer may take one.
   const qa = roleOf(person) === "qa";
