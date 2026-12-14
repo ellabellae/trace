@@ -15,7 +15,7 @@ import { hasEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural, siteTime } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
 import { patternLine, timesBeforeLine, type CausePattern } from "@/lib/pattern";
-import { causePattern, earlierForOpen } from "@/lib/pattern-store";
+import { causePattern, commonFactors, earlierForOpen, type CommonFactor } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
@@ -46,7 +46,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
   // A deviation with no process step (storage, utilities, the lab) has no SOP
   // at this site, so none is looked up and no SOP block is shown.
-  const [earlier, section, pattern] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id)]);
+  const [earlier, section, pattern, factors] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), commonFactors(id)]);
   const { clock, affected, priority } = assess(site, deviation, earlier);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
@@ -159,7 +159,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </div>
             <section aria-label="Investigation" className="min-w-0 rounded-md bg-paper px-4 pb-2 pt-3">
               <h2 className="text-base font-semibold">Investigation</h2>
-              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} />
+              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} factors={factors} />
               <div className="border-t border-line py-2.5 pl-6">
                 <h3 className={LABEL}>Linked FDA case</h3>
                 <Suspense fallback={null}>
@@ -214,7 +214,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               <h3 className={LABEL}>Prior related deviations</h3>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
-                <OtherDeviations related={related} pattern={pattern} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
+                <OtherDeviations related={related} pattern={pattern} factors={factors} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
               </Suspense>
             </section>
           </div>
@@ -305,35 +305,73 @@ function BatchTable({ id, batches }: { id: string; batches: Review["batches"] })
   );
 }
 
+// What the deviation shares with every earlier occurrence: the rarest factor,
+// how common it is at the site, and any others behind "Show N more".
+function CommonFactors({ factors }: { factors: CommonFactor[] }) {
+  if (factors.length === 0) return null;
+  const line = (f: CommonFactor) => (
+    <p key={f.kind + f.label} className="mt-1 text-sm">
+      Common to all {f.group_size}: <span className="font-medium">{f.label}</span>{" "}
+      <span className="text-xs text-muted">
+        {f.deviations_with} of {f.total_deviations} deviations at the site
+      </span>
+    </p>
+  );
+  const [first, ...more] = factors;
+  return (
+    <>
+      {line(first)}
+      {more.length > 0 && (
+        <details className="mt-1">
+          <summary className="cursor-pointer text-xs font-medium text-accent">Show {more.length} more</summary>
+          {more.map(line)}
+        </details>
+      )}
+    </>
+  );
+}
+
 // One signal of the QA review: a label and one line of counts from the
-// records. The whole row opens the list behind it, closed until then.
-function Signal({ label, line, children }: { label: string; line: string; children?: React.ReactNode }) {
+// records. The whole row opens the list behind it, closed until then. under
+// sits directly beneath the line, always visible.
+function Signal({ label, line, under, children }: { label: string; line: string; under?: React.ReactNode; children?: React.ReactNode }) {
   const words = (
     <>
       <span className="block text-xs font-medium text-muted">{label}</span>
       <span className="mt-0.5 block text-sm font-medium">{line}</span>
     </>
   );
-  if (!children) return <div className="border-t border-line py-2.5 pl-6">{words}</div>;
+  const below = under ? <div className="-mt-2.5 pb-2.5 pl-6">{under}</div> : null;
+  if (!children)
+    return (
+      <div className="border-t border-line">
+        <div className="py-2.5 pl-6">{words}</div>
+        {below}
+      </div>
+    );
   return (
-    <details className="group border-t border-line">
-      <summary className="flex cursor-pointer list-none items-center gap-2 rounded py-2.5 hover:bg-paper [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className="w-4 shrink-0 text-center text-[10px] text-muted group-open:rotate-90">▶</span>
-        <span className="min-w-0 flex-1">{words}</span>
-        <span className="pr-2 text-xs font-medium text-accent group-open:hidden">Show</span>
-        <span className="hidden pr-2 text-xs font-medium text-accent group-open:inline">Hide</span>
-      </summary>
-      <div className="pb-3 pl-6">{children}</div>
-    </details>
+    <div className="border-t border-line">
+      <details className="group peer">
+        <summary className="flex cursor-pointer list-none items-center gap-2 rounded py-2.5 hover:bg-paper [&::-webkit-details-marker]:hidden">
+          <span aria-hidden className="w-4 shrink-0 text-center text-[10px] text-muted group-open:rotate-90">▶</span>
+          <span className="min-w-0 flex-1">{words}</span>
+          <span className="pr-2 text-xs font-medium text-accent group-open:hidden">Show</span>
+          <span className="hidden pr-2 text-xs font-medium text-accent group-open:inline">Hide</span>
+        </summary>
+        {below}
+        <div className="pb-3 pl-6">{children}</div>
+      </details>
+      {below && <div className="peer-open:hidden">{below}</div>}
+    </div>
   );
 }
 
-function ReviewChecks({ id, review, pattern }: { id: string; review: Review; pattern?: CausePattern | null }) {
+function ReviewChecks({ id, review, pattern, factors }: { id: string; review: Review; pattern?: CausePattern | null; factors: CommonFactor[] }) {
   const notAssessed = review.batches.filter((b) => !b.assessed).length;
   const released = review.batches.filter((b) => b.released).length;
   return (
     <div className="mt-2">
-      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"}>
+      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"} under={review.before.length > 0 && factors.length > 0 ? <CommonFactors factors={factors} /> : undefined}>
         {review.before.length > 0 && (
           <ul className="divide-y divide-line text-sm">
             {review.before.map((b) => (
@@ -348,7 +386,7 @@ function ReviewChecks({ id, review, pattern }: { id: string; review: Review; pat
                 {b.cause && <p className="mt-0.5">{b.cause}</p>}
                 <p className="mt-0.5 text-xs text-muted">
                   {b.capa ? `Escalation ${b.capa.split(":")[0]}` : "No escalation"}
-                  {b.cameBack ? ` · came back after ${b.cameBack.days} days` : ""} · {b.linkedBy.join(" · ")}
+                  {b.cameBack ? ` · came back after ${b.cameBack.days} days` : ""} · {(factors[0] ? [factors[0].label] : b.linkedBy).join(" · ")}
                 </p>
               </li>
             ))}
@@ -451,13 +489,14 @@ async function QaDecision({ deviation }: { deviation: Deviation }) {
 // The headline and the list under it come from cause_pattern, the same source
 // as the QA review's "Occurred before", so the count equals the rows listed.
 // Whatever else the search found sits under "N less similar".
-async function OtherDeviations({ related, pattern, past }: { related: Promise<Related[]>; pattern: CausePattern | null; past: Deviation[] }) {
+async function OtherDeviations({ related, pattern, factors, past }: { related: Promise<Related[]>; pattern: CausePattern | null; factors: CommonFactor[]; past: Deviation[] }) {
   const same = [...past].sort((a, b) => b.raised_at.localeCompare(a.raised_at)).map((deviation) => ({ deviation, reasons: [] as string[] }));
   const similar = (await related).filter((f) => !same.some((x) => x.deviation.id === f.deviation.id));
   if (same.length === 0 && similar.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
   return (
     <>
       {same.length > 0 && <p className="mt-1 text-sm font-medium">{timesBeforeLine(pattern)}</p>}
+      {same.length > 0 && <CommonFactors factors={factors} />}
       <PastList items={same} />
       {similar.length > 0 &&
         (same.length === 0 ? (

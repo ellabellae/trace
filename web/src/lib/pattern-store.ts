@@ -29,3 +29,11 @@ export async function earlierForOpen(): Promise<Map<string, Earlier>> {
     where d.state <> 'Closed'`;
   return new Map(rows.map((r) => [r.id, { earlier: r.earlier, cameBackAfterCapa: r.came_back_after_capa }]));
 }
+
+// What a recurring deviation shares with every earlier occurrence, rarest
+// first (common_factors in db/retrieval.sql). No rows for most deviations.
+export type CommonFactor = { kind: string; label: string; deviations_with: number; total_deviations: number; group_size: number };
+export async function commonFactors(deviationId: string): Promise<CommonFactor[]> {
+  return db()<CommonFactor[]>`
+    select kind, label, deviations_with::int, total_deviations::int, group_size::int from common_factors(${deviationId})`;
+}
