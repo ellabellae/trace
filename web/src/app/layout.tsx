@@ -28,7 +28,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Logo />
                 Trace
               </Link>
-              <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">Simulated site</span>
               <NavTabs />
               <form action={signOut} className="ml-auto flex items-center gap-3 text-sm print:hidden">
                 <span>
