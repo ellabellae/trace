@@ -148,9 +148,9 @@ export async function openCapaForDeviation(formData: FormData) {
   const action = String(formData.get("action") ?? "").trim();
   if (!action) return; // the form requires it
   const { session, deviation } = await reviewer(deviationId);
-  if (deviation.capa) throw new Error("This deviation already has a CAPA");
+  if (deviation.capa) throw new Error("This deviation is already escalated");
   const capaId = await openCapa(deviationId, { action, opened_on: siteTodayDate(), effectiveness_check: null, opened_by: session.person.id });
-  if (!capaId) throw new Error("This deviation already has a CAPA");
+  if (!capaId) throw new Error("This deviation is already escalated");
   await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
   refresh(deviationId);
 }

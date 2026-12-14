@@ -30,6 +30,6 @@ export function patternLine(p: CausePattern | null): string | null {
               .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
               .map(([cause, n]) => `${cause.toLowerCase()} (${n})`)
               .join(", ")}`;
-  const capa = p.with_capa === 0 ? "no CAPA" : p.came_back_after_capa ? "came back after a CAPA" : count(p.with_capa, "CAPA", "CAPAs");
+  const capa = p.with_capa === 0 ? "no escalation" : p.came_back_after_capa ? "came back after an escalation" : count(p.with_capa, "escalation", "escalations");
   return `${count(p.earlier, "similar deviation", "similar deviations")} in ${count(p.months, "month", "months")}, ${causes}, ${capa}`;
 }

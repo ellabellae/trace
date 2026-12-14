@@ -121,7 +121,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
                 ] as [string, string | null][])
               : ([["Cause and correction", stages.investigated?.text ?? null]] as [string, string | null][])),
             [
-              "CAPA",
+              "Escalation",
               deviation.capa
                 ? `${deviation.capa.id}, opened ${formatDate(deviation.capa.opened_on)}: ${deviation.capa.action}. Effectiveness check: ${
                     deviation.capa.effectiveness_check ? `${deviation.capa.effectiveness_check.plan} Result: ${deviation.capa.effectiveness_check.result ?? "not recorded"}.` : "none planned."

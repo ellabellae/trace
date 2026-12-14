@@ -57,7 +57,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
               <th className="px-3 py-1.5 font-medium">Status</th>
               <th className="px-3 py-1.5 font-medium">Cause</th>
               <th className="px-3 py-1.5 font-medium">Action taken</th>
-              <th className="px-3 py-1.5 font-medium">CAPA</th>
+              <th className="px-3 py-1.5 font-medium">Escalation</th>
               <th className="px-3 py-1.5 font-medium">Approved by</th>
             </tr>
           </thead>

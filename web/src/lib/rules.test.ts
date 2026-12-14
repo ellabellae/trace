@@ -123,7 +123,7 @@ test("a historical deviation's timeline shows only the dates its records hold", 
     capa: { id: "CAPA-1", action: "Replace seals yearly", opened_on: "2026-03-10", effectiveness_check: { plan: "Check rejects.", result: "Effective", performed_on: "2026-06-01" } },
   });
   const line = timelineFor(d, []);
-  assert.deepEqual(line.map((e) => e.label), ["Raised", "Investigated", "Other batches", "CAPA opened", "QA approved", "Effectiveness check"]);
+  assert.deepEqual(line.map((e) => e.label), ["Raised", "Investigated", "Other batches", "Escalated", "QA approved", "Effectiveness check"]);
   assert.deepEqual(line.map((e) => e.at), ["2026-03-02T08:00:00", null, null, "2026-03-10", "2026-03-20", "2026-06-01"]);
 });
 

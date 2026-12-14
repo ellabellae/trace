@@ -32,7 +32,7 @@ export function priorityFor(inputs: PriorityInputs): Priority {
       ? `${n(exposedBatches, "other batch", "other batches")} ${exposedBatches === 1 ? "shares" : "share"} a material lot${releasedExposed ? `, ${releasedExposed} already released` : ""}`
       : "No other batch shares a material lot",
     recurrence
-      ? `${n(relatedPast, "related past deviation")}${earlierFixFailed ? ", and an earlier CAPA did not stop it" : ""}`
+      ? `${n(relatedPast, "related past deviation")}${earlierFixFailed ? ", and an earlier escalation did not stop it" : ""}`
       : "No related past deviation",
     daysLeft < 0 ? `${n(-daysLeft, "day")} overdue` : `${n(daysLeft, "day")} left of 30`,
   ];

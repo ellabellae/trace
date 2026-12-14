@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
-import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
+import { ClockBar, PRIORITY_STYLE, PriorityPill, StatusPill } from "@/components/badges";
+import type { Priority } from "@/lib/priority";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
 import { FdaCheck } from "@/components/fda-check";
@@ -118,7 +119,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               {stages.investigated && <CauseAndCorrection investigated={stages.investigated} />}
               <h2 className="mt-5 border-t border-line pt-4 text-base font-semibold">QA review</h2>
-              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
+              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} priority={priority} />
             </section>
           ) : mayWork ? (
             <>
@@ -283,15 +284,15 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
 
 // --- QA review: three checks, then approve or return ---
 
-function BatchTable({ id, batches, operator }: { id: string; batches: Review["batches"]; operator?: boolean }) {
+function BatchTable({ id, batches }: { id: string; batches: Review["batches"] }) {
   return (
-    <table className="mt-1 w-full text-left text-sm">
+    <table className="w-full text-left text-sm">
       <thead className="border-b border-line text-xs text-muted">
         <tr>
           <th className="py-1 pr-4 font-medium">Batch</th>
           <th className="py-1 pr-4 font-medium">Status</th>
           <th className="py-1 pr-4 font-medium">Shares</th>
-          {operator && <th className="py-1 font-medium">Operator</th>}
+          <th className="py-1 font-medium">Operator</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
@@ -302,9 +303,9 @@ function BatchTable({ id, batches, operator }: { id: string; batches: Review["ba
                 {b.id}
               </Link>
             </td>
-            <td className={`whitespace-nowrap py-1 pr-4 ${b.released ? "font-medium" : "text-muted"}`}>{b.status}</td>
+            <td className="whitespace-nowrap py-1 pr-4">{b.status}</td>
             <td className="w-full max-w-0 truncate py-1 pr-4 text-muted" title={b.reasons.join(" · ")}>{b.reasons.join(" · ")}</td>
-            {operator && <td className={`whitespace-nowrap py-1 ${b.flagged ? "font-medium" : "text-muted"}`}>{b.flagged ? "Flagged" : "Not flagged"}</td>}
+            <td className={`whitespace-nowrap py-1 ${b.assessed && !b.flagged ? "text-muted" : "font-medium"}`}>{b.flagged ? "Flagged" : b.assessed ? "Not flagged" : "Not assessed"}</td>
           </tr>
         ))}
       </tbody>
@@ -312,60 +313,53 @@ function BatchTable({ id, batches, operator }: { id: string; batches: Review["ba
   );
 }
 
-function ReviewChecks({ id, review, third, pattern }: { id: string; review: Review; third: React.ReactNode; pattern?: CausePattern | null }) {
-  const line = patternLine(pattern ?? null);
-  // Released batches the operator was shown and did not flag. Ones the cause
-  // type left out are marked in the table, not counted as missed.
-  const missed = review.batches.filter((b) => b.released && b.sharesLot && b.listed && !b.flagged).length;
-  // What the operator was shown for their cause type; the rest stays one click
-  // away, so a wrong cause type cannot hide a batch from the reviewer. An
-  // investigation the site wrote up before Trace has no cause type: all shown.
-  const shown = review.causeType ? batchesForCause(review.batches.filter((b) => b.listed), review.causeType) : review.batches;
-  const rest = review.causeType ? review.batches.filter((b) => !b.listed) : [];
+// One signal of the QA review: a label, one line of counts from the records,
+// and the list behind it, closed until the reviewer opens it.
+function Signal({ label, line, children }: { label: string; line: string; children?: React.ReactNode }) {
   return (
-    <ol className="mt-3 space-y-5">
-      <li>
-        <h3 className="text-sm font-semibold">
-          1. Other batches
-          {review.causeType && <span className="ml-3 font-normal text-muted">Cause type: {causeLabel(review.causeType)}</span>}
-          {missed > 0 && <span className="ml-3 font-medium text-warn">{plural(missed, "released batch", "released batches")} not flagged</span>}
-        </h3>
-        {shown.length === 0 ? (
-          <p className="mt-1 text-sm text-muted">{review.causeType && !needsOtherBatches(review.causeType) ? "None shown to the operator" : "None share a lot or equipment"}</p>
-        ) : (
-          <BatchTable id={id} batches={shown} operator />
-        )}
-        {rest.length > 0 && (
-          <details className="mt-2">
-            <summary className="cursor-pointer text-sm text-muted">
-              {plural(rest.length, "other batch shares", "other batches share")} a lot or equipment, not shown to the operator
-            </summary>
-            <BatchTable id={id} batches={rest} />
-          </details>
-        )}
-      </li>
-      <li>
-        <h3 className="text-sm font-semibold">
-          2. Occurred before
-          {review.before.length > 0 && <span className="ml-3 font-medium">{plural(review.before.length, "time")}</span>}
-        </h3>
-        {line && (
-          <p className="mt-1 text-sm">
-            {line}
-            {pattern?.consider_capa && <span className="ml-3 font-medium text-warn">Consider a CAPA</span>}
-          </p>
-        )}
-        {review.before.length === 0 ? (
-          <p className="mt-1 text-sm text-muted">No earlier occurrence found</p>
-        ) : (
-          <table className="mt-1 w-full text-left text-sm">
+    <div className="border-t border-line pt-3">
+      <h3 className={LABEL}>{label}</h3>
+      {children ? (
+        <details className="group mt-0.5">
+          <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 text-sm [&::-webkit-details-marker]:hidden">
+            <span className="font-medium">{line}</span>
+            <span className="text-xs font-medium text-accent group-open:hidden">Show</span>
+            <span className="hidden text-xs font-medium text-accent group-open:inline">Hide</span>
+          </summary>
+          <div className="mt-2">{children}</div>
+        </details>
+      ) : (
+        <p className="mt-0.5 text-sm font-medium">{line}</p>
+      )}
+    </div>
+  );
+}
+
+function ReviewChecks({ id, review, priority, third, pattern }: { id: string; review: Review; priority: Priority; third: React.ReactNode; pattern?: CausePattern | null }) {
+  const notAssessed = review.batches.filter((b) => !b.assessed).length;
+  return (
+    <div className="mt-3 space-y-4">
+      <div>
+        <h3 className={LABEL}>Rating</h3>
+        <p className="mt-1">
+          <span className={`inline-block rounded px-1.5 text-xs font-medium ${PRIORITY_STYLE[priority.level]}`}>{priority.level}</span>
+        </p>
+        <ul className="mt-1.5 space-y-0.5 text-sm">
+          {priority.reasons.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </div>
+      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"}>
+        {review.before.length > 0 && (
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-xs text-muted">
               <tr>
                 <th className="py-1 pr-4 font-medium">Deviation</th>
                 <th className="py-1 pr-4 font-medium">Raised</th>
                 <th className="py-1 pr-4 font-medium">Linked by</th>
                 <th className="py-1 pr-4 font-medium">Cause recorded</th>
-                <th className="py-1 pr-4 font-medium">CAPA</th>
+                <th className="py-1 pr-4 font-medium">Escalation</th>
                 <th className="py-1 font-medium">Came back</th>
               </tr>
             </thead>
@@ -384,22 +378,32 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
                     {b.cause ?? <span className="text-muted">None</span>}
                   </td>
                   <td className="whitespace-nowrap py-1 pr-4">{b.capa ? b.capa.split(":")[0] : <span className="text-muted">None</span>}</td>
-                  <td className="whitespace-nowrap py-1 font-medium text-warn">{b.cameBack ? `After ${b.cameBack.days} days` : ""}</td>
+                  <td className="whitespace-nowrap py-1">{b.cameBack ? `After ${b.cameBack.days} days` : ""}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-      </li>
-      <li>
-        <h3 className="text-sm font-semibold">3. What FDA has said</h3>
+      </Signal>
+      <Signal
+        label="Other batches"
+        line={
+          review.batches.length === 0
+            ? "No other batches share the lot or equipment"
+            : `${plural(review.batches.length, "batch shares", "batches share")} the lot or equipment, ${notAssessed} not assessed`
+        }
+      >
+        {review.batches.length > 0 && <BatchTable id={id} batches={review.batches} />}
+      </Signal>
+      <div className="border-t border-line pt-3">
+        <h3 className={LABEL}>Linked FDA case</h3>
         {third}
-      </li>
-    </ol>
+      </div>
+    </div>
   );
 }
 
-async function QaReview({ deviation, review, pattern }: { deviation: Deviation; review: Review; pattern: CausePattern | null }) {
+async function QaReview({ deviation, review, pattern, priority }: { deviation: Deviation; review: Review; pattern: CausePattern | null; priority: Priority }) {
   const id = deviation.id;
   // Checked: the reviewer has run the FDA check on this submission.
   const checked = await hasEvaluation(id);
@@ -410,6 +414,7 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
       <ReviewChecks
         id={id}
         review={review}
+        priority={priority}
         pattern={pattern}
         third={
           !checked ? (
@@ -431,9 +436,7 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
         }
       />
       <div className="mt-5 border-t border-line pt-4">
-        <h3 className="text-sm font-semibold">
-          CAPA
-        </h3>
+        <h3 className="text-sm font-semibold">Escalation</h3>
         {deviation.capa ? (
           <p className="mt-1 text-sm">
             <span className="font-mono text-xs font-medium">{deviation.capa.id}</span> opened {formatDate(deviation.capa.opened_on)} · {deviation.capa.action}
@@ -445,7 +448,7 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
               Action
               <input name="action" required className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
             </label>
-            <SubmitButton kind="plain">Open a CAPA</SubmitButton>
+            <SubmitButton kind="plain">Escalate</SubmitButton>
           </form>
         )}
       </div>
@@ -485,7 +488,7 @@ async function OtherDeviations({ related }: { related: Promise<Related[]> }) {
           {[
             same.length === 1 ? "Once before" : `${same.length} times before`,
             same.length > 1 && (causes.length === 1 ? `${causes[0]} each time` : `${causes.length} different causes`),
-            capas === 0 ? "no CAPA" : `${capas} with a CAPA`,
+            capas === 0 ? "no escalation" : `${capas} escalated`,
           ]
             .filter(Boolean)
             .join(" · ")}

@@ -20,7 +20,7 @@ export function StatusPill({ status, dotOnly = false }: { status: Status; dotOnl
   );
 }
 
-const PRIORITY_STYLE: Record<PriorityLevel, string> = {
+export const PRIORITY_STYLE: Record<PriorityLevel, string> = {
   High: "bg-danger text-surface",
   Medium: "bg-warn-soft text-warn",
   Low: "bg-paper text-muted",
