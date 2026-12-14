@@ -22,3 +22,4 @@ node_modules/
 .DS_Store
 data/fda/held_out_scoring.html
 data/site/evaluator_test.json
+data/site/trace_test.json
