@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { approveInvestigation, confirmBatches, checkFdaFindings, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
+import { SendBackRow } from "@/components/send-back";
 import { ChallengeCard } from "@/components/challenge-card";
 import { FdaCheck } from "@/components/fda-check";
 import { ProgressLine, type Point } from "@/components/progress-line";
@@ -110,7 +111,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         <div className="min-w-0 space-y-5">
           {returned && lastReturn && (
             <Suspense fallback={null}>
-              <Returned deviationId={id} by={name(lastReturn.by)} at={moment(lastReturn.at)} note={lastReturn.note} ids={lastReturn.challenges} />
+              <Returned deviationId={id} by={name(lastReturn.by)} at={moment(lastReturn.at)} note={lastReturn.note} ids={lastReturn.challenges} questions={lastReturn.questions ?? []} />
             </Suspense>
           )}
 
@@ -260,7 +261,7 @@ function CauseAndCorrection({ investigated }: { investigated: NonNullable<Return
 
 // --- What QA sent back: all the operator ever sees of the review ---
 
-async function Returned({ deviationId, by, at, note, ids }: { deviationId: string; by: string | null; at: string | null; note: string | null; ids: number[] }) {
+async function Returned({ deviationId, by, at, note, ids, questions }: { deviationId: string; by: string | null; at: string | null; note: string | null; ids: number[]; questions: { text: string; label: string; href: string }[] }) {
   const challenges = (await challengesFor(deviationId)).filter((c) => ids.includes(c.id));
   const precedents = await precedentsById(challenges.map((c) => c.finding_id));
   return (
@@ -270,6 +271,18 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
         <span className="ml-3 text-sm font-normal text-muted">{[by, at].filter(Boolean).join(" · ")}</span>
       </h2>
       {note && <p className="mt-2 whitespace-pre-wrap text-sm">{note}</p>}
+      {questions.length > 0 && (
+        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm">
+          {questions.map((q, i) => (
+            <li key={i}>
+              {q.text}{" "}
+              <Link href={`${q.href}${q.href.includes("?") ? "&" : "?"}from=${deviationId}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
+                {q.label}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
       {challenges.length > 0 && (
         <ul className="mt-3 space-y-3">
           {challenges.map((c) => (
@@ -292,11 +305,18 @@ function BatchTable({ id, batches, operator }: { id: string; batches: Review["ba
           <th className="py-1 pr-4 font-medium">Status</th>
           <th className="py-1 pr-4 font-medium">Shares</th>
           {operator && <th className="py-1 font-medium">Operator</th>}
+          <th className="py-1 pl-3 text-right font-medium">Send back</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
         {batches.map((b) => (
-          <tr key={b.id} className="align-top">
+          <SendBackRow
+            key={b.id}
+            colSpan={operator ? 4 : 3}
+            label={b.id}
+            href={`/records/sap/${b.id}`}
+            question={`${b.id} (${b.status.toLowerCase()}) shares: ${b.reasons[0]?.replace(/^Same /, "") ?? "a lot or equipment"}. How was it assessed?`}
+          >
             <td className="py-1 pr-4">
               <Link href={`/records/sap/${b.id}?from=${id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
                 {b.id}
@@ -305,7 +325,7 @@ function BatchTable({ id, batches, operator }: { id: string; batches: Review["ba
             <td className={`whitespace-nowrap py-1 pr-4 ${b.released ? "font-medium" : "text-muted"}`}>{b.status}</td>
             <td className="w-full max-w-0 truncate py-1 pr-4 text-muted" title={b.reasons.join(" · ")}>{b.reasons.join(" · ")}</td>
             {operator && <td className={`whitespace-nowrap py-1 ${b.flagged ? "font-medium" : "text-muted"}`}>{b.flagged ? "Flagged" : "Not flagged"}</td>}
-          </tr>
+          </SendBackRow>
         ))}
       </tbody>
     </table>
@@ -367,11 +387,18 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
                 <th className="py-1 pr-4 font-medium">Cause recorded</th>
                 <th className="py-1 pr-4 font-medium">CAPA</th>
                 <th className="py-1 font-medium">Came back</th>
+                <th className="py-1 pl-3 text-right font-medium">Send back</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {review.before.map((b) => (
-                <tr key={b.id} className="align-top">
+                <SendBackRow
+                  key={b.id}
+                  colSpan={6}
+                  label={b.id}
+                  href={`/library/${b.id}`}
+                  question={`${b.id} was closed as ${(b.causeType ?? "no recorded cause").toLowerCase()}${b.cameBack ? ` and came back after ${b.cameBack.days} days` : ""}. What is different about the cause or correction this time?`}
+                >
                   <td className="py-1 pr-4">
                     <Link href={`/library/${b.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
                       {b.id}
@@ -385,7 +412,7 @@ function ReviewChecks({ id, review, third, pattern }: { id: string; review: Revi
                   </td>
                   <td className="whitespace-nowrap py-1 pr-4">{b.capa ? b.capa.split(":")[0] : <span className="text-muted">None</span>}</td>
                   <td className="whitespace-nowrap py-1 font-medium text-warn">{b.cameBack ? `After ${b.cameBack.days} days` : ""}</td>
-                </tr>
+                </SendBackRow>
               ))}
             </tbody>
           </table>
@@ -458,9 +485,9 @@ async function QaReview({ deviation, review, pattern }: { deviation: Deviation; 
           <input type="hidden" name="deviation_id" value={id} />
           <label className="min-w-0 flex-1 text-xs font-medium text-muted">
             Note
-            <input name="note" required={challenges.length === 0} className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
+            <input name="note" className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
           </label>
-          <SubmitButton kind="plain">{challenges.length ? "Return with ticked findings" : "Return"}</SubmitButton>
+          <SubmitButton kind="plain">Return</SubmitButton>
         </form>
       </div>
     </>
