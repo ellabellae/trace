@@ -4,14 +4,14 @@ import { useState } from "react";
 import { SubmitButton } from "./submit-button";
 
 // The reviewer's one call on an investigation: approve it, return it to the
-// operator, or approve it and escalate. One is chosen, then confirmed; the
+// operator, or escalate (which approves it and opens a CAPA). One is chosen, then confirmed; the
 // reason field follows the choice. The form is "return" so the FDA findings
 // ticked beside it travel with a return.
 type Choice = "approve" | "return" | "escalate";
 const CHOICES: { value: Choice; label: string }[] = [
   { value: "approve", label: "Approve" },
   { value: "return", label: "Return" },
-  { value: "escalate", label: "Approve and escalate" },
+  { value: "escalate", label: "Escalate" },
 ];
 
 export function QaDecisionForm({ action, deviationId, findings, escalated }: { action: (formData: FormData) => Promise<void>; deviationId: string; findings: number; escalated: boolean }) {
@@ -36,7 +36,7 @@ export function QaDecisionForm({ action, deviationId, findings, escalated }: { a
       )}
       {choice && (
         <div className="mt-3">
-          <SubmitButton>{choice === "approve" ? "Approve" : choice === "escalate" ? "Approve and escalate" : findings ? "Return with ticked findings" : "Return"}</SubmitButton>
+          <SubmitButton>{choice === "approve" ? "Approve" : choice === "escalate" ? "Escalate" : findings ? "Return with ticked findings" : "Return"}</SubmitButton>
         </div>
       )}
     </form>
