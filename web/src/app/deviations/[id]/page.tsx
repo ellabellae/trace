@@ -211,6 +211,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               )}
             </section>
           ) : null}
+          {sop}
         </div>
 
         <aside aria-label="Context" className="min-w-0 rounded-md bg-paper px-4 pb-4 pt-3">
@@ -222,7 +223,23 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                 <OtherDeviations related={related} pattern={pattern} trace={trace} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
               </Suspense>
             </section>
-            {sop}
+            <section className={CARD}>
+              <h3 className={LABEL}>Other batches</h3>
+              {affected.length === 0 ? (
+                <p className="mt-1 text-sm text-muted">No other batches share the lot or equipment</p>
+              ) : (
+                <details className="group mt-1">
+                  <summary className="flex cursor-pointer list-none items-baseline gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0 flex-1">{plural(affected.length, "batch shares", "batches share")} the lot or equipment</span>
+                    <span className="text-xs font-medium text-accent group-open:hidden">Show</span>
+                    <span className="hidden text-xs font-medium text-accent group-open:inline">Hide</span>
+                  </summary>
+                  <div className="mt-2">
+                    <BatchTable id={id} batches={affected.map((a) => ({ id: a.batch.id, status: a.batch.status, reasons: a.reasons }))} />
+                  </div>
+                </details>
+              )}
+            </section>
           </div>
         </aside>
       </div>
@@ -284,7 +301,9 @@ async function Returned({ deviationId, by, at, note, ids }: { deviationId: strin
 
 // --- QA review: three checks, then approve or return ---
 
-function BatchTable({ id, batches }: { id: string; batches: Review["batches"] }) {
+// The Investigation column is the QA reviewer's: it shows only when the rows carry it.
+function BatchTable({ id, batches }: { id: string; batches: { id: string; status: string; reasons: string[]; flagged?: boolean; assessed?: boolean }[] }) {
+  const reviewed = batches.some((b) => b.assessed !== undefined);
   return (
     <table className="w-full text-left text-sm">
       <thead className="border-b border-line text-xs text-muted">
@@ -292,7 +311,7 @@ function BatchTable({ id, batches }: { id: string; batches: Review["batches"] })
           <th className="py-1 pr-4 font-medium">Batch</th>
           <th className="py-1 pr-4 font-medium">Status</th>
           <th className="py-1 pr-4 font-medium">Shares</th>
-          <th className="py-1 font-medium">Investigation</th>
+          {reviewed && <th className="py-1 font-medium">Investigation</th>}
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
@@ -305,7 +324,7 @@ function BatchTable({ id, batches }: { id: string; batches: Review["batches"] })
             </td>
             <td className="whitespace-nowrap py-1 pr-4">{b.status}</td>
             <td className="w-full max-w-0 truncate py-1 pr-4 text-muted" title={b.reasons.join(" · ")}>{b.reasons.join(" · ")}</td>
-            <td className={`whitespace-nowrap py-1 ${b.assessed && !b.flagged ? "text-muted" : "font-medium"}`}>{b.flagged ? "Flagged" : b.assessed ? "Assessed" : "Not assessed"}</td>
+            {reviewed && <td className={`whitespace-nowrap py-1 ${b.assessed && !b.flagged ? "text-muted" : "font-medium"}`}>{b.flagged ? "Flagged" : b.assessed ? "Assessed" : "Not assessed"}</td>}
           </tr>
         ))}
       </tbody>
