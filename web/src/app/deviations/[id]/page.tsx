@@ -52,12 +52,6 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), saved ? true : canTrace(id)]);
   const mayWork = canWork(deviation, session.person);
   const past = site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id)).sort((a, b) => b.raised_at.localeCompare(a.raised_at));
-  const traceHeading = (
-    <h3 className={LABEL}>
-      Trace
-      {saved?.found && <span className="ml-2 font-normal">A lead to check, not a confirmed cause</span>}
-    </h3>
-  );
   // Trace: the saved result once it has run, the button until then, nothing
   // when the deviation has not occurred often enough.
   const trace = saved ? (
@@ -182,7 +176,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                 trace={
                   trace && (
                     <div className="border-t border-line py-2.5 pl-6">
-                      {traceHeading}
+                      <h3 className={LABEL}>Trace</h3>
                       {trace}
                     </div>
                   )
@@ -252,12 +246,15 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                   </summary>
                   <ul className="mt-1 divide-y divide-line text-sm">
                     {past.map((d) => (
-                      <li key={d.id} className="flex flex-wrap items-baseline gap-x-3 py-1">
-                        <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                          {d.id}
-                        </Link>
-                        <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
-                        <span className="font-medium">{d.stated_root_cause_category ?? "No cause recorded"}</span>
+                      <li key={d.id} className="py-1.5">
+                        <p className="flex flex-wrap items-baseline gap-x-3">
+                          <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
+                            {d.id}
+                          </Link>
+                          <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
+                          <span className="font-medium">{d.stated_root_cause_category ?? "No cause recorded"}</span>
+                        </p>
+                        {stagesFor(d).cause && <p className="mt-0.5">{stagesFor(d).cause}</p>}
                       </li>
                     ))}
                   </ul>
@@ -266,7 +263,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </section>
             {trace && (
               <section className={CARD}>
-                {traceHeading}
+                <h3 className={LABEL}>Trace</h3>
                 {trace}
               </section>
             )}
