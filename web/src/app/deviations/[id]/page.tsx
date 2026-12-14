@@ -2,8 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { approveInvestigation, confirmBatches, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, saveCause } from "@/app/actions";
-import { ClockBar, PRIORITY_STYLE, PriorityPill, StatusPill } from "@/components/badges";
-import type { Priority } from "@/lib/priority";
+import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
 import { FdaCheck } from "@/components/fda-check";
@@ -115,7 +114,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               {stages.investigated && <CauseAndCorrection investigated={stages.investigated} />}
               <h2 className="mt-5 border-t border-line pt-4 text-base font-semibold">QA review</h2>
-              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} priority={priority} />
+              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
             </section>
           ) : mayWork ? (
             <>
@@ -339,21 +338,11 @@ function Signal({ label, line, children }: { label: string; line: string; childr
   );
 }
 
-function ReviewChecks({ id, review, priority, third, pattern }: { id: string; review: Review; priority: Priority; third: React.ReactNode; pattern?: CausePattern | null }) {
+function ReviewChecks({ id, review, third, pattern }: { id: string; review: Review; third: React.ReactNode; pattern?: CausePattern | null }) {
   const notAssessed = review.batches.filter((b) => !b.assessed).length;
+  const released = review.batches.filter((b) => b.released).length;
   return (
     <div className="mt-3 space-y-4">
-      <div>
-        <h3 className={LABEL}>Rating</h3>
-        <p className="mt-1">
-          <span className={`inline-block rounded px-1.5 text-xs font-medium ${PRIORITY_STYLE[priority.level]}`}>{priority.level}</span>
-        </p>
-        <ul className="mt-1.5 space-y-0.5 text-sm">
-          {priority.reasons.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-      </div>
       <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"}>
         {review.before.length > 0 && (
           <table className="w-full text-left text-sm">
@@ -394,7 +383,7 @@ function ReviewChecks({ id, review, priority, third, pattern }: { id: string; re
         line={
           review.batches.length === 0
             ? "No other batches share the lot or equipment"
-            : `${plural(review.batches.length, "batch shares", "batches share")} the lot or equipment, ${notAssessed} not assessed`
+            : `${plural(review.batches.length, "batch shares", "batches share")} the lot or equipment, ${released} already released, ${notAssessed} not assessed`
         }
       >
         {review.batches.length > 0 && <BatchTable id={id} batches={review.batches} />}
@@ -407,7 +396,7 @@ function ReviewChecks({ id, review, priority, third, pattern }: { id: string; re
   );
 }
 
-async function QaReview({ deviation, review, pattern, priority }: { deviation: Deviation; review: Review; pattern: CausePattern | null; priority: Priority }) {
+async function QaReview({ deviation, review, pattern }: { deviation: Deviation; review: Review; pattern: CausePattern | null }) {
   const id = deviation.id;
   // Checked: the reviewer has run the FDA check on this submission.
   const checked = await hasEvaluation(id);
@@ -418,7 +407,6 @@ async function QaReview({ deviation, review, pattern, priority }: { deviation: D
       <ReviewChecks
         id={id}
         review={review}
-        priority={priority}
         pattern={pattern}
         third={
           !checked ? (
