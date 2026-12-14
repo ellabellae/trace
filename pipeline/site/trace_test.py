@@ -43,8 +43,12 @@ SCHEMA = {"type": "object", "properties": {
     "found": {"type": "boolean"}, "common_factor": {"type": "string"},
     "evidence": {"type": "array", "items": {"type": "string"}},
     "earlier_investigations": {"type": "string"}, "check_next": {"type": "string"},
-    "column": {"type": "string"}, "filed_separately": {"type": "array", "items": {"type": "string"}}},
-    "required": ["found", "common_factor", "evidence", "earlier_investigations", "check_next", "column", "filed_separately"],
+    "column": {"type": "string"}, "filed_separately": {"type": "array", "items": {"type": "string"}},
+    "checked": {"type": "array", "items": {"type": "object", "properties": {
+        "factor": {"type": "string", "enum": ["Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"]},
+        "finding": {"type": "string"}, "sets_apart": {"type": "boolean"}},
+        "required": ["factor", "finding", "sets_apart"], "additionalProperties": False}}},
+    "required": ["found", "common_factor", "evidence", "earlier_investigations", "check_next", "column", "filed_separately", "checked"],
     "additionalProperties": False}
 # The answer must contain one of these words to count as naming the planted cause.
 KEYWORDS = {"R1": ("kessler",), "R2": ("calibrat",), "R3": ("intervention",), "R4": ("zone 3",), "R5": ("leak",),
@@ -90,6 +94,8 @@ def main() -> None:
                   f"named={res.get('named_planted_cause', '-')} {res.get('seconds')}s ${res.get('cost')}")
             print("  " + res.get("common_factor", res.get("skipped", "")))
             print(f"  column: {res.get('column')!r} drawable={res.get('column_drawable')}  filed separately: {res.get('filed_separately')}")
+            for c in res.get("checked", []):
+                print(f"   [{'x' if c['sets_apart'] else ' '}] {c['factor']}: {c['finding']}")
             for line in res.get("evidence", []):
                 print("   - " + line)
             print("  earlier: " + res.get("earlier_investigations", ""))
