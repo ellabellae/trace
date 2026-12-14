@@ -10,6 +10,7 @@ import { QaDecisionForm } from "@/components/qa-decision";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
 import { TraceButton } from "@/components/trace-button";
+import { TraceDiagram } from "@/components/trace-diagram";
 import { TraceResult } from "@/components/trace-result";
 import { causeLabel } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
@@ -50,10 +51,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), governingSection(id, productSop), causePattern(id), saved ? true : canTrace(id)]);
   const mayWork = canWork(deviation, session.person);
   const past = site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id)).sort((a, b) => b.raised_at.localeCompare(a.raised_at));
+  // The link diagram, full width above the record map, once Trace has found something.
+  const diagram = saved?.found ? <TraceDiagram site={site} deviation={deviation} trace={saved} earlier={past} addToGroup={mayWork ? addToGroup : undefined} /> : null;
   // Trace: the saved result once it has run, the button until then, nothing
   // when the deviation has not occurred often enough.
   const trace = saved ? (
-    <TraceResult site={site} deviation={deviation} trace={saved} grouped={past.map((d) => d.id)} addToGroup={mayWork ? addToGroup : undefined} />
+    <TraceResult site={site} deviation={deviation} trace={saved} useAsCause={mayWork} />
   ) : traceable ? (
     <TraceButton action={runTrace} deviationId={id} />
   ) : null;
@@ -188,6 +191,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               </div>
             </section>
           </div>
+          {diagram}
           {map}
         </>
       ) : (
@@ -236,27 +240,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               {past.length === 0 ? (
                 <p className="mt-1 text-sm text-muted">None found</p>
               ) : (
-                <details className="group mt-1">
-                  <summary className="flex cursor-pointer list-none items-baseline gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
-                    <span className="min-w-0 flex-1">{timesBeforeLine(pattern)}</span>
-                    <span className="text-xs font-medium text-accent group-open:hidden">Show</span>
-                    <span className="hidden text-xs font-medium text-accent group-open:inline">Hide</span>
-                  </summary>
-                  <ul className="mt-1 divide-y divide-line text-sm">
-                    {past.map((d) => (
-                      <li key={d.id} className="py-1.5">
-                        <p className="flex flex-wrap items-baseline gap-x-3">
-                          <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                            {d.id}
-                          </Link>
-                          <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
-                          <span className="font-medium">{d.stated_root_cause_category ?? "No cause recorded"}</span>
-                        </p>
-                        {stagesFor(d).cause && <p className="mt-0.5">{stagesFor(d).cause}</p>}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <p className="mt-1 text-sm font-medium">{timesBeforeLine(pattern)}</p>
               )}
             </section>
             {trace && (
@@ -285,6 +269,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           </div>
         </aside>
       </div>
+          {diagram}
           {map}
         </>
       )}
