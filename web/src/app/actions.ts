@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { logAction } from "@/lib/action-log";
 import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
-import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
+import { isCauseType } from "@/lib/cause";
 import { assess } from "@/lib/queue";
 import { allLinks } from "@/lib/related";
 import { reviewData } from "@/lib/review-data";
@@ -14,7 +14,6 @@ import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
-import { returnedByQa } from "@/lib/stages";
 
 // --- Sign-in --------------------------------------------------------------
 
@@ -64,8 +63,7 @@ export async function assignToMe(formData: FormData) {
 }
 
 // Investigated: the operator's cause and correction, with the type of cause.
-// A material or equipment cause can reach other batches, so the operator is
-// shown those next; any other cause goes straight to QA.
+// Saving it sends the investigation to QA.
 export async function saveCause(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
   const cause = String(formData.get("cause") ?? "").trim();
@@ -76,12 +74,10 @@ export async function saveCause(formData: FormData) {
   const { session, deviation } = await worker(deviationId);
   const at = new Date().toISOString();
   const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, cause, correction, causeType } };
-  const toQa = !needsOtherBatches(causeType);
-  if (toQa) steps.assessed = { by: session.person.id, at, flagged: [], listed: [] };
-  else delete steps.assessed; // confirmed again for this cause
+  delete steps.assessed; // the operator no longer lists other batches; QA sees them in the review
   await saveStages(deviationId, steps);
   await replaceOpen(deviationId, []); // the FDA check's result belonged to the earlier submission
-  await updateDeviation(deviationId, { state: toQa ? "Awaiting QA approval" : "Investigating" });
+  await updateDeviation(deviationId, { state: "Awaiting QA approval" });
   await logAction({
     seat: session.role,
     personId: session.person.id,
@@ -90,23 +86,6 @@ export async function saveCause(formData: FormData) {
     target: deviationId,
     detail: { cause_type: causeType },
   });
-  refresh(deviationId);
-}
-
-// Assessed: the operator confirms the other batches the cause brought up,
-// flagging any. That sends the investigation to QA.
-export async function confirmBatches(formData: FormData) {
-  const deviationId = String(formData.get("deviation_id"));
-  const { session, site, deviation } = await worker(deviationId);
-  const causeType = deviation.steps?.investigated?.causeType;
-  if (!needsOtherBatches(causeType) || returnedByQa(deviation)) throw new Error("The cause comes first");
-  const links = await allLinks();
-  const listed = batchesForCause(assess(site, deviation, links).affected, causeType).map((a) => a.batch.id);
-  const flagged = formData.getAll("flagged").map(String).filter((id) => listed.includes(id));
-  const steps: Stages = { ...deviation.steps, assessed: { by: session.person.id, at: new Date().toISOString(), flagged, listed } };
-  await saveStages(deviationId, steps);
-  await updateDeviation(deviationId, { state: "Awaiting QA approval" });
-  await logAction({ seat: session.role, personId: session.person.id, action: "assessed", deviationId, target: deviationId, detail: { listed: String(listed.length), flagged: flagged.join(", ") } });
   refresh(deviationId);
 }
 

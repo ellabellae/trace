@@ -1,6 +1,6 @@
 // The first two of the QA reviewer's three checks, answered from the records
 // and not from the operator's write-up. Also given to the evaluator as context.
-import { batchesForCause, causeLabel, needsOtherBatches, type CauseType } from "./cause";
+import { causeLabel, needsOtherBatches, type CauseType } from "./cause";
 import { siteTime } from "./format";
 import { linkedBy } from "./linked";
 import type { AffectedBatch } from "./scope";
@@ -38,7 +38,7 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], past:
   const stages = stagesFor(deviation);
   const flagged = new Set(stages.assessed?.flagged ?? []);
   const causeType = stages.investigated?.causeType ?? null;
-  const listed = new Set(stages.assessed?.listed ?? batchesForCause(affected, causeType).map((a) => a.batch.id));
+  const listed = new Set(stages.assessed?.listed ?? []);
   // Assessed: the operator was shown the batch and confirmed the list, or the
   // write-up names it (an investigation recorded before Trace has no list).
   const written = `${stages.assessed?.note ?? ""} ${stages.investigated?.text ?? ""}`;

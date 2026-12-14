@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { SubmitButton } from "./submit-button";
-import { CAUSE_TYPES, needsOtherBatches, type CauseType } from "@/lib/cause";
+import { CAUSE_TYPES, type CauseType } from "@/lib/cause";
 
 const BOX = "mt-2 block w-full rounded border border-line bg-surface px-2.5 py-1.5 text-sm";
 
-// The operator's cause and correction, written separately. A material or
-// equipment cause leads on to the other batches that share it; any other
-// cause goes straight to QA.
+// The operator's cause and correction, written separately, with the type of
+// cause. Submitting sends the investigation to QA.
 export function CauseForm({
   action,
   deviationId,
@@ -54,7 +53,7 @@ export function CauseForm({
       </label>
       <textarea id="correction" name="correction" required rows={3} defaultValue={correction} className={BOX} />
       <div className="mt-3">
-        <SubmitButton>{type && needsOtherBatches(type) ? "Next: other batches" : "Submit for QA approval"}</SubmitButton>
+        <SubmitButton>Submit for QA approval</SubmitButton>
       </div>
     </form>
   );
