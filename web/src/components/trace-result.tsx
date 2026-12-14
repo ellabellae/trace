@@ -27,7 +27,7 @@ function withLinks(text: string, id: string, site: Site) {
 
 // A saved Trace result: the three steps, ticked, with what the run read, then
 // what it found. Found: the "In common" sentence, and behind "Show details"
-// what to check next, the evidence, and deviations of the same kind filed on
+// what to check next and deviations of the same kind filed on
 // their own. The two actions are the operator's: copying the sentence into
 // the Cause field, and adding a deviation filed separately to this group.
 export function TraceResult({
@@ -45,7 +45,7 @@ export function TraceResult({
 }) {
   const id = deviation.id;
   const counts = trace.counts;
-  const steps = <TraceSteps states={["done", "done", "done"]} earlier={counts?.earlier} records={counts} />;
+  const steps = <TraceSteps states={["done", "done", "done"]} earlier={counts?.earlier} records={counts} checked={trace.checked} />;
   if (!trace.found)
     return (
       <>
@@ -53,14 +53,16 @@ export function TraceResult({
         <p className="mt-2 text-sm">{counts ? `No common factor found in the ${counts.affected} batches with this problem.` : "No common factor found in the batches with this problem."}</p>
       </>
     );
-  const evidence = trace.evidence.slice(0, 3);
   // Filed separately: only deviations that exist and are not already in the group.
   const separate = (trace.filed_separately ?? []).flatMap((other) => site.deviations.find((d) => d.id === other && d.id !== id && !grouped.includes(d.id)) ?? []);
   return (
     <>
       {steps}
-      <div className="mt-2 space-y-2.5 text-sm">
-        <p className="text-[15px] font-semibold leading-snug">{withLinks(trace.common_factor, id, site)}</p>
+      <div className="mt-3 space-y-2.5 text-sm">
+        <div>
+          <p className={LABEL}>In common</p>
+          <p className="mt-0.5 text-[15px] font-semibold leading-snug">{withLinks(trace.common_factor, id, site)}</p>
+        </div>
         {addToGroup && <UseAsCause text={trace.common_factor} />}
         <details>
           <summary className="cursor-pointer text-xs font-medium text-accent">Show details</summary>
@@ -69,13 +71,6 @@ export function TraceResult({
               <p className={LABEL}>Check next</p>
               <p className="mt-0.5">{withLinks(trace.check_next, id, site)}</p>
             </div>
-            {evidence.length > 0 && (
-              <ul className="space-y-1 text-muted">
-                {evidence.map((line) => (
-                  <li key={line}>{withLinks(line, id, site)}</li>
-                ))}
-              </ul>
-            )}
             {separate.length > 0 && (
               <ul className="divide-y divide-line">
                 {separate.map((d) => (

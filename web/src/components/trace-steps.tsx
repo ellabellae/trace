@@ -1,3 +1,5 @@
+import { TRACE_FACTORS, type TraceCheck } from "@/lib/site/types";
+
 // The three steps of a Trace run, as lines with a state. Shared by the live
 // run (trace-run.tsx) and the saved result, so both read the same.
 export type StepState = "waiting" | "running" | "done";
@@ -14,8 +16,29 @@ function Mark({ state }: { state: StepState }) {
   return <span aria-label="Waiting" role="img" className="size-3.5 shrink-0 rounded-full border border-line" />;
 }
 
-// earlier and records are filled in as each step's work returns.
-export function TraceSteps({ states, earlier, records }: { states: [StepState, StepState, StepState]; earlier?: number; records?: { batches: number; work_orders: number } }) {
+// The six things Trace compares, under step 3. While the call runs: the
+// names alone. Once it returns: each with what was found, all at once; the
+// ones the finding rests on are marked.
+function Checklist({ checked }: { checked?: TraceCheck[] }) {
+  const rows = checked ?? TRACE_FACTORS.map((factor) => ({ factor, finding: "", sets_apart: false }));
+  return (
+    <ul className="mt-1 space-y-0.5 pl-[22px] text-sm">
+      {rows.map((r) => (
+        <li key={r.factor} className={`grid grid-cols-[0.75rem_5.5rem_minmax(0,1fr)] items-baseline gap-x-1.5 ${r.sets_apart ? "" : "text-muted"}`}>
+          <span aria-hidden className={r.sets_apart ? "text-accent" : "invisible"}>
+            ●
+          </span>
+          <span className={r.sets_apart ? "font-medium" : ""}>{r.factor}</span>
+          <span>{r.finding}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// earlier and records are filled in as each step's work returns. checked is
+// the saved checklist; a run in flight has none yet and lists the names.
+export function TraceSteps({ states, earlier, records, checked }: { states: [StepState, StepState, StepState]; earlier?: number; records?: { batches: number; work_orders: number }; checked?: TraceCheck[] }) {
   const lines: [string, string | null][] = [
     ["Has this happened before?", earlier === undefined ? null : `${earlier} earlier deviations`],
     ["Reading the site's records", records ? `${records.batches} batch records, ${records.work_orders} work orders` : null],
@@ -24,12 +47,15 @@ export function TraceSteps({ states, earlier, records }: { states: [StepState, S
   return (
     <ol className="mt-1.5 space-y-1 text-sm">
       {lines.map(([label, count], i) => (
-        <li key={label} className={`flex items-center gap-2 ${states[i] === "waiting" ? "text-muted" : ""}`}>
-          <Mark state={states[i]} />
-          <span>
-            {label}
-            {states[i] === "done" && count && <span className="ml-2 whitespace-nowrap text-xs text-muted tabular-nums">{count}</span>}
-          </span>
+        <li key={label} className={states[i] === "waiting" ? "text-muted" : ""}>
+          <div className="flex items-center gap-2">
+            <Mark state={states[i]} />
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+              <span>{label}</span>
+              {states[i] === "done" && count && <span className="whitespace-nowrap text-xs text-muted tabular-nums">{count}</span>}
+            </span>
+          </div>
+          {i === 2 && (states[2] === "running" || (states[2] === "done" && checked)) && <Checklist checked={states[2] === "done" ? checked : undefined} />}
         </li>
       ))}
     </ol>

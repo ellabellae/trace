@@ -143,8 +143,12 @@ export type Stages = {
 // The Trace call's answer (prompts/trace.md): a lead to check, never a confirmed cause.
 // column names one column of the batch table to draw; filed_separately lists
 // deviations of the same kind raised outside the group. Results saved before
-// those two fields existed have neither.
-export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string; column?: string; filed_separately?: string[] };
+// those two fields existed have neither, and ones from before the checklist
+// have no checked.
+export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string; column?: string; filed_separately?: string[]; checked?: TraceCheck[] };
+// One of the six things the Trace call compares, what it found, and whether the finding rests on it.
+export const TRACE_FACTORS = ["Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"] as const;
+export type TraceCheck = { factor: (typeof TRACE_FACTORS)[number]; finding: string; sets_apart: boolean };
 
 // One suggested step and the single source it rests on.
 export type NextStep = { text: string; source: string; href: string };

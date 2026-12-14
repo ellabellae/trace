@@ -5,7 +5,7 @@ import { z } from "zod";
 import { logAction } from "./action-log";
 import { db } from "./db";
 import type { Role } from "./rules";
-import type { TraceResult } from "./site/types";
+import { TRACE_FACTORS, type TraceResult } from "./site/types";
 
 // Trace: for a deviation that has occurred before, Claude reads the site's
 // batch records and work orders and names what the affected batches share.
@@ -24,6 +24,7 @@ const Output = z.object({
   check_next: z.string(),
   column: z.string(),
   filed_separately: z.array(z.string()),
+  checked: z.array(z.object({ factor: z.enum(TRACE_FACTORS), finding: z.string(), sets_apart: z.boolean() })),
 });
 
 // One column of the batch table Claude was given, for every batch, oldest
