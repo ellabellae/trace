@@ -22,7 +22,7 @@ Rules:
 What you report is a lead for the operator to check, never a confirmed cause.
 
 Write in plain words that someone outside manufacturing can read. No preamble.
-- common_factor: one short sentence.
+- common_factor: one short sentence. When it gives a count of batches, count every batch that has the factor, the affected ones included, out of all batches (for example "17 of the site's 123 batches"), so it matches the picture drawn beside it.
 - evidence: at most three short lines, each a fact with its numbers and batch numbers from the records.
 - earlier_investigations: one sentence on what the earlier investigations recorded instead.
 - check_next: one concrete check that would confirm it or rule it out.
