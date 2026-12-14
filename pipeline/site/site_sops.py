@@ -3,7 +3,7 @@
 Everything here is invented. Nothing describes a real company, product or person.
 
 The site has two long product SOPs, each covering the whole fill process from
-dispensing to labelling and packaging, and four site-wide SOPs. Each numbered
+dispensing to labelling and packaging, and five site-wide SOPs. Each numbered
 line of an SOP is one entry: (number, heading, text).
 
 The product SOPs replaced ten short process-step SOPs. Those, and the first
@@ -101,7 +101,8 @@ LEGACY_SECTIONS = {
 BR_SOP = "SOP-BR-002"
 BR_TITLE = "Batch record completion and second-person verification"
 SITE_WIDE_TITLE = {BR_SOP: BR_TITLE, "SOP-QA-010": "Deviation management",
-                   "SOP-EM-011": "Environmental monitoring of the filling suite", "SOP-MT-012": "Maintenance and calibration"}
+                   "SOP-EM-011": "Environmental monitoring of the filling suite", "SOP-MT-012": "Maintenance and calibration",
+                   "SOP-WH-015": "Cold storage of materials and product"}
 
 # Site-wide SOPs that are unchanged.
 UNCHANGED = [
@@ -117,6 +118,10 @@ UNCHANGED = [
         ("5.1", "Preventive maintenance", "Perform preventive maintenance at the interval in the maintenance plan."),
         ("5.3", "Calibration", "Calibrate instruments at the approved interval. Changes to an interval need an approved change control."),
         ("6.2", "Corrective work", "Describe the fault found and the work done. A work order is closed only when the equipment is returned to service.")]),
+    ("SOP-WH-015", "Cold storage of materials and product", [
+        ("5.1", "Temperature limits", "Cold room CR-01 is kept at 2 to 8 °C. The upper limit is 8 °C. The temperature is recorded continuously and an alarm sounds when a reading leaves this range."),
+        ("5.3", "Doors", "Close the cold room door after every entry and every delivery. The door alarm sounds when the door stays open longer than the set delay."),
+        ("6.1", "Temperature excursions", "Any CR-01 reading outside 2 to 8 °C is a deviation. Record the highest or lowest temperature reached and how long it lasted. Assess every material stored in the room against its permitted time out of range before it is used.")]),
 ]
 
 
