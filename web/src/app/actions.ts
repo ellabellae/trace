@@ -124,9 +124,23 @@ async function reviewer(deviationId: string) {
   return loaded;
 }
 
-export async function approveInvestigation(formData: FormData) {
+// The reviewer's one call: approve, return, or approve and escalate.
+export async function decideInvestigation(formData: FormData) {
+  const decision = String(formData.get("decision"));
+  if (decision === "return") return returnInvestigation(formData);
+  if (decision !== "approve" && decision !== "escalate") return; // the form requires a choice
   const deviationId = String(formData.get("deviation_id"));
   const { session, deviation } = await reviewer(deviationId);
+  if (decision === "escalate") {
+    // Escalating opens a CAPA for the wider fix. The investigation itself is
+    // approved: the CAPA carries what is left to do.
+    const action = String(formData.get("reason") ?? "").trim();
+    if (!action) return; // the form requires it
+    if (deviation.capa) throw new Error("This deviation is already escalated");
+    const capaId = await openCapa(deviationId, { action, opened_on: siteTodayDate(), effectiveness_check: null, opened_by: session.person.id });
+    if (!capaId) throw new Error("This deviation is already escalated");
+    await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
+  }
   await saveStages(deviationId, { ...deviation.steps, approved: { by: session.person.id, at: new Date().toISOString() } });
   await updateDeviation(deviationId, { state: "Closed", approver: session.person.id, closed_at: siteTodayDate() });
   await logAction({ seat: session.role, personId: session.person.id, action: "investigation_approved", deviationId, target: deviationId });
@@ -159,26 +173,11 @@ export async function runTrace(_previous: string | null, formData: FormData): Pr
   return error;
 }
 
-// The QA reviewer opens a CAPA on the deviation under review. The operator
-// can recommend one; only the reviewer opens it (there is no manager role
-// while CAPA management is parked).
-export async function openCapaForDeviation(formData: FormData) {
-  const deviationId = String(formData.get("deviation_id"));
-  const action = String(formData.get("action") ?? "").trim();
-  if (!action) return; // the form requires it
-  const { session, deviation } = await reviewer(deviationId);
-  if (deviation.capa) throw new Error("This deviation is already escalated");
-  const capaId = await openCapa(deviationId, { action, opened_on: siteTodayDate(), effectiveness_check: null, opened_by: session.person.id });
-  if (!capaId) throw new Error("This deviation is already escalated");
-  await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
-  refresh(deviationId);
-}
-
 // Return: the findings the reviewer ticked go back to the operator, with a note if any.
 // The FDA check's result stays on the deviation either way.
-export async function returnInvestigation(formData: FormData) {
+async function returnInvestigation(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
-  const note = String(formData.get("note") ?? "").trim() || null;
+  const note = String(formData.get("reason") ?? "").trim() || null;
   const ticked = formData.getAll("challenge").map(Number).filter(Number.isInteger);
   if (!note && ticked.length === 0) return; // nothing to send back
   const { session, deviation } = await reviewer(deviationId);

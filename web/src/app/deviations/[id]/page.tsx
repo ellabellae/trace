@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, runTrace, saveCause, saveDraft } from "@/app/actions";
+import { checkFdaFindings, decideInvestigation, editInvestigation, runTrace, saveCause, saveDraft } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
 import { FdaCheck } from "@/components/fda-check";
+import { QaDecisionForm } from "@/components/qa-decision";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
-import { SubmitButton } from "@/components/submit-button";
 import { TraceButton } from "@/components/trace-button";
 import { causeLabel } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
@@ -487,50 +487,20 @@ async function FdaCase({ id }: { id: string }) {
   );
 }
 
-// The reviewer's two separate calls: whether the
-// site needs a wider fix (Escalation), and whether this investigation is
-// complete (Decision). The decision is first: every deviation needs one.
+// The reviewer's one call: approve, return, or approve and escalate.
 async function QaDecision({ deviation }: { deviation: Deviation }) {
   const id = deviation.id;
   const findings = (await hasEvaluation(id)) ? (await challengesFor(id)).length : 0;
-  const FIELD = "mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink";
   return (
-    <>
-      <div className={CARD}>
-        <h3 className="text-sm font-semibold">Decision</h3>
-        <div className="mt-1 flex flex-wrap items-end gap-4">
-          <form action={approveInvestigation}>
-            <input type="hidden" name="deviation_id" value={id} />
-            <SubmitButton>Approve</SubmitButton>
-          </form>
-          <form id="return" action={returnInvestigation} className="flex min-w-0 flex-1 items-end gap-2">
-            <input type="hidden" name="deviation_id" value={id} />
-            <label className="min-w-0 flex-1 text-xs font-medium text-muted">
-              Reason for return
-              <input name="note" required={findings === 0} className={FIELD} />
-            </label>
-            <SubmitButton kind="plain">{findings ? "Return with ticked findings" : "Return"}</SubmitButton>
-          </form>
-        </div>
-      </div>
-      <div className="mt-5 border-t border-line pt-4">
-        <h3 className="text-sm font-semibold">Escalation</h3>
-        {deviation.capa ? (
-          <p className="mt-1 text-sm">
-            Escalated {formatDate(deviation.capa.opened_on)} · <span className="font-mono text-xs font-medium">{deviation.capa.id}</span> · {deviation.capa.action}
-          </p>
-        ) : (
-          <form action={openCapaForDeviation} className="mt-1 flex items-end gap-2">
-            <input type="hidden" name="deviation_id" value={id} />
-            <label className="min-w-0 flex-1 text-xs font-medium text-muted">
-              What needs fixing
-              <input name="action" required className={FIELD} />
-            </label>
-            <SubmitButton kind="plain">Escalate</SubmitButton>
-          </form>
-        )}
-      </div>
-    </>
+    <div className={CARD}>
+      <h3 className="text-sm font-semibold">Decision</h3>
+      {deviation.capa && (
+        <p className="mt-1 text-sm">
+          Escalated {formatDate(deviation.capa.opened_on)} · <span className="font-mono text-xs font-medium">{deviation.capa.id}</span> · {deviation.capa.action}
+        </p>
+      )}
+      <QaDecisionForm action={decideInvestigation} deviationId={id} findings={findings} escalated={Boolean(deviation.capa)} />
+    </div>
   );
 }
 
