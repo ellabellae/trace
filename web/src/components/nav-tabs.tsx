@@ -19,7 +19,7 @@ export function NavTabs() {
             key={t.href}
             href={t.href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium ${active ? "bg-ink text-surface" : "text-muted hover:bg-paper hover:text-ink"}`}
+            className={`rounded px-2.5 py-1 text-sm font-medium ${active ? "bg-paper text-ink" : "text-muted hover:bg-paper hover:text-ink"}`}
           >
             {t.label}
           </Link>
@@ -30,15 +30,17 @@ export function NavTabs() {
 }
 
 // A row in the deviations queue; marks itself when its deviation is open.
-export function QueueLink({ id, children }: { id: string; children: React.ReactNode }) {
+// The open deviation's row also shows its detail (full title, status, owner).
+export function QueueLink({ id, children, detail }: { id: string; children: React.ReactNode; detail?: React.ReactNode }) {
   const active = usePathname() === `/deviations/${id}`;
   return (
     <Link
       href={`/deviations/${id}`}
       aria-current={active ? "page" : undefined}
-      className={`block border-l-2 px-4 py-3 hover:bg-paper ${active ? "border-accent bg-accent-soft/50" : "border-transparent"}`}
+      className={`block px-4 py-2 ${active ? "bg-accent-soft" : "hover:bg-paper"}`}
     >
       {children}
+      {active && detail}
     </Link>
   );
 }

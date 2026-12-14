@@ -49,7 +49,7 @@ function contextFor(site: Site, deviation: Deviation, review: Review, precedents
   const gaps = evidence.gaps.map((g) => `- ${SOURCES[g.source].name} ${g.recordNumber}: ${g.what}`).join("\n") || "None found.";
   const past =
     review.before
-      .map((b) => `- ${b.id}, raised ${b.raised}: ${b.title}. Cause recorded: ${b.causeType ?? "none"}. ${[b.cause, b.correction].filter(Boolean).join(" ")} ${b.capa ? `CAPA: ${b.capa}` : "No CAPA."}${b.cameBack ? ` Followed ${b.cameBack.days} days later by ${b.cameBack.id}.` : ""}`)
+      .map((b) => `- ${b.id}, raised ${b.raised}: ${b.title}. Cause recorded: ${b.causeType ?? "none"}. ${[b.cause, b.correction].filter(Boolean).join(" ")} ${b.capa ? `Escalation (CAPA): ${b.capa}` : "No escalation."}${b.cameBack ? ` Followed ${b.cameBack.days} days later by ${b.cameBack.id}.` : ""}`)
       .join("\n") || "None found.";
   // As in the tested layout: batches that used one of this batch's material
   // lots at the step the deviation was raised at, not at any step.
@@ -62,7 +62,7 @@ function contextFor(site: Site, deviation: Deviation, review: Review, precedents
       .filter((b) => atStep.has(b.id))
       .map((b) => `${b.id} (${b.status}${b.flagged ? ", flagged by the operator" : b.listed ? ", not flagged by the operator" : ""})`)
       .join(", ") || "None found.";
-  const capa = deviation.capa ? `${deviation.capa.id} opened: ${deviation.capa.action}` : review.capaRecommended ? "The operator recommends a CAPA." : "No CAPA recommended.";
+  const capa = deviation.capa ? `${deviation.capa.id} opened: ${deviation.capa.action}` : "No escalation opened.";
   const library = precedents
     .map((p, i) => `<finding id="${shortId(i)}">\nWhat failed: ${p.whatFailed}\nFDA's criticism: ${p.fdaCriticism ?? "Not stated."}\nFDA's words: ${p.quote}\n</finding>`)
     .join("\n");
@@ -74,7 +74,7 @@ ${deviation.description}
 <investigation>
 Impact: ${review.assessmentSummary}
 Root cause and correction: ${review.investigation ?? "Not written."}
-CAPA decision: ${capa}
+Escalation: ${capa}
 </investigation>
 
 <site_context>

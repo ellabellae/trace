@@ -49,7 +49,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         </div>
       </div>
 
-      <header className="mt-3 border-b border-ink pb-3">
+      <header className="mt-3 border-b border-line pb-3">
         <p className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-sm">{deviation.id}</span>
           <StatusPill status={status} />
@@ -91,7 +91,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
       {returns.map((r, i) => {
         const sent = challenges.filter((c) => r.challenges?.includes(c.id));
         return (
-          <section key={i} className="mt-5 break-inside-avoid border-l-2 border-warn pl-4">
+          <section key={i} className="mt-5 break-inside-avoid border-l border-warn pl-4">
             <h2 className="text-sm font-semibold text-warn">
               ↩ Returned by QA
               <span className="ml-3 font-normal text-muted">{[name(r.by), r.at && formatDate(r.at)].filter(Boolean).join(" · ")}</span>
@@ -114,9 +114,14 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
             ["Description", deviation.description],
             ["Immediate action", stages.immediateAction],
             ["Other batches", stages.assessed ? (stages.assessed.note ?? (stages.assessed.flagged.length ? `Flagged: ${stages.assessed.flagged.join(", ")}` : stages.assessed.listed?.length === 0 ? "None the cause could reach" : "Confirmed, none flagged")) : null],
-            ["Cause and correction", stages.investigated?.text ?? null],
+            ...(stages.investigated?.cause
+              ? ([
+                  ["Cause", stages.investigated.cause],
+                  ["Correction", stages.investigated.correction ?? null],
+                ] as [string, string | null][])
+              : ([["Cause and correction", stages.investigated?.text ?? null]] as [string, string | null][])),
             [
-              "CAPA",
+              "Escalation",
               deviation.capa
                 ? `${deviation.capa.id}, opened ${formatDate(deviation.capa.opened_on)}: ${deviation.capa.action}. Effectiveness check: ${
                     deviation.capa.effectiveness_check ? `${deviation.capa.effectiveness_check.plan} Result: ${deviation.capa.effectiveness_check.result ?? "not recorded"}.` : "none planned."
@@ -125,7 +130,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
             ],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} className="grid break-inside-avoid gap-x-6 gap-y-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
+          <div key={label} className="grid break-inside-avoid gap-x-6 gap-y-1 py-2 sm:grid-cols-[11rem_minmax(0,1fr)]">
             <dt className="font-medium">{label}</dt>
             <dd className="whitespace-pre-wrap">{value ?? <span className="text-muted">None</span>}</dd>
           </div>
@@ -137,32 +142,32 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         <table className="mt-2 w-full text-left text-sm">
           <thead className="border-b border-line text-xs text-muted">
             <tr>
-              <th className="py-1.5 pr-4 font-medium">System</th>
-              <th className="py-1.5 pr-4 font-medium">Record</th>
-              <th className="py-1.5 pr-4 font-medium">What it is</th>
-              <th className="py-1.5 font-medium">Why it is linked</th>
+              <th className="py-1 pr-4 font-medium">System</th>
+              <th className="py-1 pr-4 font-medium">Record</th>
+              <th className="py-1 pr-4 font-medium">What it is</th>
+              <th className="py-1 font-medium">Why it is linked</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             <tr>
-              <td className="py-1.5 pr-4">Veeva Vault</td>
-              <td className="py-1.5 pr-4 font-mono text-[13px]">{deviation.id}</td>
-              <td className="py-1.5 pr-4">Deviation</td>
-              <td className="py-1.5 text-muted">This record</td>
+              <td className="py-1 pr-4">Veeva Vault</td>
+              <td className="py-1 pr-4 font-mono text-xs">{deviation.id}</td>
+              <td className="py-1 pr-4">Deviation</td>
+              <td className="py-1 text-muted">This record</td>
             </tr>
             {SOURCE_ORDER.flatMap((source) =>
               evidence.records
                 .filter((r) => r.source === source)
                 .map((r) => (
                   <tr key={source + r.recordNumber}>
-                    <td className="py-1.5 pr-4">{SOURCES[source].name}</td>
-                    <td className="py-1.5 pr-4">
-                      <Link href={`/records/${source}/${encodeURIComponent(r.recordNumber)}`} className="font-mono text-[13px] text-accent underline-offset-2 hover:underline">
+                    <td className="py-1 pr-4">{SOURCES[source].name}</td>
+                    <td className="py-1 pr-4">
+                      <Link href={`/records/${source}/${encodeURIComponent(r.recordNumber)}`} className="font-mono text-xs text-accent underline-offset-2 hover:underline">
                         {r.recordNumber}
                       </Link>
                     </td>
-                    <td className="py-1.5 pr-4">{r.title}</td>
-                    <td className="py-1.5 text-muted">{r.why}</td>
+                    <td className="py-1 pr-4">{r.title}</td>
+                    <td className="py-1 text-muted">{r.why}</td>
                   </tr>
                 )),
             )}
@@ -172,7 +177,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
           <ul className="mt-2 space-y-1 text-sm">
             {evidence.gaps.map((g) => (
               <li key={g.key}>
-                <span className="font-medium text-warn">{g.kind}:</span> {g.what} <span className="font-mono text-[13px] text-muted">{g.recordNumber}</span>
+                <span className="font-medium text-warn">{g.kind}:</span> {g.what} <span className="font-mono text-xs text-muted">{g.recordNumber}</span>
               </li>
             ))}
           </ul>

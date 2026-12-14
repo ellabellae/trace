@@ -28,9 +28,9 @@ export type Mark = { by: string | null; at: string | null }; // at is null where
 export type StageView = {
   immediateAction: string | null; // already in the record when it was raised
   assessed: (Mark & { flagged: string[]; listed?: string[]; note: string | null }) | null;
-  investigated: (Mark & { text: string; causeType?: CauseType; capa?: { reason: string | null } | null }) | null;
-  cause: string | null; // the first sentence of the investigation
-  correction: string | null; // the rest
+  investigated: (Mark & { text: string; cause?: string; correction?: string; causeType?: CauseType }) | null;
+  cause: string | null; // as the operator wrote it, or the first sentence of an older investigation
+  correction: string | null; // as written, or the rest
   returns: { by: string; at: string; note: string | null; challenges: number[] }[];
   approved: Mark | null;
 };
@@ -63,8 +63,8 @@ export function stagesFor(d: Deviation): StageView {
     immediateAction: sections.event_and_containment ?? null,
     assessed,
     investigated,
-    cause: parts[0] ?? null,
-    correction: parts.slice(1).join(" ") || null,
+    cause: investigated?.cause ?? parts[0] ?? null,
+    correction: investigated?.cause ? (investigated.correction ?? null) : parts.slice(1).join(" ") || null,
     returns: stored.returns ?? [],
     approved: closed ? { by: stored.approved?.by ?? d.approver, at: stored.approved?.at ?? d.closed_at } : null,
   };

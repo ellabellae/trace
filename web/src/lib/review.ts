@@ -1,6 +1,6 @@
 // The first two of the QA reviewer's three checks, answered from the records
 // and not from the operator's write-up. Also given to the evaluator as context.
-import { batchesForCause, causeLabel, needsOtherBatches, type CauseType } from "./cause";
+import { causeLabel, needsOtherBatches, type CauseType } from "./cause";
 import { siteTime } from "./format";
 import { linkedBy } from "./linked";
 import type { AffectedBatch } from "./scope";
@@ -14,8 +14,7 @@ export type Review = {
   // Check 1: the batches sharing a lot or equipment, and whether the operator flagged each.
   // listed: whether the operator's cause type brought the batch up for them to flag.
   causeType: CauseType | null;
-  capaRecommended: boolean;
-  batches: { id: string; status: string; released: boolean; sharesLot: boolean; reasons: string[]; listed: boolean; flagged: boolean }[];
+  batches: { id: string; status: string; released: boolean; sharesLot: boolean; reasons: string[]; listed: boolean; flagged: boolean; assessed: boolean }[];
   // Check 2: related past deviations, the cause each time, and whether it came back.
   before: {
     id: string;
@@ -39,7 +38,10 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], past:
   const stages = stagesFor(deviation);
   const flagged = new Set(stages.assessed?.flagged ?? []);
   const causeType = stages.investigated?.causeType ?? null;
-  const listed = new Set(stages.assessed?.listed ?? batchesForCause(affected, causeType).map((a) => a.batch.id));
+  const listed = new Set(stages.assessed?.listed ?? []);
+  // Assessed: the operator was shown the batch and confirmed the list, or the
+  // write-up names it (an investigation recorded before Trace has no list).
+  const written = `${stages.assessed?.note ?? ""} ${stages.investigated?.text ?? ""}`;
   const batches = affected.map((a) => ({
     id: a.batch.id,
     status: a.batch.status,
@@ -48,6 +50,7 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], past:
     reasons: a.reasons,
     listed: listed.has(a.batch.id),
     flagged: flagged.has(a.batch.id),
+    assessed: (Boolean(stages.assessed?.listed) && listed.has(a.batch.id)) || flagged.has(a.batch.id) || written.includes(a.batch.id),
   }));
   // Oldest first, so each one can point at whichever came next; the deviation
   // under review ends the chain.
@@ -74,5 +77,5 @@ export function reviewFor(deviation: Deviation, affected: AffectedBatch[], past:
       : causeType && !needsOtherBatches(causeType)
         ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}, so Trace did not ask them about other batches.`
         : `${causeType ? `The operator recorded the cause type as ${causeLabel(causeType).toLowerCase()}. ` : ""}Trace listed ${listed.size} of the ${batches.length} batches for them; they flagged ${flagged.size ? [...flagged].join(", ") : "none"}.`;
-  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, causeType, capaRecommended: Boolean(stages.investigated?.capa), batches, before: before.reverse() };
+  return { immediateAction: stages.immediateAction, investigation: stages.investigated?.text ?? null, assessmentSummary, causeType, batches, before: before.reverse() };
 }

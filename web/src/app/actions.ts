@@ -6,17 +6,14 @@ import { redirect } from "next/navigation";
 import { logAction } from "@/lib/action-log";
 import { replaceOpen, sendChallenges } from "@/lib/challenge-store";
 import { ensureEvaluation } from "@/lib/evaluator";
-import { batchesForCause, isCauseType, needsOtherBatches } from "@/lib/cause";
+import { isCauseType } from "@/lib/cause";
 import { assess } from "@/lib/queue";
-import { nextStepsFor } from "@/lib/next-steps";
-import { allLinks, relatedFor } from "@/lib/related";
+import { earlierForOpen } from "@/lib/pattern-store";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
-import { governingSection } from "@/lib/sop";
-import { returnedByQa } from "@/lib/stages";
 
 // --- Sign-in --------------------------------------------------------------
 
@@ -66,65 +63,40 @@ export async function assignToMe(formData: FormData) {
 }
 
 // Investigated: the operator's cause and correction, with the type of cause.
-// A material or equipment cause can reach other batches, so the operator is
-// shown those next; any other cause goes straight to QA.
+// Saving it sends the investigation to QA.
 export async function saveCause(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
-  const text = String(formData.get("text") ?? "").trim();
+  const cause = String(formData.get("cause") ?? "").trim();
+  const correction = String(formData.get("correction") ?? "").trim();
   const causeType = String(formData.get("cause_type") ?? "");
-  if (!text || !isCauseType(causeType)) return; // the form requires both; this guards a direct call
+  if (!cause || !correction || !isCauseType(causeType)) return; // the form requires all three; this guards a direct call
+  const text = `${cause}\n${correction}`;
   const { session, deviation } = await worker(deviationId);
   const at = new Date().toISOString();
-  const capa = formData.get("recommend_capa") ? { reason: String(formData.get("capa_reason") ?? "").trim() || null } : null;
-  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, causeType, capa } };
-  const toQa = !needsOtherBatches(causeType);
-  if (toQa) steps.assessed = { by: session.person.id, at, flagged: [], listed: [] };
-  else delete steps.assessed; // confirmed again for this cause
+  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, cause, correction, causeType } };
+  delete steps.assessed; // the operator no longer lists other batches; QA sees them in the review
   await saveStages(deviationId, steps);
   await replaceOpen(deviationId, []); // the FDA check's result belonged to the earlier submission
-  await updateDeviation(deviationId, { state: toQa ? "Awaiting QA approval" : "Investigating" });
+  await updateDeviation(deviationId, { state: "Awaiting QA approval" });
   await logAction({
     seat: session.role,
     personId: session.person.id,
     action: "investigated",
     deviationId,
     target: deviationId,
-    detail: { cause_type: causeType, ...(capa ? { capa_recommended: capa.reason ?? "yes" } : {}) },
+    detail: { cause_type: causeType },
   });
   refresh(deviationId);
 }
 
-// Recommended action: the operator asks what to check next. Claude suggests
-// steps from the SOP, the earlier related deviations and the gathered records.
-export async function recommendAction(formData: FormData) {
+// Edit: the owner takes a submitted investigation back from QA to change it.
+// What they wrote stays in the form; submitting sends it to QA again.
+export async function editInvestigation(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
-  const { session, site, deviation } = await worker(deviationId);
-  const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
-  const [section, related] = await Promise.all([governingSection(deviationId, productSop), relatedFor(site, deviation)]);
-  const result = await nextStepsFor(site, deviation, section, related);
-  const mark = { by: session.person.id, at: new Date().toISOString() };
-  const recommended = result.ok ? { ...mark, covered: result.covered, steps: result.steps } : { ...mark, covered: true, steps: [], error: result.error };
-  // Read again: the call takes a few seconds and the stages may have moved on.
-  const fresh = (await getSite()).deviations.find((d) => d.id === deviationId);
-  await saveStages(deviationId, { ...fresh?.steps, recommended });
-  if (result.ok) await logAction({ seat: session.role, personId: session.person.id, action: "recommended_action", deviationId, target: deviationId, detail: { steps: String(result.steps.length), covered: String(result.covered) } });
-  refresh(deviationId);
-}
-
-// Assessed: the operator confirms the other batches the cause brought up,
-// flagging any. That sends the investigation to QA.
-export async function confirmBatches(formData: FormData) {
-  const deviationId = String(formData.get("deviation_id"));
-  const { session, site, deviation } = await worker(deviationId);
-  const causeType = deviation.steps?.investigated?.causeType;
-  if (!needsOtherBatches(causeType) || returnedByQa(deviation)) throw new Error("The cause comes first");
-  const links = await allLinks();
-  const listed = batchesForCause(assess(site, deviation, links).affected, causeType).map((a) => a.batch.id);
-  const flagged = formData.getAll("flagged").map(String).filter((id) => listed.includes(id));
-  const steps: Stages = { ...deviation.steps, assessed: { by: session.person.id, at: new Date().toISOString(), flagged, listed } };
-  await saveStages(deviationId, steps);
-  await updateDeviation(deviationId, { state: "Awaiting QA approval" });
-  await logAction({ seat: session.role, personId: session.person.id, action: "assessed", deviationId, target: deviationId, detail: { listed: String(listed.length), flagged: flagged.join(", ") } });
+  const { session, deviation } = await load(deviationId);
+  if (deviation.state !== "Awaiting QA approval" || deviation.owner !== session.person.id) throw new Error("Only the owner can edit a submitted investigation");
+  await updateDeviation(deviationId, { state: "Investigating" });
+  await logAction({ seat: session.role, personId: session.person.id, action: "submission_withdrawn", deviationId, target: deviationId });
   refresh(deviationId);
 }
 
@@ -151,8 +123,7 @@ export async function approveInvestigation(formData: FormData) {
 export async function checkFdaFindings(_previous: string | null, formData: FormData): Promise<string | null> {
   const deviationId = String(formData.get("deviation_id"));
   const { site, deviation } = await reviewer(deviationId);
-  const links = await allLinks();
-  const { review } = await reviewData(site, deviation, assess(site, deviation, links).affected);
+  const { review } = await reviewData(site, deviation, assess(site, deviation, await earlierForOpen()).affected);
   const error = await ensureEvaluation(site, deviation, review);
   if (!error) refresh(deviationId);
   return error;
@@ -166,9 +137,9 @@ export async function openCapaForDeviation(formData: FormData) {
   const action = String(formData.get("action") ?? "").trim();
   if (!action) return; // the form requires it
   const { session, deviation } = await reviewer(deviationId);
-  if (deviation.capa) throw new Error("This deviation already has a CAPA");
+  if (deviation.capa) throw new Error("This deviation is already escalated");
   const capaId = await openCapa(deviationId, { action, opened_on: siteTodayDate(), effectiveness_check: null, opened_by: session.person.id });
-  if (!capaId) throw new Error("This deviation already has a CAPA");
+  if (!capaId) throw new Error("This deviation is already escalated");
   await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
   refresh(deviationId);
 }
