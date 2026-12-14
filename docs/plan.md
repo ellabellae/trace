@@ -83,6 +83,26 @@ Cause type (person, equipment, material, procedure) is not an input here because
 
 ## QA review
 
+Trace does not judge a deviation by the one batch or machine it was raised on. FDA's warning letters show why: of the 67 letters that cite the investigation rule (21 CFR 211.192), 34 criticise problems that kept coming back and 28 criticise investigations that were not extended to other batches. So Trace traces each deviation outward, to the other batches that share its materials or equipment and to the earlier deviations like it, and puts both in front of the QA reviewer before the deviation can be closed.
+
+### Rating and two signals, no verdict
+
+Trace does not decide whether a deviation is escalated. A QA reviewer weighs more than Trace can see, and many escalations have nothing to do with either signal below. What Trace does is put three things at the top of the QA review that are otherwise spread across systems and easy to miss:
+
+- **Rating**: the deviation's priority (High, Medium or Low), the same value as the queue, with the reasons that produced it. See Priority.
+- **Occurred before**: how many similar deviations, over how many months, the cause recorded each time, and whether a permanent fix was ever opened. From `cause_pattern`.
+- **Other batches**: how many batches share the lot or equipment, and how many the investigation did not assess.
+
+Each signal shows its count from the site's records, and the list behind it stays closed until the reviewer opens it. When a count is zero the line says so plainly ("First of its kind", "No other batches share the lot or equipment"). There is no "Escalate: recommended" and no "No escalation needed".
+
+Why these two signals: they are the two investigation failures FDA cites most in the warning letters we read (51 of the 67 letters citing 21 CFR 211.192 mention one or both, by keyword count). That basis belongs in the pitch and on the results page. It is not repeated on each deviation, because it would say the same thing every time.
+
+FDA appears on a deviation only as a linked FDA case, from check 3 below, and only when the QA reviewer presses the button. No linked case does not mean the deviation needs less review.
+
+The button that opens a permanent fix reads "Escalate"; it means opening a CAPA.
+
+### The three checks
+
 The operator never sees the evaluator. It works for the QA reviewer, who decides whether an investigation is adequate. When a deviation reaches "Awaiting QA approval", the QA reviewer opens it and sees three checks, each answered from the records and not from the operator's write-up:
 
 1. **Other batches**: the batches sharing the lot or equipment, and whether the operator's assessment covered them.
