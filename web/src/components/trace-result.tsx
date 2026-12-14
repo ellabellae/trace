@@ -59,37 +59,42 @@ function Readings({ id, points }: { id: string; points: SeriesPoint[] }) {
   );
 }
 
-// Anything else (a supplier, a shift, a person): one mark per batch, coloured
-// by value, the commonest value in grey so the rare one stands out.
-const SWATCH = ["color-mix(in srgb, var(--color-muted) 35%, transparent)", "var(--color-accent)", "var(--color-warn)", "var(--color-ok)", "var(--color-danger)", "var(--color-ink)"];
-function Marks({ id, points }: { id: string; points: SeriesPoint[] }) {
-  const counts = new Map<string, number>();
-  for (const p of points) if (p.value !== null) counts.set(p.value, (counts.get(p.value) ?? 0) + 1);
-  const values = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const colour = (v: string) => SWATCH[Math.min(values.findIndex(([value]) => value === v), SWATCH.length - 1)];
+// Anything else (a supplier, a shift, a person): one row per value, with a
+// bar filled to the share of that value's batches that had this deviation.
+// Highest share first; past five values, the rest are counted together.
+function Shares({ points }: { points: SeriesPoint[] }) {
+  const counts = new Map<string, { batches: number; affected: number }>();
+  for (const p of points) {
+    if (p.value === null) continue;
+    const c = counts.get(p.value) ?? { batches: 0, affected: 0 };
+    counts.set(p.value, { batches: c.batches + 1, affected: c.affected + (p.affected ? 1 : 0) });
+  }
+  const all = [...counts.entries()]
+    .map(([value, c]) => ({ value, ...c }))
+    .sort((x, y) => y.affected / y.batches - x.affected / x.batches || y.batches - x.batches || x.value.localeCompare(y.value));
+  const rest = all.length > 5 ? all.slice(4) : [];
+  const rows = rest.length
+    ? [...all.slice(0, 4), { value: `${rest.length} other values`, batches: rest.reduce((n, r) => n + r.batches, 0), affected: rest.reduce((n, r) => n + r.affected, 0) }]
+    : all;
   return (
-    <>
-      <div className="mt-1.5 flex flex-wrap gap-[3px]">
-        {points.map((p) => (
-          <Link
-            key={p.batch_id}
-            href={batchHref(p.batch_id, id)}
-            title={`${p.batch_id} · ${p.value ?? "not recorded"}`}
-            aria-label={`${p.batch_id}, ${p.value ?? "not recorded"}`}
-            className={`size-2.5 rounded-[2px] ${p.value === null ? "border border-line" : ""} ${p.affected ? "outline-2 outline-offset-1 outline-ink" : ""}`}
-            style={p.value === null ? undefined : { background: colour(p.value) }}
-          />
-        ))}
-      </div>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        {values.map(([value, n]) => (
-          <li key={value} className="flex items-center gap-1.5">
-            <span aria-hidden className="size-2.5 rounded-[2px]" style={{ background: colour(value) }} />
-            {value} <span className="text-muted tabular-nums">{n}</span>
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className="mt-1.5 space-y-1.5">
+      {rows.map((r, i) => (
+        <li key={r.value} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-x-3">
+          <span className="truncate" title={r.value}>
+            {r.value}
+          </span>
+          <span className="flex items-center gap-2">
+            <span aria-hidden className="h-2 min-w-8 flex-1 overflow-hidden rounded-sm bg-line">
+              <span className="block h-full bg-accent" style={{ width: `${(r.affected / r.batches) * 100}%` }} />
+            </span>
+            <span className="shrink-0 text-xs tabular-nums text-muted">
+              {r.affected} of {r.batches}
+              {i === 0 ? " had this deviation" : ""}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -101,7 +106,7 @@ async function Picture({ id, column }: { id: string; column: string }) {
   return (
     <figure>
       <figcaption className={LABEL}>{column}</figcaption>
-      {numeric ? <Readings id={id} points={points} /> : <Marks id={id} points={points} />}
+      {numeric ? <Readings id={id} points={points} /> : <Shares points={points} />}
     </figure>
   );
 }
