@@ -45,7 +45,7 @@ SCHEMA = {"type": "object", "properties": {
     "earlier_investigations": {"type": "string"}, "check_next": {"type": "string"},
     "column": {"type": "string"}, "filed_separately": {"type": "array", "items": {"type": "string"}},
     "checked": {"type": "array", "items": {"type": "object", "properties": {
-        "factor": {"type": "string", "enum": ["Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"]},
+        "factor": {"type": "string", "enum": ["Equipment", "Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"]},
         "finding": {"type": "string"}, "sets_apart": {"type": "boolean"}},
         "required": ["factor", "finding", "sets_apart"], "additionalProperties": False}}},
     "required": ["found", "common_factor", "evidence", "earlier_investigations", "check_next", "column", "filed_separately", "checked"],
