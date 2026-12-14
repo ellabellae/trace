@@ -46,10 +46,8 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   if (deviation.state === "Closed") redirect(`/library/${id}`); // a closed deviation lives in the Library
 
   const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
-  // A deviation with no process step (storage, utilities, the lab) has no SOP
-  // at this site, so none is looked up and no SOP block is shown.
   const saved = deviation.steps?.trace ?? null;
-  const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), saved ? true : canTrace(id)]);
+  const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), governingSection(id, productSop), causePattern(id), saved ? true : canTrace(id)]);
   const mayWork = canWork(deviation, session.person);
   const past = site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id)).sort((a, b) => b.raised_at.localeCompare(a.raised_at));
   // Trace: the saved result once it has run, the button until then, nothing
@@ -82,7 +80,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   ];
   const mayEdit = submitted && session.person.id === deviation.owner;
 
-  const sop = !deviation.step ? null : (
+  const sop = (
     <section className={CARD}>
             <h2 className={LABEL}>SOP</h2>
             {section ? (
