@@ -27,7 +27,7 @@ insert into paper_comparison values
      null, 'Simulated site'),
  (5, 'Proposed, without testing, passing the retrieved cases to a generative model to help with a new investigation.',
      'Built and tested: the evaluator sees the retrieved site history when checking a deviation against FDA findings.',
-     'Flagged 41 of 44 repeat deviations with the site history, 8 of 44 without it', 'Simulated site'),
+     'Flagged 27 of 44 repeat deviations with the site history, 5 of 44 without it; none of 13 first-of-a-kind deviations either way', 'Simulated site'),
  (6, 'Used generative models to extract five facts from each report, scored by hand.',
      'Extracted 1,196 findings from 198 real FDA warning letters, each checked word for word against the letter.',
      '1,188 of 1,196 quotes verified (99.3%)', 'Real FDA letters'),
