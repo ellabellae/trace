@@ -31,7 +31,7 @@ export type StageView = {
   investigated: (Mark & { text: string; cause?: string; correction?: string; causeType?: CauseType }) | null;
   cause: string | null; // as the operator wrote it, or the first sentence of an older investigation
   correction: string | null; // as written, or the rest
-  returns: { by: string; at: string; note: string | null; challenges: number[]; questions?: { text: string; label: string; href: string }[] }[];
+  returns: { by: string; at: string; note: string | null; challenges: number[] }[];
   approved: Mark | null;
 };
 

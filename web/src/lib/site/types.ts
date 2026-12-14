@@ -126,7 +126,7 @@ export type Stages = {
   // The operator's cause and correction, written separately. text holds the
   // two together, as records written before the split have it.
   investigated?: { by: string; at: string; text: string; cause?: string; correction?: string; causeType?: CauseType };
-  returns?: { by: string; at: string; note: string | null; challenges: number[]; questions?: { text: string; label: string; href: string }[] }[]; // each return by QA
+  returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).
   // covered is false when the site's SOPs and records do not cover the deviation.

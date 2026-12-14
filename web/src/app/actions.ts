@@ -160,21 +160,10 @@ export async function returnInvestigation(formData: FormData) {
   const deviationId = String(formData.get("deviation_id"));
   const note = String(formData.get("note") ?? "").trim() || null;
   const ticked = formData.getAll("challenge").map(Number).filter(Number.isInteger);
-  // The rows of the checks the reviewer ticked, each with its question as edited.
-  const texts = formData.getAll("q_text").map((t) => String(t).trim());
-  const questions = formData.getAll("q_ref").flatMap((ref, i) => {
-    try {
-      const { label, href } = JSON.parse(String(ref)) as { label?: unknown; href?: unknown };
-      // Only a record inside Trace can be linked.
-      return texts[i] && typeof label === "string" && typeof href === "string" && /^\/(records|library|deviations)\//.test(href) ? [{ text: texts[i].slice(0, 500), label: label.slice(0, 40), href }] : [];
-    } catch {
-      return [];
-    }
-  });
-  if (!note && ticked.length === 0 && questions.length === 0) return; // nothing to send back
+  if (!note && ticked.length === 0) return; // nothing to send back
   const { session, deviation } = await reviewer(deviationId);
   const sent = await sendChallenges(deviationId, ticked);
-  const returns = [...(deviation.steps?.returns ?? []), { by: session.person.id, at: new Date().toISOString(), note, challenges: sent, ...(questions.length ? { questions } : {}) }];
+  const returns = [...(deviation.steps?.returns ?? []), { by: session.person.id, at: new Date().toISOString(), note, challenges: sent }];
   await saveStages(deviationId, { ...deviation.steps, returns });
   await updateDeviation(deviationId, { state: "Investigating" });
   await logAction({
@@ -183,7 +172,7 @@ export async function returnInvestigation(formData: FormData) {
     action: "investigation_returned",
     deviationId,
     target: deviationId,
-    detail: { challenges: sent.join(", "), ...(questions.length ? { questions: questions.map((q) => `${q.label}: ${q.text}`).join(" | ") } : {}), ...(note ? { reason: note } : {}) },
+    detail: { challenges: sent.join(", "), ...(note ? { reason: note } : {}) },
   });
   refresh(deviationId);
 }
