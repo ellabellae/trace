@@ -21,7 +21,6 @@ import { causePattern, earlierForOpen } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
-import { relatedFor, type Related } from "@/lib/related";
 import type { Review } from "@/lib/review";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork, CLOCK_DAYS } from "@/lib/rules";
@@ -51,12 +50,18 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   // at this site, so none is looked up and no SOP block is shown.
   const saved = deviation.steps?.trace ?? null;
   const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), saved ? true : canTrace(id)]);
-  // Trace: the saved result once it has run, the button until then, nothing
-  // when the deviation has not occurred often enough.
   const mayWork = canWork(deviation, session.person);
   const past = site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id)).sort((a, b) => b.raised_at.localeCompare(a.raised_at));
+  const traceHeading = (
+    <h3 className={LABEL}>
+      Trace
+      {saved?.found && <span className="ml-2 font-normal">A lead to check, not a confirmed cause</span>}
+    </h3>
+  );
+  // Trace: the saved result once it has run, the button until then, nothing
+  // when the deviation has not occurred often enough.
   const trace = saved ? (
-    <TraceResult site={site} deviation={deviation} trace={saved} earlier={past} addToGroup={mayWork ? addToGroup : undefined} />
+    <TraceResult site={site} deviation={deviation} trace={saved} grouped={past.map((d) => d.id)} addToGroup={mayWork ? addToGroup : undefined} />
   ) : traceable ? (
     <TraceButton action={runTrace} deviationId={id} />
   ) : null;
@@ -66,7 +71,6 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const status = statusOf(deviation);
   const name = (pid: string | null) => site.people.find((p) => p.id === pid)?.name ?? null;
   const equipment = site.equipment.find((e) => e.id === deviation.equipment_id);
-  const related = relatedFor(site, deviation);
 
   const draft = deviation.steps?.draft ?? null; // the operator's unsubmitted text; never shown to QA
   const mayReview = !approvalBlock(deviation, session.person);
@@ -171,7 +175,19 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </div>
             <section aria-label="Investigation" className="min-w-0 rounded-md bg-paper px-4 pb-2 pt-3">
               <h2 className="text-base font-semibold">Investigation</h2>
-              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} trace={trace} />
+              <ReviewChecks
+                id={id}
+                review={qa!.review}
+                pattern={qa!.pattern}
+                trace={
+                  trace && (
+                    <div className="border-t border-line py-2.5 pl-6">
+                      {traceHeading}
+                      {trace}
+                    </div>
+                  )
+                }
+              />
               <div className="border-t border-line py-2.5 pl-6">
                 <h3 className={LABEL}>Linked FDA case</h3>
                 <Suspense fallback={null}>
@@ -222,13 +238,38 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
 
         <aside aria-label="Context" className="min-w-0 rounded-md bg-paper px-4 pb-4 pt-3">
           <h2 className="text-base font-semibold">Context</h2>
-          <div className="mt-3 space-y-4">
+          <div className="mt-3 space-y-3">
             <section className={CARD}>
               <h3 className={LABEL}>Prior related deviations</h3>
-              <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
-                <OtherDeviations related={related} pattern={pattern} trace={trace} listed={Boolean(saved?.found)} past={past} />
-              </Suspense>
+              {past.length === 0 ? (
+                <p className="mt-1 text-sm text-muted">None found</p>
+              ) : (
+                <details className="group mt-1">
+                  <summary className="flex cursor-pointer list-none items-baseline gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0 flex-1">{timesBeforeLine(pattern)}</span>
+                    <span className="text-xs font-medium text-accent group-open:hidden">Show</span>
+                    <span className="hidden text-xs font-medium text-accent group-open:inline">Hide</span>
+                  </summary>
+                  <ul className="mt-1 divide-y divide-line text-sm">
+                    {past.map((d) => (
+                      <li key={d.id} className="flex flex-wrap items-baseline gap-x-3 py-1">
+                        <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
+                          {d.id}
+                        </Link>
+                        <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
+                        <span className="font-medium">{d.stated_root_cause_category ?? "No cause recorded"}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </section>
+            {trace && (
+              <section className={CARD}>
+                {traceHeading}
+                {trace}
+              </section>
+            )}
             <section className={CARD}>
               <h3 className={LABEL}>Other batches</h3>
               {affected.length === 0 ? (
@@ -378,7 +419,7 @@ function ReviewChecks({ id, review, pattern, trace }: { id: string; review: Revi
   const released = review.batches.filter((b) => b.released).length;
   return (
     <div className="mt-2">
-      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"} under={trace ?? undefined}>
+      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"}>
         {review.before.length > 0 && (
           <ul className="divide-y divide-line text-sm">
             {review.before.map((b) => (
@@ -400,6 +441,7 @@ function ReviewChecks({ id, review, pattern, trace }: { id: string; review: Revi
           </ul>
         )}
       </Signal>
+      {trace}
       <Signal
         label="Other batches"
         line={
@@ -458,58 +500,5 @@ async function QaDecision({ deviation }: { deviation: Deviation }) {
       )}
       <QaDecisionForm action={decideInvestigation} deviationId={id} findings={findings} escalated={Boolean(deviation.capa)} />
     </div>
-  );
-}
-
-// --- Prior related deviations: the cause recorded and what was done ---
-
-// The headline and the list under it come from cause_pattern, the same source
-// as the QA review's "Occurred before", so the count equals the rows listed.
-// Whatever else the search found sits under "N less similar".
-// listed: a Trace result is showing and already lists the earlier deviations.
-async function OtherDeviations({ related, pattern, trace, listed, past }: { related: Promise<Related[]>; pattern: CausePattern | null; trace: React.ReactNode; listed: boolean; past: Deviation[] }) {
-  const same = [...past].sort((a, b) => b.raised_at.localeCompare(a.raised_at)).map((deviation) => ({ deviation, reasons: [] as string[] }));
-  const similar = (await related).filter((f) => !same.some((x) => x.deviation.id === f.deviation.id));
-  if (same.length === 0 && similar.length === 0 && !trace) return <p className="mt-1 text-sm text-muted">None found</p>;
-  return (
-    <>
-      {same.length > 0 && <p className="mt-1 text-sm font-medium">{timesBeforeLine(pattern)}</p>}
-      {trace}
-      {!listed && <PastList items={same} />}
-      {similar.length > 0 &&
-        (same.length === 0 ? (
-          <PastList items={similar} />
-        ) : (
-          <details className="mt-2">
-            <summary className="text-xs font-medium text-muted">{similar.length} less similar</summary>
-            <PastList items={similar} />
-          </details>
-        ))}
-    </>
-  );
-}
-
-// One earlier deviation per entry: what it was, the cause recorded, what was done.
-function PastList({ items }: { items: Pick<Related, "deviation" | "reasons">[] }) {
-  return (
-    <ul className="mt-2 divide-y divide-line">
-      {items.map(({ deviation: d, reasons }) => {
-        const s = stagesFor(d);
-        return (
-          <li key={d.id} className="py-2 text-sm first:pt-0 last:pb-0" title={reasons.join(" · ")}>
-            <p className="flex flex-wrap items-baseline gap-x-2">
-              <Link href={d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`} className="font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                {d.id}
-              </Link>
-              <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
-            </p>
-            <p className="mt-0.5">
-              {d.stated_root_cause_category ? <span className="font-medium">{d.stated_root_cause_category}. </span> : null}
-              {s.correction ?? s.cause ?? "Nothing recorded"}
-            </p>
-          </li>
-        );
-      })}
-    </ul>
   );
 }

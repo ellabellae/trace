@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SubmitButton } from "./submit-button";
 import { UseAsCause } from "./use-as-cause";
-import { formatDate } from "@/lib/format";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
 import { traceSeries, type SeriesPoint } from "@/lib/trace";
 
@@ -112,90 +111,72 @@ async function Picture({ id, column }: { id: string; column: string }) {
 }
 
 // What the Trace call found across the earlier occurrences: a lead, never a
-// cause. The picture and the earlier investigations come from the site's
-// records; the operator still writes the cause. actions are the operator's:
-// copying the line into the Cause field, and adding a deviation that was
-// filed on its own to this one's group.
+// cause. Open: the "In common" sentence and the picture, which is drawn from
+// the site's records. Behind "Show details": what to check next, the
+// evidence, and deviations of the same kind filed on their own. The actions
+// are the operator's: copying the sentence into the Cause field, and adding
+// a deviation filed separately to this one's group.
 export async function TraceResult({
   site,
   deviation,
   trace,
-  earlier,
+  grouped,
   addToGroup,
 }: {
   site: Site;
   deviation: Deviation;
   trace: NonNullable<Stages["trace"]>;
-  earlier: Deviation[];
+  grouped: string[]; // the earlier deviations already in this one's group
   addToGroup?: (formData: FormData) => Promise<void>; // given only to the operator working the investigation
 }) {
-  if (!trace.found) return <p className="mt-2 text-sm text-muted">Nothing in the records sets these batches apart.</p>;
+  if (!trace.found) return <p className="mt-1 text-sm text-muted">Nothing in the records sets these batches apart.</p>;
   const id = deviation.id;
   const evidence = trace.evidence.slice(0, 3);
   // Filed separately: only deviations that exist and are not already in the group.
-  const separate = (trace.filed_separately ?? []).flatMap((other) => site.deviations.find((d) => d.id === other && d.id !== id && !earlier.some((e) => e.id === d.id)) ?? []);
+  const separate = (trace.filed_separately ?? []).flatMap((other) => site.deviations.find((d) => d.id === other && d.id !== id && !grouped.includes(d.id)) ?? []);
   return (
-    <div className="mt-3 space-y-3 text-sm">
-      <div>
-        <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-semibold">Trace</span>
-          <span className="text-xs text-muted">A lead to check, not a confirmed cause</span>
-        </p>
-        <p className={`mt-1.5 ${LABEL}`}>In common</p>
-        <p className="mt-0.5 font-medium">{withLinks(trace.common_factor, id, site)}</p>
-        <p className={`mt-2 ${LABEL}`}>Check next</p>
-        <p className="mt-0.5">{withLinks(trace.check_next, id, site)}</p>
-      </div>
+    <div className="space-y-2.5 text-sm">
+      <p className="mt-1 text-[15px] font-semibold leading-snug">{withLinks(trace.common_factor, id, site)}</p>
       {trace.column ? <Picture id={id} column={trace.column} /> : null}
-      {earlier.length > 0 && (
-        <div>
-          <p className={LABEL}>Earlier investigations</p>
-          <ul className="mt-1 divide-y divide-line">
-            {earlier.map((d) => (
-              <li key={d.id} className="flex flex-wrap items-baseline gap-x-3 py-1">
-                <Link href={deviationHref(d)} className={ID}>
-                  {d.id}
-                </Link>
-                <span className="text-xs text-muted">{formatDate(d.raised_at)}</span>
-                <span className="font-medium">{d.stated_root_cause_category ?? "No cause recorded"}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {evidence.length > 0 && (
-        <details>
-          <summary className="cursor-pointer text-xs font-medium text-accent">Show evidence</summary>
-          <ul className="mt-1 space-y-1 text-muted">
-            {evidence.map((line) => (
-              <li key={line}>{withLinks(line, id, site)}</li>
-            ))}
-          </ul>
-        </details>
-      )}
       {addToGroup && <UseAsCause text={trace.common_factor} />}
-      {separate.length > 0 && (
-        <div>
-          <p className={LABEL}>Filed separately</p>
-          <ul className="mt-1 divide-y divide-line">
-            {separate.map((d) => (
-              <li key={d.id} className="flex items-baseline gap-x-3 py-1">
-                <Link href={deviationHref(d)} className={ID}>
-                  {d.id}
-                </Link>
-                <span className="min-w-0 flex-1">{d.title}</span>
-                {addToGroup && (
-                  <form action={addToGroup}>
-                    <input type="hidden" name="deviation_id" value={id} />
-                    <input type="hidden" name="other_id" value={d.id} />
-                    <SubmitButton kind="plain">Add to this group</SubmitButton>
-                  </form>
-                )}
-              </li>
-            ))}
-          </ul>
+      <details>
+        <summary className="cursor-pointer text-xs font-medium text-accent">Show details</summary>
+        <div className="mt-2 space-y-2.5">
+          <div>
+            <p className={LABEL}>Check next</p>
+            <p className="mt-0.5">{withLinks(trace.check_next, id, site)}</p>
+          </div>
+          {evidence.length > 0 && (
+            <ul className="space-y-1 text-muted">
+              {evidence.map((line) => (
+                <li key={line}>{withLinks(line, id, site)}</li>
+              ))}
+            </ul>
+          )}
+          {separate.length > 0 && (
+            <div>
+              <p className={LABEL}>Filed separately</p>
+              <ul className="mt-1 divide-y divide-line">
+                {separate.map((d) => (
+                  <li key={d.id} className="flex items-baseline gap-x-3 py-1">
+                    <Link href={deviationHref(d)} className={ID}>
+                      {d.id}
+                    </Link>
+                    <span className="min-w-0 flex-1">{d.title}</span>
+                    {addToGroup && (
+                      <form action={addToGroup}>
+                        <input type="hidden" name="deviation_id" value={id} />
+                        <input type="hidden" name="other_id" value={d.id} />
+                        <SubmitButton kind="plain">Add to this group</SubmitButton>
+                      </form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-      )}
+      </details>
     </div>
   );
 }
