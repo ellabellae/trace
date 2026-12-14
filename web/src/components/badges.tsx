@@ -2,19 +2,23 @@ import { CLOCK_DAYS, type Clock } from "@/lib/rules";
 import { DAYS_SOON, type Priority, type PriorityLevel } from "@/lib/priority";
 import type { Status } from "@/lib/stages";
 
-// Status is a small coloured dot and plain text; only priority is a filled badge.
-const STATUS_DOT: Record<Status, string> = {
+// Status is a mark and plain text; only priority is a filled badge. Each
+// status has its own mark and colour, so it reads without the words: a hollow
+// ring (nobody yet), a blue dot (being worked on), an amber chip with a return
+// arrow (back with the owner), a half-filled ring (with QA), a green dot (done).
+const STATUS_MARK: Record<Status, string> = {
   Unassigned: "border border-muted",
   Investigating: "bg-accent",
-  "Returned by QA": "bg-warn",
-  "Awaiting QA approval": "bg-ink",
+  "Returned by QA": "",
+  "Awaiting QA approval": "border border-ink bg-[linear-gradient(90deg,var(--color-ink)_50%,transparent_50%)]",
   Closed: "bg-ok",
 };
 
 export function StatusPill({ status, dotOnly = false }: { status: Status; dotOnly?: boolean }) {
+  const returned = status === "Returned by QA";
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
-      <span className={`size-2 shrink-0 rounded-full ${STATUS_DOT[status]}`} aria-hidden />
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs ${returned ? "rounded bg-warn-soft px-1.5 font-medium text-warn" : ""}`}>
+      {returned ? <span aria-hidden>↩</span> : <span className={`size-2 shrink-0 rounded-full ${STATUS_MARK[status]}`} aria-hidden />}
       {dotOnly ? <span className="sr-only">{status}</span> : status}
     </span>
   );
