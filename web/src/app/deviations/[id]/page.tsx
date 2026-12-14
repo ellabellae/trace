@@ -68,6 +68,44 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   ];
   const mayEdit = submitted && session.person.id === deviation.owner;
 
+  const sop = (
+    <section className={CARD}>
+            <h2 className={LABEL}>SOP</h2>
+            {section ? (
+              <>
+                <p className="mt-1 text-sm font-medium">
+                  {section.number} {section.heading}
+                </p>
+                <p className="text-xs text-muted">
+                  <Link href={`/records/veeva/${section.sop_id}?from=${id}&section=${section.number}#section-${section.number}`} className="font-mono text-accent underline-offset-2 hover:underline">
+                    {section.sop_id}
+                  </Link>{" "}
+                  {section.sop_title}
+                </p>
+                <p className="mt-2 text-sm">{section.body}</p>
+              </>
+            ) : (
+              <p className="mt-1 text-sm text-muted">None found</p>
+            )}
+          </section>
+  );
+  const map = (
+    <RecordMap
+            centre={{
+              id: deviation.id,
+              system: "Veeva Vault",
+              lines: [
+                { label: "Description", value: deviation.description },
+                { label: "Raised", value: `${formatDateTime(deviation.raised_at)}${name(deviation.raised_by) ? ` by ${name(deviation.raised_by)}` : ""}` },
+                { label: "Classification", value: deviation.classification ? CLASSIFICATION_LABEL[deviation.classification] : "Not classified" },
+                { label: "Batch", value: deviation.batch_id ?? "None: raised against equipment" },
+                { label: "Equipment", value: equipment ? `${equipment.name} (${equipment.id})` : "Not recorded" },
+              ],
+            }}
+            nodes={recordMap(site, deviation, evidence)}
+          />
+  );
+
   return (
     <div className="space-y-5">
       <header>
@@ -96,6 +134,39 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
         </dl>
       </header>
 
+      {mayReview ? (
+        <>
+          {/* Split screen: what the operator did and the reviewer's calls on the left; what the records show on the right. */}
+          <div className="grid items-start gap-x-8 gap-y-5 xl:grid-cols-2">
+            <div className="min-w-0 space-y-5">
+              {stages.investigated && (
+                <section className={CARD}>
+                  <p className="text-sm text-muted">
+                    From <span className="font-medium text-ink">{name(stages.investigated.by) ?? name(deviation.owner) ?? "the owner"}</span>, operator
+                    {stages.investigated.at ? ` · ${moment(stages.investigated.at)}` : ""}
+                  </p>
+                  <div className="mt-3">
+                    <CauseAndCorrection investigated={stages.investigated} />
+                  </div>
+                </section>
+              )}
+              {sop}
+              <QaDecision deviation={deviation} />
+            </div>
+            <section aria-label="Investigation" className="min-w-0 rounded-md bg-paper px-4 pb-2 pt-3">
+              <h2 className="text-base font-semibold">Investigation</h2>
+              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} />
+              <div className="border-t border-line py-2.5 pl-6">
+                <h3 className={LABEL}>Linked FDA case</h3>
+                <Suspense fallback={null}>
+                  <FdaCase id={id} />
+                </Suspense>
+              </div>
+            </section>
+          </div>
+          {map}
+        </>
+      ) : (
       <div className="grid items-start gap-x-8 gap-y-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
         <div className="min-w-0 space-y-5">
           {returned && lastReturn && (
@@ -104,22 +175,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </Suspense>
           )}
 
-          {mayReview ? (
-            <section className={CARD}>
-              {stages.investigated && (
-                <>
-                  <p className="text-sm text-muted">
-                    From <span className="font-medium text-ink">{name(stages.investigated.by) ?? name(deviation.owner) ?? "the owner"}</span>, operator
-                    {stages.investigated.at ? ` · ${moment(stages.investigated.at)}` : ""}
-                  </p>
-                  <div className="mt-3">
-                    <CauseAndCorrection investigated={stages.investigated} />
-                  </div>
-                </>
-              )}
-              <QaReview deviation={deviation} review={qa!.review} pattern={qa!.pattern} />
-            </section>
-          ) : mayWork ? (
+          {mayWork ? (
             <>
               <section className={CARD}>
                 <CauseForm key={stages.investigated?.at ?? "new"} action={saveCause} deviationId={id} cause={stages.investigated?.cause ?? stages.investigated?.text ?? ""} correction={stages.investigated?.correction ?? ""} causeType={stages.investigated?.causeType ?? null} />
@@ -144,52 +200,12 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </section>
           ) : null}
 
-          <RecordMap
-            centre={{
-              id: deviation.id,
-              system: "Veeva Vault",
-              lines: [
-                { label: "Description", value: deviation.description },
-                { label: "Raised", value: `${formatDateTime(deviation.raised_at)}${name(deviation.raised_by) ? ` by ${name(deviation.raised_by)}` : ""}` },
-                { label: "Classification", value: deviation.classification ? CLASSIFICATION_LABEL[deviation.classification] : "Not classified" },
-                { label: "Batch", value: deviation.batch_id ?? "None: raised against equipment" },
-                { label: "Equipment", value: equipment ? `${equipment.name} (${equipment.id})` : "Not recorded" },
-              ],
-            }}
-            nodes={recordMap(site, deviation, evidence)}
-          />
+          {map}
         </div>
 
         <aside className="space-y-5">
-          <section className={CARD}>
-            <h2 className={LABEL}>SOP</h2>
-            {section ? (
-              <>
-                <p className="mt-1 text-sm font-medium">
-                  {section.number} {section.heading}
-                </p>
-                <p className="text-xs text-muted">
-                  <Link href={`/records/veeva/${section.sop_id}?from=${id}&section=${section.number}#section-${section.number}`} className="font-mono text-accent underline-offset-2 hover:underline">
-                    {section.sop_id}
-                  </Link>{" "}
-                  {section.sop_title}
-                </p>
-                <p className="mt-2 text-sm">{section.body}</p>
-              </>
-            ) : (
-              <p className="mt-1 text-sm text-muted">None found</p>
-            )}
-          </section>
-          {mayReview && (
-            <section className={CARD}>
-              <h2 className={LABEL}>Linked FDA case</h2>
-              <Suspense fallback={null}>
-                <FdaCase id={id} />
-              </Suspense>
-            </section>
-          )}
-          {/* The QA reviewer has the same list, with more columns, under Occurred before. */}
-          {!mayReview && (
+          {sop}
+          {(
             <section className={CARD}>
               <h2 className={LABEL}>Prior related deviations</h2>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
@@ -199,6 +215,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           )}
         </aside>
       </div>
+      )}
 
     </div>
   );
@@ -310,40 +327,27 @@ function ReviewChecks({ id, review, pattern }: { id: string; review: Review; pat
   const notAssessed = review.batches.filter((b) => !b.assessed).length;
   const released = review.batches.filter((b) => b.released).length;
   return (
-    <div className="mt-5 border-b border-line">
+    <div className="mt-2">
       <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"}>
         {review.before.length > 0 && (
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-xs text-muted">
-              <tr>
-                <th className="py-1 pr-4 font-medium">Deviation</th>
-                <th className="py-1 pr-4 font-medium">Raised</th>
-                <th className="py-1 pr-4 font-medium">Linked by</th>
-                <th className="py-1 pr-4 font-medium">Cause recorded</th>
-                <th className="py-1 pr-4 font-medium">Escalation</th>
-                <th className="py-1 font-medium">Came back</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {review.before.map((b) => (
-                <tr key={b.id} className="align-top">
-                  <td className="py-1 pr-4">
-                    <Link href={`/library/${b.id}`} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
-                      {b.id}
-                    </Link>
-                  </td>
-                  <td className="whitespace-nowrap py-1 pr-4">{formatDate(b.raised)}</td>
-                  <td className="py-1 pr-4 text-muted">{b.linkedBy.join(" · ")}</td>
-                  <td className="py-1 pr-4">
-                    {b.causeType && <span className="font-medium">{b.causeType}. </span>}
-                    {b.cause ?? <span className="text-muted">None</span>}
-                  </td>
-                  <td className="whitespace-nowrap py-1 pr-4">{b.capa ? b.capa.split(":")[0] : <span className="text-muted">None</span>}</td>
-                  <td className="whitespace-nowrap py-1">{b.cameBack ? `After ${b.cameBack.days} days` : ""}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="divide-y divide-line text-sm">
+            {review.before.map((b) => (
+              <li key={b.id} className="py-2 first:pt-0">
+                <p className="flex flex-wrap items-baseline gap-x-3">
+                  <Link href={`/library/${b.id}`} className="font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
+                    {b.id}
+                  </Link>
+                  <span className="text-muted">{formatDate(b.raised)}</span>
+                  <span className="font-medium">{b.causeType ?? "No cause type"}</span>
+                </p>
+                {b.cause && <p className="mt-0.5">{b.cause}</p>}
+                <p className="mt-0.5 text-xs text-muted">
+                  {b.capa ? `Escalation ${b.capa.split(":")[0]}` : "No escalation"}
+                  {b.cameBack ? ` · came back after ${b.cameBack.days} days` : ""} · {b.linkedBy.join(" · ")}
+                </p>
+              </li>
+            ))}
+          </ul>
         )}
       </Signal>
       <Signal
@@ -381,17 +385,16 @@ async function FdaCase({ id }: { id: string }) {
   );
 }
 
-// What the records show, then the reviewer's two separate calls: whether the
+// The reviewer's two separate calls: whether the
 // site needs a wider fix (Escalation), and whether this investigation is
 // complete (Decision). The decision is first: every deviation needs one.
-async function QaReview({ deviation, review, pattern }: { deviation: Deviation; review: Review; pattern: CausePattern | null }) {
+async function QaDecision({ deviation }: { deviation: Deviation }) {
   const id = deviation.id;
   const findings = (await hasEvaluation(id)) ? (await challengesFor(id)).filter((c) => c.status === "open").length : 0;
   const FIELD = "mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink";
   return (
     <>
-      <ReviewChecks id={id} review={review} pattern={pattern} />
-      <div className="mt-5">
+      <div className={CARD}>
         <h3 className="text-sm font-semibold">Decision</h3>
         <div className="mt-1 flex flex-wrap items-end gap-4">
           <form action={approveInvestigation}>
