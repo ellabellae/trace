@@ -26,3 +26,5 @@ Write in plain words that someone outside manufacturing can read. No preamble.
 - evidence: at most three short lines, each a fact with its numbers and batch numbers from the records.
 - earlier_investigations: one sentence on what the earlier investigations recorded instead.
 - check_next: one concrete check that would confirm it or rule it out.
+- column: the one column of the batch table that best shows the finding, copied exactly from the table's header row. The site will draw that column for every batch beside your answer, so choose the column where the affected batches visibly stand apart or sit at the end of a drift. Leave it empty when found is false or when no single column shows it.
+- filed_separately: the deviation numbers of any deviations of the same kind raised on batches that are not marked AFFECTED. An empty list when there are none.

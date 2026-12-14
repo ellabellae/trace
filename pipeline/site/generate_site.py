@@ -104,7 +104,7 @@ PRODUCTS = {
     "MMRV vaccine, live, freeze-dried": {"code": "C", "lyo": True, "vial": "3 mL", "fill_g": 0.74, "ph": (6.8, 7.4), "size": 60000},
 }
 
-# The SOPs are written in site_sops.py: one long SOP per product for the whole fill process, and four site-wide SOPs.
+# The SOPs are written in site_sops.py: one long SOP per product for the whole fill process, and five site-wide SOPs.
 SOPS, SOP_MAPPING = build_sops(PRODUCTS, EQUIPMENT)
 
 STEPS = [  # key, name, equipment. Each step is covered by one procedure section of the product's SOP (STEP_SECTION).

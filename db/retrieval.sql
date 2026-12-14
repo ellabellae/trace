@@ -390,3 +390,48 @@ returns text language sql stable as $$
                    from work_orders w, me where w.date <= me.raised_at::date and w.type <> 'Preventive'), 'none')
   end;
 $$;
+
+-- One column of the batch table that trace_context sends, for every batch, so the app can
+-- draw what the Trace call found from the records instead of quoting the model. col is a
+-- column name exactly as in that table's header row: "<material> supplier", a reading's
+-- name, "product", or "<this deviation's step> equipment / operator / shift / start / end /
+-- verified at" (start, end and verified at come back as the time of day). low and high are
+-- the reading's limits. A name that matches nothing returns every value as null.
+create or replace function trace_series(q_id text, col text)
+returns table (batch_id text, started_at timestamp, value text, out_of_limit boolean,
+               low double precision, high double precision, affected boolean)
+language sql stable as $$
+  with me as (select * from deviations where id = q_id),
+  affected as (select batch_id from me
+               union select d.batch_id from deviations d
+                      where d.id in (select unnest(earlier_ids) from cause_pattern(q_id))),
+  b as (select r.* from batch_records r, me where r.started_at <= me.raised_at)
+  select b.id, b.started_at, v.value, coalesce(v.out_of_limit, false), v.low, v.high,
+         b.id in (select a.batch_id from affected a)
+    from b left join lateral (
+      select x.* from (
+        select b.product as value, false as out_of_limit, null::double precision as low, null::double precision as high
+         where col = 'product'
+        union all
+        select m->>'supplier', false, null, null
+          from jsonb_array_elements(b.document->'materials') m
+         where col = regexp_replace(m->>'material', ',.*', '') || ' supplier'
+        union all
+        select r->>'value', not (r->>'in_spec')::boolean, (r->>'low')::double precision, (r->>'high')::double precision
+          from jsonb_array_elements(b.document->'steps') s, jsonb_array_elements(s->'readings') r
+         where r->>'parameter' = col
+        union all
+        select case substr(col, length(me.step) + 2)
+                 when 'equipment' then s->>'equipment'
+                 when 'operator' then s->>'operator'
+                 when 'shift' then case when extract(hour from (s->>'start')::timestamp) between 6 and 13 then 'A'
+                                        when extract(hour from (s->>'start')::timestamp) between 14 and 21 then 'B' else 'C' end
+                 when 'start' then substr(s->>'start', 12)
+                 when 'end' then substr(s->>'end', 12)
+                 when 'verified at' then substr(s->>'verified_at', 12) end, false, null, null
+          from jsonb_array_elements(b.document->'steps') s, me
+         where me.step is not null and s->>'step' = me.step and col like me.step || ' %'
+           and substr(col, length(me.step) + 2) in ('equipment', 'operator', 'shift', 'start', 'end', 'verified at')
+      ) x limit 1) v on true
+   order by b.started_at;
+$$;
