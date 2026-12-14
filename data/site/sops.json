@@ -1014,5 +1014,26 @@
     "text": "Describe the fault found and the work done. A work order is closed only when the equipment is returned to service."
    }
   ]
+ },
+ {
+  "id": "SOP-WH-015",
+  "title": "Cold storage of materials and product",
+  "sections": [
+   {
+    "number": "5.1",
+    "heading": "Temperature limits",
+    "text": "Cold room CR-01 is kept at 2 to 8 °C. The upper limit is 8 °C. The temperature is recorded continuously and an alarm sounds when a reading leaves this range."
+   },
+   {
+    "number": "5.3",
+    "heading": "Doors",
+    "text": "Close the cold room door after every entry and every delivery. The door alarm sounds when the door stays open longer than the set delay."
+   },
+   {
+    "number": "6.1",
+    "heading": "Temperature excursions",
+    "text": "Any CR-01 reading outside 2 to 8 °C is a deviation. Record the highest or lowest temperature reached and how long it lasted. Assess every material stored in the room against its permitted time out of range before it is used."
+   }
+  ]
  }
 ]
