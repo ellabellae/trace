@@ -17,7 +17,6 @@ export type Priority = { level: PriorityLevel; reasons: string[]; inputs: Priori
 
 export const DAYS_SOON = 10;
 export const DAYS_URGENT = 5;
-export const MANY_RELATED = 3;
 
 export function priorityFor(inputs: PriorityInputs): Priority {
   const { classification, daysLeft, exposedBatches, releasedExposed, relatedPast, earlierFixFailed } = inputs;
@@ -41,7 +40,6 @@ export function priorityFor(inputs: PriorityInputs): Priority {
   if (
     classification === "critical" ||
     (classification === "major" && (exposure || recurrence || time)) ||
-    relatedPast >= MANY_RELATED ||
     daysLeft <= DAYS_URGENT
   ) {
     level = "High";

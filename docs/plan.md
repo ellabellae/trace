@@ -77,7 +77,7 @@ A visible rule, not a model. Each open deviation is High, Medium or Low, and the
 | Time | Days left on the 30-day clock |
 | Recurrence | Count of related past deviations, and whether an earlier fix failed |
 
-Default rule (adjust after seeing it on the data): High if critical, or major with any other input raised, or three or more related past deviations, or five or fewer days left. Low if minor with no exposed batches, no recurrence and more than ten days left. Medium otherwise.
+Default rule (adjust after seeing it on the data): High if critical, or major with any other input raised, or five or fewer days left. Low if minor with no exposed batches, no recurrence and more than ten days left. Medium otherwise.
 
 Cause type (person, equipment, material, procedure) is not an input here because it is unknown until step 2 is done. It is used in the CAPA tab, where a repeated "person" cause raises the rank, since FDA criticises investigations that close repeatedly on human error.
 
