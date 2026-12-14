@@ -12,6 +12,7 @@ import { earlierForOpen } from "@/lib/pattern-store";
 import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
+import { ensureTrace } from "@/lib/trace";
 import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
 
@@ -141,6 +142,19 @@ export async function checkFdaFindings(_previous: string | null, formData: FormD
   const { site, deviation } = await reviewer(deviationId);
   const { review } = await reviewData(site, deviation, assess(site, deviation, await earlierForOpen()).affected);
   const error = await ensureEvaluation(site, deviation, review);
+  if (!error) refresh(deviationId);
+  return error;
+}
+
+// Trace: reads the site's records for what the earlier occurrences share. It
+// changes nothing in the investigation, so anyone signed in can run it on an
+// open deviation; it runs once and the result is kept. Returns an error
+// message, or null.
+export async function runTrace(_previous: string | null, formData: FormData): Promise<string | null> {
+  const deviationId = String(formData.get("deviation_id"));
+  const { session, deviation } = await load(deviationId);
+  if (deviation.state === "Closed") throw new Error("This deviation is closed");
+  const error = await ensureTrace(deviationId, { id: session.person.id, role: session.role });
   if (!error) refresh(deviationId);
   return error;
 }

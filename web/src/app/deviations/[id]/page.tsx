@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { approveInvestigation, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, saveCause, saveDraft } from "@/app/actions";
+import { approveInvestigation, checkFdaFindings, editInvestigation, openCapaForDeviation, returnInvestigation, runTrace, saveCause, saveDraft } from "@/app/actions";
 import { ClockBar, PriorityPill, StatusPill } from "@/components/badges";
 import { CauseForm } from "@/components/cause-form";
 import { ChallengeCard } from "@/components/challenge-card";
@@ -9,13 +9,14 @@ import { FdaCheck } from "@/components/fda-check";
 import { ProgressLine, type Point } from "@/components/progress-line";
 import { RecordMap } from "@/components/record-map";
 import { SubmitButton } from "@/components/submit-button";
+import { TraceButton } from "@/components/trace-button";
 import { causeLabel } from "@/lib/cause";
 import { challengesFor } from "@/lib/challenge-store";
 import { hasEvaluation } from "@/lib/evaluator";
 import { CLASSIFICATION_LABEL, formatDate, formatDateTime, plural, siteTime } from "@/lib/format";
 import { gatherEvidence } from "@/lib/gather";
 import { patternLine, timesBeforeLine, type CausePattern } from "@/lib/pattern";
-import { causePattern, commonFactors, earlierForOpen, type CommonFactor } from "@/lib/pattern-store";
+import { causePattern, earlierForOpen } from "@/lib/pattern-store";
 import { precedentsById } from "@/lib/precedents";
 import { assess } from "@/lib/queue";
 import { recordMap } from "@/lib/record-map";
@@ -25,9 +26,10 @@ import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork, CLOCK_DAYS } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
-import type { Deviation } from "@/lib/site/types";
+import type { Deviation, Site, Stages } from "@/lib/site/types";
 import { governingSection } from "@/lib/sop";
 import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
+import { canTrace } from "@/lib/trace";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 180; // the FDA check runs from this page
@@ -46,7 +48,11 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
   const productSop = site.batch_records.find((b) => b.id === deviation.batch_id)?.document.steps[0]?.sop ?? null;
   // A deviation with no process step (storage, utilities, the lab) has no SOP
   // at this site, so none is looked up and no SOP block is shown.
-  const [earlier, section, pattern, factors] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), commonFactors(id)]);
+  const saved = deviation.steps?.trace ?? null;
+  const [earlier, section, pattern, traceable] = await Promise.all([earlierForOpen(), deviation.step ? governingSection(id, productSop) : null, causePattern(id), saved ? true : canTrace(id)]);
+  // Trace: the saved result once it has run, the button until then, nothing
+  // when the deviation has not occurred often enough.
+  const trace = saved ? <TraceResult id={id} site={site} trace={saved} /> : traceable ? <TraceButton action={runTrace} deviationId={id} /> : null;
   const { clock, affected, priority } = assess(site, deviation, earlier);
   const evidence = gatherEvidence(site, deviation);
   const stages = stagesFor(deviation);
@@ -159,7 +165,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             </div>
             <section aria-label="Investigation" className="min-w-0 rounded-md bg-paper px-4 pb-2 pt-3">
               <h2 className="text-base font-semibold">Investigation</h2>
-              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} factors={factors} />
+              <ReviewChecks id={id} review={qa!.review} pattern={qa!.pattern} trace={trace} />
               <div className="border-t border-line py-2.5 pl-6">
                 <h3 className={LABEL}>Linked FDA case</h3>
                 <Suspense fallback={null}>
@@ -214,7 +220,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
             <section className={CARD}>
               <h3 className={LABEL}>Prior related deviations</h3>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
-                <OtherDeviations related={related} pattern={pattern} factors={factors} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
+                <OtherDeviations related={related} pattern={pattern} trace={trace} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
               </Suspense>
             </section>
           </div>
@@ -305,29 +311,52 @@ function BatchTable({ id, batches }: { id: string; batches: Review["batches"] })
   );
 }
 
-// What the deviation shares with every earlier occurrence: the rarest factor,
-// how common it is at the site, and any others behind "Show N more".
-function CommonFactors({ factors }: { factors: CommonFactor[] }) {
-  if (factors.length === 0) return null;
-  const line = (f: CommonFactor) => (
-    <p key={f.kind + f.label} className="mt-1 text-sm">
-      Common to all {f.group_size}: <span className="font-medium">{f.label}</span>{" "}
-      <span className="text-xs text-muted">
-        {f.deviations_with} of {f.total_deviations} deviations at the site
-      </span>
-    </p>
+// Deviation and batch numbers in Trace's text link to their records.
+function withLinks(text: string, id: string, site: Site) {
+  return text.split(/(DEV-\d{4}-\d{4}|B\d{2}-\d{4})/).map((part, i) => {
+    const deviation = part.startsWith("DEV-") ? site.deviations.find((d) => d.id === part) : null;
+    const batch = !deviation && site.batch_records.some((b) => b.id === part);
+    const href = deviation ? (deviation.state === "Closed" ? `/library/${part}` : `/deviations/${part}`) : batch ? `/records/sap/${part}?from=${id}` : null;
+    return href ? (
+      <Link key={i} href={href} className="whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline">
+        {part}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
+
+// What the Trace call found across the earlier occurrences: a lead, never a
+// cause. The operator still writes the cause.
+function TraceResult({ id, site, trace }: { id: string; site: Site; trace: NonNullable<Stages["trace"]> }) {
+  if (!trace.found) return <p className="mt-2 text-sm text-muted">Nothing in the records sets these batches apart.</p>;
+  const item = (label: string, text: string) => (
+    <div>
+      <dt className={LABEL}>{label}</dt>
+      <dd className="mt-0.5">{withLinks(text, id, site)}</dd>
+    </div>
   );
-  const [first, ...more] = factors;
   return (
-    <>
-      {line(first)}
-      {more.length > 0 && (
-        <details className="mt-1">
-          <summary className="cursor-pointer text-xs font-medium text-accent">Show {more.length} more</summary>
-          {more.map(line)}
-        </details>
-      )}
-    </>
+    <div className="mt-3 text-sm">
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        <span className="font-semibold">Trace</span>
+        <span className="text-xs text-muted">A lead to check, not a confirmed cause</span>
+      </p>
+      <dl className="mt-1.5 space-y-2">
+        <div>
+          <dt className={LABEL}>In common</dt>
+          <dd className="mt-0.5 font-medium">{withLinks(trace.common_factor, id, site)}</dd>
+          {trace.evidence.slice(0, 3).map((line) => (
+            <dd key={line} className="mt-1 text-muted">
+              {withLinks(line, id, site)}
+            </dd>
+          ))}
+        </div>
+        {item("Earlier investigations", trace.earlier_investigations)}
+        {item("Check next", trace.check_next)}
+      </dl>
+    </div>
   );
 }
 
@@ -366,12 +395,12 @@ function Signal({ label, line, under, children }: { label: string; line: string;
   );
 }
 
-function ReviewChecks({ id, review, pattern, factors }: { id: string; review: Review; pattern?: CausePattern | null; factors: CommonFactor[] }) {
+function ReviewChecks({ id, review, pattern, trace }: { id: string; review: Review; pattern?: CausePattern | null; trace: React.ReactNode }) {
   const notAssessed = review.batches.filter((b) => !b.assessed).length;
   const released = review.batches.filter((b) => b.released).length;
   return (
     <div className="mt-2">
-      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"} under={review.before.length > 0 && factors.length > 0 ? <CommonFactors factors={factors} /> : undefined}>
+      <Signal label="Occurred before" line={patternLine(pattern ?? null) ?? "First of its kind"} under={trace ?? undefined}>
         {review.before.length > 0 && (
           <ul className="divide-y divide-line text-sm">
             {review.before.map((b) => (
@@ -386,7 +415,7 @@ function ReviewChecks({ id, review, pattern, factors }: { id: string; review: Re
                 {b.cause && <p className="mt-0.5">{b.cause}</p>}
                 <p className="mt-0.5 text-xs text-muted">
                   {b.capa ? `Escalation ${b.capa.split(":")[0]}` : "No escalation"}
-                  {b.cameBack ? ` · came back after ${b.cameBack.days} days` : ""} · {(factors[0] ? [factors[0].label] : b.linkedBy).join(" · ")}
+                  {b.cameBack ? ` · came back after ${b.cameBack.days} days` : ""} · {b.linkedBy.join(" · ")}
                 </p>
               </li>
             ))}
@@ -489,14 +518,14 @@ async function QaDecision({ deviation }: { deviation: Deviation }) {
 // The headline and the list under it come from cause_pattern, the same source
 // as the QA review's "Occurred before", so the count equals the rows listed.
 // Whatever else the search found sits under "N less similar".
-async function OtherDeviations({ related, pattern, factors, past }: { related: Promise<Related[]>; pattern: CausePattern | null; factors: CommonFactor[]; past: Deviation[] }) {
+async function OtherDeviations({ related, pattern, trace, past }: { related: Promise<Related[]>; pattern: CausePattern | null; trace: React.ReactNode; past: Deviation[] }) {
   const same = [...past].sort((a, b) => b.raised_at.localeCompare(a.raised_at)).map((deviation) => ({ deviation, reasons: [] as string[] }));
   const similar = (await related).filter((f) => !same.some((x) => x.deviation.id === f.deviation.id));
-  if (same.length === 0 && similar.length === 0) return <p className="mt-1 text-sm text-muted">None found</p>;
+  if (same.length === 0 && similar.length === 0 && !trace) return <p className="mt-1 text-sm text-muted">None found</p>;
   return (
     <>
       {same.length > 0 && <p className="mt-1 text-sm font-medium">{timesBeforeLine(pattern)}</p>}
-      {same.length > 0 && <CommonFactors factors={factors} />}
+      {trace}
       <PastList items={same} />
       {similar.length > 0 &&
         (same.length === 0 ? (

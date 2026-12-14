@@ -129,11 +129,16 @@ export type Stages = {
   // What the operator has typed and not yet submitted, saved as they go. QA never sees it.
   draft?: { cause: string; correction: string; causeType: CauseType | null; at: string };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
+  // What the Trace call found across the earlier occurrences, with who ran it. Kept until the demo reset.
+  trace?: TraceResult & { by: string; at: string };
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).
   // covered is false when the site's SOPs and records do not cover the deviation.
   recommended?: { by: string; at: string; covered: boolean; steps: NextStep[]; error?: string };
 };
+
+// The Trace call's answer (prompts/trace.md): a lead to check, never a confirmed cause.
+export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string };
 
 // One suggested step and the single source it rests on.
 export type NextStep = { text: string; source: string; href: string };

@@ -1,0 +1,91 @@
+import "server-only";
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { z } from "zod";
+import { logAction } from "./action-log";
+import { db } from "./db";
+import type { Role } from "./rules";
+import type { TraceResult } from "./site/types";
+
+// Trace: for a deviation that has occurred before, Claude reads the site's
+// batch records and work orders and names what the affected batches share.
+// The text it reads is built by the database (trace_context in
+// db/retrieval.sql) and the prompt is prompts/trace.md; both are the ones the
+// pipeline tested (pipeline/site/trace_test.py).
+
+const MODEL = "claude-opus-5-5";
+const SYSTEM = process.env.TRACE_TRACE_PROMPT ?? ""; // prompts/trace.md, set in next.config.ts
+
+const Output = z.object({
+  found: z.boolean(),
+  common_factor: z.string(),
+  evidence: z.array(z.string()),
+  earlier_investigations: z.string(),
+  check_next: z.string(),
+});
+
+// True when there is something to trace: the deviation has at least two
+// earlier deviations of the same kind.
+export async function canTrace(deviationId: string): Promise<boolean> {
+  const [row] = await db()<{ ok: boolean }[]>`select trace_context(${deviationId}) is not null as ok`;
+  return row?.ok ?? false;
+}
+
+async function ask(deviationId: string): Promise<{ ok: true; result: TraceResult } | { ok: false; error: string }> {
+  const [row] = await db()<{ context: string | null }[]>`select trace_context(${deviationId}) as context`;
+  if (!row?.context) return { ok: false, error: "This deviation has not occurred often enough to trace." };
+  let message;
+  try {
+    message = await new Anthropic().beta.messages.parse({
+      model: MODEL,
+      max_tokens: 6000,
+      system: SYSTEM,
+      messages: [{ role: "user", content: row.context }],
+      output_config: { format: betaZodOutputFormat(Output) },
+      // If a safety classifier declines, retry on the model Anthropic
+      // recommends instead of failing the run.
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+    });
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) return { ok: false, error: "The Claude API key was rejected." };
+    if (error instanceof Anthropic.RateLimitError) return { ok: false, error: "Claude is rate limited just now. Try again in a minute." };
+    if (error instanceof Anthropic.APIConnectionError) return { ok: false, error: "Could not reach Claude. Check the connection and try again." };
+    if (error instanceof Anthropic.APIError) {
+      console.error(`Trace: Claude returned ${error.status}: ${error.message}`);
+      if (/credit balance/i.test(error.message)) return { ok: false, error: "The Claude API account is out of credit." };
+      return { ok: false, error: `Claude returned an error (${error.status}).` };
+    }
+    throw error;
+  }
+  if (message.stop_reason === "refusal") return { ok: false, error: "Claude declined to read these records." };
+  if (!message.parsed_output) return { ok: false, error: "Claude's answer could not be read. Try again." };
+  const out = message.parsed_output;
+  return { ok: true, result: { ...out, evidence: out.evidence.slice(0, 3) } };
+}
+
+// Two presses at once share one run, and a deviation is traced once: the
+// saved result is kept until the demo reset.
+const running = globalThis as unknown as { traceRuns?: Map<string, Promise<string | null>> };
+
+// Resolves to an error message, or null when the result is saved.
+export function ensureTrace(deviationId: string, by: { id: string; role: Role }): Promise<string | null> {
+  const inFlight = (running.traceRuns ??= new Map());
+  const existing = inFlight.get(deviationId);
+  if (existing) return existing;
+  const run = (async () => {
+    const sql = db();
+    const [saved] = await sql<{ done: boolean }[]>`select steps ? 'trace' as done from deviations where id = ${deviationId}`;
+    if (saved?.done) return null;
+    const answer = await ask(deviationId);
+    if (!answer.ok) return answer.error;
+    // Merged into the stages, not written whole: the operator's draft may
+    // have been saved while Claude was reading.
+    const trace = { ...answer.result, by: by.id, at: new Date().toISOString() };
+    await sql`update deviations set steps = coalesce(steps, '{}'::jsonb) || ${sql.json({ trace })} where id = ${deviationId}`;
+    await logAction({ seat: by.role, personId: by.id, action: "trace_run", deviationId, target: deviationId, detail: { found: String(answer.result.found) } });
+    return null;
+  })().finally(() => inFlight.delete(deviationId));
+  inFlight.set(deviationId, run);
+  return run;
+}

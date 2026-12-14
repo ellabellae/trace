@@ -16,21 +16,22 @@ for (let i = 0; i < 5; i++) {
   }
 }
 
-// The evaluator's prompt is one file at the repository root, used by both the
-// app and the pipeline's tests (prompts/evaluator.md). It is read here, at
-// build or start-up, so the app never carries its own copy.
-let evaluatorPrompt = "";
-dir = process.cwd();
-for (let i = 0; i < 5 && !evaluatorPrompt; i++) {
-  const file = join(dir, "prompts", "evaluator.md");
-  if (existsSync(file)) evaluatorPrompt = readFileSync(file, "utf8").trim();
-  dir = join(dir, "..");
+// The prompts are files at the repository root, used by both the app and the
+// pipeline's tests (prompts/evaluator.md, prompts/trace.md). They are read
+// here, at build or start-up, so the app never carries its own copy.
+function prompt(name: string): string {
+  let from = process.cwd();
+  for (let i = 0; i < 5; i++) {
+    const file = join(from, "prompts", name);
+    if (existsSync(file)) return readFileSync(file, "utf8").trim();
+    from = join(from, "..");
+  }
+  throw new Error(`prompts/${name} was not found above the app's folder`);
 }
-if (!evaluatorPrompt) throw new Error("prompts/evaluator.md was not found above the app's folder");
 
 const nextConfig: NextConfig = {
   devIndicators: false, // no Next.js badge over the demo
-  env: { TRACE_EVALUATOR_PROMPT: evaluatorPrompt },
+  env: { TRACE_EVALUATOR_PROMPT: prompt("evaluator.md"), TRACE_TRACE_PROMPT: prompt("trace.md") },
   turbopack: {
     rules: {
       "*.css": {
