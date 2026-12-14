@@ -97,9 +97,12 @@ export async function openCapa(id: string, capa: Omit<Capa, "id">): Promise<stri
 }
 
 // Writes the stages whole.
-export async function saveStages(id: string, stages: Stages) {
+// Sets some stages and removes others, in the database, leaving the rest as
+// they are. Never written whole: a Trace result or a draft saved by another
+// request in the meantime must not be overwritten by a copy read earlier.
+export async function mergeStages(id: string, set: Partial<Stages>, remove: (keyof Stages)[] = []) {
   const sql = db();
-  await sql`update deviations set steps = ${sql.json(stages)} where id = ${id}`;
+  await sql`update deviations set steps = (coalesce(steps, '{}'::jsonb) || ${sql.json(set)}) - ${remove as string[]}::text[] where id = ${id}`;
 }
 
 // "Today" for the 30-day clock. The site was generated to end on

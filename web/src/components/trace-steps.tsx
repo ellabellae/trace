@@ -16,9 +16,9 @@ function Mark({ state }: { state: StepState }) {
   return <span aria-label="Waiting" role="img" className="size-3.5 shrink-0 rounded-full border border-line" />;
 }
 
-// The six things Trace compares, under step 3. While the call runs: the
-// names alone. Once it returns: each with what was found, all at once; the
-// ones the finding rests on are marked.
+// The things Trace compares, under step 3. While the call runs: the names
+// alone, in view. Once it returns: each with what was found, all at once,
+// behind "Show"; the ones the finding rests on are marked.
 function Checklist({ checked }: { checked?: TraceCheck[] }) {
   const rows = checked ?? TRACE_FACTORS.map((factor) => ({ factor, finding: "", sets_apart: false }));
   return (
@@ -46,18 +46,38 @@ export function TraceSteps({ states, earlier, records, checked }: { states: [Ste
   ];
   return (
     <ol className="mt-1.5 space-y-1 text-sm">
-      {lines.map(([label, count], i) => (
-        <li key={label} className={states[i] === "waiting" ? "text-muted" : ""}>
-          <div className="flex items-center gap-2">
-            <Mark state={states[i]} />
-            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
-              <span>{label}</span>
-              {states[i] === "done" && count && <span className="whitespace-nowrap text-xs text-muted tabular-nums">{count}</span>}
-            </span>
-          </div>
-          {i === 2 && (states[2] === "running" || (states[2] === "done" && checked)) && <Checklist checked={states[2] === "done" ? checked : undefined} />}
-        </li>
-      ))}
+      {lines.map(([label, count], i) => {
+        const line = (
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+            <span>{label}</span>
+            {states[i] === "done" && count && <span className="whitespace-nowrap text-xs text-muted tabular-nums">{count}</span>}
+          </span>
+        );
+        // A saved result: the findings open from the step's own line.
+        if (i === 2 && states[2] === "done" && checked)
+          return (
+            <li key={label}>
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                  <Mark state="done" />
+                  <span className="min-w-0 flex-1">{label}</span>
+                  <span className="text-xs font-medium text-accent group-open:hidden">Show</span>
+                  <span className="hidden text-xs font-medium text-accent group-open:inline">Hide</span>
+                </summary>
+                <Checklist checked={checked} />
+              </details>
+            </li>
+          );
+        return (
+          <li key={label} className={states[i] === "waiting" ? "text-muted" : ""}>
+            <div className="flex items-center gap-2">
+              <Mark state={states[i]} />
+              {line}
+            </div>
+            {i === 2 && states[2] === "running" && <Checklist />}
+          </li>
+        );
+      })}
     </ol>
   );
 }

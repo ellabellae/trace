@@ -14,8 +14,8 @@ import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canAssign, canWork, roleOf } from "@/lib/rules";
 import { PERSON_COOKIE, requireSession, type Session } from "@/lib/session";
 import { canTrace, ensureTrace, traceEarlier, traceRecords } from "@/lib/trace";
-import { getSite, openCapa, saveStages, siteTodayDate, updateDeviation } from "@/lib/site";
-import type { Deviation, Site, Stages } from "@/lib/site/types";
+import { getSite, mergeStages, openCapa, siteTodayDate, updateDeviation } from "@/lib/site";
+import type { Deviation, Site } from "@/lib/site/types";
 
 // --- Sign-in --------------------------------------------------------------
 
@@ -69,14 +69,14 @@ export async function assignToMe(formData: FormData) {
 export async function saveDraft(formData: FormData): Promise<boolean> {
   const deviationId = String(formData.get("deviation_id"));
   const causeType = String(formData.get("cause_type") ?? "");
-  const { deviation } = await worker(deviationId);
+  await worker(deviationId);
   const draft = {
     cause: String(formData.get("cause") ?? ""),
     correction: String(formData.get("correction") ?? ""),
     causeType: isCauseType(causeType) ? causeType : null,
     at: new Date().toISOString(),
   };
-  await saveStages(deviationId, { ...deviation.steps, draft });
+  await mergeStages(deviationId, { draft });
   return true;
 }
 
@@ -89,12 +89,10 @@ export async function saveCause(formData: FormData) {
   const causeType = String(formData.get("cause_type") ?? "");
   if (!cause || !correction || !isCauseType(causeType)) return; // the form requires all three; this guards a direct call
   const text = `${cause}\n${correction}`;
-  const { session, deviation } = await worker(deviationId);
+  const { session } = await worker(deviationId);
   const at = new Date().toISOString();
-  const steps: Stages = { ...deviation.steps, investigated: { by: session.person.id, at, text, cause, correction, causeType } };
-  delete steps.assessed; // the operator no longer lists other batches; QA sees them in the review
-  delete steps.draft; // submitted
-  await saveStages(deviationId, steps);
+  // assessed: the operator no longer lists other batches; QA sees them in the review. draft: submitted.
+  await mergeStages(deviationId, { investigated: { by: session.person.id, at, text, cause, correction, causeType } }, ["assessed", "draft"]);
   await updateDeviation(deviationId, { state: "Awaiting QA approval" });
   await logAction({
     seat: session.role,
@@ -162,7 +160,7 @@ export async function decideInvestigation(formData: FormData) {
     if (!capaId) throw new Error("This deviation is already escalated");
     await logAction({ seat: session.role, personId: session.person.id, action: "capa_opened", deviationId, target: capaId, detail: { action } });
   }
-  await saveStages(deviationId, { ...deviation.steps, approved: { by: session.person.id, at: new Date().toISOString() } });
+  await mergeStages(deviationId, { approved: { by: session.person.id, at: new Date().toISOString() } });
   await updateDeviation(deviationId, { state: "Closed", approver: session.person.id, closed_at: siteTodayDate() });
   await logAction({ seat: session.role, personId: session.person.id, action: "investigation_approved", deviationId, target: deviationId });
   refresh(deviationId);
@@ -223,7 +221,7 @@ async function returnInvestigation(formData: FormData) {
   const { session, deviation } = await reviewer(deviationId);
   const sent = await sendChallenges(deviationId, ticked);
   const returns = [...(deviation.steps?.returns ?? []), { by: session.person.id, at: new Date().toISOString(), note, challenges: sent }];
-  await saveStages(deviationId, { ...deviation.steps, returns });
+  await mergeStages(deviationId, { returns });
   await updateDeviation(deviationId, { state: "Investigating" });
   await logAction({
     seat: session.role,

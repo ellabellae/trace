@@ -8,6 +8,7 @@ import { ChallengeCard } from "@/components/challenge-card";
 import { FdaCheck } from "@/components/fda-check";
 import { QaDecisionForm } from "@/components/qa-decision";
 import { ProgressLine, type Point } from "@/components/progress-line";
+import { withLinks } from "@/components/record-links";
 import { RecordMap } from "@/components/record-map";
 import { TraceRun } from "@/components/trace-run";
 import { TraceResult } from "@/components/trace-result";
@@ -26,7 +27,7 @@ import { reviewData } from "@/lib/review-data";
 import { approvalBlock, canWork, CLOCK_DAYS } from "@/lib/rules";
 import { requireSession } from "@/lib/session";
 import { getSite } from "@/lib/site";
-import type { Deviation } from "@/lib/site/types";
+import type { Deviation, Site } from "@/lib/site/types";
 import { governingSection } from "@/lib/sop";
 import { returnedByQa, stagesFor, statusOf } from "@/lib/stages";
 import { canTrace } from "@/lib/trace";
@@ -163,7 +164,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
                 </section>
               )}
               {sop}
-              <QaDecision deviation={deviation} />
+              <QaDecision deviation={deviation} site={site} related={qa!.pattern?.earlier_ids ?? []} />
             </div>
             <section aria-label="Investigation" className="min-w-0 rounded-md bg-paper px-4 pb-2 pt-3">
               <h2 className="text-base font-semibold">Investigation</h2>
@@ -220,7 +221,7 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               )}
               {deviation.capa && (
                 <p className="mt-1 text-sm">
-                  <span className="font-medium">{deviation.capa.id} opened</span> · {deviation.capa.action}
+                  <span className="font-medium">{deviation.capa.id} opened</span> · {withLinks(deviation.capa.action, id, site)}
                 </p>
               )}
             </section>
@@ -482,7 +483,7 @@ async function FdaCase({ id }: { id: string }) {
 }
 
 // The reviewer's one call: approve, return, or approve and escalate.
-async function QaDecision({ deviation }: { deviation: Deviation }) {
+async function QaDecision({ deviation, site, related }: { deviation: Deviation; site: Site; related: string[] }) {
   const id = deviation.id;
   const findings = (await hasEvaluation(id)) ? (await challengesFor(id)).length : 0;
   return (
@@ -490,10 +491,10 @@ async function QaDecision({ deviation }: { deviation: Deviation }) {
       <h3 className="text-sm font-semibold">Decision</h3>
       {deviation.capa && (
         <p className="mt-1 text-sm">
-          Escalated {formatDate(deviation.capa.opened_on)} · <span className="font-mono text-xs font-medium">{deviation.capa.id}</span> · {deviation.capa.action}
+          Escalated {formatDate(deviation.capa.opened_on)} · <span className="font-mono text-xs font-medium">{deviation.capa.id}</span> · {withLinks(deviation.capa.action, id, site)}
         </p>
       )}
-      <QaDecisionForm action={decideInvestigation} deviationId={id} findings={findings} escalated={Boolean(deviation.capa)} />
+      <QaDecisionForm action={decideInvestigation} deviationId={id} findings={findings} escalated={Boolean(deviation.capa)} related={related} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { StatusPill } from "@/components/badges";
 import { ChallengeCard } from "@/components/challenge-card";
 import { PrintButton } from "@/components/print-button";
+import { withLinks } from "@/components/record-links";
 import { ProgressLine } from "@/components/progress-line";
 import { historyFor } from "@/lib/action-log";
 import { challengesFor } from "@/lib/challenge-store";
@@ -132,7 +133,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         ).map(([label, value]) => (
           <div key={label} className="grid break-inside-avoid gap-x-6 gap-y-1 py-2 sm:grid-cols-[11rem_minmax(0,1fr)]">
             <dt className="font-medium">{label}</dt>
-            <dd className="whitespace-pre-wrap">{value ?? <span className="text-muted">None</span>}</dd>
+            <dd className="whitespace-pre-wrap">{typeof value === "string" ? withLinks(value, id, site) : (value ?? <span className="text-muted">None</span>)}</dd>
           </div>
         ))}
       </dl>

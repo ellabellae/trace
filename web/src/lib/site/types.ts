@@ -146,8 +146,8 @@ export type Stages = {
 // those two fields existed have neither, and ones from before the checklist
 // have no checked.
 export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string; column?: string; filed_separately?: string[]; checked?: TraceCheck[] };
-// One of the six things the Trace call compares, what it found, and whether the finding rests on it.
-export const TRACE_FACTORS = ["Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"] as const;
+// One of the seven things the Trace call compares, what it found, and whether the finding rests on it.
+export const TRACE_FACTORS = ["Equipment", "Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"] as const;
 export type TraceCheck = { factor: (typeof TRACE_FACTORS)[number]; finding: string; sets_apart: boolean };
 
 // One suggested step and the single source it rests on.

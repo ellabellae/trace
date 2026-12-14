@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SubmitButton } from "./submit-button";
 
 // The reviewer's one call on an investigation: approve it, return it to the
@@ -14,8 +14,18 @@ const CHOICES: { value: Choice; label: string }[] = [
   { value: "escalate", label: "Escalate" },
 ];
 
-export function QaDecisionForm({ action, deviationId, findings, escalated }: { action: (formData: FormData) => Promise<void>; deviationId: string; findings: number; escalated: boolean }) {
+// related: the earlier deviations of the same kind. When escalating, each can
+// be added to the text by its number; wherever the escalation is shown, the
+// numbers link to those records.
+export function QaDecisionForm({ action, deviationId, findings, escalated, related = [] }: { action: (formData: FormData) => Promise<void>; deviationId: string; findings: number; escalated: boolean; related?: string[] }) {
   const [choice, setChoice] = useState<Choice | null>(null);
+  const text = useRef<HTMLTextAreaElement>(null);
+  const cite = (id: string) => {
+    const field = text.current;
+    if (!field || field.value.includes(id)) return;
+    field.value = field.value.trim() ? `${field.value.trimEnd()} ${id}` : id;
+    field.focus();
+  };
   const reason = choice === "return" ? "Reason for return" : choice === "escalate" ? "What needs fixing" : null;
   return (
     <form id="return" action={action} className="mt-2">
@@ -31,8 +41,18 @@ export function QaDecisionForm({ action, deviationId, findings, escalated }: { a
       {reason && (
         <label className="mt-3 block text-xs font-medium text-muted">
           {reason}
-          <textarea key={choice} name="reason" rows={2} required={choice === "escalate" || findings === 0} className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
+          <textarea ref={text} key={choice} name="reason" rows={2} required={choice === "escalate" || findings === 0} className="mt-1 block w-full rounded border border-line bg-surface px-2.5 py-1 text-sm font-normal text-ink" />
         </label>
+      )}
+      {choice === "escalate" && related.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-1.5 text-xs text-muted">
+          <span className="font-medium">Link a related deviation</span>
+          {related.map((id) => (
+            <button key={id} type="button" onClick={() => cite(id)} className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono font-medium text-accent hover:bg-paper">
+              {id}
+            </button>
+          ))}
+        </div>
       )}
       {choice && (
         <div className="mt-3">

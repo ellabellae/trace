@@ -1,29 +1,12 @@
 import Link from "next/link";
+import { RECORD_ID, deviationHref, withLinks } from "./record-links";
 import { SubmitButton } from "./submit-button";
 import { TraceSteps } from "./trace-steps";
 import { UseAsCause } from "./use-as-cause";
 import type { Deviation, Site, Stages } from "@/lib/site/types";
 
 const LABEL = "text-xs font-medium text-muted";
-const ID = "whitespace-nowrap font-mono text-xs font-medium text-accent underline-offset-2 hover:underline";
-const deviationHref = (d: Deviation) => (d.state === "Closed" ? `/library/${d.id}` : `/deviations/${d.id}`);
-const batchHref = (batch: string, from: string) => `/records/sap/${batch}?from=${from}`;
-
-// Deviation and batch numbers in Trace's text link to their records.
-function withLinks(text: string, id: string, site: Site) {
-  return text.split(/(DEV-\d{4}-\d{4}|B\d{2}-\d{4})/).map((part, i) => {
-    const deviation = part.startsWith("DEV-") ? site.deviations.find((d) => d.id === part) : null;
-    const batch = !deviation && site.batch_records.some((b) => b.id === part);
-    const href = deviation ? deviationHref(deviation) : batch ? batchHref(part, id) : null;
-    return href ? (
-      <Link key={i} href={href} className={ID}>
-        {part}
-      </Link>
-    ) : (
-      part
-    );
-  });
-}
+const ID = RECORD_ID;
 
 // A saved Trace result: the three steps, ticked, with what the run read, then
 // what it found. Found: the "In common" sentence, and behind "Show details"
