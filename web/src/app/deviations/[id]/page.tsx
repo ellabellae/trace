@@ -177,7 +177,9 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
           {map}
         </>
       ) : (
-      <div className="grid items-start gap-x-8 gap-y-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <>
+      {/* Split screen: the operator's own work on the left, what the records show on the right. */}
+      <div className="grid items-start gap-x-8 gap-y-5 lg:grid-cols-2">
         <div className="min-w-0 space-y-5">
           {returned && lastReturn && (
             <Suspense fallback={null}>
@@ -209,23 +211,23 @@ export default async function DeviationPage({ params }: { params: Promise<{ id: 
               )}
             </section>
           ) : null}
-
-          {map}
         </div>
 
-        <aside aria-label="Context" className="rounded-md bg-paper px-4 pb-4 pt-3">
+        <aside aria-label="Context" className="min-w-0 rounded-md bg-paper px-4 pb-4 pt-3">
           <h2 className="text-base font-semibold">Context</h2>
           <div className="mt-3 space-y-4">
-            {sop}
             <section className={CARD}>
               <h3 className={LABEL}>Prior related deviations</h3>
               <Suspense fallback={<p className="mt-1 text-sm text-muted">Searching…</p>}>
                 <OtherDeviations related={related} pattern={pattern} trace={trace} past={site.deviations.filter((d) => pattern?.earlier_ids.includes(d.id))} />
               </Suspense>
             </section>
+            {sop}
           </div>
         </aside>
       </div>
+          {map}
+        </>
       )}
 
     </div>
