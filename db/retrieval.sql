@@ -322,3 +322,44 @@ create table if not exists retrieval_scores (
 alter table retrieval_scores enable row level security;
 drop policy if exists "read retrieval scores" on retrieval_scores;
 create policy "read retrieval scores" on retrieval_scores for select using (true);
+
+-- ---------------------------------------------------------------------------
+-- For "Occurred before": what does this deviation have in common with every
+-- earlier deviation in its recurring-problem group? A count from the records;
+-- no model is involved.
+--
+-- The rule:
+--   1. Take this deviation and all the earlier ones in its group
+--      (cause_pattern(q_id).earlier_ids). At least two earlier ones are needed,
+--      so a factor is always shared by three or more deviations.
+--   2. A factor is a material lot, a material's supplier, the operator of the
+--      step, or the shift the step ran on (deviation_attributes). The process
+--      step and the equipment are left out, because the group was formed on
+--      them and they would always appear.
+--   3. Keep a factor only if every one of those deviations has it.
+--   4. Drop a factor that is ordinary at this site: one found on more than
+--      max_share of all deviations (default one in five). Sucrose from the
+--      usual supplier is shared by everything and explains nothing.
+--   5. Rarest first.
+--
+-- It can only find a factor that the records hold as one of those four kinds.
+-- A cause that is not recorded that way (a part wearing out) will not appear,
+-- and a factor that does appear is a lead for the reviewer, not a finding.
+create or replace function common_factors(q_id text, max_share double precision default 0.2)
+returns table (kind text, label text, deviations_with int, total_deviations int, group_size int)
+language sql stable as $$
+  with grp as (select q_id as id union select unnest(earlier_ids) from cause_pattern(q_id)),
+  size as (select count(*)::int as n from grp),
+  total as (select count(*)::int as n from deviations),
+  holders as (select a.kind, a.value, count(distinct a.deviation_id)::int as n from deviation_attributes a group by a.kind, a.value),
+  shared as (
+    select a.kind, a.value, min(a.label) as label
+      from deviation_attributes a join grp on grp.id = a.deviation_id
+     where a.kind in ('lot', 'supplier', 'operator', 'shift')
+     group by a.kind, a.value
+    having count(distinct a.deviation_id) = (select n from size))
+  select s.kind, regexp_replace(s.label, '^Same ', ''), h.n, total.n, size.n
+    from shared s join holders h using (kind, value), size, total
+   where size.n >= 3 and h.n::float / total.n <= max_share
+   order by h.n, s.label;
+$$;
