@@ -97,7 +97,7 @@ test("priority follows the rule in the plan", () => {
   assert.equal(priorityFor({ ...base, classification: "critical" }).level, "High");
   assert.equal(priorityFor({ ...base, classification: "major" }).level, "Medium");
   assert.equal(priorityFor({ ...base, classification: "major", relatedPast: 1 }).level, "High");
-  assert.equal(priorityFor({ ...base, relatedPast: 3 }).level, "High");
+  assert.equal(priorityFor({ ...base, relatedPast: 3 }).level, "Medium"); // repeats alone do not make it High
   assert.equal(priorityFor({ ...base, daysLeft: 5 }).level, "High");
   assert.equal(priorityFor({ ...base, daysLeft: 9 }).level, "Medium");
   assert.equal(priorityFor({ ...base, exposedBatches: 2 }).level, "Medium");

@@ -46,7 +46,12 @@ export function timelineFor(d: Deviation, history: Logged[]): TimelineEvent[] {
 
   // Stages the log does not hold: from the record, with its date if it has one.
   const has = (kind: TimelineEvent["kind"]) => events.some((e) => e.kind === kind);
-  if (!has("investigated")) events.push({ kind: "investigated", label: "Investigated", done: Boolean(stages.investigated), by: stages.investigated?.by ?? null, at: stages.investigated?.at ?? null });
+  // It goes before the reviewer's decision, wherever the log put that.
+  if (!has("investigated")) {
+    const decision = events.findIndex((e) => e.kind === "capa" || e.kind === "approved");
+    const investigated: TimelineEvent = { kind: "investigated", label: "Investigated", done: Boolean(stages.investigated), by: stages.investigated?.by ?? null, at: stages.investigated?.at ?? null };
+    events.splice(decision < 0 ? events.length : decision, 0, investigated);
+  }
 
   // What the site's records date: a CAPA, its effectiveness check, the closure.
   const dated: TimelineEvent[] = [];

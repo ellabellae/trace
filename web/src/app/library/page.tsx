@@ -76,7 +76,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
                 </td>
                 <td className="px-3 py-1.5">{d.stated_root_cause_category ?? stages.cause ?? <span className="text-muted">None</span>}</td>
                 <td className="max-w-sm px-3 py-1.5">{sentences(stages.correction ?? "")[0] ?? <span className="text-muted">None</span>}</td>
-                <td className="whitespace-nowrap px-3 py-1.5">{d.capa?.id ?? <span className="text-muted">None</span>}</td>
+                <td className="whitespace-nowrap px-3 py-1.5">{d.capa ? `Escalated · ${d.capa.id}` : <span className="text-muted">None</span>}</td>
                 <td className="whitespace-nowrap px-3 py-1.5">{(d.state === "Closed" && name(d.approver)) || <span className="text-muted">None</span>}</td>
               </tr>
             ))}

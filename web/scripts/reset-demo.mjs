@@ -26,6 +26,9 @@ const open = JSON.parse(readFileSync(join(root, "data", "site", "deviations.json
 const ids = open.map((d) => d.id);
 const sql = postgres(process.env.DATABASE_URL, { prepare: false, max: 1 });
 await sql.begin(async (tx) => {
+  // A deviation added to a problem group from Trace goes back to the group it had.
+  const moved = await tx`select g->>'id' as id, g->>'from' as was from deviations d, jsonb_array_elements(d.steps->'grouped') g where d.id = any(${ids})`;
+  for (const m of moved) await tx`update deviations set problem_group = ${m.was} where id = ${m.id}`;
   for (const d of open)
     await tx`
       update deviations
@@ -35,7 +38,7 @@ await sql.begin(async (tx) => {
       where id = ${d.id}`;
   const findings = await tx`delete from challenges where deviation_id = any(${ids}) returning id`;
   const log = await tx`delete from action_log where deviation_id = any(${ids}) returning id`;
-  console.log(`Reset ${open.length} deviations; removed ${findings.length} evaluator results and ${log.length} action-log entries.`);
+  console.log(`Reset ${open.length} deviations; removed ${findings.length} evaluator results and ${log.length} action-log entries; ${moved.length} put back in their own problem group.`);
 });
 for (const r of await sql`select id, state, owner from deviations where id = any(${ids}) order by id`)
   console.log(`  ${r.id}  ${r.state}${r.owner ? `, ${r.owner}` : ", unassigned"}`);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { StatusPill } from "@/components/badges";
 import { ChallengeCard } from "@/components/challenge-card";
 import { PrintButton } from "@/components/print-button";
+import { withLinks } from "@/components/record-links";
 import { ProgressLine } from "@/components/progress-line";
 import { historyFor } from "@/lib/action-log";
 import { challengesFor } from "@/lib/challenge-store";
@@ -53,6 +54,11 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         <p className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-sm">{deviation.id}</span>
           <StatusPill status={status} />
+          {deviation.capa && (
+            <span className="text-sm">
+              Escalated · <span className="font-mono text-xs font-medium">{deviation.capa.id}</span>
+            </span>
+          )}
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">{deviation.title ?? deviation.id}</h1>
         <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2">
@@ -132,7 +138,7 @@ export default async function LibraryRecord({ params }: { params: Promise<{ id: 
         ).map(([label, value]) => (
           <div key={label} className="grid break-inside-avoid gap-x-6 gap-y-1 py-2 sm:grid-cols-[11rem_minmax(0,1fr)]">
             <dt className="font-medium">{label}</dt>
-            <dd className="whitespace-pre-wrap">{value ?? <span className="text-muted">None</span>}</dd>
+            <dd className="whitespace-pre-wrap">{typeof value === "string" ? withLinks(value, id, site) : (value ?? <span className="text-muted">None</span>)}</dd>
           </div>
         ))}
       </dl>

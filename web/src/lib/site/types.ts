@@ -126,12 +126,29 @@ export type Stages = {
   // The operator's cause and correction, written separately. text holds the
   // two together, as records written before the split have it.
   investigated?: { by: string; at: string; text: string; cause?: string; correction?: string; causeType?: CauseType };
+  // What the operator has typed and not yet submitted, saved as they go. QA never sees it.
+  draft?: { cause: string; correction: string; causeType: CauseType | null; at: string };
   returns?: { by: string; at: string; note: string | null; challenges: number[] }[]; // each return by QA
+  // What the Trace call found across the earlier occurrences, with who ran it. Kept until the demo reset.
+  // counts are what the run read, saved with the result so they do not change later.
+  trace?: TraceResult & { by: string; at: string; counts?: { earlier: number; batches: number; work_orders: number; affected: number } };
+  // Deviations the operator added to this one's problem group from Trace, with the group each had before, so the demo reset can put them back.
+  grouped?: { id: string; from: string | null }[];
   approved?: { by: string; at: string };
   // Recommended action, when the operator asked for it (lib/next-steps.ts).
   // covered is false when the site's SOPs and records do not cover the deviation.
   recommended?: { by: string; at: string; covered: boolean; steps: NextStep[]; error?: string };
 };
+
+// The Trace call's answer (prompts/trace.md): a lead to check, never a confirmed cause.
+// column names one column of the batch table to draw; filed_separately lists
+// deviations of the same kind raised outside the group. Results saved before
+// those two fields existed have neither, and ones from before the checklist
+// have no checked.
+export type TraceResult = { found: boolean; common_factor: string; evidence: string[]; earlier_investigations: string; check_next: string; column?: string; filed_separately?: string[]; checked?: TraceCheck[] };
+// One of the seven things the Trace call compares, what it found, and whether the finding rests on it.
+export const TRACE_FACTORS = ["Equipment", "Suppliers", "Operator", "Shift", "Step times", "Readings", "Work orders"] as const;
+export type TraceCheck = { factor: (typeof TRACE_FACTORS)[number]; finding: string; sets_apart: boolean };
 
 // One suggested step and the single source it rests on.
 export type NextStep = { text: string; source: string; href: string };
@@ -154,6 +171,7 @@ export type Deviation = {
   approver: string | null;
   closed_at: string | null;
   steps: (Stages & Record<string, unknown>) | null; // null until someone works it in Trace
+  problem_group?: string | null; // the recurring problem it belongs to (db/retrieval.sql); none for a one-off
 };
 
 // Derived from batch records by the loader, never generated.

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import Link from "next/link";
-import { signOut } from "@/app/actions";
+import { resetDemoAction, signOut } from "@/app/actions";
 import { Logo } from "@/components/logo";
 import { NavTabs } from "@/components/nav-tabs";
+import { ResetDemo } from "@/components/reset-demo";
 import { ROLE_LABEL } from "@/lib/rules";
 import { currentSession } from "@/lib/session";
 import "./globals.css";
@@ -28,9 +29,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Logo />
                 Trace
               </Link>
-              <span className="rounded border border-dashed border-muted/60 px-1.5 py-0.5 text-xs text-muted">Simulated site</span>
               <NavTabs />
-              <form action={signOut} className="ml-auto flex items-center gap-3 text-sm print:hidden">
+              <ResetDemo action={resetDemoAction} />
+              <form action={signOut} className="flex items-center gap-3 text-sm print:hidden">
                 <span>
                   <span className="font-medium">{session.person.name}</span>
                   <span className="text-muted">, {ROLE_LABEL[session.role]}</span>
