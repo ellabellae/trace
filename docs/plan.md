@@ -3,6 +3,17 @@
 Status: third design, agreed with Ella on Sunday 13 December 2026. It replaces the two-seat design (operations and quality screens, five written sections). The data, the searches and the scoring carry over unchanged; the screens and the priority logic are new.
 Vocabulary is defined in `GLOSSARY.md`. The reasoning for the simulated site is in `docs/adr/0001-simulated-site-real-fda-letters-as-tests.md`.
 
+## Changes since this plan was written
+
+Added on 16 December 2026. The plan below is the design agreed on 13 December; the app has moved on in these ways and the sections below have not been rewritten.
+
+- **Trace button (new).** For a deviation that has occurred before, Claude reads one row per batch and the calibration and corrective work orders, and names what the affected batches share. Prompt in `prompts/trace.md`, input built by `trace_context` in `db/retrieval.sql`, tested by `pipeline/site/trace_test.py` (7 of 8 planted causes named).
+- **Escalate.** The QA reviewer can approve, return or escalate. Trace still makes no recommendation.
+- **Reset demo.** A button in the header puts the open deviations back to their starting state.
+- **FDA search is now scored.** "What carries over" says it is not. On the 47 held-out findings the check raised FDA's point in full for 20 and in part for 23; Claude with no findings library scored 23 and 19 (`data/fda/held_out_results.json`).
+- **Grouping score.** The parked CAPA section says seven of eight planted problems were found. Counted by deviation, 32 of the 36 planted deviations are grouped correctly and 10 others are pulled in.
+- **Search score.** This document gives both 85% and 87% for a related deviation in the top 5. 85% is the figure in use; re-run `pipeline/site/score_retrieval.py` before quoting either.
+
 ## What Trace is
 
 Trace is one shared workspace for a site's deviations, built for the people who work them and read downstream by inspectors. It has two tabs. A third, CAPA management, is parked until these two are solid (see the end of this document):
