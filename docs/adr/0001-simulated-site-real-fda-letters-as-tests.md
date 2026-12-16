@@ -15,4 +15,3 @@ No public source contains a real plant's deviations, so the site Trace runs on h
 
 - The site generator keeps a private answer key recording which deviations share an underlying cause. The app never reads it. It exists so retrieval can be scored across every deviation (share of related records found, share of surfaced records that are truly related), not eyeballed on the demo case.
 - Site volumes follow the only public benchmarks found, which are second-hand BioPhorum figures: about 1.2 deviations per batch and roughly 72% minor.
-- A simulated site can only test Trace on problems we thought to simulate. Client data is the only cure, and the pitch says so.
