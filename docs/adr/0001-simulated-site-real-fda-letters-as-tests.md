@@ -4,7 +4,7 @@ status: accepted
 
 # The site is fully simulated; real FDA letters are precedents and test cases, never site data
 
-No public source contains a real plant's deviations, so the site Trace runs on has to be simulated. We decided the simulated site must be complete: mostly routine deviations that were closed properly, with a minority (about a quarter) belonging to a handful of recurring problems. Real FDA warning letters enter only as the precedent library and as held-out test cases. A site built from the events in warning letters would contain only failures FDA wrote about, which biases Trace toward treating everything as a hit and makes it impossible to show that it leaves correctly handled deviations alone.
+No public source contains a real plant's deviations, so the site Trace runs on has to be simulated. The simulated site must be complete: most routine deviations that were closed properly, with a minority (about a quarter) belonging to a handful of recurring problems. Real FDA warning letters enter only as the precedent library and as held-out test cases. A site built from the events in warning letters would contain only failures FDA wrote about, which biases Trace toward treating everything as a hit and makes it impossible to show that it leaves correctly handled deviations alone.
 
 ## Considered options
 
