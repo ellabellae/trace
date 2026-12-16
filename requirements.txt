@@ -1,0 +1,7 @@
+# For the scripts in pipeline/
+anthropic
+beautifulsoup4
+numpy
+psycopg[binary]
+requests
+scikit-learn

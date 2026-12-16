@@ -3,6 +3,16 @@
 Status: third design, agreed with Ella on Sunday 13 December 2026. It replaces the two-seat design (operations and quality screens, five written sections). The data, the searches and the scoring carry over unchanged; the screens and the priority logic are new.
 Vocabulary is defined in `GLOSSARY.md`. The reasoning for the simulated site is in `docs/adr/0001-simulated-site-real-fda-letters-as-tests.md`.
 
+## Changes since this plan was written
+
+Added on 16 December 2026. The plan below is the design agreed on 13 December; the app has moved on in these ways and the sections below have not been rewritten.
+
+- **Trace button (new).** For a deviation that has occurred before, Claude reads one row per batch and the calibration and corrective work orders, and names what the affected batches share. Prompt in `prompts/trace.md`, input built by `trace_context` in `db/retrieval.sql`, tested by `pipeline/site/trace_test.py` (7 of 8 planted causes named).
+- **Escalate.** The QA reviewer can approve, return or escalate. Trace still makes no recommendation.
+- **Reset demo.** A button in the header puts the open deviations back to their starting state.
+- **FDA search is now scored.** "What carries over" says it is not. On the 47 held-out findings the check raised FDA's point in full for 20 and in part for 23; Claude with no findings library scored 23 and 19 (`data/fda/held_out_results.json`).
+- **Grouping score.** The parked CAPA section says seven of eight planted problems were found. Counted by deviation, 32 of the 36 planted deviations are grouped correctly and 10 others are pulled in.
+
 ## What Trace is
 
 Trace is one shared workspace for a site's deviations, built for the people who work them and read downstream by inspectors. It has two tabs. A third, CAPA management, is parked until these two are solid (see the end of this document):
@@ -95,7 +105,7 @@ Trace does not decide whether a deviation is escalated. A QA reviewer weighs mor
 
 Each signal shows its count from the site's records, and the list behind it stays closed until the reviewer opens it. When a count is zero the line says so plainly ("First of its kind", "No other batches share the lot or equipment"). There is no "Escalate: recommended" and no "No escalation needed".
 
-Why these two signals: they are the two investigation failures FDA cites most in the warning letters we read (51 of the 67 letters citing 21 CFR 211.192 mention one or both, by keyword count). That basis belongs in the pitch and on the results page. It is not repeated on each deviation, because it would say the same thing every time.
+Why these two signals: they are the two investigation failures FDA cites most in the warning letters we read (51 of the 67 letters citing 21 CFR 211.192 mention one or both, by keyword count). That basis belongs in the presentation and on the results page. It is not repeated on each deviation, because it would say the same thing every time.
 
 FDA appears on a deviation only as a linked FDA case, from check 3 below, and only when the QA reviewer presses the button. No linked case does not mean the deviation needs less review.
 
@@ -176,14 +186,6 @@ Object to any of these and they change.
 - The record map has a training-records node.
 - The live demo deviation stays the visible-particulates case, `DEV-2026-0070`.
 
-## Claims to fix before the pitch
-
-- Rule 211.192 is cited 236 times in our FY2025 count and 116 times in one published FY2024 figure. Reconcile the counting method before quoting either.
-- Say "investigations", not "CAPAs", when describing what FDA cites: Part 211 does not use the term CAPA.
-- The notice of inspection is Form 482. FDA writes the Form 483; responding within 15 business days is FDA policy, not law.
-- No published figures exist for time per deviation or throughput gains. Present reluctance to use AI as first-hand observation.
-- The retrieval scores are on simulated data, which flatters text search. Only the held-out letter test rests on real data.
-
 ## Sources
 
 - **The paper Trace builds on.** Salami H, Smith-Goettler B, Yadav V, et al. (Merck & Co.). Preprint: "Can Foundational Large Language Models Assist with Conducting Pharmaceuticals Manufacturing Investigations?", [arXiv:2404.15578](https://arxiv.org/abs/2404.15578v1), April 2024 (full text read). Published as "How can language models assist with pharmaceuticals manufacturing deviations and investigations?", *International Journal of Pharmaceutics* 669:125100, 2025, doi:[10.1016/j.ijpharm.2024.125100](https://doi.org/10.1016/j.ijpharm.2024.125100) (abstract read only).
@@ -197,7 +199,7 @@ Object to any of these and they change.
 
   | Preprint | Trace |
   |---|---|
-  | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 87% of cases |
+  | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 85% of cases |
   | Unrelated pairs also score high | Seen here too: embeddings alone grouped the particulates deviation with filter failures |
   | Suggests metadata and keyword search alongside | Built and scored: records (shared equipment, lots, step) and keyword search merged with embeddings |
   | Proposes passing retrieved cases to a generative model | Built and tested on the simulated site: with the retrieved site context the evaluator flagged 27 of 44 repeat deviations, without it 5 of 44 |
