@@ -199,7 +199,7 @@ Object to any of these and they change.
 
   | Preprint | Trace |
   |---|---|
-  | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 87% of cases |
+  | Embedding similarity on incident descriptions, inspected by hand on 20 real reports | The same method on 150 simulated deviations with known groupings, so it can be scored: a related deviation in the top 5 for 85% of cases |
   | Unrelated pairs also score high | Seen here too: embeddings alone grouped the particulates deviation with filter failures |
   | Suggests metadata and keyword search alongside | Built and scored: records (shared equipment, lots, step) and keyword search merged with embeddings |
   | Proposes passing retrieved cases to a generative model | Built and tested on the simulated site: with the retrieved site context the evaluator flagged 27 of 44 repeat deviations, without it 5 of 44 |
