@@ -12,7 +12,6 @@ Added on 16 December 2026. The plan below is the design agreed on 13 December; t
 - **Reset demo.** A button in the header puts the open deviations back to their starting state.
 - **FDA search is now scored.** "What carries over" says it is not. On the 47 held-out findings the check raised FDA's point in full for 20 and in part for 23; Claude with no findings library scored 23 and 19 (`data/fda/held_out_results.json`).
 - **Grouping score.** The parked CAPA section says seven of eight planted problems were found. Counted by deviation, 32 of the 36 planted deviations are grouped correctly and 10 others are pulled in.
-- **Search score.** This document gives both 85% and 87% for a related deviation in the top 5. 85% is the figure in use; re-run `pipeline/site/score_retrieval.py` before quoting either.
 
 ## What Trace is
 
@@ -106,7 +105,7 @@ Trace does not decide whether a deviation is escalated. A QA reviewer weighs mor
 
 Each signal shows its count from the site's records, and the list behind it stays closed until the reviewer opens it. When a count is zero the line says so plainly ("First of its kind", "No other batches share the lot or equipment"). There is no "Escalate: recommended" and no "No escalation needed".
 
-Why these two signals: they are the two investigation failures FDA cites most in the warning letters we read (51 of the 67 letters citing 21 CFR 211.192 mention one or both, by keyword count). That basis belongs in the pitch and on the results page. It is not repeated on each deviation, because it would say the same thing every time.
+Why these two signals: they are the two investigation failures FDA cites most in the warning letters we read (51 of the 67 letters citing 21 CFR 211.192 mention one or both, by keyword count). That basis belongs in the presentation and on the results page. It is not repeated on each deviation, because it would say the same thing every time.
 
 FDA appears on a deviation only as a linked FDA case, from check 3 below, and only when the QA reviewer presses the button. No linked case does not mean the deviation needs less review.
 
@@ -186,14 +185,6 @@ Object to any of these and they change.
 - The definition of FDA exposure in the CAPA tab.
 - The record map has a training-records node.
 - The live demo deviation stays the visible-particulates case, `DEV-2026-0070`.
-
-## Claims to fix before the pitch
-
-- Rule 211.192 is cited 236 times in our FY2025 count and 116 times in one published FY2024 figure. Reconcile the counting method before quoting either.
-- Say "investigations", not "CAPAs", when describing what FDA cites: Part 211 does not use the term CAPA.
-- The notice of inspection is Form 482. FDA writes the Form 483; responding within 15 business days is FDA policy, not law.
-- No published figures exist for time per deviation or throughput gains. Present reluctance to use AI as first-hand observation.
-- The retrieval scores are on simulated data, which flatters text search. Only the held-out letter test rests on real data.
 
 ## Sources
 
